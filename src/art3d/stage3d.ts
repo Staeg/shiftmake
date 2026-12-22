@@ -4,36 +4,44 @@
  */
 import * as THREE from 'three';
 import type { BattleEvent, FighterInfo, Snap } from '../engine/battle.ts';
+import type { MutatorId } from '../engine/content.ts';
 import { drawStatIcon } from '../art/icons.ts';
 import { clamp, lerp, span } from '../art/poses.ts';
 import { afterScene, impactOf, popups, sceneAt, type Staging } from '../art/stage.ts';
-import { Actor } from './actor.ts';
+import { Actor, figure } from './actor.ts';
 import { Effects, chance } from './fx.ts';
-import { Library } from './model.ts';
+import { Library, type Model } from './model.ts';
 import { modelName } from './cast.ts';
-import { HIT, attack, cheer, dodge, fall, flinch, hitstop, idle, rise, travel, type Style3D } from './moves.ts';
+import { HIT, LOOSE, attack, cheer, dodge, fall, flinch, hitstop, idle, isBeast, march, rise, travel, type Style3D } from './moves.ts';
 import type { Pose } from './rig.ts';
-import { DECAY, World, groundHeight, type Shot } from './world.ts';
+import { MAGIC, UP, arrive, bowstring, hueOf, marks, shoot, show, transform, wave, type Struck } from './magic.ts';
+import { LOOKS, WEATHER, landOf, type LandId } from './lands.ts';
+import { World, groundHeight, type Shot } from './world.ts';
 import { NOISE, skin } from './material.ts';
 
 /** How far each weapon reaches, and the part of it that cuts: [grip end, tip]. */
-const REACH: Record<Style3D, number> = { sword: 1.35, axe: 2.05, staff: 1.2, rusty: 1.2 };
-const EDGE: Record<Style3D, [number, number]> = { sword: [0.25, 0.98], axe: [0.6, 1.4], staff: [0.5, 0.8], rusty: [0.2, 0.84] };
-const WEIGHT: Record<Style3D, number> = { sword: 0.7, axe: 1.5, staff: 0.3, rusty: 0.35 };
+const REACH: Record<Style3D, number> = { sword: 1.35, spear: 1.75, fork: 1.65, axe: 2.0, greatsword: 1.95, hatchet: 1.05, bow: 1.2, crossbow: 1.2, staff: 1.2, rusty: 1.2, slam: 1.1, wolf: 1.35, bear: 1.55 };
+const EDGE: Record<Style3D, [number, number]> = {
+  sword: [0.25, 0.98], spear: [1.0, 1.44], fork: [0.95, 1.25], axe: [0.5, 1.15], greatsword: [0.35, 1.5], hatchet: [0.28, 0.46], bow: [0.1, 0.3], crossbow: [0.1, 0.3], staff: [0.5, 0.8], rusty: [0.2, 0.84], slam: [-0.12, 0.12], wolf: [-0.1, 0.1], bear: [-0.2, 0.2],
+};
+const WEIGHT: Record<Style3D, number> = { sword: 0.7, spear: 0.6, fork: 0.5, axe: 1.5, greatsword: 1.3, hatchet: 0.8, bow: 0.35, crossbow: 0.5, staff: 0.3, rusty: 0.35, slam: 1.3, wolf: 0.6, bear: 1.6 };
+/** Weapons that ring and throw sparks. */
+const METAL = new Set<Style3D>(['sword', 'spear', 'greatsword']);
 
 const color = (s: string) => new THREE.Color(s);
 const RED = color('#7d0806');
-const GORE: Record<string, THREE.Color> = { human: RED, troll: color('#5a0a14'), goblin: color('#38420a') };
+/** What each people bleeds. */
+const GORE: Record<string, THREE.Color> = { human: RED, troll: color('#5a0a14'), goblin: color('#38420a'), elf: color('#8a6a1c'), dwarf: color('#8f2406'), orc: color('#3d0508'), fae: color('#0f6a62'), wolf: RED, recruit: RED };
+/** A Druid keeps its people's coloring as a Bear. */
+const PELT: Record<string, string> = { human: '#a5866c', elf: '#e9e6dc', goblin: '#a8ad4e', troll: '#7f9cab', dwarf: '#d9763c', orc: '#6f8a56', fae: '#b48fd0' };
 const DUST = color('#8d8175');
 const BONE = color('#c9b98f');
-const GREEN = color('#46ff95');
 const FLAME = color('#ff8c2e');
 const SPARK = color('#ffc27a');
 const WHITE = color('#ffffff');
 const BLACK = color('#000000');
-const goreOf = (f: FighterInfo) => (f.race ? GORE[f.race] ?? RED : BONE);
-
-const UP = new THREE.Vector3(0, 1, 0);
+const goreOf = (f: FighterInfo) => GORE[f.race ?? f.cls] ?? (f.cls === 'elemental' ? color('#4a403c') : BONE);
+const bleeds = (f: FighterInfo) => f.race !== null || f.cls === 'wolf' || f.cls === 'recruit';
 
 interface Stain {
   at: number;
@@ -53,12 +61,18 @@ export interface Frame3D {
 
 export class Stage3D {
   readonly world: World;
+  /** Everyone as they are at this moment; `people` and `bears` are the two shapes a Druid can have. */
   private actors: Actor[] = [];
+  private people: Actor[] = [];
+  private bears = new Map<number, Actor>();
   private fx = new Effects();
   private staging: Staging;
   private spots: THREE.Vector3[] = [];
   private stains: Stain[] = [];
   private spell = new THREE.PointLight('#ffffff', 0, 9, 1.8);
+  private land: LandId;
+  /** Far-off things that turn or drift. */
+  private movers: { mesh: THREE.Object3D; axis: THREE.Vector3; speed: number; bob: number; seed: number }[] = [];
   private rift?: THREE.ShaderMaterial;
   private half = 3;
   private crowd = 0;
@@ -66,16 +80,17 @@ export class Stage3D {
   private feet = new Map<number, { x: number; y: number; top: number; wide: number }>();
   private slow = 0;
 
-  private constructor(canvas: HTMLCanvasElement, staging: Staging, low: boolean, seed: number) {
+  private constructor(canvas: HTMLCanvasElement, staging: Staging, low: boolean, seed: number, land: LandId) {
     this.world = new World(canvas, low);
     this.staging = staging;
-    this.world.setLook(DECAY, seed);
+    this.land = land;
+    this.world.setLook(LOOKS[land], seed);
     this.world.scene.add(this.fx.group, this.spell);
   }
 
-  static async create(canvas: HTMLCanvasElement, staging: Staging, seed: number): Promise<Stage3D> {
+  static async create(canvas: HTMLCanvasElement, staging: Staging, seed: number, mutator: MutatorId | null): Promise<Stage3D> {
     const low = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
-    const stage = new Stage3D(canvas, staging, low, seed % 89);
+    const stage = new Stage3D(canvas, staging, low, seed % 89, landOf(mutator));
     try {
       await stage.load(low);
     } catch (error) {
@@ -91,26 +106,94 @@ export class Stage3D {
     // Scenery is never looked at closely, so everyone gets the small versions.
     const props = new Library(this.world.renderer, true);
     const [models, gate, plain] = await Promise.all([
-      Promise.all(replay.fighters.map((f) => cast.load(modelName(f)))), props.load('gate'), props.load('decay'),
+      Promise.all(replay.fighters.map((f) => figure(cast, modelName(f, replay.fighters)))), props.load('gate'), props.load(`land_${this.land}`),
     ]);
-    this.actors = models.map((m) => new Actor(m));
-    this.actors.forEach((a) => this.world.scene.add(a.mesh));
-    for (const [model, place] of [[gate, [0, -0.15, -10.2, 1.2]], [plain, [0, 0, 0, 1]]] as const) {
-      const material = skin(model);
-      const mesh = new THREE.Mesh(model.geometry, material);
-      mesh.position.set(place[0], place[1], place[2]);
-      mesh.scale.setScalar(place[3]);
-      mesh.castShadow = mesh.receiveShadow = true;
-      this.world.scene.add(mesh);
-      if (model === gate) mesh.add(this.makeRift(gate.info.center as number[], gate.info.radius as number));
+    this.actors = this.people = models.map((m) => new Actor(m));
+    const shifters = replay.fighters.filter((f) => replay.scenes.some((s) => s.before[f.id]?.bear) || replay.final[f.id]?.bear);
+    if (shifters.length) {
+      const bear = await figure(cast, 'bear');
+      for (const f of shifters) {
+        const made = new Actor(bear);
+        // Bigger peoples make bigger bears.
+        made.mesh.scale.setScalar(((this.people[f.id]!.info.height ?? 2) / 2) ** 0.45);
+        for (const m of made.materials) m.color.set(PELT[f.race!] ?? '#ffffff');
+        this.bears.set(f.id, made);
+      }
+    }
+    for (const a of [...this.people, ...this.bears.values()]) this.world.scene.add(a.mesh);
+    replay.fighters.forEach((f) => { for (const a of [this.people[f.id]!, this.bears.get(f.id)]) a?.look.blood.value.copy(goreOf(f)).multiplyScalar(0.5); });
+    const stand = new THREE.Mesh(gate.geometry, skin(gate));
+    stand.position.set(0, -0.15, -10.2);
+    stand.scale.setScalar(1.2);
+    stand.castShadow = stand.receiveShadow = true;
+    stand.add(this.makeRift(gate.info.center as number[], gate.info.radius as number));
+    this.world.scene.add(stand);
+    this.setScenery(plain);
+  }
+
+  /** Splits the scenery into what stays put and what turns or drifts, going by the names it was sculpted with. */
+  private setScenery(model: Model): void {
+    const { scene } = this.world;
+    const material = skin(model);
+    const groups = new Map<string, [number, number][]>();
+    for (const [name, first, count] of (model.info.parts as [string, number, number][] | undefined) ?? [['all', 0, model.geometry.index!.count / 3] as [string, number, number]]) {
+      const key = /^(spin|float)\d+/.exec(name)?.[0] ?? '';
+      groups.set(key, [...(groups.get(key) ?? []), [first, count]]);
+    }
+    const index = model.geometry.index!.array;
+    for (const [key, ranges] of groups) {
+      const geometry = new THREE.BufferGeometry();
+      for (const [name, attribute] of Object.entries(model.geometry.attributes)) geometry.setAttribute(name, attribute as THREE.BufferAttribute);
+      const picked = new Uint16Array(ranges.reduce((n, r) => n + r[1] * 3, 0));
+      let at = 0;
+      const box = new THREE.Box3();
+      const v = new THREE.Vector3();
+      for (const [first, count] of ranges) for (let i = first * 3; i < (first + count) * 3; i++) {
+        picked[at++] = index[i]!;
+        if (key) box.expandByPoint(v.fromBufferAttribute(geometry.attributes.position as THREE.BufferAttribute, index[i]!));
+      }
+      geometry.setIndex(new THREE.BufferAttribute(picked, 1));
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.receiveShadow = true;
+      // Giants on the horizon would only waste the shadow map.
+      mesh.castShadow = !key || box.max.z > -12;
+      mesh.frustumCulled = false;
+      if (!key) {
+        scene.add(mesh);
+        continue;
+      }
+      const middle = box.getCenter(new THREE.Vector3());
+      const pivot = new THREE.Group();
+      pivot.position.copy(middle);
+      mesh.position.copy(middle).negate();
+      pivot.add(mesh);
+      scene.add(pivot);
+      const seed = Number(/\d+/.exec(key)![0]);
+      const size = box.getSize(new THREE.Vector3());
+      const spin = key.startsWith('spin');
+      // Rings turn about their own flat side: the direction in which they are thinnest.
+      const tilt = [[62, 18], [24, -30], [80, 40]][seed] ?? [0, 0];
+      const axis = new THREE.Vector3(0, 1, 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), (tilt[0]! * Math.PI) / 180).applyAxisAngle(new THREE.Vector3(0, 1, 0), (tilt[1]! * Math.PI) / 180);
+      this.movers.push({ mesh: pivot, axis: spin ? axis : new THREE.Vector3(0, 1, 0), speed: spin ? 0.16 * (seed % 2 ? -1.4 : 1) : 0, bob: spin ? 0 : Math.min(0.9, size.y * 0.06), seed });
+    }
+  }
+
+  private moveScenery(seconds: number, quake: number): void {
+    for (const m of this.movers) {
+      const { y } = (m.mesh.userData.home ??= m.mesh.position.clone()) as THREE.Vector3;
+      if (m.speed) m.mesh.quaternion.setFromAxisAngle(m.axis, seconds * m.speed);
+      else {
+        m.mesh.position.y = y + Math.sin(seconds * 0.45 + m.seed * 2.1) * m.bob - (quake > 0 ? 0.3 * Math.exp(-quake * 3) * Math.sin(quake * 20) : 0);
+        m.mesh.rotation.set(Math.sin(seconds * 0.31 + m.seed) * 0.03, Math.sin(seconds * 0.17 + m.seed * 3) * 0.07, Math.sin(seconds * 0.27 + m.seed * 5) * 0.03);
+      }
     }
   }
 
   private makeRift(center: number[], radius: number): THREE.Mesh {
     this.rift = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, surge: { value: 0 } },
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, surge: { value: 0 }, rim: { value: color(LOOKS[this.land].rift) } },
       vertexShader: 'varying vec2 at; void main() { at = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      fragmentShader: `uniform float time, surge; varying vec2 at; ${NOISE}
+      fragmentShader: `uniform float time, surge; uniform vec3 rim; varying vec2 at; ${NOISE}
         void main() {
           float r = length(at), a = atan(at.y, at.x);
           // Everything inside is pulled round and down, like water into a drain.
@@ -119,8 +202,8 @@ export class Stage3D {
           float ragged = r + (fbm3(vec2(cos(a), sin(a)) * 2.4 + vec2(9., time * .3)) - .5) * .34;
           float inside = smoothstep(.99, .93, ragged);
           vec3 c = mix(vec3(.012, .006, .022), vec3(.20, .055, .26), smoothstep(.42, .8, m));
-          c += vec3(1., .38, .10) * pow(smoothstep(.50, .86, n * .6 + m * .5), 2.) * 1.5 * smoothstep(.15, .9, r);
-          c += vec3(1., .52, .20) * exp(-abs(ragged - .93) * 26.) * (1.3 + surge * 4.);
+          c += rim * vec3(1., .75, .5) * pow(smoothstep(.50, .86, n * .6 + m * .5), 2.) * 1.5 * smoothstep(.15, .9, r);
+          c += mix(rim, vec3(1., .8, .5), .25) * exp(-abs(ragged - .93) * 26.) * (1.3 + surge * 4.);
           // Far off, something with a great many lights for eyes.
           vec2 g = at * 9.; vec2 i = floor(g); vec2 o = hash2(i) ; float blink = smoothstep(.2, .5, sin(time * (.3 + o.x * .5) + o.y * 40.));
           c += vec3(1., .75, .4) * smoothstep(.13, .0, length(fract(g) - .25 - o * .5)) * step(.86, hash1(i + 4.)) * blink * smoothstep(.75, .3, r) * 2.4;
@@ -145,14 +228,14 @@ export class Stage3D {
     this.spots = this.staging.spots.map((s) => new THREE.Vector3((s.x - 0.5) * across, 0, (s.y - 0.74) * deep));
     // How far back the camera must stand for the outermost fighter to stay in frame.
     const slope = Math.tan((this.world.camera.fov * Math.PI) / 360) * aspect;
-    this.spots.forEach((s, i) => { this.half = Math.max(this.half, (Math.abs(s.x) + 0.36 * this.actors[i]!.model.info.height! + 0.15) / slope + s.z); });
+    this.spots.forEach((s, i) => { this.half = Math.max(this.half, (Math.abs(s.x) + 0.44 * this.actors[i]!.info.height! + 0.3) / slope + s.z); });
     const { replay } = this.staging;
     this.stains = [];
     replay.scenes.forEach((scene, index) => {
       const at = this.staging.starts[index]! + impactOf(scene) * this.staging.durations[index]!;
       scene.events.forEach((e, i) => {
         const hurt = e.k === 'attack' ? [e.t, e.dmg] : e.k === 'hurt' ? [e.u, e.amt] : e.k === 'death' ? [e.u, 40] : null;
-        if (!hurt || !hurt[1] || !replay.fighters[hurt[0]!]!.race) return;
+        if (!hurt || !hurt[1] || !bleeds(replay.fighters[hurt[0]!]!)) return;
         const f = replay.fighters[hurt[0]!]!;
         const spot = this.spots[f.id]!;
         const seed = index * 13 + i * 3.7 + f.id;
@@ -166,7 +249,7 @@ export class Stage3D {
 
   draw(ctx: CanvasRenderingContext2D, w: number, h: number, time: number, frame: Frame3D): void {
     if (!w || !h) return;
-    const { world, staging, fx, actors } = this;
+    const { world, staging, fx } = this;
     const { replay, cleared } = staging;
     if (this.css.w !== w || this.css.h !== h) {
       this.css = { w, h };
@@ -180,6 +263,11 @@ export class Stage3D {
     const over = index === replay.scenes.length - 1 && raw >= 1;
     const strike = scene.events.find((e): e is Extract<BattleEvent, { k: 'attack' }> => e.k === 'attack');
     const impact = impactOf(scene);
+    const landed = raw >= impact;
+    const actors = (this.actors = this.people.map((a, i) => {
+      const bear = this.bears.get(i);
+      return bear && (landed ? after[i] : scene.before[i])?.bear ? bear : a;
+    }));
 
     const hurtBy = new Map<number, number>();
     for (const e of scene.events) {
@@ -187,14 +275,18 @@ export class Stage3D {
       if (e.k === 'hurt') hurtBy.set(e.u, (hurtBy.get(e.u) ?? 0) + e.amt);
     }
     const dodged = new Set(scene.events.flatMap((e) => (e.k === 'dodge' ? [e.u] : [])));
+    const turned = new Set(after.flatMap((s) => (s.bear && !scene.before[s.id]?.bear ? [s.id] : [])));
+    // The army walks on together, and nobody swings or dies the same way twice running.
+    const opening = index === 0 && !calm;
+    const variant = (id: number) => Math.floor(chance(index * 3.1 + id * 7.7) * 97);
+    const deathOf = (id: number) => Math.floor(chance(id * 5.3 + replay.fighters.length) * 97);
     const deaths = new Set(scene.events.flatMap((e) => (e.k === 'death' ? [e.u] : [])));
-    const styleOf = (id: number) => actors[id]!.model.info.weapon as Style3D;
+    const styleOf = (id: number) => actors[id]!.info.weapon as Style3D;
     const force = (id: number) => clamp((hurtBy.get(id) ?? 0) / (after[id]!.maxHp * 0.18), 0.35, 1.4);
     const landedBlow = strike && !dodged.has(strike.t) && hurtBy.has(strike.t);
     // Blows bite: everything holds still for an instant, longer for heavy weapons and kills.
     const hold = landedBlow && !calm ? 0.025 + 0.03 * WEIGHT[styleOf(strike.u)] + (deaths.has(strike.t) ? 0.03 : 0) : 0;
     const p = hold ? hitstop(raw, hold) : raw;
-    const landed = raw >= impact;
     const q = clamp((p - impact) / (1 - impact));
     const sceneTime = staging.durations[index]! / 1000;
     const since = (raw - impact) * sceneTime;
@@ -202,11 +294,16 @@ export class Stage3D {
     fx.begin(seconds);
     this.spell.intensity = 0;
     this.drawStains(time);
-    this.drawAir(seconds);
+    // The ground moves when Quakes shuffles everyone.
+    const shaken = scene.events.some((e) => 'via' in e && e.via === 'Quakes');
+    const quake = shaken && landed ? since : 0;
+    WEATHER[this.land](fx, seconds, this.world.low ? 26 : 60, calm ? 0 : quake);
+    this.moveScenery(seconds, calm ? 0 : quake);
+    this.world.fissures.value = LOOKS[this.land].floor.lit * (0.8 + 0.2 * Math.sin(seconds * 1.3) + (shaken && landed ? 3 * Math.exp(-since * 2.2) : 0));
 
     const shown: Snap[] = [];
     // Anyone not in this moment is off the field, even right after a rewind.
-    actors.forEach((a) => { a.mesh.visible = false; });
+    for (const a of [...this.people, ...this.bears.values()]) a.mesh.visible = false;
     this.feet.clear();
     for (const now of after) {
       const actor = actors[now.id]!;
@@ -221,9 +318,9 @@ export class Stage3D {
       const style = styleOf(f.id);
       const phase = f.id * 1.7;
       const spot = this.spots[f.id]!;
-      const { fx: look } = actor.material;
+      const { look } = actor;
       const side = f.side === 0 ? 1 : -1;
-      const height = actor.model.info.height!;
+      const height = actor.info.height! * actor.mesh.scale.x;
       // Half turned to the enemy, half to the viewer.
       let yaw = side * (now.charmed ? -1.15 : 1.08);
       let sink = 0;
@@ -232,22 +329,22 @@ export class Stage3D {
       actor.mesh.position.set(spot.x, 0, spot.z);
       look.gone.value = 0;
       look.flash.value.setRGB(0, 0, 0);
-      look.ember.value.copy(f.race ? FLAME : GREEN);
+      look.ember.value.copy(f.cls === 'skeleton' ? MAGIC.necromancer! : FLAME);
       const state = landed ? now : was ?? now;
       const health = was ? lerp(was.hp / Math.max(1, was.maxHp), now.hp / Math.max(1, now.maxHp), clamp(since * 6)) : 1;
-      look.wound.value = f.race ? clamp(1 - health) ** 1.2 * 0.85 : 0;
+      look.wound.value = bleeds(f) ? clamp(1 - health) ** 1.2 * 0.85 : 0;
       look.glow.value = now.alive ? 0.45 + 0.9 * clamp(lerp((was ?? now).ready, now.ready, raw) / 100) : 0;
       look.rim.value.setRGB(0, 0, 0);
       if (state.zeal) look.rim.value.add(color('#ff7a1c').multiplyScalar(Math.min(1.4, 0.25 + state.zeal * 0.08)));
       if (state.hex) look.rim.value.add(color('#8a2cff').multiplyScalar(Math.min(1.4, 0.3 + state.hex * 0.08)));
 
       if (was && !was.alive) {
-        pose = fall(style, 1);
-        if (!f.race) actor.mesh.visible = false;
+        pose = fall(style, 1, 0, 0, deathOf(f.id));
+        if (f.summoned) actor.mesh.visible = false;
       } else if (!now.alive && landed) {
-        pose = fall(style, q, seconds, phase);
+        pose = fall(style, q, seconds, phase, deathOf(f.id));
         look.glow.value = 1 - span(q, 0, 0.3);
-        if (!f.race) look.gone.value = span(q, 0.35, 1);
+        if (f.summoned) look.gone.value = span(q, 0.45, 1);
         if (!calm) this.dust(spot, clamp((q - 0.58) / 0.42), 0.5 + height * 0.35, index * 7 + f.id);
       } else if (over && replay.winner === f.side) {
         pose = cheer(style, seconds, phase);
@@ -258,7 +355,7 @@ export class Stage3D {
         toward.normalize();
         const facing = Math.atan2(toward.x, toward.z);
         yaw += Math.atan2(Math.sin(facing - yaw), Math.cos(facing - yaw)) * span(p, 0.03, 0.22) * (1 - span(p, 0.72, 0.98)) * (strike.style === 'melee' ? 0.93 : 0.8);
-        const run = strike.style === 'melee' ? Math.max(0, distance - REACH[style] - 0.18 * actors[strike.t]!.model.info.height!) : 0;
+        const run = strike.style === 'melee' ? Math.max(0, distance - REACH[style] * (0.4 + 0.3 * height) - 0.18 * actors[strike.t]!.info.height!) : 0;
         const at = (when: number) => {
           const { out, hop } = travel(style, when);
           return actor.mesh.position.copy(spot).addScaledVector(toward, out * run).setY(run ? hop : 0);
@@ -268,14 +365,15 @@ export class Stage3D {
           // Sample the last moments of the swing for the smear behind the blade.
           const pairs: [THREE.Vector3, THREE.Vector3][] = [];
           const [inner, outer] = EDGE[style];
+          const size = (actor.info.gear as number) ?? 1;
           for (let i = 0; i < 14; i++) {
             const when = p - i * 0.0075;
             if (when < 0.3) break;
             at(when);
             actor.mesh.rotation.y = yaw;
             actor.mesh.updateMatrixWorld();
-            actor.rig.solve(attack(style, when, seconds, phase, far));
-            pairs.push([actor.where('weapon', [0, inner, 0]), actor.where('weapon', [0, outer, 0])]);
+            actor.rig.solve(attack(style, when, seconds, phase, far, variant(f.id)));
+            pairs.push([actor.where('weapon', [0, inner * size, 0]), actor.where('weapon', [0, outer * size, 0])]);
           }
           fx.ribbon(pairs, color(style === 'rusty' ? '#7dffb4' : '#ffe2bd'), 0.75 * span(p, 0.36, 0.42) * (1 - span(p, 0.54, 0.66)));
         }
@@ -283,8 +381,8 @@ export class Stage3D {
         const pace = ((travel(style, p).out - before) * run) / (0.03 * sceneTime);
         drag = new THREE.Vector3(0, 0, clamp(-pace * 0.09, -0.9, 0.6));
         at(p);
-        pose = attack(style, p, seconds, phase, far);
-        if (style === 'axe' && !calm && landedBlow) this.dust(target, q * 1.3, 0.9, index);
+        pose = attack(style, p, seconds, phase, far, variant(f.id));
+        if (WEIGHT[style] > 1.2 && !calm && landedBlow) this.dust(target, q * 1.3, 0.9, index);
       } else if (dodged.has(f.id) && landed) {
         pose = dodge(style, q, seconds, phase);
       } else if (hurtBy.has(f.id) && landed) {
@@ -294,13 +392,35 @@ export class Stage3D {
         const shove = span(q, 0, 0.12) * (1 - span(q, 0.4, 0.95)) * 0.28 * power / (0.6 + WEIGHT[style]);
         actor.mesh.position.x -= side * shove;
       } else if (!was || was.hidden) {
-        const up = rise(style, q, seconds, phase);
-        pose = up.pose;
-        sink = up.sink * height * 1.02;
-        look.glow.value = 1 + 3 * (1 - q);
-        this.grave(spot, q, index * 5 + f.id);
+        if (f.cls === 'wolf' || f.cls === 'recruit') {
+          // These have legs: they run in from behind their own side.
+          pose = march(style, seconds, phase, 1 - span(q, 0.6, 0.9));
+          actor.mesh.position.x -= side * 4.2 * (1 - span(q, 0, 0.8));
+        } else {
+          const up = rise(style, q, seconds, phase);
+          pose = up.pose;
+          sink = up.sink * height * 1.02;
+          look.glow.value = 1 + 3 * (1 - q);
+          this.dust(spot, q * 1.1, 0.8, index * 5 + f.id);
+        }
+        arrive(f.cls, this.struck(f.id, height, q, since, seconds, index));
+      } else if (opening && f.race) {
+        const late = chance(f.id * 3.3) * 0.25;
+        const here = span(raw, late, 0.7 + late);
+        pose = march(style, seconds, phase, 1 - span(raw, 0.5 + late, 0.75 + late));
+        actor.mesh.position.x -= side * 1.5 * (1 - here);
       } else {
         pose = idle(style, seconds, phase);
+        // Everyone looks to whoever is acting.
+        if (strike && now.alive && !isBeast(style)) {
+          const to = this.spots[landed ? strike.t : strike.u]!.clone().sub(spot);
+          const turn = Math.atan2(to.x, to.z) - yaw;
+          pose = { ...pose, head: [pose.head[0], pose.head[1] + clamp(Math.atan2(Math.sin(turn), Math.cos(turn)) / 0.7, -1, 1) * 0.55 * span(raw, 0.02, 0.2) * (1 - span(raw, 0.8, 1)), pose.head[2]] };
+        }
+      }
+      if (turned.has(f.id) && landed) {
+        look.flash.value.setRGB(0.3, 0.6, 0.1).multiplyScalar(1 - span(q, 0, 0.5));
+        transform(this.struck(f.id, height, q, since, seconds, index));
       }
       if (strike?.t === f.id && landedBlow && landed && !calm) {
         const white = clamp(1 - since / 0.07) * 0.5;
@@ -311,11 +431,15 @@ export class Stage3D {
         look.ember.value.set('#5b4dff');
       }
 
+      actor.drawn = strike?.u === f.id && style === 'bow' ? span(p, 0.14, 0.3) * (p < LOOSE ? 1 : 0) : 0;
       actor.mesh.rotation.y = yaw;
       actor.mesh.position.y -= sink;
       actor.pose(pose, drag, Math.sin(seconds * 1.3 + phase) * 0.7 + Math.sin(seconds * 3.7 + phase) * 0.3);
       actor.mesh.updateMatrixWorld();
-      if (state.alive) this.flames(actor, seconds);
+      if (state.alive) {
+        this.flames(actor, f, seconds, sink > 0.3 * height);
+        if (!sink) marks(state, this.struck(f.id, height, 0, 0, seconds, 0), calm);
+      }
 
       // Contact shadows, so nobody seems to float.
       if (!sink) {
@@ -332,20 +456,19 @@ export class Stage3D {
     // Blood, sparks and magic.
     let jolt = 0;
     let hush = 0;
-    let shake = 0;
+    let shake = quake > 0 ? 0.9 * Math.exp(-quake * 2.6) : 0;
     if (landed) {
       for (const [id, amount] of hurtBy) {
         const f = replay.fighters[id]!;
-        const chest = actors[id]!.where('chest', (actors[id]!.model.info.chest as [number, number, number]) ?? [0, 1.2, 0.2]);
+        const chest = actors[id]!.where('chest', (actors[id]!.info.chest as [number, number, number]) ?? [0, 1.2, 0.2]);
         const hit = strike?.t === id;
-        const burst = scene.events.some((e) => e.k === 'hurt' && e.u === id && /Blast|Echo|Mitosis/.test(e.via));
-        if (!hit && !burst) {
+        const via = scene.events.find((e): e is Extract<BattleEvent, { k: 'hurt' }> => e.k === 'hurt' && e.u === id)?.via ?? '';
+        if (!hit && via === 'Decay') {
           // The land itself wearing them down: ash lifting off the skin.
           for (let i = 0; i < 9 && since < 0.7; i++) fx.add({ shape: 'smoke', at: chest.clone().add(new THREE.Vector3((chance(id + i) - 0.5) * 0.8, (chance(id + i * 3) - 0.5) * 1.1 + since * 0.9, 0.2)), size: 0.22 + since * 0.5, color: BLACK, alpha: 0.55 * (1 - since / 0.7), seed: i + id });
           continue;
         }
-        this.wound(chest, since, amount, force(id), f, index * 31 + id, hit && styleOf(id) === 'sword');
-        if (!hit && !calm) fx.add({ shape: 'ring', at: chest, size: 0.4 + span(since, 0, 0.4) * 1.9, color: color('#9a6bff'), power: 2.2, alpha: 1 - span(since, 0.05, 0.42), add: 1 });
+        this.wound(chest, since, amount, force(id), f, index * 31 + id, hit && (METAL.has(styleOf(strike.u)) && after[id]!.armor > 2));
       }
       if (landedBlow) {
         const power = force(strike.t) * (0.45 + 0.6 * WEIGHT[styleOf(strike.u)]) + (deaths.has(strike.t) ? 0.45 : 0);
@@ -354,7 +477,37 @@ export class Stage3D {
         if (deaths.has(strike.t)) hush = clamp(since * 12) * (1 - span(since, 0.25, 0.9));
       }
     }
-    if (strike && strike.style !== 'melee') this.bolt(strike, p, since, seconds);
+    if (landed) {
+      const shownFor = new Set<string>();
+      for (const e of scene.events) {
+        if (!('u' in e) || !actors[e.u]?.mesh.visible) continue;
+        if (e.k === 'hurt' && e.via === 'Decay') continue;
+        // Ten gains of the same kind on one Unit are still one flourish.
+        const key = `${e.u}${e.k}${'stat' in e ? e.stat : ''}`;
+        if (shownFor.has(key)) continue;
+        shownFor.add(key);
+        show(e, this.struck(e.u, actors[e.u]!.info.height! * actors[e.u]!.mesh.scale.x, q, since, seconds, index));
+      }
+      const blasts = scene.events.filter((e): e is Extract<BattleEvent, { k: 'hurt' }> => e.k === 'hurt' && /Blast|Echo|Explosion|Mitosis|Chain Reaction/.test(e.via));
+      if (blasts.length) {
+        const first = blasts[0]!;
+        const from = strike ? strike.t : first.src ?? first.u;
+        const middle = (id: number) => this.struck(id, 0, 0, 0, 0, 0).chest;
+        wave(fx, middle(from), blasts.filter((e) => e.u !== from).map((e) => middle(e.u)), since, hueOf(first.via), index);
+        if (!calm) shake = Math.max(shake, 0.5 * Math.exp(-since * 6));
+      }
+    }
+    if (strike && strike.style !== 'melee') {
+      const shooter = actors[strike.u]!;
+      const cls = replay.fighters[strike.u]!.cls;
+      const size = (shooter.info.gear as number) ?? 1;
+      const style = styleOf(strike.u);
+      shoot(cls, {
+        fx, light: this.shine, p, since, seconds, seed: index, side: replay.fighters[strike.u]!.side === 0 ? 1 : -1,
+        muzzle: style === 'bow' ? shooter.where('off', [0, 0, 0.1]) : shooter.where('weapon', [0, (style === 'crossbow' ? 0.5 : 0.72) * size, 0]),
+        palm: shooter.where('off', [0, 0, 0]), target: this.struck(strike.t, 0, 0, 0, 0, 0).chest,
+      });
+    }
     fx.end();
 
     if (this.rift) {
@@ -400,16 +553,43 @@ export class Stage3D {
 
   // ---- Effects -----------------------------------------------------------------
 
-  private flames(actor: Actor, seconds: number): void {
-    const { info } = actor.model;
-    for (const f of info.flames ?? []) this.fx.add({ shape: 'flame', at: actor.where('head', f), size: 0.1, color: FLAME, power: 5, add: 1, seed: f[0] * 50, along: UP, stretch: 1.7 });
-    if (info.packflame) this.fx.add({ shape: 'flame', at: actor.where('chest', info.packflame as [number, number, number]), size: 0.085, color: GREEN, power: 4, add: 1, seed: 3, along: UP, stretch: 1.7 });
-    if (info.weapon === 'staff') {
-      // The caged fire.
-      const at = actor.where('weapon', [0, 0.72, 0]);
-      this.fx.add({ shape: 'flame', at: at.clone().add(new THREE.Vector3(0, 0.05, 0)), size: 0.26, color: GREEN, power: 2.6, add: 1, seed: 8, along: UP, stretch: 1.5 });
-      this.fx.add({ shape: 'soft', at, size: 0.95, color: GREEN, power: 0.5, alpha: 0.8 + 0.2 * Math.sin(seconds * 9), add: 1 });
+  private shine = (at: THREE.Vector3, tint: THREE.Color, strength: number): void => {
+    // One lamp for all magic: the brightest spell of the moment holds it.
+    if (strength <= this.spell.intensity) return;
+    this.spell.color.copy(tint);
+    this.spell.position.copy(at);
+    this.spell.intensity = strength;
+  };
+
+  private struck(id: number, tall: number, q: number, since: number, seconds: number, seed: number): Struck {
+    const actor = this.actors[id]!;
+    const { x, y, z } = actor.mesh.position;
+    return { fx: this.fx, light: this.shine, chest: actor.where('chest', (actor.info.chest as [number, number, number]) ?? [0, 1.2, 0.2]), foot: new THREE.Vector3(x, Math.max(0, y), z), tall, q, since, seconds, seed: seed * 13 + id * 3.7 };
+  }
+
+  private flames(actor: Actor, f: FighterInfo, seconds: number, buried: boolean): void {
+    const { info } = actor;
+    const { fx } = this;
+    const size = (info.gear as number) ?? 1;
+    const blaze = (info.blaze as number) ?? 1;
+    const tint = MAGIC[f.cls];
+    if (buried) return;
+    for (const p of info.flames ?? []) fx.add({ shape: 'flame', at: actor.wear('head', p), size: 0.1 * blaze * size, color: blaze > 1 ? tint ?? FLAME : FLAME, power: blaze > 1 ? 3.4 : 5, add: 1, seed: p[0] * 50 + p[2] * 20, along: UP, stretch: 1.7 });
+    for (const p of (info.packflames as [number, number, number][] | undefined) ?? []) fx.add({ shape: 'flame', at: actor.wear('chest', p), size: 0.085 * size, color: MAGIC.necromancer!, power: 4, add: 1, seed: p[0] * 9, along: UP, stretch: 1.7 });
+    if (info.weapon === 'staff' && tint) {
+      const at = actor.where('weapon', [0, 0.70 * size, 0]);
+      if (f.cls === 'necromancer' || f.cls === 'elementalist') fx.add({ shape: 'flame', at: at.clone().add(new THREE.Vector3(0, 0.05, 0)), size: 0.26 * size, color: tint, power: 2.6, add: 1, seed: 8, along: UP, stretch: 1.5 });
+      fx.add({ shape: 'soft', at, size: 0.85 * size, color: tint, power: 0.45, alpha: 0.8 + 0.2 * Math.sin(seconds * (f.cls === 'priest' ? 2 : 9)), add: 1 });
     }
+    if (f.cls === 'elemental') for (let i = 0; i < 5; i++) fx.add({ shape: 'flame', at: actor.where(i % 2 ? 'chest' : 'hips', [Math.sin(i * 2.4) * 0.14, i % 2 ? 1.45 : 0.9 - i * 0.08, 0.06]), size: 0.34, color: MAGIC.elementalist!, power: 1.8, alpha: 0.8, add: 1, seed: i * 2.2, along: UP, stretch: 1.6 });
+    if (info.weapon === 'bow') this.string(actor, size);
+  }
+
+  /** Drawn while the right hand is near it. */
+  private string(actor: Actor, size: number): void {
+    const { drawn } = actor;
+    const tip = (y: number) => actor.where('off', [0, y * size, -0.155 * size]);
+    bowstring(this.fx, tip(0.83), tip(-0.83), actor.where('weapon', [0, 0, 0]), actor.where('off', [0, 0.02, 0.02]), drawn);
   }
 
   private drawStains(time: number): void {
@@ -418,22 +598,6 @@ export class Stage3D {
     for (const s of this.stains.slice(Math.max(0, last - 70), last)) {
       const age = time - s.at;
       this.fx.add({ shape: 'stain', at: new THREE.Vector3(s.x, groundHeight(s.x, s.z) + 0.018, s.z), size: s.size * (0.5 + 0.5 * clamp(age / 220)), color: s.tint, power: 0.34, alpha: 0.86, seed: s.seed, spin: s.seed * 6.3, flat: true });
-    }
-  }
-
-  /** Ash drifting toward the Rift. */
-  private drawAir(seconds: number): void {
-    const n = this.world.low ? 26 : 60;
-    for (let i = 0; i < n; i++) {
-      const life = (seconds * (0.05 + chance(i) * 0.05) + chance(i * 3.3)) % 1;
-      const x = (chance(i * 1.9) - 0.5) * 13 * (1 - life * 0.45) + Math.sin(seconds * 0.6 + i) * 0.3;
-      const at = new THREE.Vector3(x, 0.2 + chance(i * 7.7) * 3.6 + life * 0.9, 5 - life * 12);
-      const hot = i % 4 === 0;
-      this.fx.add({ shape: 'soft', at, size: hot ? 0.055 : 0.045 + chance(i * 5) * 0.03, color: hot ? FLAME : DUST, power: hot ? 3.5 : 0.8, alpha: Math.sin(life * Math.PI) * (hot ? 0.9 : 0.5), add: hot ? 1 : 0 });
-    }
-    for (let i = 0; i < 5; i++) {
-      const life = (seconds * 0.022 + i / 5) % 1;
-      this.fx.add({ shape: 'smoke', at: new THREE.Vector3(-9 + life * 18, 0.5, -3.6 - i * 0.6), size: 5.5, color: color('#54494f'), alpha: Math.sin(life * Math.PI) * 0.16, seed: i * 1.7 });
     }
   }
 
@@ -446,31 +610,11 @@ export class Stage3D {
     }
   }
 
-  /** The ground breaking open under something that should have stayed down. */
-  private grave(at: THREE.Vector3, q: number, seed: number): void {
-    const glow = 1 - span(q, 0.45, 1);
-    this.fx.add({ shape: 'ring', at: new THREE.Vector3(at.x, 0.04, at.z), size: 1.1 + q * 1.3, color: GREEN, power: 2.4, alpha: glow, add: 1, flat: true, spin: q * 2 });
-    this.fx.add({ shape: 'soft', at: new THREE.Vector3(at.x, 0.25, at.z), size: 2.4, color: GREEN, power: 0.9, alpha: glow, add: 1 });
-    this.dust(at, q * 1.1, 0.8, seed);
-    for (let i = 0; i < 18; i++) {
-      const t = q * 1.3 - chance(seed + i * 2) * 0.4;
-      if (t <= 0) continue;
-      const a = chance(seed + i) * 6.3;
-      const y = 3.1 * t - 5.4 * t * t;
-      if (y < 0) continue;
-      const out = 0.2 + t * (0.5 + chance(seed + i * 5));
-      this.fx.add({ shape: 'drop', at: new THREE.Vector3(at.x + Math.cos(a) * out, y, at.z + Math.sin(a) * out), size: 0.03 + chance(seed + i * 7) * 0.05, color: color('#5a4d49') });
-    }
-    this.spell.color.copy(GREEN);
-    this.spell.position.set(at.x, 0.7, at.z + 0.4);
-    this.spell.intensity = Math.max(this.spell.intensity, 16 * glow);
-  }
-
   private wound(from: THREE.Vector3, since: number, amount: number, power: number, f: FighterInfo, seed: number, metal: boolean): void {
     const { fx } = this;
     const away = f.side === 0 ? -1 : 1;
     const tint = goreOf(f);
-    const wet = f.race !== null;
+    const wet = bleeds(f);
     if (since < 0.22) {
       const t = since / 0.22;
       fx.add({ shape: 'star', at: from, size: 1.3 * power * (0.5 + t), color: metal ? SPARK : WHITE, power: 2.4, alpha: (1 - t) ** 2, add: 1, spin: chance(seed) * 3 });
@@ -503,49 +647,6 @@ export class Stage3D {
     }
   }
 
-  /** Grave fire thrown from the staff. */
-  private bolt(strike: { u: number; t: number; dmg: number }, p: number, since: number, seconds: number): void {
-    const { fx, actors } = this;
-    const muzzle = actors[strike.u]!.where('weapon', [0, 0.75, 0]);
-    const target = actors[strike.t]!.where('chest', (actors[strike.t]!.model.info.chest as [number, number, number]) ?? [0, 1.2, 0.2]);
-    const charge = span(p, 0.08, 0.33) * (1 - span(p, 0.36, 0.42));
-    if (charge > 0) {
-      fx.add({ shape: 'soft', at: muzzle, size: 0.6 + 1.1 * charge, color: GREEN, power: 1.6, alpha: charge, add: 1 });
-      for (let i = 0; i < 16; i++) {
-        const t = (p * 5 + chance(i)) % 1;
-        const a = chance(i * 3) * 6.3 + p * 9;
-        const r = (1 - t) * 0.9;
-        fx.add({ shape: 'soft', at: muzzle.clone().add(new THREE.Vector3(Math.cos(a) * r, (chance(i * 7) - 0.5) * r * 2, Math.sin(a) * r)), size: 0.07, color: GREEN, power: 4, alpha: charge * t, add: 1 });
-      }
-    }
-    this.spell.color.copy(GREEN);
-    this.spell.position.copy(muzzle);
-    this.spell.intensity = Math.max(this.spell.intensity, 18 * charge);
-    const flight = (p - 0.345) / (HIT - 0.345);
-    if (flight > 0 && since < 0) {
-      const path = (t: number) => muzzle.clone().lerp(target, clamp(t)).add(new THREE.Vector3(0, Math.sin(clamp(t) * Math.PI) * 0.5, 0));
-      for (let i = 12; i >= 0; i--) {
-        const t = flight - i * 0.045;
-        if (t < 0) continue;
-        const wobble = new THREE.Vector3(0, Math.sin(t * 22 + i) * 0.06, Math.cos(t * 19) * 0.08);
-        fx.add({ shape: i ? 'smoke' : 'soft', at: path(t).add(wobble), size: i ? 0.5 - i * 0.028 : 0.75, color: GREEN, power: i ? 1.8 : 3.2, alpha: 1 - i / 14, add: 1, seed: i + seconds });
-      }
-      fx.add({ shape: 'star', at: path(flight), size: 0.9, color: color('#d8ffe6'), power: 2.5, add: 1, spin: seconds * 7 });
-      this.spell.position.copy(path(flight));
-      this.spell.intensity = 26;
-    }
-    if (since >= 0 && since < 0.6) {
-      const t = since / 0.6;
-      fx.add({ shape: 'ring', at: target, size: 0.4 + (1 - (1 - t) ** 3) * 2.1, color: GREEN, power: 2.2, alpha: (1 - t) ** 2, add: 1 });
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * 6.3 + chance(strike.u + i);
-        fx.add({ shape: 'flame', at: target.clone().add(new THREE.Vector3(Math.cos(a) * t * 1.1, Math.sin(a) * t * 0.9 + t * 0.5, 0.15)), size: 0.42 * (1 - t), color: GREEN, power: 2.6, alpha: 1 - t, add: 1, seed: i * 2.3, along: UP, stretch: 1.6 });
-      }
-      this.spell.position.copy(target).add(new THREE.Vector3(0, 0.2, 0.7));
-      this.spell.intensity = 40 * (1 - t) ** 2;
-    }
-  }
-
   // ---- Bars and text ---------------------------------------------------------------
 
   private project(at: THREE.Vector3, w: number, h: number): { x: number; y: number } {
@@ -562,18 +663,18 @@ export class Stage3D {
       const was = scene.before[now.id];
       const f = replay.fighters[now.id]!;
       const spot = this.spots[now.id]!;
-      const tall = this.actors[now.id]!.model.info.height!;
+      const tall = this.actors[now.id]!.info.height! * this.actors[now.id]!.mesh.scale.x;
       const foot = this.project(new THREE.Vector3(spot.x, 0, spot.z + 0.35), w, h);
       const head = this.project(new THREE.Vector3(spot.x, tall, spot.z), w, h);
       this.feet.set(now.id, { x: foot.x, y: foot.y, top: head.y, wide: (foot.y - head.y) * 0.34 });
-      const fade = now.alive ? (was && !was.hidden ? 1 : span(p, impact, impact + 0.2)) : was?.alive ? 1 - span(p, impact + 0.2, 0.9) : 0;
+      const fade = index === 0 && f.race ? span(p, 0.4, 0.8) : now.alive ? (was && !was.hidden ? 1 : span(p, impact, impact + 0.2)) : was?.alive ? 1 - span(p, impact + 0.2, 0.9) : 0;
       if (fade > 0) plate(ctx, foot.x, Math.min(h - 32 * k, foot.y + 8 * k), was ?? now, now, p, impact, timePasses, f, fade, k, w);
     }
     if (p < impact) return;
     for (const [id, list] of popups(scene.events)) {
       if (!this.feet.has(id)) continue;
       const body = this.actors[id]!.mesh.position;
-      const crown = this.project(new THREE.Vector3(body.x, this.actors[id]!.model.info.height!, body.z), w, h);
+      const crown = this.project(new THREE.Vector3(body.x, this.actors[id]!.info.height!, body.z), w, h);
       list.forEach((label, i) => {
         const q = clamp((p - impact - i * 0.04) / (1 - impact));
         if (q <= 0) return;
@@ -619,7 +720,7 @@ export class Stage3D {
   }
 
   dispose(): void {
-    this.actors.forEach((a) => a.dispose());
+    for (const a of [...this.people, ...this.bears.values()]) a.dispose();
     this.world.dispose();
   }
 }

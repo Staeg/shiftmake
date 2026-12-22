@@ -47,7 +47,10 @@ export function skin(model: Model): Skin {
         glowMask = texel.a;
         if (u_gone > 0. && packedNormal.a * .8 + .1 < u_gone) discard;
         woundAt = smoothstep(1. - u_wound * .42, 1.14 - u_wound * .42, packedNormal.a + .16) * step(.001, u_wound);
-        diffuseColor.rgb *= mix(min(pow(texel.rgb, vec3(2.0)) * 1.55, 1.), u_blood, woundAt * .8);`)
+        vec3 dye = min(pow(texel.rgb, vec3(2.0)) * 1.55, 1.);
+        // Everything has been worn a long way: colors are pulled a little toward grey.
+        dye = mix(vec3(dot(dye, vec3(.3, .55, .15))), dye, .84);
+        diffuseColor.rgb *= mix(dye, u_blood, woundAt * .8);`)
       .replace('#include <roughnessmap_fragment>', `
         vec4 surfaceTexel = texture2D(roughnessMap, vRoughnessMapUv);
         float roughnessFactor = mix(surfaceTexel.g, .40, woundAt);`)

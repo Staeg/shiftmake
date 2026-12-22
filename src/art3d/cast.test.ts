@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { replay, type BattleInput } from '../engine/battle.ts';
-import type { UnitSpec } from '../engine/content.ts';
+import { CLASS_IDS, RACE_IDS, type UnitSpec } from '../engine/content.ts';
 import { stageBattle } from '../art/stage.ts';
-import { canSculpt, modelName } from './cast.ts';
+import { filesOf, modelName } from './cast.ts';
 
 const fight = (a: UnitSpec[], b: UnitSpec[]) => {
   const input: BattleInput = { seed: 5, mutator: 'decay', sides: [{ units: a, powers: [], boost: 0 }, { units: b, powers: [], boost: 0 }] };
@@ -11,17 +11,17 @@ const fight = (a: UnitSpec[], b: UnitSpec[]) => {
 const files = new Set(Object.keys(import.meta.glob('/public/models/*')));
 const knight: UnitSpec = { race: 'human', cls: 'knight' };
 const avenger: UnitSpec = { race: 'troll', cls: 'avenger' };
-const necromancer: UnitSpec = { race: 'goblin', cls: 'necromancer' };
 
-test('only battles whose whole cast is sculpted use the new art', () => {
-  expect(canSculpt(fight([knight, necromancer], [avenger, necromancer]))).toBe(true);
-  expect(canSculpt(fight([knight], [{ race: 'elf', cls: 'knight' }]))).toBe(false);
+test('every race, class and creature has its files, in both sizes', () => {
+  const names = [...RACE_IDS.flatMap((r) => CLASS_IDS.map((c) => `${r}/${c}`)), 'human/recruit', 'wolf', 'skeleton', 'elemental', 'bear'];
+  const missing = [...new Set(names.flatMap(filesOf))].flatMap((n) => ['bin', 'color.webp', 'data.webp', 'lo.bin', 'lo.color.webp', 'lo.data.webp'].map((part) => `/public/models/${n}.${part}`)).filter((f) => !files.has(f));
+  expect(missing).toEqual([]);
 });
 
-test('every sculpted fighter has its files, in both sizes', () => {
-  for (const f of fight([knight, necromancer], [avenger, necromancer]).fighters) {
-    for (const part of ['bin', 'color.webp', 'data.webp', 'lo.bin', 'lo.color.webp', 'lo.data.webp']) expect(files.has(`/public/models/${modelName(f)}.${part}`), `${modelName(f)}.${part}`).toBe(true);
-  }
+test('recruits look like the militia who brought them', () => {
+  const { fighters } = fight([{ race: 'orc', cls: 'militia' }], [knight, { race: 'fae', cls: 'militia' }]);
+  const recruits = fighters.filter((f) => f.cls === 'recruit');
+  expect(recruits.map((f) => [f.side, modelName(f, fighters)]).sort()).toEqual([[0, 'orc/recruit'], [1, 'fae/recruit']]);
 });
 
 test('heavier blows change only how long scenes last', () => {

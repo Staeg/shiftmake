@@ -27,7 +27,8 @@ export interface Bit {
   flat?: boolean;
 }
 
-const MAX = 1400;
+const MAX = 1800;
+const RODS = 400;
 
 export class Effects {
   readonly group = new THREE.Group();
@@ -40,7 +41,18 @@ export class Effects {
   private geometry: THREE.InstancedBufferGeometry;
   private ribbons: { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; used: boolean }[] = [];
 
+  /** Solid sticks: arrows, strings, roots. Cones share the shape with one end pinched. */
+  private rods = [false, true].map((pointed) => {
+    const mesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(pointed ? 0.02 : 1, 1, 1, 6, 1), new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.1 }), RODS);
+    mesh.frustumCulled = false;
+    mesh.castShadow = true;
+    mesh.setColorAt(0, new THREE.Color());
+    mesh.count = 0;
+    return mesh;
+  });
+
   constructor() {
+    this.group.add(...this.rods);
     const quad = new THREE.PlaneGeometry(1, 1);
     const g = (this.geometry = new THREE.InstancedBufferGeometry());
     g.index = quad.index;
@@ -97,6 +109,7 @@ export class Effects {
 
   begin(seconds: number): void {
     this.count = 0;
+    for (const r of this.rods) r.count = 0;
     this.time.value = seconds % 1000;
     for (const r of this.ribbons) r.used = false;
   }
@@ -109,6 +122,18 @@ export class Effects {
     this.tint.set([bit.color.r * power, bit.color.g * power, bit.color.b * power, bit.alpha ?? 1], i);
     this.kind.set([SHAPES[bit.shape], bit.add ?? 0, bit.spin ?? 0, bit.seed ?? 0], i);
     this.axis.set(bit.flat ? [0, 0, 0, -1] : bit.along ? [bit.along.x, bit.along.y, bit.along.z, bit.stretch ?? 1] : [0, 0, 0, 0], i);
+  }
+
+  rod(from: THREE.Vector3, to: THREE.Vector3, radius: number, tint: string, pointed = false): void {
+    const mesh = this.rods[pointed ? 1 : 0]!;
+    if (mesh.count >= RODS) return;
+    const d = to.clone().sub(from);
+    const long = d.length();
+    if (long < 1e-4) return;
+    const m = new THREE.Matrix4().compose(from.clone().addScaledVector(d, 0.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.divideScalar(long)), new THREE.Vector3(radius, long, radius));
+    mesh.setMatrixAt(mesh.count, m);
+    mesh.setColorAt(mesh.count, new THREE.Color(tint));
+    mesh.count++;
   }
 
   /** The smear a weapon leaves: pairs of (inner, outer) points, newest first. */
@@ -152,6 +177,11 @@ export class Effects {
   }
 
   end(): void {
+    for (const r of this.rods) {
+      r.visible = r.count > 0;
+      r.instanceMatrix.needsUpdate = true;
+      r.instanceColor!.needsUpdate = true;
+    }
     this.geometry.instanceCount = this.count;
     for (const name of ['place', 'tint', 'kind', 'axis']) {
       const a = this.geometry.attributes[name] as THREE.InstancedBufferAttribute;

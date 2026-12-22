@@ -89,6 +89,8 @@ export class Rig {
   readonly tall: number;
   private arm: [number, number, number];
   private leg: [number, number];
+  /** Walks on all fours. */
+  private beast: boolean;
 
   constructor(info: ModelInfo) {
     const bones = info.bones!;
@@ -103,7 +105,8 @@ export class Rig {
     this.arm = [r('arm.L').distanceTo(r('fore.L')), r('fore.L').distanceTo(r('hand.L')), r('hand.L').distanceTo(this.points.grip!)];
     this.leg = [r('leg.L').distanceTo(r('shin.L')), r('shin.L').distanceTo(r('foot.L'))];
     this.reach = (this.arm[0] + this.arm[1]) / 0.553;
-    this.tall = r('hips').y / 0.98;
+    this.beast = !!info.beast;
+    this.tall = r('hips').y / (this.beast ? 0.72 : 0.98);
   }
 
   private fk(name: string, local?: Quaternion): void {
@@ -134,6 +137,14 @@ export class Rig {
     const chest = at('chest');
     const weapon = at('weapon');
     const off = at('off');
+    if (this.beast) {
+      this.paw('L', pose.o);
+      this.paw('R', pose.w);
+      pos[weapon]!.copy(this.points.muzzle!).sub(rest[at('head')]!).applyQuaternion(rot[at('head')]!).add(pos[at('head')]!);
+      rot[weapon]!.copy(rot[at('head')]!).multiply(FORWARD);
+      pos[off]!.copy(pos[weapon]!);
+      rot[off]!.copy(rot[weapon]!);
+    } else {
     pos[weapon]!.set(pose.w[0], pose.w[1], pose.w[2]).multiplyScalar(s).applyQuaternion(rot[chest]!).add(pos[chest]!);
     rot[weapon]!.copy(rot[chest]!).multiply(pose.wq);
     pos[off]!.set(pose.o[0], pose.o[1], pose.o[2]).multiplyScalar(s).applyQuaternion(rot[chest]!).add(pos[chest]!);
@@ -147,6 +158,7 @@ export class Rig {
       this.reachFor('L', vb, qb, false);
     } else {
       this.reachFor('L', pos[off]!, rot[off]!, true);
+    }
     }
     this.stand('L', pose.fl);
     this.stand('R', pose.fr);
@@ -182,6 +194,15 @@ export class Rig {
     this.fk('front2', qa.setFromAxisAngle(X, ahead * 0.55 - fly * 0.5 + wind * 0.07));
     this.fk('back1', qa.setFromAxisAngle(X, -Math.min(behind * 0.8, fly * 0.5)));
     this.fk('back2', qa.setFromAxisAngle(X, behind * 0.3 - Math.min(0, fly) * 0.8 + wind * 0.09));
+    if (this.beast) {
+      // The same two bones carry the tail.
+      const wag = wind * 0.35;
+      this.fk('back1', euler(qa, [clampAbs(-drag.z * 0.8, 0.9), wag, 0]));
+      this.fk('back2', euler(qa, [clampAbs(-drag.z * 0.5, 0.6), wag * 1.2, 0]));
+    }
+    const beat = Math.sin(wind * 2.6) * 0.16 + clampAbs(drag.z, 0.8) * 0.5;
+    if (index['wing.L'] !== undefined) this.fk('wing.L', euler(qa, [0, beat, 0]));
+    if (index['wing.R'] !== undefined) this.fk('wing.R', euler(qa, [0, -beat, 0]));
     this.fk('trinket', euler(qa, [-clampAbs(drag.z, 0.8) + wind * 0.05, 0, clampAbs(drag.x, 0.8)]));
   }
 
@@ -245,6 +266,34 @@ export class Rig {
     rot[fore]!.multiply(qa.setFromAxisAngle(restFo, wrapped * 0.55));
   }
 
+  /** A front leg: the elbow folds back and the paw stays on the ground. */
+  private paw(side: 'L' | 'R', at: V3): void {
+    const { index, pos, rot, rest } = this;
+    const [clav, upper, fore, hand] = [`clav.${side}`, `arm.${side}`, `fore.${side}`, `hand.${side}`].map((n) => index[n]!) as [number, number, number, number];
+    const [la, lb] = this.arm;
+    this.fk(this.names[clav]!);
+    this.fk(this.names[upper]!);
+    const S = pos[upper]!;
+    const target = pos[hand]!.set(at[0] * this.tall, rest[hand]!.y + at[2] * this.tall, at[1] * this.tall);
+    const span = a5.copy(target).sub(S);
+    let d = span.length();
+    const max = (la + lb) * 0.99;
+    if (d > max) {
+      target.copy(S).addScaledVector(span, max / d);
+      d = max;
+    }
+    span.normalize();
+    const pole = a6.set(0, 0.1, -1).applyQuaternion(rot[index.chest!]!);
+    pole.addScaledVector(span, -pole.dot(span)).normalize();
+    const cos = Math.min(1, Math.max(-1, (la * la + d * d - lb * lb) / (2 * la * d)));
+    const elbow = pos[fore]!.copy(S).addScaledVector(span, la * cos).addScaledVector(pole, la * Math.sqrt(1 - cos * cos));
+    const bend = r3.set(0, 0.1, -1);
+    turn(rot[upper]!, r1.copy(rest[fore]!).sub(rest[upper]!), bend, r4.copy(elbow).sub(S), pole);
+    turn(rot[fore]!, r1.copy(rest[hand]!).sub(rest[fore]!), bend, r4.copy(target).sub(elbow), pole);
+    // Paws in the air reach out, claws first.
+    euler(rot[hand]!, [-Math.min(1.1, at[2] * 1.4), 0, 0]);
+  }
+
   private stand(side: 'L' | 'R', foot: number[]): void {
     const { index, pos, rot, rest } = this;
     const [leg, shin, ankle] = [`leg.${side}`, `shin.${side}`, `foot.${side}`].map((n) => index[n]!) as [number, number, number];
@@ -291,6 +340,7 @@ export class Rig {
 
 const CAPE: [string, string, number][] = [['cape1', 'cape2', 0.35], ['cape2', 'cape3', 0.65], ['cape3', 'cape4', 0.85], ['cape4', 'cape5', 1]];
 const ZERO = new Vector3();
+const FORWARD = new Quaternion().setFromAxisAngle(X, Math.PI / 2);
 const ONE = new Vector3(1, 1, 1);
 const clampAbs = (v: number, m: number) => Math.max(-m, Math.min(m, v));
 const mat = new Matrix4();

@@ -14,22 +14,33 @@ Status: milestone 1 is built and waiting for the user's look on a computer and a
 - **Eldritch pressure.** The alien lands leak into people: too many eyes, wrong shadows, growths on old armor. Casters show it most.
 - **Readable first.** Each class is recognisable from its silhouette alone, and each race from its body and stance, even at the size of a Rift on the main screen.
 
+**The rule everything else gives way to: a player can always tell both the race and the class of any Unit.** Each owns its own half of the figure:
+
+| Race owns | Class owns |
+|---|---|
+| Face and skin color, always visible | Headgear shape, which never covers the face |
+| Ears, tusks, beard, antennae and wings, which push through hats and hoods | Weapon, and whatever is on the back |
+| Body, height and stance | One signature color no other class uses |
+| Bare hands, wherever the outfit allows | The color of its magic |
+
+Check any change with the gallery: `/gallery3d.html?race=all&cls=knight,wizard` shows a grid, and `&shade` turns everyone into black silhouettes.
+
 | Race | Direction |
 |---|---|
-| Human | Gaunt veterans in salvaged plate held together with straps |
-| Elf | Tall and too thin, porcelain masks, long hands |
-| Goblin | Hunched scavengers buried under stolen gear |
-| Troll | Huge, stooped, stone-crusted hide that visibly knits shut |
-| Dwarf | Walking furnaces: thick riveted plate, soot, ember light |
-| Orc | Scarred, corded muscle, with veins that glow as Frenzy builds |
-| Fae | Insectile and beautiful, moth wings, eyes in the wrong places |
+| Human | Gaunt, scarred veterans |
+| Elf | Tall and too thin, porcelain skin, long swept ears |
+| Goblin | Tiny and hunched, enormous ears, yellow-green |
+| Troll | Huge, stooped, blue, tusked, with stone breaking through the hide |
+| Dwarf | Broad and low, with a braided copper beard over everything |
+| Orc | Green, corded muscle, lower tusks, topknot |
+| Fae | Slight and violet, antennae, moth wings with eyes on them |
 
 ## How it gets made
 
 | Need | Choice | Why |
 |---|---|---|
 | Characters | Sculpted by scripts in Blender, with fine detail baked into textures | Most of the detail at a fraction of the weight. Fully reproducible, so any change can be re-run across all 98 |
-| All 98 combinations | 7 bodies and 14 gear sets, fitted to each other in Blender ahead of time | Gear sits properly on both a troll and a fae, and each finished fit can be inspected |
+| All 98 combinations | 7 bodies and 14 gear sets, each made once and fitted to each other in the browser (`src/art3d/fit.ts`) | 21 downloads instead of 98, and every Unit wears its class exactly |
 | Drawing | three.js on WebGL 2 | Runs on nearly every phone. Real lights, shadows, glow and fog |
 | Animation | One set per weapon type, plus each race's own way of moving | An attack is made once and still looks different on a goblin and a troll |
 | Rewind | Everything, particles and capes included, is calculated from the battle time | Keeps rewind and scrubbing exact, as now |
@@ -88,13 +99,16 @@ This proves the sculpting, gear fitting, lighting, animation and phone speed bef
 
 ### 2. The seven peoples
 
-All seven bodies with heads, skin, hair and stance, two or three face variants each, and damage that shows as health drops. Skin effects for Regeneration and Frenzy.
+All seven bodies with heads, skin, hair and stance, and damage that shows as health drops. 
+**Built 2026-12-22.** One face per race instead of several: a race that always has the same face is easier to recognise.
 
 **Done when:** every race is recognisable as a plain black silhouette.
 
 ### 3. The fourteen classes
 
-All gear sets and weapons, fitted to all seven bodies. Wolf, Skeleton, Elemental, Recruit and the Druid's Bear, redesigned to match: the Bear becomes a flesh-and-antler horror.
+All gear sets and weapons, fitted to all seven bodies. Wolf, Skeleton, Elemental, Recruit and the Druid's Bear, redesigned to match: the Bear keeps its Druid's antlers, and its people's coloring.
+
+**Built 2026-12-22.** All 98, the Recruits of every race and the creatures were inspected in the gallery. Recruits take the race of the Militia who bring them.
 
 **Done when:** all 98 have been inspected in the gallery from several angles, with no gear cutting through bodies, and classes can be told apart at small-Rift size.
 

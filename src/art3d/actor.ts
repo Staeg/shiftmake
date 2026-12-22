@@ -1,35 +1,87 @@
-/** One character on the field: its mesh, its skeleton, and where things attach to it. */
+/** One character on the field: its body, what it wears, its skeleton, and where things attach to it. */
 import * as THREE from 'three';
+import { dress, tailor, undress } from './fit.ts';
 import { skin, type Skin } from './material.ts';
-import type { Model } from './model.ts';
+import type { Library, Model, ModelInfo } from './model.ts';
 import { Rig, type Pose } from './rig.ts';
+
+/** A finished character: one or two layers sharing a skeleton. */
+export interface Figure {
+  info: ModelInfo;
+  /** The outfit as it was made, for a human. */
+  gear?: Model;
+  layers: { geometry: THREE.BufferGeometry; model: Model }[];
+}
+
+const wardrobes = new WeakMap<Library, Map<string, Promise<Figure>>>();
+
+/** Loads and dresses a character, given as "race/class" or the name of a creature. Each is only made once per library. */
+export function figure(library: Library, name: string): Promise<Figure> {
+  let made = wardrobes.get(library);
+  if (!made) wardrobes.set(library, (made = new Map()));
+  let f = made.get(name);
+  if (!f) {
+    const [race, cls] = name.split('/');
+    f = cls === undefined
+      ? library.load(name).then((model) => ({ info: model.info, layers: [{ geometry: model.geometry, model }] }))
+      : Promise.all([library.load(`body_${race}`), library.load(`gear_${cls}`)]).then(([body, gear]) => ({
+        // The outfit says how its wearer moves; the body says how big everything is.
+        info: { ...gear.info, ...body.info, weapon: gear.info.weapon, tall: (body.info.height ?? 2) * ((gear.info.crest as number) ?? 1), gear: body.info.gear },
+        gear,
+        layers: [{ geometry: undress(body, (gear.info.hides as string[]) ?? []), model: body }, { geometry: dress(gear, body), model: gear }],
+      }));
+    f.catch(() => made!.delete(name));
+    made.set(name, f);
+  }
+  return f;
+}
 
 export class Actor {
   readonly rig: Rig;
-  readonly mesh: THREE.SkinnedMesh;
-  readonly material: Skin;
-  readonly model: Model;
+  /** Holds every layer. Move and turn this. */
+  readonly mesh = new THREE.Group();
+  readonly materials: Skin[];
+  readonly info: ModelInfo;
+  /** How far an archer's string is pulled back, 0 to 1. */
+  drawn = 0;
+  private skeleton: THREE.Skeleton;
+  private fitted?: THREE.Matrix4[];
 
-  constructor(model: Model) {
-    this.model = model;
-    this.rig = new Rig(model.info);
-    this.material = skin(model);
-    const mesh = (this.mesh = new THREE.SkinnedMesh(model.geometry, this.material));
-    const skeleton = new THREE.Skeleton(this.rig.names.map(() => new THREE.Bone()), this.rig.names.map(() => new THREE.Matrix4()));
+  private figure: Figure;
+
+  constructor(figure: Figure) {
+    this.figure = figure;
+    this.info = figure.info;
+    this.rig = new Rig(figure.info);
+    this.skeleton = new THREE.Skeleton(this.rig.names.map(() => new THREE.Bone()), this.rig.names.map(() => new THREE.Matrix4()));
     // The solver writes bone matrices itself, so three.js must not.
-    skeleton.update = () => {};
-    mesh.bindMode = THREE.DetachedBindMode;
-    mesh.bind(skeleton, new THREE.Matrix4());
-    skeleton.computeBoneTexture();
-    mesh.frustumCulled = false;
-    mesh.castShadow = mesh.receiveShadow = true;
+    this.skeleton.update = () => {};
+    this.skeleton.computeBoneTexture();
+    this.materials = figure.layers.map(({ geometry, model }, i) => {
+      const material = skin(model);
+      // All layers share one set of dials.
+      if (i) Object.assign(material.fx, this.first!.fx);
+      else this.first = material;
+      const mesh = new THREE.SkinnedMesh(geometry, material);
+      mesh.bindMode = THREE.DetachedBindMode;
+      mesh.bind(this.skeleton, new THREE.Matrix4());
+      mesh.frustumCulled = false;
+      mesh.castShadow = mesh.receiveShadow = true;
+      this.mesh.add(mesh);
+      return material;
+    });
+  }
+
+  private first?: Skin;
+
+  get look(): Skin['fx'] {
+    return this.first!.fx;
   }
 
   pose(pose: Pose, drag?: THREE.Vector3, wind?: number): void {
     this.rig.solve(pose, drag, wind);
-    const { skeleton } = this.mesh;
-    this.rig.write(skeleton.boneMatrices as Float32Array);
-    skeleton.boneTexture!.needsUpdate = true;
+    this.rig.write(this.skeleton.boneMatrices as Float32Array);
+    this.skeleton.boneTexture!.needsUpdate = true;
   }
 
   /** Where a point fixed to a bone is in the world, after the latest pose. */
@@ -37,9 +89,20 @@ export class Actor {
     return this.rig.place(bone, point, out).applyMatrix4(this.mesh.matrixWorld);
   }
 
+  /** Like `where`, for a point on an outfit as it was sculpted, before it was refitted to this body. */
+  wear(bone: string, point: [number, number, number]): THREE.Vector3 {
+    const { gear } = this.figure;
+    if (gear) {
+      this.fitted ??= tailor(gear.info, this.info);
+      const v = new THREE.Vector3(...point).applyMatrix4(this.fitted[gear.info.bones!.findIndex((b) => b[0] === bone)]!);
+      return this.where(bone, v.toArray());
+    }
+    return this.where(bone, point);
+  }
+
   dispose(): void {
     this.mesh.removeFromParent();
-    this.mesh.skeleton.dispose();
-    this.material.dispose();
+    this.skeleton.dispose();
+    this.materials.forEach((m) => m.dispose());
   }
 }

@@ -4,7 +4,7 @@ import { CLASSES, MUTATORS, RACES, SUMMONS, type ClassId, type SummonId } from '
 import type { BattleRecord, Match } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
 import { drawFrame, fighterAt, mirror, sceneAt, stageBattle, type View } from '../art/stage.ts';
-import { SCULPTED, canSculpt } from '../art3d/cast.ts';
+import { SCULPTED } from '../art3d/cast.ts';
 import type { Stage3D } from '../art3d/stage3d.ts';
 import { Modal, PowerCard, StatText, Stats } from './parts.tsx';
 import { buildLog, type LogLine } from './log.ts';
@@ -21,7 +21,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   // Always show the player on the left, even when they were defending.
   const mirrored = record.players[1] === me;
   const replay = useMemo(() => runReplay(record.input), [record]);
-  const sculpted = useMemo(() => SCULPTED && canSculpt(replay), [replay]);
+  const sculpted = SCULPTED;
   const staging = useMemo(() => {
     const made = stageBattle(replay, sculpted);
     return mirrored ? mirror(made) : made;
@@ -73,7 +73,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
     };
     canvas3d.addEventListener('webglcontextlost', lost);
     import('../art3d/stage3d.ts')
-      .then((m) => m.Stage3D.create(canvas3d, staging, record.input.seed))
+      .then((m) => m.Stage3D.create(canvas3d, staging, record.input.seed, record.input.mutator))
       .then((made) => {
         if (left) return made.dispose();
         stage.current = made;

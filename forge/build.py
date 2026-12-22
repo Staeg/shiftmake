@@ -20,7 +20,13 @@ size = int(args[1]) if len(args) > 1 else 1280
 out = HERE.parent / 'public' / 'models'
 out.mkdir(parents=True, exist_ok=True)
 t = time.time()
-mod = importlib.import_module(f'cast.{name}')
+kind, _, who = name.partition('_')
+MADE = {'body': 'people', 'gear': 'gear', 'land': 'lands'}
+if kind in MADE:
+    # Seven bodies and fourteen outfits, fitted to each other in the browser, and the lands they fight over.
+    mod = importlib.import_module(MADE[kind]).get(who)
+else:
+    mod = importlib.import_module(f'cast.{name}')
 body = mod.parts()
 props = mod.props() if hasattr(mod, 'props') else []
 if len(args) > 2:
@@ -28,5 +34,5 @@ if len(args) > 2:
     body = [p for p in body if any(p.name.startswith(w) for w in want)]
     props = [p for p in props if any(p.name.startswith(w) for w in want)]
     name += '_bits'
-forge(name, body, props, mod.RIG, out, size)
+forge(name, body, props, mod.RIG, out, size, wearer=mod.wearer() if hasattr(mod, 'wearer') else None)
 print(f'[{name}] took {time.time() - t:.0f}s', flush=True)

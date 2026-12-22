@@ -46,6 +46,7 @@ The user's own copy of the old project lives elsewhere on this computer and is o
 - Blast is an area attack: poor against one enemy, better with each one added.
 - Summons count as allies and kills. Champions punish them, Avengers profit from their own. If that is too strong, weaken something else.
 - Grimdark, eldritch 3D art: mercenaries fighting over alien lands through makeshift gates. `GRAPHICS.md` is the plan. The storybook cutout art stays the default until its milestone 7.
+- A player can always tell both the race and the class of any Unit by looking. `GRAPHICS.md` says which features belong to which.
 - Solo play on GitHub Pages, and 1v1 without a dedicated server. The Ladder is local only.
 - Balance is found through the lab: agents play each other with stated hypotheses, never mass win-rate simulations. Balancing passes fix results that contradict a Unit's or powerup's character.
 
@@ -54,7 +55,7 @@ The user's own copy of the old project lives elsewhere on this computer and is o
 - `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run report -- units|powers|campaign`. `/gallery.html` on the dev server shows every character (`?attack` for attack frames).
 - `lab/` is the balancing lab. To run a session, follow `lab/README.md` from start to report; the user checks in only occasionally. `node lab/cli.ts` lists its commands.
 - `src/engine/` is the game: deterministic, integers only, no DOM. All changes to a match go through `act` and `resolveCycle` in `match.ts`. Powerups live in `powers.ts`.
-- `src/art/` draws characters and battles. `src/art3d/` is the new 3D art, seen with `?3d` in the address. Its models come from `forge/`, which sculpts them in Blender 5.3: `forge/run.sh human_knight` rebuilds one into `public/models/`, and `/gallery3d.html?m=human_knight` shows it. Everything drawn must be computed from the battle time, or rewind breaks.
+- `src/art/` draws characters and battles. `src/art3d/` is the new 3D art, seen with `?3d` in the address. Its models come from `forge/`, which sculpts them in Blender 5.3: `forge/run.sh body_orc gear_knight land_haze wolf` rebuilds those into `public/models/`, `/gallery3d.html?m=orc/knight,wolf` shows Units and creatures, and `?3d&a=orc/knight&b=fae/druid&mutator=haze` plays any battle. Everything drawn must be computed from the battle time, or rewind breaks.
 - `src/net/` is online play. `src/ui/` is the screens.
 - Online play needs both browsers to compute identical results. Never use `Math.random`, dates or fractions in the engine.
 - Node runs the `.ts` files directly, so imports need the `.ts` extension, and enums and parameter properties are not allowed.

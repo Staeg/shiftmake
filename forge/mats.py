@@ -20,6 +20,28 @@ class Mat:
         self.shade, self.detail = shade, detail
 
 
+def painted(mat, paint):
+    """The same material with paint(surface, colour) laid over it."""
+    def shade(s):
+        c, r, m, g = mat.shade(s)
+        return paint(s, c), r, m, g
+    return Mat(shade, mat.detail)
+
+
+def eye(at, iris='#6a7f8a', white='#b9b1a0', glow=0.0, size=.0145, pupil=.35):
+    """Eyeballs at (+-x, y, z), looking forward and slightly in."""
+    x0, y0, z0 = at
+    a, b = rgb(iris), rgb(white)
+
+    def shade(s):
+        d = np.sqrt((np.abs(s.q[:, 0]) - x0 + size * .06) ** 2 + (s.q[:, 1] - y0) ** 2) / size
+        c = mix(a * (0.7 + 0.6 * d)[:, None], b, step(.56, .64, d))
+        c = mix(c, V(.01, .01, .012), 1 - step(pupil * .55, pupil * .7, d))
+        c = c * (0.5 + 0.5 * s.ao)[:, None]
+        return c, full(s, .12), full(s, 0), glow * (1 - step(.5, .7, d))
+    return Mat(shade)
+
+
 def full(s, x):
     return np.full(len(s.p), x, F)
 
@@ -201,7 +223,7 @@ def wood(tint='#4b3524', axis=1, grime=0.6, planks=None):
     return Mat(shade, detail)
 
 
-def skin(tint='#8a6a55', deep='#4d2622', wrinkle=1.0, pores=1.0, veins=0.0, wet=0.0, blood=0.0):
+def skin(tint='#8a6a55', deep='#4d2622', wrinkle=1.0, pores=1.0, veins=0.0, wet=0.0, blood=0.0, grime=0.5):
     base, dp = rgb(tint), rgb(deep)
 
     def detail(q, s):
@@ -217,7 +239,12 @@ def skin(tint='#8a6a55', deep='#4d2622', wrinkle=1.0, pores=1.0, veins=0.0, wet=
         if veins:
             _, gap, _ = cells(s.q + 0.01 * noise(s.q, 0.03, 3)[:, None], 0.075, 14)
             col = mix(col, dp * 0.7, np.clip(1 - gap / 0.05, 0, 1) * veins)
-        col, r, m = weather(s, col, 0.55 + 0.12 * n - 0.2 * wet, full(s, 0), 0.4, blood)
+        # Blotches, old bruises and thin pale scars: skin that has been outdoors too long.
+        col = col * (1 - .22 * step(.1, .6, fbm(s.q, .035, 4, 88)))[:, None]
+        t = (s.q[:, 0] * .6 + s.q[:, 1] * .8 - s.q[:, 2] * .3 + .01 * noise(s.q, .05, 5)) / .085
+        cut_ = np.clip(1 - np.abs(t - np.round(t)) * .085 / .0022, 0, 1) * (noise(s.q, .06, 47) > .5)
+        col = mix(col, np.minimum(base * 1.5, 1), cut_ * .7)
+        col, r, m = weather(s, col, 0.68 + 0.14 * n - 0.2 * wet, full(s, 0), grime, blood)
         return col, r, m, full(s, 0)
     return Mat(shade, detail)
 
@@ -261,10 +288,10 @@ def fur(tint='#3a3029', tip='#8a7a62'):
 
     def strands(q):
         w = q + 0.02 * noise(q, 0.05, 7)[:, None]
-        return fbm(w, (0.0075, 0.055, 0.0075), 3, 44)
+        return fbm(w, (0.0055, 0.050, 0.0055), 3, 44)
 
     def detail(q, s):
-        return 0.009 * strands(q)
+        return 0.0055 * strands(q)
 
     def shade(s):
         k = np.clip(0.45 + 0.8 * strands(s.q) + 0.3 * s.edge, 0, 1)

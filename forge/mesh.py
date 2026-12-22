@@ -72,8 +72,9 @@ class Part:
     place   (R, t) if the layers are sculpted in their own local space
     """
 
-    def __init__(self, name, layers, bind, tris=800, res=0.007, uv=1.0, mirror=False, place=None, cull=True, reach=1.7, box=None):
-        self.box = box
+    def __init__(self, name, layers, bind, tris=800, res=0.007, uv=1.0, mirror=False, place=None, cull=True, reach=1.7, box=None, ghost=False):
+        # A ghost is an alternative (another hand, a hairstyle): it neither shades nor hides its neighbours.
+        self.box, self.ghost = box, ghost
         self.name, self.layers, self.bind = name, layers, bind
         self.tris, self.res, self.uv, self.mirror, self.cull, self.reach = tris, res, uv, mirror, cull, reach
         self.R, self.t = (I3, V(0, 0, 0)) if place is None else (np.asarray(place[0], F), V(place[1]))
@@ -319,7 +320,7 @@ def shrink(img, k):
 
 # ---- The whole pipeline ---------------------------------------------------------------
 
-def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=4):
+def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=4, wearer=None, thin=0.7):
     """Mesh, unwrap, bake and write one model. `bones` is a Rig."""
     log = lambda *a: print(f'[{name}]', *a, flush=True)
     parts = body + props
@@ -344,7 +345,12 @@ def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=
     log(f'sculpted {len(parts)} parts, {time.time() - T00:.0f}s')
     # Held items live around their own origin, so they get their own field.
     nb = len(body)
-    fields = [Field(highs[:nb]), Field(highs[nb:]) if props else None]
+    solid = [h for h in highs[:nb] if not h[0].ghost]
+    # Clothes are shaded by the body inside them, though it is not part of the model.
+    for w in wearer or []:
+        solid.append((w, w.world(surface_nets(w)[0])))
+    fields = [Field(solid) if solid else None, Field(highs[nb:]) if props else None]
+    solid = solid[:len([h for h in highs[:nb] if not h[0].ghost])]
 
     # Faces buried inside something else are never seen.
     for item in low[:nb]:
@@ -352,7 +358,7 @@ def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=
         if not part.cull:
             continue
         w = part.world(v)
-        others = [(q, hv) for q, hv in highs[:nb] if q is not part]
+        others = [(q, hv) for q, hv in solid if q is not part]
         deep = np.zeros(len(v), bool)
         for q, hv in others:
             for side in ((1, -1) if q.mirror else (1,)):
@@ -412,13 +418,14 @@ def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=
             nrm[m] = grad(part.sdf, pos[m], 0.004)
     log('unwrapped', len(tris), f'triangles, {time.time() - T00:.0f}s')
 
-    maps = bake(low, [fields[i >= nb] for i in range(len(low))], pos, nrm, uv, tris, owner, size)
+    maps = bake(low, [None if low[i][0].ghost else fields[int(i >= nb)] for i in range(len(low))], pos, nrm, uv, tris, owner, size)
     cover = maps['mask'].mean()
     write_textures(out / name, maps, size, gutter)
     log(f'baked, atlas {cover:.0%} used, {time.time() - T00:.0f}s')
 
     # Mirrored copies share the texture.
     P, N, U, B, W, X = [], [], [], [], [], []
+    tag = []
     base = 0
     for i, (part, _, _) in enumerate(low):
         m = np.flatnonzero(vpart == i)
@@ -435,16 +442,23 @@ def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=
             B.append(bi if side > 0 else bones.mirror_index[bi])
             W.append(bw)
             X.append((pt if side > 0 else pt[:, ::-1]) + base)
+            tag.append(np.full(len(m), i))
             base += len(m)
+    tag = np.concatenate(tag)
     P, N, U, B, W, X = map(np.concatenate, (P, N, U, B, W, X))
     def apart(a, b):
         """How differently two vertices move: joints must keep enough of them to bend."""
         x, y = dict(zip(B[a].tolist(), W[a].tolist())), dict(zip(B[b].tolist(), W[b].tolist()))
         return sum(abs(x.get(k, 0) - y.get(k, 0)) for k in {*x, *y}) / max(1e-6, sum(x.values()))
-    X = simplify(P, U, X, int(len(X) * 0.7), apart)
-    write_mesh(out / f'{name}.bin', *compact(P, N, U, B, W, X), bones, extra)
+    def spans(X):
+        """Which run of triangles belongs to which part, so clothes can switch off the skin beneath them."""
+        t = tag[X[:, 0]]
+        cuts = [0, *(np.flatnonzero(np.diff(t)) + 1).tolist(), len(t)]
+        return {**(extra or {}), 'parts': [[parts[t[a]].name, a, b - a] for a, b in zip(cuts[:-1], cuts[1:])]}
+    X = simplify(P, U, X, int(len(X) * thin), apart)
+    write_mesh(out / f'{name}.bin', *compact(P, N, U, B, W, X), bones, spans(X))
     li = simplify(P, U, X, int(len(X) * lod), apart)
-    write_mesh(out / f'{name}.lo.bin', *compact(P, N, U, B, W, li), bones, extra)
+    write_mesh(out / f'{name}.lo.bin', *compact(P, N, U, B, W, li), bones, spans(li))
     log(f'done: {len(X)} triangles, {len(li)} in the small version')
 
 
@@ -722,7 +736,7 @@ def shade(part, field, q, n, T, B, k, out):
         near = near + w * np.clip((h - ev(f, q + smooth * h)) / h, 0, 1)
     far = 0
     for h, w in ((0.05, 0.4), (0.1, 0.35), (0.18, 0.25)):
-        far = far + w * np.clip((h - field(p + wn * h)) / h, 0, 1)
+        far = far + w * np.clip((h - field(p + wn * h)) / h, 0, 1) if field else far
     sky = 0.5 + 0.5 * wn[:, 1]
     ao = np.clip(1 - 0.62 * near, 0, 1) * np.clip(1 - 0.60 * far, 0, 1) * (0.72 + 0.28 * sky)
     e = 0.005
@@ -739,6 +753,10 @@ def shade(part, field, q, n, T, B, k, out):
         m = which == li
         if not m.any():
             continue
+        # Exactly three points would be mistaken for one colour.
+        m = np.flatnonzero(m)
+        if len(m) == 3:
+            m = m[[0, 1, 2, 2]]
         c = s.pick(m)
         if mat.detail is not None:
             eps = F(0.0011)

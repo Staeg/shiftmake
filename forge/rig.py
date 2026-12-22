@@ -12,13 +12,13 @@ BONES = [
     ('leg.R', 'hips', '-hip'), ('shin.R', 'leg.R', '-knee'), ('foot.R', 'shin.R', '-ankle'),
     ('cape1', 'chest', 'cape1'), ('cape2', 'cape1', 'cape2'), ('cape3', 'cape2', 'cape3'), ('cape4', 'cape3', 'cape4'),
     ('front1', 'hips', 'front1'), ('front2', 'front1', 'front2'), ('back1', 'hips', 'back1'), ('back2', 'back1', 'back2'),
-    ('trinket', 'hips', 'trinket'),
+    ('trinket', 'hips', 'trinket'), ('wing.L', 'chest', 'wing'), ('wing.R', 'chest', '-wing'),
     ('weapon', None, None), ('off', None, None),
 ]
 INDEX = {b[0]: i for i, b in enumerate(BONES)}
 TAILS = {
     'hips': 'spine', 'spine': 'chest', 'chest': 'neck', 'neck': 'head', 'head': 'crown', 'jaw': 'chin', 'clav': 'arm', 'arm': 'elbow', 'fore': 'wrist', 'hand': 'grip',
-    'leg': 'knee', 'shin': 'ankle', 'foot': 'toe', 'cape1': 'cape2', 'cape2': 'cape3', 'cape3': 'cape4', 'cape4': 'cape5', 'front1': 'front2', 'front2': 'front3', 'back1': 'back2', 'back2': 'back3', 'trinket': 'trinket2',
+    'leg': 'knee', 'shin': 'ankle', 'foot': 'toe', 'cape1': 'cape2', 'cape2': 'cape3', 'cape3': 'cape4', 'cape4': 'cape5', 'front1': 'front2', 'front2': 'front3', 'back1': 'back2', 'back2': 'back3', 'trinket': 'trinket2', 'wing': 'wing2',
 }
 
 
@@ -30,13 +30,13 @@ def human():
         'hip': (.105, .94, 0), 'knee': (.13, .52, .02), 'ankle': (.145, .095, -.025), 'toe': (.165, .03, .13),
         'cape1': (0, 1.45, -.15), 'cape2': (0, 1.15, -.2), 'cape3': (0, .85, -.23), 'cape4': (0, .55, -.26), 'cape5': (0, .25, -.28),
         'front1': (0, .98, .13), 'front2': (0, .72, .15), 'front3': (0, .42, .16), 'back1': (0, .98, -.12), 'back2': (0, .72, -.14), 'back3': (0, .42, -.15),
-        'trinket': (.17, .95, .05), 'trinket2': (.19, .75, .05),
+        'trinket': (.17, .95, .05), 'trinket2': (.19, .75, .05), 'wing': (.04, 1.42, -.13), 'wing2': (.45, 1.75, -.3),
     }
 
 
 class Rig:
     def __init__(self, joints, **meta):
-        self.j = {k: V(v) for k, v in joints.items()}
+        self.j = {k: V(v) for k, v in {'wing': (.04, 1.42, -.13), 'wing2': (.45, 1.75, -.3), **joints}.items()}
         self.meta = meta
         self.mirror_index = np.array([INDEX[b[0].replace('.L', '.#').replace('.R', '.L').replace('.#', '.R')] for b in BONES])
 
@@ -88,7 +88,7 @@ class Rig:
         r = lambda a: [round(float(x), 4) for x in a]
         return {
             'bones': [[n, INDEX[p] if p else -1, *r(self.head(i))] for i, (n, p, _) in enumerate(BONES)],
-            'points': {k: r(self[k]) for k in ('grip', 'toe', 'crown', 'cape5', 'front3', 'back3', 'trinket2')},
+            'points': {k: r(self[k]) for k in ('grip', 'toe', 'crown', 'cape5', 'front3', 'back3', 'trinket2', *(['muzzle'] if 'muzzle' in self.j else []))},
             **self.meta,
         }
 
