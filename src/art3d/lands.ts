@@ -49,12 +49,12 @@ export const LOOKS: Record<LandId, Look> = {
   },
   // A drowned mire where nothing hurries.
   haze: {
-    zenith: '#2c3b35', horizon: '#8b9a80', murk: '#53635a', fog: '#74836e', density: 0.050, key: '#dbe6c4', keyPower: 9, rift: '#d8ef8e', ground: ['#1c231c', '#343d2e', '#5d6647'],
+    zenith: '#2c3b35', horizon: '#8b9a80', murk: '#53635a', fog: '#74836e', density: 0.045, key: '#dbe6c4', keyPower: 9, rift: '#d8ef8e', ground: ['#1c231c', '#343d2e', '#5d6647'],
     sky: { sun: 'none', cloud: 0.5, rush: 1 }, floor: { cracks: 0, water: 3.2, lit: 0, glow: '#000000', grooves: 0 },
   },
   // Slate flats under a mountain that hangs the wrong way up.
   heavyAir: {
-    zenith: '#05070f', horizon: '#4d5f8c', murk: '#141b30', fog: '#2c3856', density: 0.020, key: '#a9bdf0', keyPower: 11, rift: '#7ea6ff', ground: ['#10141d', '#262d3c', '#4b566c'],
+    zenith: '#0a0e1c', horizon: '#7088bd', murk: '#33426c', fog: '#465886', density: 0.0155, key: '#c4d2f6', keyPower: 15, rift: '#7ea6ff', ground: ['#10141d', '#262d3c', '#4b566c'],
     sky: { sun: 'none', cloud: 1, rush: 2.6 }, floor: { cracks: 1.7, water: 0.3, lit: 0, glow: '#000000', grooves: 0 },
   },
   // Acid shallows and what they have left of a great many suits of armor.
@@ -64,12 +64,12 @@ export const LOOKS: Record<LandId, Look> = {
   },
   // Basalt that has not finished breaking.
   quakes: {
-    zenith: '#120608', horizon: '#a8402a', murk: '#3b1518', fog: '#5a2620', density: 0.022, key: '#ffcfb4', keyPower: 11, rift: '#ff6a2a', ground: ['#120d10', '#2c2226', '#54444a'],
+    zenith: '#0d090c', horizon: '#a3583c', murk: '#30232a', fog: '#4b3734', density: 0.019, key: '#ffe6d6', keyPower: 13, rift: '#ff6a2a', ground: ['#141217', '#302c33', '#5f585f'],
     sky: { sun: 'shards', cloud: 0.95, rush: 1.4 }, floor: { cracks: 2.4, water: 0, lit: 1.5, glow: '#ff4a10', grooves: 0 },
   },
   // Cold moorland between two enormous hands.
   wilds: {
-    zenith: '#060a1c', horizon: '#5b6fa0', murk: '#1b2546', fog: '#3a486c', density: 0.018, key: '#c8dcff', keyPower: 12, rift: '#b48aff', ground: ['#161c22', '#303c40', '#5b6a68'],
+    zenith: '#0c1230', horizon: '#8fa2cf', murk: '#33416f', fog: '#5a6a94', density: 0.0145, key: '#dbe7ff', keyPower: 15, rift: '#b48aff', ground: ['#161c22', '#303c40', '#5b6a68'],
     sky: { sun: 'eye', cloud: 0.55, rush: 1.6 }, floor: { cracks: 0.2, water: 0.8, lit: 0, glow: '#000000', grooves: 0 },
   },
 };

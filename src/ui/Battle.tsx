@@ -78,7 +78,11 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
         if (left) return made.dispose();
         stage.current = made;
         // For timing frames from the console during development.
-        if (import.meta.env.DEV) Object.assign(window, { stage: made, staging });
+        if (import.meta.env.DEV) {
+          Object.assign(window, { stage: made, staging });
+          const asked = new URLSearchParams(location.search).get('sheet');
+          if (asked) return import('../art3d/sheet.ts').then((m) => m.sheet(made, staging, asked));
+        }
         setLook('sculpted');
       })
       .catch((error: unknown) => {

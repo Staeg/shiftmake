@@ -30,6 +30,7 @@ const METAL = new Set<Style3D>(['sword', 'spear', 'greatsword']);
 
 const color = (s: string) => new THREE.Color(s);
 const RED = color('#7d0806');
+const EYE = new THREE.Vector3(0, 2.1, 13);
 /** What each people bleeds. */
 const GORE: Record<string, THREE.Color> = { human: RED, troll: color('#5a0a14'), goblin: color('#38420a'), elf: color('#8a6a1c'), dwarf: color('#8f2406'), orc: color('#3d0508'), fae: color('#0f6a62'), wolf: RED, recruit: RED };
 /** A Druid keeps its people's coloring as a Bear. */
@@ -165,6 +166,11 @@ export class Stage3D {
       const middle = box.getCenter(new THREE.Vector3());
       const pivot = new THREE.Group();
       pivot.position.copy(middle);
+      // In thick fog the giants come closer and smaller: they look the same size, but can be seen.
+      if (this.land === 'haze') {
+        pivot.position.sub(EYE).multiplyScalar(0.5).add(EYE);
+        pivot.scale.setScalar(0.5);
+      }
       mesh.position.copy(middle).negate();
       pivot.add(mesh);
       scene.add(pivot);
@@ -226,6 +232,27 @@ export class Stage3D {
     const deep = lerp(lerp(7.5, 10.5, this.crowd), 13, tall);
     this.half = 0;
     this.spots = this.staging.spots.map((s) => new THREE.Vector3((s.x - 0.5) * across, 0, (s.y - 0.74) * deep));
+    // The tall stand behind the short, so a Troll never hides a Goblin.
+    for (const side of [0, 1]) {
+      const members = this.staging.replay.fighters.filter((f) => f.side === side).map((f) => f.id);
+      const depths = members.map((id) => this.spots[id]!.z).sort((a, b) => a - b);
+      [...members].sort((a, b) => this.people[b]!.info.height! - this.people[a]!.info.height! || a - b).forEach((id, i) => { this.spots[id]!.z = depths[i]!; });
+      // And nobody directly behind anyone else.
+      const wide = (id: number) => 0.24 * this.people[id]!.info.height! * (1 - 0.35 * this.crowd) * (1 - 0.4 * tall);
+      const inner = side === 0 ? -1 : 1;
+      for (let round = 0; round < 12; round++) {
+        for (const a of members) for (const b of members) {
+          if (a >= b) continue;
+          const [p, q] = [this.spots[a]!, this.spots[b]!];
+          const [left, right] = p.x < q.x || (p.x === q.x && p.z < q.z) ? [p, q] : [q, p];
+          const short = wide(a) + wide(b) - (right.x - left.x);
+          if (short <= 0) continue;
+          left.x -= short / 2;
+          right.x += short / 2;
+        }
+        for (const id of members) if (this.spots[id]!.x * inner < 1.15 * (1 - 0.35 * tall)) this.spots[id]!.x = inner * 1.15 * (1 - 0.35 * tall);
+      }
+    }
     // How far back the camera must stand for the outermost fighter to stay in frame.
     const slope = Math.tan((this.world.camera.fov * Math.PI) / 360) * aspect;
     this.spots.forEach((s, i) => { this.half = Math.max(this.half, (Math.abs(s.x) + 0.44 * this.actors[i]!.info.height! + 0.3) / slope + s.z); });
@@ -528,7 +555,7 @@ export class Stage3D {
     // Wide enough for every fighter, tall enough for a troll and the gate behind.
     const back = Math.max(this.half, 2.15 / lens + 0.8);
     const eye = new THREE.Vector3(0, lerp(2.15, 4.4, Math.max(tall, this.crowd * 0.8)), back);
-    const look = new THREE.Vector3(0, lerp(1.78, 2.0, tall), 0);
+    const look = new THREE.Vector3(0, lerp(1.78, 2.0, tall) - 0.45 * this.crowd, 0);
     if (!calm) {
       eye.x += Math.sin(seconds * 0.23) * 0.22;
       eye.y += Math.sin(seconds * 0.31) * 0.08;
@@ -657,8 +684,9 @@ export class Stage3D {
   private overlay(ctx: CanvasRenderingContext2D, w: number, h: number, shown: Snap[], scene: Staging['replay']['scenes'][number], index: number, p: number, impact: number): void {
     ctx.clearRect(0, 0, w, h);
     const { replay } = this.staging;
-    const k = clamp(Math.min(w / 760, h / 480), 0.82, 1.45);
+    const k = clamp(Math.min(w / 760, h / 480), 0.82, 1.45) * (1 - 0.18 * this.crowd);
     const timePasses = scene.events[0]!.k === 'time';
+    const plates: { x: number; y: number; wide: number; high: number; draw: (y: number) => void }[] = [];
     for (const now of shown) {
       const was = scene.before[now.id];
       const f = replay.fighters[now.id]!;
@@ -668,8 +696,18 @@ export class Stage3D {
       const head = this.project(new THREE.Vector3(spot.x, tall, spot.z), w, h);
       this.feet.set(now.id, { x: foot.x, y: foot.y, top: head.y, wide: (foot.y - head.y) * 0.34 });
       const fade = index === 0 && f.race ? span(p, 0.4, 0.8) : now.alive ? (was && !was.hidden ? 1 : span(p, impact, impact + 0.2)) : was?.alive ? 1 - span(p, impact + 0.2, 0.9) : 0;
-      if (fade > 0) plate(ctx, foot.x, Math.min(h - 32 * k, foot.y + 8 * k), was ?? now, now, p, impact, timePasses, f, fade, k, w);
+      if (fade > 0) plates.push({ x: foot.x, y: foot.y + 8 * k, wide: (f.summoned ? 56 : 104) * k, high: (f.summoned ? 17 : 31) * k, draw: (y) => plate(ctx, foot.x, y, was ?? now, now, p, impact, timePasses, f, fade, k, w) });
     }
+    // Plates that would cover each other slide down, further the more they overlap, so nothing jumps.
+    plates.sort((a, b) => a.y - b.y);
+    plates.forEach((a, i) => {
+      for (const b of plates.slice(0, i)) {
+        const shared = (a.wide + b.wide) / 2 - Math.abs(a.x - b.x);
+        a.y += Math.max(0, b.y + b.high - a.y) * clamp(shared / (24 * k));
+      }
+      a.y = Math.min(a.y, h - a.high);
+      a.draw(a.y);
+    });
     if (p < impact) return;
     for (const [id, list] of popups(scene.events)) {
       if (!this.feet.has(id)) continue;

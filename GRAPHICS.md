@@ -122,17 +122,23 @@ All gear sets and weapons, fitted to all seven bodies. Wolf, Skeleton, Elemental
 
 Camera moves drop out at high speed, and a reduced-motion setting turns off shake and freezes.
 
+**Built 2026-12-22.** `?3d&sheet=attack` draws a contact sheet of the attacks in a battle, `&sheet=death` the deaths.
+
 **Done when:** you can tell a 5-damage hit from a 40-damage hit with the numbers hidden.
 
 ### 5. Magic and powers
 
 Spells for every caster, Blast as a true area attack, arrows that stick. Summons claw their way up out of the ground. Zeal burns on the character and Hex crawls over it. Taunts, veils, charms and healing all become visible. Powerups get effects by family, with unique ones for the most dramatic.
 
+**Built 2026-12-22.** Powerups are colored by theme, such as blood, holy light or curses, rather than each having its own effect. Numbers and the log still say which one it was.
+
 **Done when:** most of a battle can be followed without the log.
 
 ### 6. Six alien lands
 
 One for each mutator, showing what it does: Momentum, Haze, Heavy Air, Corrosion, Quakes, Decay. Each has its own sky, ground, light, weather and something vast and wrong on the horizon. The gate stands in every one, patched differently each time. Rifts with no mutator get a neutral land of their own.
+
+**Built 2026-12-22.** Momentum is rust flats under an eye, Haze a drowned mire, Heavy Air slate under a chained mountain, Corrosion acid shallows, Quakes a broken crust over fire, Decay an ash plain. Neutral Rifts get a moor of rune stones.
 
 **Done when:** the mutator can be named from a screenshot.
 

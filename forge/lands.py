@@ -220,22 +220,22 @@ def heavy(P):
 def heavy_far(P):
     """A mountain, the wrong way up, on chains. The chains are holding it down."""
     stone = mats.bone('#3d4352', '#12141c', cracks=1.3)
-    C = V(-1, 21, -52)
+    C = V(-2, 16, -52)
 
     def hill(p):
         q = p - C
         a = np.arctan2(q[:, 0], q[:, 2])
-        r = np.sqrt((q[:, 0] / 1.5) ** 2 + q[:, 2] ** 2)
+        r = np.sqrt((q[:, 0] / 1.9) ** 2 + q[:, 2] ** 2)
         t = np.clip((q[:, 1] + 13.5) / 13.5, 0, 1.3)
         R = 16 * t ** .82 * (1 + .16 * np.sin(a * 5 + q[:, 1] * .12) + .10 * np.sin(a * 11 + 1))
         d = np.maximum((r - R) * .55, q[:, 1] - 4)
         return d + 1.1 * fbm(p, (3.2, 6.5, 3.2), 4, 6)
-    P('float0 mountain', C - V(0, 4, 0), (26, 12, 18), [(hill, stone)], 3200, .55, .02)
+    P('float0 mountain', C - V(0, 4, 0), (32, 12, 18), [(hill, stone)], 3200, .55, .02)
     lit = mats.glow('#9fb6ff', .7)
     windows = [ball(C + V(x, y, z), .32) for x, y, z in ((-6, -6.5, 8.2), (-3, -8.5, 6.6), (3, -6, 9.2), (8, -4, 9.6), (.5, -10, 4.8), (-10, -3.5, 9.4), (12, -2.5, 8.8), (5, -8.7, 6.3))]
     P('float0 windows', C - V(0, 5, -7), (14, 7, 5), [(union(*windows), lit)], 260, .16, .04)
     iron = mats.steel('#3c3f47', rust=.7)
-    for i, (a, b) in enumerate((((-13, 16.5, -48), (-19, -2, -40)), ((12, 16.5, -48), (18, -2, -41)), ((-3, 9.0, -47), (-6.5, -2, -36)), ((3.5, 9.5, -47), (8, -2, -37)))):
+    for i, (a, b) in enumerate((((-17, 12, -46), (-22, -2, -40)), ((14, 12, -46), (20, -2, -41)), ((-8, 7.0, -46), (-11, -2, -36)), ((5, 6.5, -46), (10, -2, -37)))):
         a, b = V(a), V(b)
         P(f'chain {i}', (a + b) / 2, np.abs(b - a) / 2 + 1.2, [(chain([a, (a + b) / 2 + V(0, -.6, 0), b], 2.3, .27), iron)], 900, .16, .06)
 
@@ -370,8 +370,8 @@ def wilds(P):
         R = rot(a * .4, i * 23, a)
         slab = bump(blend(.1, box((0, h * .45, 0), (w, h * .55, w * .45), .07), box((0, h * .95, 0), (w * .7, h * .12, w * .38), .06, rot(0, 0, 9))), lambda p, i=i: .05 * noise(p, .5, i) + .02 * noise(p, .12, i))
         # Everyone who has passed through has cut a line.
-        marks = [box((0, h * (.35 + .11 * k), w * .47), (w * (.55 - .1 * (k % 3)), .022, .05), .01, rot(0, 0, 14 * (-1) ** k)) for k in range(5)] + [ring((0, h * .82, w * .44), (0, 0, 1), w * .33, .024)]
-        P(f'stone {i}', (x, h * .52, z), (w * 1.5 + .2 + h * .1, h * .64 + .2, w * 1.5 + .2), [(move(cut(slab, *marks), (x, 0, z), R), stone), (move(union(*[grow(both(m, box((0, h * .6, w * .40), (w, h * .5, .035))), -.006) for m in marks]), (x, 0, z), R), lit)], 640, .024, .45)
+        marks = [box((0, h * (.35 + .11 * k), w * .45), (w * (.55 - .1 * (k % 3)), .024, .055), .01, rot(0, 0, 14 * (-1) ** k)) for k in range(5)]
+        P(f'stone {i}', (x, h * .52, z), (w * 1.5 + .2 + h * .1, h * .64 + .2, w * 1.5 + .2), [(move(slab, (x, 0, z), R), stone), (move(union(*marks), (x, 0, z), R), lit)], 640, .024, .45)
     grass = mats.fur('#3b4a52', '#8aa0a4')
     k = 0
     for x, z in ((-5.3, -2.7), (-6.3, .6), (-4.6, 3.1), (5.2, -2.9), (6.4, .3), (4.4, 3.1), (-3.0, -4.8), (3.1, -5.1), (-7.6, -1.8), (7.9, -1.5), (0.8, -5.6), (-1.3, 3.8)):

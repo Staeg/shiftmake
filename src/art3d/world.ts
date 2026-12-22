@@ -183,7 +183,7 @@ export class World {
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>\nvarying vec3 worldAt; uniform sampler2D relief; uniform float wet, lit; uniform vec3 litTint; ${NOISE}`)
         .replace('#include <map_fragment>', `
-          vec2 g = worldAt.xz / 7.5; vec2 g2 = mat2(.8, .6, -.6, .8) * worldAt.xz / 17.;
+          vec2 g = worldAt.xz / 7.5 + .47; vec2 g2 = mat2(.8, .6, -.6, .8) * worldAt.xz / 17.;
           vec4 ground = texture2D(map, g);
           vec3 ink = ground.rgb;
           // Noise read from the ground's own texture at a larger scale costs far less than computing it.
@@ -191,7 +191,7 @@ export class World {
           diffuseColor.rgb = ink * (.42 + .72 * broad);
           float puddle = min(1., wet) * smoothstep(.65 - .035 * wet, .74 - .035 * wet, texture2D(relief, worldAt.xz * .034 + .71).z * 1.03) * smoothstep(.55 + .1 * wet, .35 + .1 * wet, ground.a);
           // Light from below: in the pools where there is water, in the cracks where there is none.
-          vec3 below = litTint * lit * (wet > .5 ? puddle * (.25 + .75 * smoothstep(.55, .75, broad)) : smoothstep(.30, .16, ground.a) * smoothstep(.40, .58, broad) * 3.);`)
+          vec3 below = litTint * lit * (wet > .5 ? puddle * (.25 + .75 * smoothstep(.55, .75, broad)) : smoothstep(.52, .34, ground.a) * smoothstep(.36, .56, broad) * 4.);`)
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += below;')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.92 - .15 * ground.a, .30, puddle); diffuseColor.rgb *= 1. - .55 * puddle;')
         .replace('#include <normal_fragment_maps>', `
