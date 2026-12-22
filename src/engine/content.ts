@@ -90,14 +90,14 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   beastmaster: { name: 'Beastmaster', style: 'melee', stats: s(105, 13, 8, 0, 4), trait: { name: 'Wolfpack', text: 'Starts battle with 2 Wolves.' } },
   champion: { name: 'Champion', style: 'melee', stats: s(140, 21, 11, 1, 4), trait: { name: 'Valor', text: 'On kill, all allies restore 20 health.' } },
   druid: { name: 'Druid', style: 'caster', stats: s(80, 13, 9, 0, 2), trait: { name: 'Bear Form', text: 'At the end of its third turn, becomes a Bear: +90 health, +12 damage, +3 rate, +2 size, and attacks in melee.' } },
-  elementalist: { name: 'Elementalist', style: 'caster', stats: s(80, 13, 9, 0, 2), trait: { name: 'Conjure', text: 'At the end of every third turn, summons an Elemental.' } },
+  elementalist: { name: 'Elementalist', style: 'caster', stats: s(80, 13, 9, 0, 2), trait: { name: 'Conjure', text: 'At the end of every second turn, summons an Elemental.' } },
   knight: { name: 'Knight', style: 'melee', stats: s(170, 16, 7, 8, 6), trait: { name: 'Taunt', text: 'At the end of its turn, forces the next enemy attack to target it.' } },
   militia: { name: 'Militia', style: 'melee', stats: s(95, 12, 12, 0, 3), trait: { name: 'Bring a Friend', text: 'Starts battle with 1 Recruit.' } },
   necromancer: { name: 'Necromancer', style: 'caster', stats: s(80, 15, 8, 0, 2), trait: { name: 'Raise Dead', text: 'Once between its turns, when a Unit falls, consumes the corpse to summon a Skeleton.' } },
-  priest: { name: 'Priest', style: 'caster', stats: s(80, 11, 9, 0, 2), trait: { name: 'Mend', text: 'At the end of its turn, all allies restore 6 health.' } },
+  priest: { name: 'Priest', style: 'caster', stats: s(80, 8, 9, 0, 2), trait: { name: 'Mend', text: 'At the end of its turn, all allies restore 9 health.' } },
   ranger: { name: 'Ranger', style: 'ranged', stats: s(85, 19, 11, 0, 2), trait: { name: 'Quicken', text: 'At the end of its turn, gains 1 rate.' } },
-  shaman: { name: 'Shaman', style: 'caster', stats: s(80, 13, 9, 0, 2), trait: { name: 'Enhance', text: 'At the end of its turn, a random ally gains 2 damage and 1 rate. Prefers allies who are not casters.' } },
-  wizard: { name: 'Wizard', style: 'caster', stats: s(75, 14, 8, 0, 2), trait: { name: 'Blast', text: 'On attack, all enemies lose 6 health.' } },
+  shaman: { name: 'Shaman', style: 'caster', stats: s(80, 10, 9, 0, 2), trait: { name: 'Enhance', text: 'At the start of battle and at the end of its turn, a random ally gains 3 damage and 2 rate. Prefers allies who are not casters.' } },
+  wizard: { name: 'Wizard', style: 'caster', stats: s(75, 8, 8, 0, 2), trait: { name: 'Blast', text: 'On attack, all enemies lose 7 health.' } },
 };
 
 export interface SummonDef {
@@ -105,15 +105,17 @@ export interface SummonDef {
   style: Style;
   stats: Stats;
   text: string;
+  /** Readiness on arrival. Creatures called mid-battle would otherwise often die before acting. */
+  ready: number;
   /** Fading creatures leave no corpse. */
   fading: boolean;
 }
 
 export const SUMMONS: Record<SummonId, SummonDef> = {
-  wolf: { name: 'Wolf', style: 'melee', stats: s(45, 8, 12, 0, 2), fading: false, text: 'Pack: attacks deal 1 extra damage per other ally.' },
-  skeleton: { name: 'Skeleton', style: 'melee', stats: s(40, 11, 8, 0, 2), fading: true, text: 'Fading: leaves no corpse.' },
-  elemental: { name: 'Elemental', style: 'melee', stats: s(55, 12, 7, 4, 3), fading: false, text: 'Slow and armored.' },
-  recruit: { name: 'Recruit', style: 'melee', stats: s(40, 8, 11, 0, 2), fading: false, text: 'An eager amateur. Counts as Militia.' },
+  wolf: { name: 'Wolf', style: 'melee', stats: s(50, 8, 12, 0, 2), ready: 0, fading: false, text: 'Pack: attacks deal 1 extra damage per other ally.' },
+  skeleton: { name: 'Skeleton', style: 'melee', stats: s(50, 11, 10, 0, 2), ready: 50, fading: true, text: 'Arrives with 50 readiness. Fading: leaves no corpse.' },
+  elemental: { name: 'Elemental', style: 'melee', stats: s(55, 12, 9, 4, 3), ready: 50, fading: false, text: 'Armored. Arrives with 50 readiness.' },
+  recruit: { name: 'Recruit', style: 'melee', stats: s(45, 8, 11, 0, 2), ready: 0, fading: false, text: 'An eager amateur. Counts as Militia.' },
 };
 
 export const MUTATORS: Record<MutatorId, { name: string; text: string }> = {

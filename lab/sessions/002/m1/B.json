@@ -1,0 +1,928 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "troll",
+    "dwarf",
+    "orc",
+    "human"
+   ],
+   "claim": "Troll/Avenger's 247 health plus 6 regen is the best solo body on offer; alone it should beat the Dwarf Priest Guardian at Decay (3 net loss... actually +6-4 per turn) with over half its health left.",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The Decay test never happened. As a lone body the Avenger was not the best: it held c1r3 with 4% health where the Champion won c1r2 at 70% (different Guardians). In parties it was excellent late: 322 damage and last survivor at c7r1 with 7 Troll powerups' worth of growth.",
+    "surprise": 1,
+    "lesson": "Troll/Avenger is weak alone and becomes a monster as last survivor."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "troll",
+    "dwarf",
+    "orc",
+    "human"
+   ],
+   "claim": "Dwarf/Soldier's 7 armor should cut 13-damage Guardians' hits to 6, so it can solo the Dwarf Beastmaster or Orc Militia tier 1 Rift and lose less than two thirds of its health.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "The Dwarf Soldier never fought either of those Guardians. It beat the Dwarf Priest with 69% left and a Human Archer with 40%, armor stopping 105 in total. Later armor mattered less every cycle: Open Wounds on both sides, Corrosion, and 40+ damage hits.",
+    "surprise": 1,
+    "lesson": "Dwarf armor is an early game asset."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "troll/elementalist",
+    "troll/shaman",
+    "troll/champion"
+   ],
+   "claim": "182 health and 25 damage: in its fights the Troll Champion should kill Wolves in 2 hits and out-trade any single tier 1 Guardian, finishing with 80+ health.",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "c1r2 cycle 1: Wolves in 2 hits each, 70% health left (128). Later the best frontliner at c3r1.",
+    "surprise": 0,
+    "lesson": "Best tier 1 Troll body."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "gargantuanZeal",
+   "options": [
+    "gargantuanZeal",
+    "witness",
+    "fervor"
+   ],
+   "claim": "2 Zeal on a lone Troll is +5 to +7 damage per hit (Avenger 17 to 24, about +40%), so every lone Troll fight ends noticeably sooner; the Zeal line should appear in each Troll battle.",
+   "confidence": 85,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Lone Trolls: +45 damage of 226 (Champion), +49 of 150 (Avenger). In parties it often lands on small Units: only 18 extra damage at c1r3 cycle 2 and 15 to 36 at c3r1.",
+    "surprise": 1,
+    "lesson": "Good alone, diluted in a party because the 2 Zeal go to a random ally and scale with Size."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "troll/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "5 hits kill the Beastmaster and 2 each Wolf, about 9 turns; it should lose around 90 net health and win, and then beat most single rival Units.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Exactly 9 turns: 5 on Beastmaster, 2+2 on Wolves. Lost 162, healed 108 = 54 net, better than the 90 I guessed (Valor 60 healing). No rival came to test the second half.",
+    "surprise": 0,
+    "lesson": "Hand counting hits-to-kill plus Valor/Regeneration predicts solo Champion fights well."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "troll/avenger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "About 7 actions at rate 4 needed; I expect to lose ~200 of 247 to a Frenzied Militia. Close win, since 24 damage hits need only 5 for the Militia.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Beat Guardians in the predicted 7 actions but with 4% health; Militia got 15 turns for 225. Then lost to the rival Troll Champion, whose Rowdy Regrowth gave +108 readiness and +9 damage; Champion finished 52%.",
+    "surprise": 1,
+    "lesson": "Flat -4 rate in Haze halves an 8-rate Troll (4) but cuts a 13-rate Militia only to 9: do not send slow Units to Haze."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "The Priest deals 1 per hit through 7 armor, so only Decay hurts the Soldier; it wins with 90+ health. Then its armor should beat most lone rivals.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Priest dealt 9 in 9 turns, Decay the rest; won at 69%. Then beat Human Archer with 40% left, armor stopping 42.",
+    "surprise": 0,
+    "lesson": "7 armor makes a lone Soldier safe against low-damage Units, but the win takes 118 beats against 9-health Mends."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "dwarf/priest",
+   "options": [
+    "dwarf/priest",
+    "dwarf/avenger",
+    "troll/priest"
+   ],
+   "claim": "A Dwarf Priest behind the 7-size Troll Avenger is hit rarely (Size 2 of 9) and should restore 60+ health per battle; the pair should beat a lone Champion that the Avenger alone lost to at 52%.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Mend healed 153 (more than the 60 claimed) and the pair beat the Champion the Avenger alone lost to. But the Priest was not hit rarely: lost 150 of the 522 enemy damage despite 2/9 Size (22% expected, 29% seen).",
+    "surprise": 0,
+    "lesson": "A Priest is worth more than its weight in long fights."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "mossblood",
+   "options": [
+    "mossblood",
+    "witness",
+    "chainReaction"
+   ],
+   "claim": "Mossblood should give the Troll Avenger +8 or more damage over a fight and one extra life at 25 health, i.e. at least one extra attack; enough to swing fights lost with the enemy below 25%.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Avenger +11 damage from 11 health losses and lost 372 against 247+135 heals, so the extra life mattered; battle won at 8%. Champion got +16 damage at c1r2 and its deadly hit was absorbed once, though it still lost 1v2.",
+    "surprise": 0,
+    "lesson": "Mossblood is about +1 damage per hit taken: strong for big solo Trolls under many small hits."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "troll/avenger + dwarf/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Two Units against a lone Rowdy Champion: ~29 damage per round against ~8 regeneration means it falls in about 9 rounds; if the Priest dies first, Vengeance takes the Avenger from rate 4 to 7. I expect the Rowdy bonus to pass +10 damage, making it close.",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Won, but at 8% health after 250 beats and the Champion took 16 turns for 522 damage, Rowdy +15 damage and +180 readiness. The Priest did NOT die first, so Vengeance never fired; its 153 Mend healing plus Mossblood life was the margin.",
+    "surprise": 1,
+    "lesson": "Two Units barely beat one Rowdy Champion. Rowdy pays per healing event, which outscales flat bonuses in long, slow Rifts like Haze."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "goblin",
+    "orc",
+    "elf"
+   ],
+   "claim": "Elf/Beastmaster alone brings 3 bodies (~32 damage per beat-10) and should kill the lone rival Troll Priest at c1r1 in under 60 beats, before Rowdy Regrowth has 8 triggers.",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Priest dead at beat 40 after 3 of its turns, 12 Rowdy log entries = 6 triggers.",
+    "surprise": 0,
+    "lesson": "Elf Beastmaster is an excellent solo opener against a single caster."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "troll/elementalist",
+    "dwarf/necromancer",
+    "elf/champion"
+   ],
+   "claim": "With Anointed, the Elf Champion (rate 13, 23 damage) should kill the 88-health Archer in about 4 hits and restore 40 instead of 20 on the kill.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Archer killed on turn 4 at beat 31, Valor healed 40 not 20.",
+    "surprise": 0,
+    "lesson": "Anointed plus Valor makes the Champion prefer kills that heal it."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "anointed",
+   "options": [
+    "stallWarts",
+    "anointed",
+    "malediction"
+   ],
+   "claim": "Doubles Mossblood (+2 per hit taken), Regeneration (12) and Valor (40) on the Troll Champion: expect +20 damage or more and 100+ healing in a long fight, and squishy enemies always die first.",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "c3r1: Troll Champion Mossblood +28 from 14 entries, healed 173 itself, 93 Regeneration in 8 procs (12 each), Valor 152. The Troll Champion lost 270 with 182 max and survived.",
+    "surprise": 0,
+    "lesson": "Anointed is a multiplier for every other stat gain; it makes Mossblood and Regeneration both double."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Three bodies against one Troll Priest (~110 health, 11 damage, rate 7): it dies in under 60 beats, before Rowdy Regrowth snowballs, and I lose at most one body.",
+   "confidence": 88,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "40 beats, no body lost, 60% health left. Rowdy still triggered 6 times in 40 beats (+72 readiness) but only +6 damage. Unerring added 18 in 4 attacks.",
+    "surprise": 0,
+    "lesson": "Rowdy Regrowth is countered by burst from several bodies, not by outlasting."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/champion + elf/druid + dwarf/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Corrosion removes the Soldier's 7 armor, half of what makes it good, so it should be the worst Unit here: expect it to die or be low after dealing under 100 damage. The Guardians should still fall easily; the rival's party after that is a coin flip.",
+   "confidence": 52,
+   "instead": "Send the Soldier with the Elf Champion to c1r2, where its 7 armor works and the pair is about 65% to beat Archer + Avenger; keep only Champion + Druid here.",
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Soldier dealt 163, absorbed 165 and survived against the rival trio; the team won at 40%. Even at 0 armor it was a useful body. Druid was top damage with 287 including part of Unerring's 63.",
+    "surprise": 2,
+    "lesson": "A third body is worth more than its armor; concentrating on the tier 2 Rift was not the worse option."
+   }
+  },
+  {
+   "id": "B3.6",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Alone, it should kill the Archer first (Anointed) and restore 40, then lose to the 262-health Avenger, which gains +5 damage and +3 rate from the Archer's death.",
+   "confidence": 25,
+   "instead": "Elf Champion plus Dwarf Soldier.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Killed the Archer at beat 31, healed exactly 40, then lost; Avenger ended with 67%. Rival's Last Stand plus Vengeance gave +12 damage and +7 rate.",
+    "surprise": 0,
+    "lesson": "Killing the partner of an Avenger with Last Stand is a trap; 1v2 is out of reach."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "dwarf/avenger",
+    "troll/priest",
+    "dwarf/knight"
+   ],
+   "claim": "11 armor and Taunt: the Troll Avenger's 18-damage hits should do about 7 to the Knight and Heavy Air Archer shots 1, so the Knight absorbs most attacks and finishes above half health at c1r2.",
+   "confidence": 75,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Armor stopped 110 over the fight, about 11 per hit, but the Knight still lost 222 and died: the Avenger grew to ~50 damage, so 11 armor became a fifth of each hit instead of two thirds.",
+    "surprise": 2,
+    "lesson": "Flat armor collapses against snowballing single attackers; Taunt just feeds them turns."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "stallWarts",
+    "mercy",
+    "openWounds"
+   ],
+   "claim": "Against a target hit 8+ times, Open Wounds adds ~4 damage per hit on average (36% on a 12-damage hit); it should add most in Corrosion where armor goes below zero at once, and strip the rival Knight's 9 armor in 9 hits.",
+   "confidence": 75,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "c1r1: 13 armor removed, 65 extra damage let in on 13 hits (5 per hit); c1r2: 14 removed, 55 extra; the lone Beastmaster took a stronger Champion to 6%.",
+    "surprise": 0,
+    "lesson": "Worth about 60 damage against any single big target; weak on a spread (c1r3: 11 removed, hardly visible)."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/champion + dwarf/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "The Champion kills the Archer by turn 4 behind Taunt, then both grind down the Avenger through Vengeance and Last Stand. The Knight should soak and the Champion survive.",
+   "confidence": 85,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Lost with Avenger at 9%. Champion did kill the Archer at beat 31 (3 Archer turns) and dealt 304, but the Avenger got 13 turns: Rowdy +132 readiness, Mossblood (new for rival) +11, Rowdy +11, Vengeance +5, Last Stand +9 = +36 damage. The Knight died too.",
+    "surprise": 2,
+    "lesson": "A Troll Avenger with Rowdy, Mossblood, Vengeance and Last Stand, once its ally is dead, beats two fresh Units. Kill the Avenger first; Anointed forces the wrong target order."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "troll/shaman",
+   "options": [
+    "troll/shaman",
+    "troll/priest",
+    "dwarf/avenger"
+   ],
+   "claim": "With only one non-caster ally the Shaman's Enhance lands on that ally almost every time (+3 damage, +2 rate each ~14 beats), doubled on an Anointed Champion. At c1r1 the Beastmaster should gain at least +6 damage.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Enhance fired twice in 29 beats for +6 damage and +4 rate as claimed, but with the Beastmaster only dealing 57, less than a Wolf (76), so I can't tell that it all landed on the Beastmaster; Wolves are non-casters too.",
+    "surprise": 1,
+    "lesson": "Summons share Enhance. The clean target is a solo Champion."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "malediction",
+   "options": [
+    "stallWarts",
+    "bolstering",
+    "malediction"
+   ],
+   "claim": "2 Hex on the healthiest enemy cuts the damage of exactly the snowballing Troll Avengers/Champions that beat me by 14%; in a 300-damage fight that is ~45 damage, more than Stall Warts or Bolstering would give.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Whatif on c5r1: identical 99 beats, but the hexed Orc Champion dealt 296 instead of 360 (-64) and we ended at 58% instead of 48%.",
+    "surprise": 1,
+    "lesson": "Two starting Hex are worth ~60 damage when the healthiest enemy is also a long-lived hitter."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/avenger + dwarf/knight + elf/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Quakes shuffles readiness, which should hand my rate 6 to 8 Units extra turns from the rate 13 Guardians. The Guardians have ~390 health and die in about 60 beats; a rival trio of Priest, Orc Champion and Soldier afterwards is slightly weaker than us.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Won both, 26% then 58%. But against the Guardians Quakes helped THEM: Orc Archer 11 turns, Fae Avenger 12, while my Knight got 4 in 74 beats. Versus the trio, Knight 5 and Avenger 8 turns in 99 beats, about their natural rate. Valor's doubled team healing (213) decided the second fight.",
+    "surprise": 1,
+    "lesson": "Quakes does not visibly favour slow Units. Anointed doubles only the champion's share but Valor in quick kills is the best heal I have."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/beastmaster + dwarf/priest + troll/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "The Beastmaster alone took this Champion to 6%; with Mend, Enhance and Malediction it should die in under 45 beats with nobody or one body lost.",
+   "confidence": 93,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Champion dead at beat 29, no bodies lost, 74% health; Champion got 3 turns.",
+    "surprise": 0,
+    "lesson": "Many bodies plus Open Wounds (65 extra damage) delete a lone fighter however stacked."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "troll/elementalist",
+    "elf/archer",
+    "dwarf/necromancer"
+   ],
+   "claim": "With Open Wounds and Unerring, the Elf Archer's 20 damage at rate 13 should grow by 3 a hit and be a top-two damage dealer of its party in its first fight, provided a big body stands in front.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "At c1r2 the Archer dealt 84 in 5 turns, fourth of five bodies: Necromancer 139, Wolf 88, 84, Wolf 81, Beastmaster 74. Heavy Air halved it, but Unerring still gave +21.",
+    "surprise": 1,
+    "lesson": "Heavy Air really does neuter a ranged Unit; a Wolf equals it."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "aleHearty",
+   "options": [
+    "aleHearty",
+    "shieldDrill",
+    "kindredBlades"
+   ],
+   "claim": "50% more rate but a quarter of turns lost is only +12.5% actions for one Dwarf per party, against +10 readiness per attack for the whole party from Kindred Blades. It should add at most 1 extra turn per Dwarf per battle and sometimes none.",
+   "confidence": 70,
+   "instead": "Kindred Blades: about +10% actions for every Unit and summon in the party.",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "c7r1 fight 2: Soldier took 16 turns in 112 beats where base rate 9 gives 10, and it was the last survivor. In the short fights it added about 1 turn or none visible.",
+    "surprise": 2,
+    "lesson": "I undervalued it for a long-lived armored Dwarf: 16 turns against ~10. Kindred Blades might still give more to the party."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "fae",
+    "human",
+    "goblin"
+   ],
+   "claim": "Horde gives a Goblin Avenger in a party of four +9 damage per hit (13 to 22) at rate 14, making it the top damage dealer of the party; Horde should show 80+ extra damage in a 4-Unit battle.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "c7r1: Goblin Avenger 113 (45 Horde) then 349 dealt in 13 turns (90 Horde), top of the party in the second fight; second to Soldier (127) and Champion (124) in the first.",
+    "surprise": 1,
+    "lesson": "Horde plus Vengeance is the best thing in my roster despite the smallest class stats."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "dwarf/beastmaster",
+   "options": [
+    "dwarf/beastmaster",
+    "dwarf/elementalist",
+    "dwarf/necromancer"
+   ],
+   "claim": "It brings 3 bodies, which with Horde also means +9 damage on a Goblin in the same party; at c1r2 the Wolves plus Beastmaster should absorb most of the Avenger's early turns.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Beastmaster lost 64 and Wolves 10 of ~158 enemy damage, so it did soak ~47%, but Wolves were barely hit. Their 169 damage was the bigger contribution.",
+    "surprise": 1,
+    "lesson": "Wolves are dealers, not shields."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "rowdyRegrowth",
+   "options": [
+    "rowdyRegrowth",
+    "dreamwork",
+    "fervor"
+   ],
+   "claim": "On the Anointed Troll Champion each own-turn Regeneration should give +12 readiness and +2 damage (doubled), and Valor another; expect +10 damage and +60 readiness or more in a 60-beat battle.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "c7r1 guardians: +72 readiness, +12 damage in 42 beats as claimed; second fight only +48 and +8 because the Champion died at beat 54 after 2 Regenerations. c1r1 with Priest and Shaman: +84 readiness, +7 damage on a Shaman, mostly wasted on a caster.",
+    "surprise": 1,
+    "lesson": "Rowdy needs healers beside a hitting Troll; a Troll that dies in 4 turns gets two turns' worth."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/champion + goblin/avenger + dwarf/soldier + elf/druid",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "The Guardians deal ~14 damage per beat, so I must kill their ~470 health within ~40 beats; Champion picks off the 88-health Goblin Archer and Ranger first. Then I face the rival's fourth-race party. Beating both is about even.",
+   "confidence": 52,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Guardians fell in 42 beats as planned (55% left). The follow-up was won only by the Dwarf Soldier at 2% after both sides lost 3 Units: decided by the Elementalist's 4 Elementals (all born one at a time and dying) keeping the rival's last side busy while Soldier had 16 turns.",
+    "surprise": 1,
+    "lesson": "52% was right; the fight really is a coin flip."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/beastmaster + goblin/necromancer + elf/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Five bodies with a Horde Necromancer hitting for ~26 should burst the 277-health Avenger before Rowdy and Mossblood pay off, in under 60 beats, even with my Archer halved by Heavy Air.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Avenger died at beat 37 after only 3 turns, 334 damage taken of which 120 was Open Wounds. Necromancer dealt 139 with 63 from Horde; no unit lost, 46 beats. In cycle 4 the same defenders beat Champion+Knight.",
+    "surprise": 1,
+    "lesson": "Many small bodies plus Open Wounds is the hard counter to one snowballing Troll."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "dwarf/avenger",
+    "dwarf/elementalist",
+    "dwarf/necromancer"
+   ],
+   "claim": "228 health, 3 armor and rate 14: with a Goblin Shaman as sole partner it should collect every Enhance and end at +12 damage and +8 rate or more within 50 beats, becoming a one-Unit army.",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Only 3 Enhances (+9 damage, +6 rate) because the 64-health Shaman died at beat 33. The one-Unit army part held: with Vengeance +5/+3 and Last Stand +9/+8, 464 damage in 21 turns.",
+    "surprise": 1,
+    "lesson": "The death of a weak partner is worth nearly as much to an Avenger as the partner's own ability."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "lastStand",
+   "options": [
+    "felineGrace",
+    "thrillHunt",
+    "lastStand"
+   ],
+   "claim": "When a party is down to a big Troll or an Avenger it returns 100+ health and +40% stats; it should trigger in about half of my longer battles and flip those lost with the enemy under 30%.",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Triggered in all 3 of my losing battles: 62 healing on the Dwarf Avenger, 116 on the Elf Champion, 58 on the Druid. It flipped none; enemies were left with 21%, 100%, 16%.",
+    "surprise": 1,
+    "lesson": "Strong only on a big last body. When all four fragile Units fall around the same beat it adds a turn or two."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/avenger + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Stacking test: one Enhanced Dwarf Avenger (then Vengeance and Last Stand when the Shaman falls) against Beastmaster, 2 Wolves and Knight. Haze hurts the slow side less because Enhance and Ale add rate. I still expect 421 health of enemies to outlast us slightly.",
+   "confidence": 40,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost with 21% enemy health (only the Knight left, revived by its own Last Stand for 111). The Dwarf Avenger alone took 21 turns, dealt 464 and killed 2 of 4 bodies.",
+    "surprise": 0,
+    "lesson": "One stacked Unit really does handle about three bodies; a fourth is too much in Haze."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "goblin/archer",
+   "options": [
+    "troll/elementalist",
+    "goblin/archer",
+    "dwarf/necromancer"
+   ],
+   "claim": "Size 1 beside Sizes 7, 6 and 4 it should be hit about 1 time in 18, and with Horde (+9) and Barrage it should deal ~15 to each of 4 enemies per attack at rate 15: more than 250 damage in a battle, the most of its party.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "386 damage in 8 turns plus 57 on death, most of the party by far (next 158), 177 from Horde. It lost 116 health, later alive than all others.",
+    "surprise": 1,
+    "lesson": "A 64-health Size 1 Unit was the best damage dealer and the last to die."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "barrage",
+   "options": [
+    "stallWarts",
+    "barrage",
+    "menagerie"
+   ],
+   "claim": "With Open Wounds each Barrage also strips 1 armor from every enemy, and Horde's +9 is multiplied by the enemy count. I expect the c7r1 back line (Ranger, Archer) dead by beat 25.",
+   "confidence": 78,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "22 Barrage hits for 386 (17.5 each); Archer dead at beat 23 as claimed, Ranger at 33 not 25. It also fed Mossblood +21 and Frenzy +11.",
+    "surprise": 1,
+    "lesson": "Area hits are partly self-defeating against Units that gain damage per health loss."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/avenger + elf/champion + dwarf/knight + goblin/archer",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Barrage plus an Anointed Champion finishing the weakest should kill Ranger and Archer (352 damage last time) early, leaving Avenger and Orc Champion fed by Mossblood and Frenzy but outnumbered.",
+   "confidence": 62,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The plan worked: Archer dead at 23, Ranger at 33, Orc Champion 43. But the rival Avenger alone was then at Vengeance +15/+9, Last Stand 146 healing +20/+6, Mossblood +21, Rowdy +10 and beat the rest with 12% left. The Knight got 2 turns and died at 36.",
+    "surprise": 2,
+    "lesson": "Killing the small ones first is exactly what a Troll Avenger wants."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/champion + elf/druid + goblin/avenger + dwarf/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The same trio lost here with 36% enemy health left; adding a Horde Goblin Avenger (~120+ damage and 152 health) should flip it even though Combined Arms now makes their Soldier 24% stronger.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at 32%. Goblin Avenger dealt 142 (+34 on death). The closer was Troll Champion plus Last Stand: 146 healing and +40 damage because Anointed doubles both; 333 damage total.",
+    "surprise": 2,
+    "lesson": "Anointed doubles Last Stand: a full heal and +80% damage. That is the strongest single moment I have seen."
+   }
+  },
+  {
+   "id": "B9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "dwarf/avenger + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Same attack that failed at 21%. If the Shaman lives one turn longer the Avenger gets +3/+2 more; otherwise it falls to the Knight's Last Stand again.",
+   "confidence": 38,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at 39%. The Shaman survived to beat 67 but this time the Avenger died first (8 turns, 139 damage against 21 turns, 464). Last Stand landed on the Shaman: 12 healing.",
+    "surprise": 1,
+    "lesson": "Who is left last decides whether Last Stand and Vengeance matter at all."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "goblin/militia",
+   "options": [
+    "goblin/soldier",
+    "goblin/militia",
+    "dwarf/elementalist"
+   ],
+   "claim": "Militia plus Recruit gives Horde two allies (+6, 11 to 17 damage at rate 16) and two deaths to feed Vengeance; it should deal 120+ at c1r3, more than the Goblin Shaman's 72 and 16 there.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Militia dealt 158 (54 Horde) +28 on death, the Recruit 57 and was the only body left standing, which won the Rift.",
+    "surprise": 1,
+    "lesson": "A surviving 45-health Recruit wins a Rift just as well as a Champion."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "inStep",
+   "options": [
+    "stallWarts",
+    "witness",
+    "inStep"
+   ],
+   "claim": "With a rate 15 or 16 Goblin in both attacking parties, slow big Units start 3 to 4 rate faster: Troll Avenger 8 to ~11. Expect the Avenger to take 7+ turns in ~50 beats instead of 5.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "+11 rate at c7r1; Avenger took 8 turns in 50 beats against 5 in 56 beats in cycle 9, Knight 5 against 2. +11 at c3r1 too, where the Champion took 12 turns in 63 beats.",
+    "surprise": 0,
+    "lesson": "In Step with one fast Goblin is a big buff to heavy Units; it is a party-building card."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/avenger + elf/champion + dwarf/knight + goblin/archer",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Lost at 12% last time and at 10% in a replay where the Goblin Archer died on turn 2; with In Step it wins whenever the Archer gets 5+ turns. That decides the match.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won at 10%. The Archer got 6 turns for 295+44, but the decisive part was our Avenger as last survivor: Vengeance +15/+9, Last Stand 124 healing +18/+7, 322 damage, in a mirror duel with theirs.",
+    "surprise": 1,
+    "lesson": "These parties all collapse to one Avenger; the match is decided by whose is healthier."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/avenger + goblin/militia",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "In Step and an extra body against the same Beastmaster and Knight: 21% and 39% short before. Win if the Dwarf Avenger is the last one standing and gets Last Stand.",
+   "confidence": 50,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won with one Recruit alive. The Avenger did get Last Stand (114 healing) and 20 turns for 274, but died at beat 108; the Recruit killed the last Wolf at 115.",
+    "surprise": 1,
+    "lesson": "Extra bodies, even bad ones, are worth a lot in even fights."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r3-1-0-1",
+   "change": "troll/avenger replaced by troll/champion",
+   "expect": "With my own Champion instead of the Avenger, 5 Gargantuan damage per hit should lose narrowly to the Rowdy Champion because Rowdy gives +54 readiness per 4.5 turns and grows; I expect a close fight, 45% to win.",
+   "before": "lost (0% against 52%)",
+   "after": "lost (0% against 23%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without anointed",
+   "expect": "Without Anointed the Troll Champion loses ~14 damage, half its healing and Valor's doubling; I expect my 40% win to become a coin flip.",
+   "before": "won (40% against 0%)",
+   "after": "lost (0% against 32%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r2-4-1-0",
+   "change": "without anointed",
+   "expect": "Without Anointed the Champion mostly hits the Size 7 Avenger first, so Vengeance and Last Stand never both apply; but it loses the 20 extra Valor healing. I guess 55% to win.",
+   "before": "lost (0% against 9%)",
+   "after": "lost (0% against 7%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "without malediction",
+   "expect": "Without Malediction their healthiest (Orc Champion or Soldier) deals ~14% more, ~40 damage; still a win but at about 45% health instead of 58%.",
+   "before": "won (58% against 0%)",
+   "after": "won (48% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c7r1-7-0-1",
+   "change": "with kindredBlades",
+   "expect": "With Kindred Blades added as well I expect a clear win; what I want to see is how many readiness it grants against Ale and Hearty's effect: about 45 attacks, 450 readiness.",
+   "before": "won (2% against 0%)",
+   "after": "lost (0% against 35%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c7r1-7-0-1",
+   "change": "without aleHearty",
+   "expect": "Without Ale and Hearty the Soldier has ~10 turns and we lose this 2% win.",
+   "before": "won (2% against 0%)",
+   "after": "lost (0% against 40%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "dwarf/knight replaced by dwarf/soldier",
+   "expect": "Losing at 100% was the 4th body. Swapping the Knight (73 damage) for the Dwarf Avenger is not allowed with the Troll Avenger, so try Soldier: more turns, less soaking; still a clear loss, rival above 50%.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-9-1-0",
+   "change": "with inStep",
+   "expect": "In Step lifts the Troll Avenger from rate 8 to ~11 and the Knight from ~9 to ~12 beside the rate 15 Goblin Archer: about 3 extra turns in 50 beats, ~90 damage; should flip a fight lost at 12%.",
+   "before": "lost (0% against 12%)",
+   "after": "lost (0% against 10%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-9-1-0",
+   "change": "dwarf/knight replaced by dwarf/elementalist",
+   "expect": "Dwarf Elementalist instead of the Knight: Elementals feed Horde and soak shots, but we lose 108 health and Taunt. I expect about the same or slightly worse.",
+   "before": "lost (0% against 12%)",
+   "after": "lost (0% against 33%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-0-1",
+   "change": "without anointed",
+   "expect": "Without Anointed the Champion's Last Stand gives +24 damage and half the healing, Mossblood and Rowdy half: we lose this 15% win clearly.",
+   "before": "won (15% against 0%)",
+   "after": "lost (0% against 77%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Anointed Executioner is a multiplier for every other growth powerup, not a targeting tweak. In the final cycle Last Stand on my Anointed Troll Champion gave +48 damage and +12 rate, Rowdy +22, Mossblood +22; it dealt 529 of the party's damage (next 226) and survived at 15%. Two single-battle replays without it turned wins into losses (40% to rival 32%, 15% to rival 77%).",
+   "Fights collapse to the last Avenger. Killing the weak Units first feeds Vengeance and Last Stand. In c7r1 the lone Troll Avengers reached Vengeance +15/+9, Last Stand about +20/+7 with 124 to 146 healing, plus Mossblood and Rowdy. In cycle 4 one such Avenger beat my fresh Champion and Knight after its Archer died.",
+   "Goblin Archer with Horde and Barrage: 64 health, Size 1, dealt 386 and then 295 damage in two tier 4 battles, first and second in its party, and outlived the 204-health Knight both times.",
+   "Many cheap bodies counter one stacked Unit. Elf Beastmaster alone took a Rowdy+Mossblood Champion to 6%; with a Priest and Shaman it killed it in 29 beats. Goblin Necromancer, Dwarf Beastmaster and Elf Archer killed the Avenger in 37 beats, letting it act 3 times.",
+   "How far one stacked Unit goes: a Dwarf Avenger with Vengeance, Enhance and Last Stand took 21 turns and dealt 464 against Knight, Beastmaster and 2 Wolves, killing two of the four bodies... and still lost at 21%. About three bodies is the limit; repeats gave 39% short and one narrow win with a Militia instead of the Shaman."
+  ],
+  "questions": [
+   "Is Last Stand meant to be doubled by Anointed? The healing and stat text allow it, but +80% damage plus a near full heal is by far the biggest single swing I saw.",
+   "Ale and Hearty: one replay without it lost a 2% win by 40%, and a long-lived Soldier took 16 turns where its base rate gives about 10, yet on paper it is only +12.5% actions. Is stumbling rarer than it reads, or was that luck? I could not tell from the reports because stumbles are not counted.",
+   "Does Quakes favour slow Units? I expected it to; the Knight took 4 and 5 turns in 74 and 99 beats, its natural pace. The mutator's effect is not visible in the report.",
+   "My Barrage added +21 Mossblood and +11 Frenzy damage to the enemy. Is area damage meant to be weak against Trolls and Orcs, and does Blast suffer the same way?",
+   "Why did a party with every Unit dead win c1r2 in cycle 9 (0% against 0%)? Two Skeletons were alive. I would expect the rules text to say that summons count as standing.",
+   "How strong is Open Wounds supposed to be? It was in every late fight on both sides, and it made Dwarf and Knight armor nearly pointless."
+  ],
+  "strongest": [
+   "Anointed Executioner with a Troll Champion",
+   "Goblin with Horde (Archer with Barrage, Avenger, Necromancer)",
+   "Troll Avenger with Vengeance and Last Stand as last survivor",
+   "Open Wounds (about 55 to 120 extra damage on a single target)",
+   "In Step beside a fast Goblin (+11 rate over a party)"
+  ],
+  "weakest": [
+   "Dwarf Knight: a tank that dies in the first half of the fight (beats 36 and 33 at c7r1), after 2 and 5 turns; 11 armor and Taunt mean little against growing damage and Open Wounds",
+   "Ranged Units in Heavy Air: Elf Archer dealt no more than a Wolf",
+   "Gargantuan Zeal in a party: 12 to 65 extra damage because the 2 Zeal land on a random Size 1 to 7 Unit",
+   "Goblin Shaman as a partner: died after 2 turns at c1r3, its death (Vengeance) was worth nearly as much as its Enhance"
+  ],
+  "feel": "Tense and swingy. The match was 34 to 34 before the last cycle and four of the last five wins ended at 15% health or less. Being the holder of a Rift is a liability late: my three-Unit holding at c5r1 was crushed by four, and I could neither reinforce nor withdraw it. The third and fourth race pick is the most exciting moment. Counters by character work well for swarm against single Unit, badly for tank against damage. Note on method: I made only 3 deliberately worse decisions, fewer than asked, because late decisions decided the match."
+ }
+}

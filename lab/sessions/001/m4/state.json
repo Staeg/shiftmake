@@ -1,0 +1,3381 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 404,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r3-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1444309420,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 28,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1743809468,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "archer"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 17,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     81
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2489006038,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 38,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     76,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 535026248,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 54,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     19,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3376514858,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 37,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     50,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 997625324,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 25,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     59
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 258930694,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard",
+       "kindredBlades"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear",
+       "chainReaction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 37,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     33
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2666193983,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 40,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     29
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 511188157,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 24,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     77,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 4174837587,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 34,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     41,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 1859451137,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction",
+       "holdStandard"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 25,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3723614856,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 41,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     40,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3840242790,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 22,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     84
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2121321980,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected",
+       "combinedArms",
+       "tubthumping",
+       "chainReaction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 41,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     67,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-1-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2297575358,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling",
+       "tubthumping",
+       "combinedArms",
+       "menagerie"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "necromancer"
+       },
+       {
+        "race": "troll",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 55,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     51,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3915331149,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     56,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-6-0-1",
+   "cycle": 6,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 534743940,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 58,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     55,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1529130945,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir",
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness",
+       "rSelected"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 48,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     2,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 773479363,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 40,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     84
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-5-1-0",
+   "cycle": 5,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 786189112,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 40,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     96
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1323688539,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 43,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     76,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 65976702,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 40,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     60,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-1",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3276924586,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde",
+       "arcaneChoir"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     24,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 797378139,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 37,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     52
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 883585446,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 38,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     56,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1286389129,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple",
+       "berserk"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability",
+       "horde"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 45,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     87,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3439235692,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 20,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 336961997,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 25,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3699075306,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     14
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1509612147,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "militia"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 20,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1325564758,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "militia"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 21,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     79,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3205321874,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken",
+       "seeingRed",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex",
+       "whimsy",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 32,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     81,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 627413736,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 58,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     60
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 614703987,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "opening",
+       "forsaken"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "lastStand",
+       "overwhelmHex"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 48,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     21
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2572360243,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 15,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     95,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3876782102,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 27,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     81,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 889524946,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     62,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1531113712,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "champion"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 63,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     3,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4131700200,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 62,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     63,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 45,
+   "essence": 0,
+   "races": [
+    "elf",
+    "troll",
+    "orc",
+    "human"
+   ],
+   "roster": [
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": "c5r1"
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "0-troll/avenger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "0-elf/ranger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "0-elf/druid",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "0-orc/beastmaster",
+     "rift": "c7r1"
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "0-orc/militia",
+     "rift": "c1r2"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "0-troll/champion",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "0-orc/soldier",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "0-orc/avenger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "0-elf/champion",
+     "rift": "c1r2"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "0-human/priest",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "0-human/archer",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "0-human/knight",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "champion",
+     "id": "0-human/champion",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "0-elf/archer",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "0-human/wizard",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "0-troll/priest",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "opening",
+    "forsaken",
+    "seeingRed",
+    "oddCouple",
+    "berserk",
+    "witness",
+    "rSelected",
+    "combinedArms",
+    "tubthumping",
+    "chainReaction",
+    "holdStandard",
+    "kindredBlades",
+    "mossblood"
+   ],
+   "discovered": [
+    {
+     "race": "human",
+     "cls": "champion"
+    },
+    {
+     "race": "human",
+     "cls": "militia"
+    },
+    {
+     "race": "dwarf",
+     "cls": "wizard"
+    },
+    {
+     "race": "troll",
+     "cls": "archer"
+    },
+    {
+     "race": "elf",
+     "cls": "priest"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 12
+  },
+  {
+   "name": "B",
+   "vp": 35,
+   "essence": 0,
+   "races": [
+    "troll",
+    "goblin",
+    "fae",
+    "human"
+   ],
+   "roster": [
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "1-troll/avenger",
+     "rift": "c3r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "shaman",
+     "id": "1-goblin/shaman",
+     "rift": "c1r1"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "1-troll/champion",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "necromancer",
+     "id": "1-goblin/necromancer",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "wizard",
+     "id": "1-fae/wizard",
+     "rift": "c3r1"
+    },
+    {
+     "race": "fae",
+     "cls": "shaman",
+     "id": "1-fae/shaman",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "1-fae/ranger",
+     "rift": "c1r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "wizard",
+     "id": "1-goblin/wizard",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "1-troll/priest",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "soldier",
+     "id": "1-goblin/soldier",
+     "rift": "c3r1"
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c3r1"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "druid",
+     "id": "1-fae/druid",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "1-troll/elementalist",
+     "rift": "c1r1"
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "1-human/soldier",
+     "rift": "c1r1"
+    },
+    {
+     "race": "human",
+     "cls": "beastmaster",
+     "id": "1-human/beastmaster",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "lastStand",
+    "overwhelmHex",
+    "whimsy",
+    "vulnerability",
+    "horde",
+    "arcaneChoir",
+    "changeling",
+    "tubthumping",
+    "combinedArms",
+    "menagerie",
+    "shieldAndSpear",
+    "chainReaction",
+    "mossblood"
+   ],
+   "discovered": [
+    {
+     "race": "human",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "human",
+     "cls": "militia"
+    },
+    {
+     "race": "dwarf",
+     "cls": "wizard"
+    },
+    {
+     "race": "troll",
+     "cls": "archer"
+    },
+    {
+     "race": "elf",
+     "cls": "priest"
+    },
+    {
+     "race": "human",
+     "cls": "necromancer"
+    },
+    {
+     "race": "troll",
+     "cls": "knight"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 13
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "goblin",
+     "cls": "necromancer"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "champion"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "momentum",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "militia"
+    },
+    {
+     "race": "troll",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "wizard"
+    },
+    {
+     "race": "troll",
+     "cls": "archer"
+    },
+    {
+     "race": "elf",
+     "cls": "priest"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "champion"
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger"
+    },
+    {
+     "race": "human",
+     "cls": "necromancer"
+    },
+    {
+     "race": "troll",
+     "cls": "knight"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  }
+ ]
+}

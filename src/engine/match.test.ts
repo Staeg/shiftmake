@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CLASS_IDS, RACE_IDS } from './content.ts';
-import { act, assignProblem, clashes, matchHash, newMatch, resolveCycle, veteransFrom, type Action, type Match } from './match.ts';
+import { act, assignProblem, blocker, canDraft, clashes, matchHash, newMatch, resolveCycle, veteransFrom, type Action, type Match } from './match.ts';
 import { botPlan } from './bot.ts';
 
 function play(match: Match, budget = 60): Match {
@@ -51,6 +51,21 @@ describe('match', () => {
     match = act(match, 0, { a: 'reroll', side: 'powers' });
     expect(match.players[0]!.draft!.powers).not.toEqual(draft.powers);
     expect(() => act(match, 0, { a: 'reroll', side: 'units' })).toThrow();
+  });
+
+  it('asks for the race choice and one finished draft before a cycle can end', () => {
+    let match = newMatch('campaign', 9, ['A']);
+    expect(blocker(match, 0)).toMatch(/race/);
+    for (let i = 0; i < 2; i++) match = act(match, 0, { a: 'race', race: match.players[0]!.raceOffer![i]!.race });
+    expect(canDraft(match, 0)).toBe(true);
+    expect(blocker(match, 0)).not.toBeNull();
+    match = act(match, 0, { a: 'draft' });
+    match = act(match, 0, { a: 'takeUnit', index: 0 });
+    expect(blocker(match, 0)).not.toBeNull();
+    match = act(match, 0, { a: 'takePower', index: 0 });
+    expect(blocker(match, 0)).toBeNull();
+    expect(canDraft(match, 0)).toBe(false);
+    expect(canDraft(resolveCycle(match).match, 0)).toBe(true);
   });
 
   it('does not require everyone to be assigned', () => {

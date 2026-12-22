@@ -1,0 +1,3789 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 505,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r3-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3161593860,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed",
+       "rowdyRegrowth"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour",
+       "whimsy"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 42,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     51,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3118463484,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed",
+       "rowdyRegrowth"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour",
+       "whimsy"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     39
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1207158030,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour",
+       "whimsy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed",
+       "rowdyRegrowth"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 60,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     21,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3995101983,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 71,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     77,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4007811732,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 14,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3964681356,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 38,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     62
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 216024046,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho",
+       "anointed"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness",
+       "glamour"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 73,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     0,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-8-0-1",
+   "cycle": 8,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2980607634,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     64
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3913461621,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 43,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     99
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3736258245,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 32,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     36,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3008162315,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 55,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     2
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 164174809,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 14,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-7-1-0",
+   "cycle": 7,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4009157785,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 91,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     33,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2617538286,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 34,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     94,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 4178301988,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 81,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     18,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-0-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2363915667,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood",
+       "horde",
+       "overwhelmHex",
+       "rSelected"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "druid"
+       },
+       {
+        "race": "elf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 9,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     97
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-1-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 3346759542,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany",
+       "berserk",
+       "seeingRed",
+       "kindredBlades"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "druid"
+       },
+       {
+        "race": "elf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 35,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     63,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3510606324,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 70,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-6-0-1",
+   "cycle": 6,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3497896575,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 33,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3944821783,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 61,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     56
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-6-1-wild",
+   "cycle": 6,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1731122535,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 15
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 113,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     61,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3539831006,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 38,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     71,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2363092651,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 43,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3451810168,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 54,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     5
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-5-1-0",
+   "cycle": 5,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3927313752,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 50,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     70
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3892697939,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 42,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     97
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3667073846,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill",
+       "huntersZeal"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 72,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     90
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 639226667,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 39,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     33
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4273580462,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 69,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     66,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 71233473,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 57,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     64,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-4-1-0",
+   "cycle": 4,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3173696449,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor",
+       "shieldDrill"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends",
+       "opening"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 71,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     3
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1376505612,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 13,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     96
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2609660757,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 35,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     91
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2645609867,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "ranger"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 38,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2451219886,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "ranger"
+       },
+       {
+        "race": "fae",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 36,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     78,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 380381818,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken",
+       "gargantuanZeal",
+       "forestFriends"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire",
+       "gargantuanZeal",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 71,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     93,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-0-wild",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1293871074,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 47,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     2
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-1-wild",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1488261055,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 31,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     86,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 263957256,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 22,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 957709939,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "onTheHunt",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling",
+       "forsaken"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 20,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     94
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 4256582219,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     77
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1680048494,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 33,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     64
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2695820389,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 66,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     44,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3366723069,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 30,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     97,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3298231072,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 113,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     57,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1050926676,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "onTheHunt"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 58,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 42,
+   "essence": 0,
+   "races": [
+    "elf",
+    "fae",
+    "troll",
+    "goblin"
+   ],
+   "roster": [
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "0-elf/champion",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "druid",
+     "id": "0-fae/druid",
+     "rift": "c3r1"
+    },
+    {
+     "race": "fae",
+     "cls": "shaman",
+     "id": "0-fae/shaman",
+     "rift": "c1r1"
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "0-elf/ranger",
+     "rift": "c1r1"
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "0-troll/elementalist",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "0-troll/priest",
+     "rift": "c1r2"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "0-elf/druid",
+     "rift": "c1r2"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "0-troll/champion",
+     "rift": "c1r1"
+    },
+    {
+     "race": "fae",
+     "cls": "wizard",
+     "id": "0-fae/wizard",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "shaman",
+     "id": "0-goblin/shaman",
+     "rift": "c1r2"
+    },
+    {
+     "race": "goblin",
+     "cls": "wizard",
+     "id": "0-goblin/wizard",
+     "rift": "c3r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "militia",
+     "id": "0-goblin/militia",
+     "rift": "c5r1"
+    },
+    {
+     "race": "fae",
+     "cls": "avenger",
+     "id": "0-fae/avenger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "0-troll/avenger",
+     "rift": "c3r1"
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "0-fae/ranger",
+     "rift": "c1r2"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "0-elf/archer",
+     "rift": "c5r1"
+    }
+   ],
+   "powers": [
+    "changeling",
+    "forsaken",
+    "gargantuanZeal",
+    "forestFriends",
+    "opening",
+    "fervor",
+    "mossblood",
+    "horde",
+    "overwhelmHex",
+    "rSelected",
+    "witness",
+    "glamour",
+    "whimsy"
+   ],
+   "discovered": [
+    {
+     "race": "orc",
+     "cls": "ranger"
+    },
+    {
+     "race": "fae",
+     "cls": "avenger"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 11
+  },
+  {
+   "name": "B",
+   "vp": 34,
+   "essence": 0,
+   "races": [
+    "human",
+    "elf",
+    "troll",
+    "orc"
+   ],
+   "roster": [
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "1-human/knight",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "1-elf/ranger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "1-elf/champion",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": "c7r1"
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "1-troll/elementalist",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "1-troll/avenger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "1-human/soldier",
+     "rift": "c1r3"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "1-elf/beastmaster",
+     "rift": "c1r3"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "1-troll/champion",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "1-elf/druid",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "ranger",
+     "id": "1-orc/ranger",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "1-orc/militia",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "1-orc/soldier",
+     "rift": "c7r1"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "1-orc/avenger",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "shaman",
+     "id": "1-troll/shaman",
+     "rift": "c1r3"
+    }
+   ],
+   "powers": [
+    "onTheHunt",
+    "focusFire",
+    "gargantuanZeal",
+    "fervor",
+    "shieldDrill",
+    "huntersZeal",
+    "mixedCompany",
+    "berserk",
+    "seeingRed",
+    "kindredBlades",
+    "spellEcho",
+    "anointed",
+    "rowdyRegrowth"
+   ],
+   "discovered": [
+    {
+     "race": "dwarf",
+     "cls": "ranger"
+    },
+    {
+     "race": "orc",
+     "cls": "ranger"
+    },
+    {
+     "race": "fae",
+     "cls": "avenger"
+    },
+    {
+     "race": "human",
+     "cls": "druid"
+    },
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    },
+    {
+     "race": "orc",
+     "cls": "druid"
+    },
+    {
+     "race": "elf",
+     "cls": "soldier"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 12
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "momentum",
+   "guardians": [
+    {
+     "race": "fae",
+     "cls": "elementalist"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "ranger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "militia"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "ranger"
+    },
+    {
+     "race": "fae",
+     "cls": "avenger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "avenger"
+    },
+    {
+     "race": "human",
+     "cls": "druid"
+    },
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "elementalist"
+    },
+    {
+     "race": "orc",
+     "cls": "druid"
+    },
+    {
+     "race": "elf",
+     "cls": "soldier"
+    },
+    {
+     "race": "troll",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  }
+ ]
+}

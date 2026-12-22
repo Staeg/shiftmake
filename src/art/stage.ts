@@ -5,6 +5,7 @@
 import type { BattleEvent, BattleReplay, FighterInfo, Scene, Snap } from '../engine/battle.ts';
 import type { MutatorId } from '../engine/content.ts';
 import { IMPACT, appear, attack, cheer, clamp, dodge, fall, flinch, idle, lerp, span } from './poses.ts';
+import { drawStatIcon, type StatIconId } from './icons.ts';
 import { INK, bloodColor, drawPuppet, magicColor, puppetHeight, type Pose, type PuppetSpec } from './puppet.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -100,6 +101,17 @@ export function stageBattle(replay: BattleReplay): Staging {
   return { replay, spots, cleared, durations, starts, total };
 }
 
+/** The same battle seen from the other side, so the player is always on the left. */
+export function mirror(staging: Staging): Staging {
+  const other = (side: 0 | 1) => (1 - side) as 0 | 1;
+  const { replay } = staging;
+  return {
+    ...staging,
+    spots: staging.spots.map((p) => ({ x: 1 - p.x, y: p.y })),
+    replay: { ...replay, fighters: replay.fighters.map((f) => ({ ...f, side: other(f.side) })), winner: replay.winner === null ? null : other(replay.winner) },
+  };
+}
+
 export function sceneAt(staging: Staging, time: number): { index: number; p: number } {
   const { starts, durations } = staging;
   let lo = 0;
@@ -146,6 +158,8 @@ function wobble(n: number): number {
 }
 
 export function drawBackdrop(ctx: Ctx, view: View, mutator: MutatorId | null, seed: number): void {
+  // A canvas that has just left the page has no size.
+  if (!view.w || !view.h) return;
   const key = `${mutator}|${seed % 997}|${view.w}x${view.h}`;
   let cached = backdropCache.get(key);
   if (!cached) {
@@ -240,6 +254,7 @@ interface Popup {
   text: string;
   color: string;
   size: number;
+  icon?: StatIconId;
 }
 
 /** Fold a scene's events into a few short labels per fighter. */
@@ -260,8 +275,8 @@ function popups(events: BattleEvent[]): Map<number, Popup[]> {
     if (e.k === 'dodge') add(e.u, 'dodge', 0, () => ({ text: 'Miss', color: '#5b6b8c', size: 19 }));
     if (e.k === 'survive') add(e.u, 'survive', 0, () => ({ text: 'Survives!', color: '#c77a12', size: 17 }));
     if (e.k === 'stack') add(e.u, e.stack, e.amt, (n) => ({ text: `${signed(n)} ${e.stack === 'zeal' ? 'Zeal' : 'Hex'}`, color: e.stack === 'zeal' ? '#c77a12' : '#8a43b0', size: 15 }));
-    if (e.k === 'stat' && e.stat !== 'readiness') add(e.u, e.stat, e.amt, (n) => ({ text: n ? `${signed(n)} ${e.stat}` : '', color: n > 0 ? '#2f6fa8' : '#8a4a4a', size: 14 }));
-    if (e.k === 'stat' && e.stat === 'readiness' && Math.abs(e.amt) >= 10) add(e.u, e.stat, e.amt, (n) => ({ text: n ? `${signed(n)} ready` : '', color: '#a97708', size: 14 }));
+    if (e.k === 'stat' && e.stat !== 'readiness') add(e.u, e.stat, e.amt, (n) => ({ text: n ? signed(n) : '', color: n > 0 ? '#2f6fa8' : '#8a4a4a', size: 17, icon: e.stat }));
+    if (e.k === 'stat' && e.stat === 'readiness' && Math.abs(e.amt) >= 10) add(e.u, e.stat, e.amt, (n) => ({ text: n ? signed(n) : '', color: '#a97708', size: 17, icon: e.stat }));
   }
   const out = new Map<number, Popup[]>();
   for (const [u, own] of sums) out.set(u, [...own.values()].map(({ amt, make }) => make(amt)).filter((p) => p.text).slice(0, 5));
@@ -274,6 +289,8 @@ export interface FrameOptions {
   seconds: number;
   selected: number | null;
   labels: boolean;
+  /** Enlarges characters and text relative to the stage, for tiny battles. */
+  zoom?: number;
 }
 
 export function unitScale(view: View): number {
@@ -286,7 +303,7 @@ export function drawFrame(ctx: Ctx, view: View, staging: Staging, time: number, 
   const scene = replay.scenes[index]!;
   const after = afterScene(replay, index);
   const impact = impactOf(scene);
-  const k = unitScale(view);
+  const k = unitScale(view) * (options.zoom ?? 1);
   const over = index === replay.scenes.length - 1 && p >= 1;
 
   drawBackdrop(ctx, view, options.mutator, options.seed);
@@ -410,9 +427,12 @@ export function drawFrame(ctx: Ctx, view: View, staging: Staging, time: number, 
       ctx.lineWidth = 5 * k;
       ctx.strokeStyle = '#fbf8ec';
       const y = Math.max(20 * k, top) - q * 14 * k - i * 17 * k + (list.length > 1 ? 10 * k : 0);
-      ctx.strokeText(label.text, spot.x, y);
+      const icon = label.icon ? label.size * k * pop : 0;
+      const x = spot.x - icon * 0.6;
+      ctx.strokeText(label.text, x, y);
       ctx.fillStyle = label.color;
-      ctx.fillText(label.text, spot.x, y);
+      ctx.fillText(label.text, x, y);
+      if (label.icon) drawStatIcon(ctx, label.icon, x + ctx.measureText(label.text).width / 2 + icon * 0.15, y - icon * 0.32, icon);
       ctx.restore();
     });
   }

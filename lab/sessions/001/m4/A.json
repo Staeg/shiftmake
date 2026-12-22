@@ -1,0 +1,940 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "human",
+    "troll",
+    "fae",
+    "elf"
+   ],
+   "claim": "Elf Beastmaster brings 3 bodies for one Unit, so a solo party should clear a tier 1 Guardian; also opens Forsaken for lone Elves. Wrong if the solo Beastmaster loses to the lone Goblin Necromancer.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Solo Beastmaster cleared a harder Guardian (154 health Champion) with 3% left.",
+    "surprise": 0,
+    "lesson": "One Beastmaster is worth a party slot at tier 1."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "human",
+    "troll",
+    "fae",
+    "elf"
+   ],
+   "claim": "Troll Avenger's 247 health and regeneration should soak most hits (Size 7) for Elf damage dealers: it should take over half of incoming damage in shared fights and survive tier 1 Guardians.",
+   "confidence": 70,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Avenger took about 3 of 4 Champion attacks and ended 178/247 after healing 18.",
+    "surprise": 0,
+    "lesson": "Size plus health makes the Avenger a natural tank; its Vengeance never mattered."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "troll/elementalist",
+    "elf/archer",
+    "elf/ranger"
+   ],
+   "claim": "Elf Ranger (77 health, 21 damage, 13 rate rising) should be the top damage dealer per Unit in any fight lasting more than 40 beats; wrong if the Beastmaster itself out-damages it in the same party.",
+   "confidence": 70,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "At c1r1 the Ranger dealt 142 of 190 in 50 beats against the Troll Champion, 8 turns to the Avenger's 3. The Beastmaster was not in the same party.",
+    "surprise": 0,
+    "lesson": "Ranger out-damages a melee troll 3 to 1 when shielded."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "opening",
+   "options": [
+    "gargantuanZeal",
+    "opening",
+    "kindredBlades"
+   ],
+   "claim": "Opening makes each Beastmaster attack trigger two 9-10 damage Wolf bites, more than doubling the Beastmaster's own 14 damage. Expect Opening to add 40+ damage in the first Beastmaster fight.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Opening: 6 bites for 48 damage from only 3 Beastmaster turns, versus 36 from his own attacks, about a third of the 154 total.",
+    "surprise": 0,
+    "lesson": "Opening roughly adds 16 damage per Beastmaster turn even through 2 armor and Haze."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "troll/avenger + elf/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Ranger kills the 64 health Necromancer in 3 shots while the Avenger absorbs nearly all hits. Against a rival party of 1-2 Units afterwards, the Avenger should take over 70% of attacks (Size 7 vs 2) and keep the Ranger alive.",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Won both fights (95% left vs Necromancer, 62% vs Troll Champion). But the Avenger lost 87 minus own decay to the Champion's 4 hits versus the Ranger's 53 total: about 3 of 4 attacks went to the Avenger, though the Ranger took one 25 hit plus 28 decay over 7 extra turns.",
+    "surprise": 1,
+    "lesson": "Decay punishes fast Units: the Ranger paid 32 health for its 8 turns, more than the enemy hit it for."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/beastmaster",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Beastmaster solo beats the lone Champion in Haze: my 3 bodies deal about 3 damage per beat (52 beats), he makes about 4 attacks, over 185 pooled health. Wrong if the Champion kills all three bodies.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Won but at 3% health: 5 Champion turns dealt 115, Beastmaster lost 92 of 95. I expected 52 beats and 4 attacks; took 63 beats. The Wolves tanked only 1 of 5 hits despite being two of three bodies.",
+    "surprise": 1,
+    "lesson": "Size 4 Beastmaster draws most hits versus Size 2 Wolves; solo Beastmaster is only just enough for a Champion."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "forsaken",
+   "options": [
+    "forsaken",
+    "onTheHunt",
+    "openWounds"
+   ],
+   "claim": "Forsaken lifts the lone Beastmaster to about 152 health, 22 damage, 16 rate. When the rival attacks c1r2 with 1-2 Units it should hold, with Opening triggering 60% more often. Wrong if the solo Beastmaster loses to Troll Champion plus one.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Beat Champion + Necromancer with 60% left. Forsaken gave +57 health, +8 damage, +6 rate; Beastmaster took 7 turns, Opening 12 bites for 105 damage. Total 330 damage in 58 beats from one Unit.",
+    "surprise": 1,
+    "lesson": "Forsaken applies on defence, and with the Wolves the lone Elf isn't actually alone."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "troll/priest",
+    "elf/druid",
+    "troll/elementalist"
+   ],
+   "claim": "A lone Forsaken Druid starts near 115 health, 22 damage, 17 rate and becomes a Bear about beat 18 with 200 max health and 34 damage. As a Bear it should deal over 6 damage per beat, better than any Unit seen so far.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "270 damage in 48 beats = 5.6 per beat overall, about 7 per beat after Bear Form (+90 health, +12 damage). Nearly beat two Units alone.",
+    "surprise": 1,
+    "lesson": "Forsaken multiplies rate, so it brings Bear Form forward too."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Forsaken Druid duels Troll Avenger + Goblin Shaman alone. I expect it to deal about 300 of their 311 health; Size weighting should kill the Avenger first so their Last Stand falls on the frail Shaman. Wrong if the Druid dies before turning Bear or deals under 200.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Druid dealt 270 (expected 300), all on the Avenger who survived with 1 health left after healing 24; Shaman was never hit. Druid lost 54 to Overwhelm Hex, more than a third of its loss.",
+    "surprise": 1,
+    "lesson": "Overwhelm Hex is brutal against a solo party: the random enemy is always the star, and 6 damage per turn taxes the fast Forsaken Unit 9-10 times."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "dwarf",
+    "orc",
+    "goblin"
+   ],
+   "claim": "Orc brings a second Beastmaster, so Opening works in a second party. With 2 Wolves and +8 readiness in Momentum it should deal the most damage of its party at c3r1, over 100. Seeing Red should trigger rarely.",
+   "confidence": 68,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Orc Beastmaster 166 (+195 from Wolves) in the rival fight, top of party with Champion 154. Seeing Red was not rare: 2 kills gave 150 readiness = 1.5 extra turns.",
+    "surprise": 1,
+    "lesson": "Frenzy +16 damage in one 32 beat fight; Orc Beastmaster snowballs."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "oddCouple",
+   "options": [
+    "felineGrace",
+    "cripplingHex",
+    "oddCouple"
+   ],
+   "claim": "Odd Couple gives all three of my pairs +25% health, damage and rate (about +50% damage per beat and +25% health), including the c1r1 holders retroactively. A boosted pair should beat an unboosted trio of similar Units.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "c3r1 rival fight: with Odd Couple won 81-0; the whatif without it lost 0-64 with the Beastmaster dead at beat 18 after 2 turns instead of 7. It gave +75 health, +10 damage, +4 rate over two Units.",
+    "surprise": 2,
+    "lesson": "Odd Couple swings a pair-vs-trio by about 145 points of health. It touches all three stats so it compounds, and Wolves cover the lack of bodies."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "orc/champion",
+    "troll/champion",
+    "troll/shaman"
+   ],
+   "claim": "Troll Champion with Odd Couple is about 228 health, 31 damage, 11 rate; he should take over half the hits aimed at my c3r1 pair and leave the Beastmaster alive. Wrong if the Beastmaster falls first.",
+   "confidence": 62,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Champion lost 111, Beastmaster 165; equal Size 5. Both survived. Valor healed 200 total across four allies in 10 pulses.",
+    "surprise": 1,
+    "lesson": "Orc's +1 Size makes the Beastmaster as much a target as the Troll. The Champion's value is Valor with Wolves, not tanking."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/champion + orc/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Odd Couple pair beats Militia + Troll Shaman with over 60% health left, then faces a probable rival trio. The Wolves act at 20+8 readiness per beat, so Opening and Pack should give over 40% of my damage.",
+   "confidence": 58,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Won both, 100% left against Guardians (healed) and 81% vs the rival trio in 32 beats. Wolves dealt 195 of 515 = 38%, plus Beastmaster 166. Opening 90.",
+    "surprise": 1,
+    "lesson": "Pair plus Wolves out-tempoed a trio of a tank and two frail casters; Valor's 200 healing was the unexpected key."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/druid + orc/militia",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Odd Couple instead of Forsaken for the Druid: total health about 350 with a Recruit instead of 205, and Overwhelm Hex may land on a Recruit. Should beat the Avenger + Shaman that the lone Druid left at 1 health. Wrong if the Druid dies before Bear Form.",
+   "confidence": 78,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Lost with 14% left on their Avenger at beat 66. We dealt 441 damage, but Last Stand gave the Avenger 124 healing, +11 damage, +5 rate after the Shaman died at beat 44, and Overwhelm Hex dealt 48 again.",
+    "surprise": 2,
+    "lesson": "Killing the Shaman first triggers Last Stand on the 247 health Avenger. It is worth more health than the Shaman itself (64). I should have counted 435 total health, not 311."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "berserk",
+   "options": [
+    "berserk",
+    "witness",
+    "chainReaction"
+   ],
+   "claim": "Berserk gives each dying Orc one more turn while immune, soaking about 9 beats of attacks at Size 5. Expect one extra attack of 25+ damage plus 1-3 wasted enemy hits in any fight an Orc falls in.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Lone Militia vs c1r2: with Berserk he lasted from beat 28 to 40 and dealt 48 instead of 29 (one attack of 19). Only +6% off the winner. In the c5r1 whatif it fired too but changed nothing decisive.",
+    "surprise": 1,
+    "lesson": "Berserk is about one extra attack plus 12 beats of soak; strong when allies are around to use the time, weak alone."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "troll/priest",
+    "troll/shaman",
+    "orc/soldier"
+   ],
+   "claim": "Orc Soldier (143 health, 3 armor) should outlast the Militia next to the Druid at c1r3: armor stops 3 of every 17 Avenger damage and Drilled gives a first turn before beat 5. Expect him to fall later than beat 47, where the Militia fell.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Soldier survived all 45 beats, dealt 186 (more than the Druid's 174), lost 103, armor stopped 11. Drilled gave him an early turn; Frenzy +11 damage.",
+    "surprise": 1,
+    "lesson": "Soldier plus orc Frenzy is a damage dealer, not just a wall; armor 3 barely mattered (11)."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/druid + orc/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Same Odd Couple plan with Soldier for Militia. Needs about 480 damage counting Regeneration and Last Stand; last time I dealt 441. Soldier plus Berserk should add 60. Wrong if we deal under 450.",
+   "confidence": 64,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Won 87-0 at beat 45. We only needed 360 damage, not 480, because this time the Avenger died first (beat 40) and Last Stand fell on the 64 health Shaman for 31 healing instead of 124.",
+    "surprise": 2,
+    "lesson": "Kill order against Last Stand is worth almost 100 health; random targeting decides it."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "orc/avenger",
+    "troll/elementalist",
+    "troll/priest"
+   ],
+   "claim": "Orc Avenger (209 health, -1 armor, Size 7) next to the Elf Beastmaster: each dying Wolf feeds Vengeance (+5 damage, +3 rate) and each hit feeds Frenzy, so he should end a rival fight dealing over 35 per hit and take over half the attacks aimed at the pair.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Avenger dealt 267 in 8 turns (33 per hit average) vs a rival trio, took 244 of 394 damage (62%). Frenzy +17, Vengeance +5/+3.",
+    "surprise": 1,
+    "lesson": "Orc Avenger is both tank and best damage dealer: Size 7 with Frenzy turns being the target into damage."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "witness",
+   "options": [
+    "silvershot",
+    "witness",
+    "noLossTooSmall"
+   ],
+   "claim": "Witness fires on Wolf deaths, not just Unit deaths, giving the Orc Avenger 1-2 free attacks per rival fight, 25+ damage each. Wrong if the report shows Witness doing nothing while Wolves die.",
+   "confidence": 60,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "One Wolf died at beat 16 and Witness gave +71 readiness and 29 damage, killing or hitting the killer: works on summons.",
+    "surprise": 0,
+    "lesson": "Counts as an attack and refills readiness, so nearly two attacks per ally death."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Odd Couple pair beats Dwarf Wizard + Troll Archer (halved by Heavy Air) + Elf Priest easily, then beats a rival trio around Troll Avenger. Expect over 50% health left against the Guardians.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "76% left vs Guardians; then beat Avenger+Necromancer+Wizard with 24% left. Close: Avenger lost 244 of 261, Overwhelm Hex 78 and Blast 120 did half the enemy damage.",
+    "surprise": 1,
+    "lesson": "Casters' effect damage (Blast+Hex, 198) bypasses armor and Size and is the real threat to small parties with Wolves."
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Lone Militia with one Recruit against Champion + Ranger + Wizard should lose badly: I expect under 150 damage dealt and no kill of a Unit. It tests whether Berserk buys a lone Orc one real extra attack.",
+   "confidence": 4,
+   "instead": "I would keep the Militia home or pair it with another free Unit for Odd Couple; a solo Orc gets no bonus.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 84%; dealt 55 total, no kills. Berserk gave one extra 19 damage attack.",
+    "surprise": 0,
+    "lesson": "Single non-Elf Units are a waste; neither synergy bonus applies."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "troll/shaman",
+    "elf/champion",
+    "troll/archer"
+   ],
+   "claim": "Elf Champion paired with the Militia (Odd Couple) is about 157 health, 29 damage, 13 rate in Haze; he should deal the most damage at c1r2, over 120, and each kill's Valor heals 5 bodies.",
+   "confidence": 66,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Champion dealt 170 with 3 kills and Valor healed 135, but the Militia dealt 176.",
+    "surprise": 1,
+    "lesson": "Champion next to many bodies is a healer: 135 healing from 3 kills."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "rSelected",
+   "options": [
+    "firstBlood",
+    "rSelected",
+    "inStep"
+   ],
+   "claim": "R-selected turns the Militia into 4 bodies each gaining up to 24 readiness per turn, which offsets Haze's -4 rate. Expect Militia plus Recruits to deal more than the Champion, over 150 total.",
+   "confidence": 60,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Militia 176 + Recruits 65 = 241 vs Champion 170. R-selected gave +328 readiness, over 3 full turns, and Militia took 8 turns in Haze.",
+    "surprise": 1,
+    "lesson": "The Militia himself is the main beneficiary; Recruits mostly soak and die by beat 48."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "elf/champion + orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Champion + Militia with 3 Recruits (about 410 health in 5 bodies) beats Troll Champion + Fae Ranger + Goblin Wizard. The danger is Blast: 6 or more to all 5 of my bodies per Wizard turn, so wrong if Blast deals over 120.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won with 55% left. Blast dealt 108 (under 120) plus Overwhelm/Vulnerability Hex 82, together two thirds of their damage. Valor healed 135.",
+    "surprise": 1,
+    "lesson": "Five bodies feed Blast but R-selected plus Valor outpaced it."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "dwarf",
+    "human",
+    "fae"
+   ],
+   "claim": "Humans bring Combined Arms, which rewards larger parties: in a trio a Human gets +24% to three stats, nearly matching Odd Couple for that Unit. The Human Knight (187 health, 9 armor, Taunt) should absorb Horde and Wolf attacks at 1-10 damage each and stop over 100 with armor.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Combined Arms in a trio gave the Champion +37 health, +6 damage, +3 rate; the whatif without it turned a 67% win into an 18% loss. The Knight half of the claim has not been tested.",
+    "surprise": 2,
+    "lesson": "Combined Arms on a single Human in a trio looks as decisive as Odd Couple on both."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "human/champion",
+   "options": [
+    "human/champion",
+    "troll/priest",
+    "elf/priest"
+   ],
+   "claim": "Human Champion in a trio with Combined Arms is about 191 health, 29 damage, 15 rate, 2 armor. Valor heals the Wolves on each kill. Expect 150+ damage at c5r1 and for him to outlive the Beastmaster.",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "166 damage, 4 kills, 203 healing via Valor, survived; Beastmaster died at beat 27.",
+    "surprise": 1,
+    "lesson": "Champion heals more than any Priest seen so far (Priests: 36-82 per fight, 175 in a 4-party)."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "chainReaction",
+   "options": [
+    "felineGrace",
+    "entsVisage",
+    "chainReaction"
+   ],
+   "claim": "Chain Reaction gives 60 readiness to my slowest Unit per kill; with 4-5 kills per fight that is 2-3 extra turns, about 60 damage. Better than Feline Grace, which prevented only 19-23 damage in two whatifs.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "+240 readiness in each of three fights (4 kills credited each). That is 2.4 turns of the slowest Unit, a Troll or Orc hitting for 20-35 = 50-80 damage.",
+    "surprise": 0,
+    "lesson": "Solid in any party with one slow heavy hitter."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/avenger + human/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The pair lost to these same defenders by 2%. Trading Odd Couple for a Human Champion with Combined Arms should win with over 30% health left. Wrong if losing the +25% on Avenger and Beastmaster costs more than the Champion adds.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won with 67% left where the Odd Couple pair ended at 0-2%. Champion dealt 166 with 4 kills, Valor healed 203. Avenger without Odd Couple still dealt 216.",
+    "surprise": 1,
+    "lesson": "A third real Unit beats +25% on two, especially a Human with Combined Arms."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/avenger + elf/ranger + human/archer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Archer adds about 3.9 damage per beat, so we deal about 9 per beat into roughly 280 health of casters. Must finish before beat 40, as Arcane Choir gives their three casters 20 readiness per caster turn. Wrong if two of three casters are alive at beat 30.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won with 40% left. Archer died at beat 28 having dealt 126 in 4 turns, the most. Priest died at 34 and Shaman at 41, so two of three casters were alive at beat 30 and yet we won.",
+    "surprise": 1,
+    "lesson": "Killing the Necromancer by beat 20 cut Arcane Choir from 600 to 300 readiness; Choir scales with number of casters alive."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "holdStandard",
+   "options": [
+    "holdStandard",
+    "entsVisage",
+    "fervor"
+   ],
+   "claim": "Hold the Standard should be weak: only c5r1 and c1r1 hold a Human, and about 2 allies die per fight, so at most 60 healing, often wasted on a healthy or dead Human. Expect under 60 healing in any fight.",
+   "confidence": 68,
+   "instead": "Fervor: +6% rate for every Unit and Wolf in all six parties.",
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "120 healing on the Human Champion at c5r1 (4 deaths: Beastmaster, 2 Wolves, Avenger), double my cap of 60; 30 at c7r1, 12 at c1r1. He lasted from beat 25 to 34 alone but still lost.",
+    "surprise": 2,
+    "lesson": "Summons that leave corpses feed it: Wolves make it worth more than a Priest. Still not decisive."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "human/soldier",
+    "elf/archer",
+    "human/militia"
+   ],
+   "claim": "Elf Archer behind a taunting Knight with Odd Couple (about 90 health, 25 damage, 16 rate) should survive at least 25 beats and out-damage the Knight two to one.",
+   "confidence": 62,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Archer died at beat 18, dealt 50 to the Knight's 54 in 2 turns each. Expected 25 beats and double the Knight's damage.",
+    "surprise": 2,
+    "lesson": "Taunt covers one attack per Knight turn; with Arcane Choir the rival makes about 6 attacks per Knight turn."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/knight + elf/archer",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Corrosion strips the Knight's 9 armor and Blast ignores Taunt, so this pair should lose to Champion + Wizard + Priest + Druid. Expect Knight to soak over 60% of attacks but the rival to keep over 50% health.",
+   "confidence": 7,
+   "instead": "With other Units I would bring the Orc Avenger and Elf Beastmaster here; a Knight in Corrosion is the worst matchup for him.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 25 as expected, but far worse: rival at 100% health. Knight took 292 of 382 damage (76%), Taunt triggered twice.",
+    "surprise": 1,
+    "lesson": "Taunt works as soak (76% of damage) but a 292 health Knight without armor lasts only 25 beats. Pairs cannot face 4-parties even with Odd Couple."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "troll/elementalist",
+    "human/wizard",
+    "troll/shaman"
+   ],
+   "claim": "Human Wizard's Blast into 5-7 fragile casters and Skeletons at c5r1 is worth 30-40 damage per turn on top of his 20 damage attack. Expect over 150 Blast damage and the most total damage in my party.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Blast 102 in 4 turns (25 per turn, below my 30-40) plus 73 by attacks = 175; the Avenger dealt 253. He outlived the other three, dying last at beat 37.",
+    "surprise": 1,
+    "lesson": "Their Wizard with Choir and Vulnerability Hex did 355 in 7 turns; the same Unit without its engine is half as good."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "kindredBlades",
+   "options": [
+    "firstBlood",
+    "forestFriends",
+    "kindredBlades"
+   ],
+   "claim": "Kindred Blades gives about 10% more actions in a 6-body party: expect 200+ readiness in the c5r1 fight, near two extra Unit turns. Wrong if under 120.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "130 readiness at c5r1, 130 at c1r1, 110 at c3r1. Under my 200, just above the 120 failure line.",
+    "surprise": 1,
+    "lesson": "About 1.3 Unit turns per lost fight, versus 1240 from Arcane Choir in the same fight."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/avenger + troll/champion + human/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "My first four-party: about 700 health plus Wolves against about 360 health of casters. My trio got them to 41%, so a Troll Champion and Wizard for the Human Champion should win. Wrong if the Beastmaster dies before 2 turns again and Arcane Choir passes 1000 readiness.",
+   "confidence": 72,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 33%. Beastmaster died at beat 17 after 1 turn (13 damage), both Wolves by beat 11. Arcane Choir gave 1240 readiness, Blast 219, Mend 150, Hex 81. My party dealt 573 damage but they healed about 200.",
+    "surprise": 3,
+    "lesson": "I badly underrated an all-caster party. The 4th body added only 8 points over my trio (41% to 33%), because Blast scales with my bodies and Choir with their casters."
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/beastmaster + human/champion + elf/archer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Trio into the Avenger + Wizard + Goblin Soldier + Archer quartet in Momentum. Outnumbered, so I expect a close loss with the rival under 40% left; Champion should heal 90+ through Hold the Standard.",
+   "confidence": 33,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost with rival at 59% (I expected under 40%). Champion healed 93 from Hold the Standard as predicted. Archer died at beat 12 and both Wolves at beat 12.",
+    "surprise": 1,
+    "lesson": "In Momentum the first 12 beats decide; Wolves without Menagerie are dead before acting three times."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "mossblood",
+   "options": [
+    "mossblood",
+    "bolstering",
+    "openWounds"
+   ],
+   "claim": "Mossblood makes the Troll Champion gain 1 damage per Blast tick and hit (10+ in a caster fight) and gives him a second life at 25 health. Expect +10 damage or more and at least one extra turn at c5r1.",
+   "confidence": 68,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Damage half held: +11 on the Champion at c5r1 and +24 on the Troll Avenger at c7r1, who dealt 324. The second-life half never showed at c5r1: the Champion lost 138 of 182 and was healed 128, so he was never near death.",
+    "surprise": 1,
+    "lesson": "Blast and Hex ticks feed Mossblood, making it a counter to effect damage as well as a survival power."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "troll/priest",
+    "troll/shaman",
+    "troll/elementalist"
+   ],
+   "claim": "Troll Priest is my least useful pick of the three on paper only for damage; in a weak trio at c3r1 his 6 healing per turn at 7 rate restores under 60 in total and won't change the result.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Mend healed 30 and Regeneration 12 before he died at beat 17 with 32 damage dealt; rival kept 81%.",
+    "surprise": 0,
+    "lesson": "A Priest in a fast losing fight gets 2 turns; healing needs a front line to buy time."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/avenger + troll/champion + human/knight",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Knight for Wizard: 254 health and 9 armor turn the casters' 13-17 damage attacks into 4-8. The whatif flipped 0-33 into 68-0. Kill 2 of 4 casters before beat 25 to keep Arcane Choir under 800. Wrong if Choir passes 1000 or armor stops under 40.",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won with 76% left. Armor stopped 63 on the Knight (above my 40). But Choir reached 1200 (above my 1000 line) and Priest and Wizard died at beats 22 and 24, so the win was not from starving Choir. Valor's 374 healing over 5 kills and Chain Reaction's 540 readiness did it.",
+    "surprise": 2,
+    "lesson": "Swapping one squishy for a Knight turned 0-33 into 76-0; the longer front line lets Valor, Chain Reaction and Seeing Red snowball."
+   }
+  },
+  {
+   "id": "A10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/ranger + troll/avenger + orc/beastmaster + human/champion",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Second independent shot at winning the match. Against Champion + Wizard + Priest + Druid I expect a loss with the rival under 60% left, since they add Blast, Mend and Choir with a real tank.",
+   "confidence": 27,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Won with 19% left at beat 54. Troll Avenger dealt 324 in 11 turns (Mossblood +24, Vengeance +20, Witness 276 readiness), Champion 248 plus 184 Valor healing. Their Troll Champion died first at beat 24.",
+    "surprise": 3,
+    "lesson": "The slowest Unit became the top damage dealer because Witness, Vengeance, Chain Reaction and Mossblood all stack on a Troll Avenger. I rated this 27%."
+   }
+  },
+  {
+   "id": "A10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/priest + human/wizard + elf/archer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Three soft Units with no melee against four with Avenger and Goblin Soldier in Momentum should be destroyed by beat 25; Blast should hit five bodies for 90+ total.",
+   "confidence": 7,
+   "instead": "If these mattered I would spread the Avenger or Knight here; this is the leftover party.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost by beat 17, faster than my 25; rival 81% left. Blast hit five bodies but only 60 total in 2 Wizard turns, not 90+.",
+    "surprise": 1,
+    "lesson": "A back line without a front line lasts about two turns each."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without oddCouple",
+   "expect": "Without Odd Couple my pair still wins but with under 40% left",
+   "before": "won (81% against 0%)",
+   "after": "lost (0% against 64%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c1r3-3-0-1",
+   "change": "with felineGrace",
+   "expect": "With Forsaken/Opening irrelevant, adding Feline Grace (blocks one attack on the Druid, about 30 health) should flip this 14% loss into a win",
+   "before": "lost (0% against 14%)",
+   "after": "lost (0% against 6%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r2-4-1-0",
+   "change": "with felineGrace",
+   "expect": "If Odd Couple were moot and I had Feline Grace the Beastmaster still loses to a trio with Champion; it only saves about 25 health",
+   "before": "lost (0% against 56%)",
+   "after": "lost (0% against 45%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c1r2-5-0-1",
+   "change": "without berserk",
+   "expect": "Without Berserk the Militia dies around beat 30 having dealt about 30 instead of 48",
+   "before": "lost (0% against 84%)",
+   "after": "lost (0% against 90%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "without witness",
+   "expect": "Without Witness I still win narrowly or lose narrowly; about 40 less Avenger damage",
+   "before": "won (24% against 0%)",
+   "after": "lost (0% against 22%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c5r1-6-1-0",
+   "change": "with felineGrace",
+   "expect": "With Feline Grace saving one 25 damage hit on the Beastmaster, this 2% loss flips to a win",
+   "before": "lost (0% against 2%)",
+   "after": "lost (0% against 30%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r1-6-1-0",
+   "change": "with silvershot",
+   "expect": "Adding Silvershot (3 damage and 12 readiness drain per Ranger shot) is not enough: still a loss but rival under 45%",
+   "before": "lost (0% against 56%)",
+   "after": "lost (0% against 56%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "without combinedArms",
+   "expect": "Without Combined Arms still a win, about 50% left",
+   "before": "won (67% against 0%)",
+   "after": "lost (0% against 18%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c3r1-7-1-0",
+   "change": "without oddCouple",
+   "expect": "Without Odd Couple the fight versus three squishies is a loss or a narrow win under 30%",
+   "before": "won (84% against 0%)",
+   "after": "won (14% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "with fervor",
+   "expect": "With Shield-type effects unavailable, adding Fervor (+6% rate) would not have saved this: still a loss with the rival over 25%",
+   "before": "lost (0% against 41%)",
+   "after": "lost (0% against 37%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-1-0",
+   "change": "troll/champion replaced by human/champion",
+   "expect": "Swapping the Troll Champion for a Troll Avenger-type tank (Orc Avenger cannot join) changes little; still a loss vs four",
+   "before": "lost (0% against 77%)",
+   "after": "lost (0% against 53%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "human/wizard replaced by human/knight",
+   "expect": "The Knight's 9 armor blunts the non-Horde hits (13-17 damage) so my party lasts longer than 37 beats; still close, rival under 33%",
+   "before": "lost (0% against 33%)",
+   "after": "won (68% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "elf/beastmaster replaced by elf/ranger",
+   "expect": "The Ranger halved by Heavy Air still lasts longer than the Beastmaster (Size 2 instead of 4) and deals over 60; rival under 33%",
+   "before": "lost (0% against 33%)",
+   "after": "lost (0% against 44%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Odd Couple is far bigger than its text reads. +25% to three stats compounds to roughly double fighting value. A pair beat a trio 81-0; without it the same fight was lost 0-64. In a second fight 84% left became 14%. It stops being enough against four Units: the same pair then lost with the rival at 77%.",
+   "Forsaken on a Beastmaster meets its condition while the Elf isn't alone: two Wolves come along. One Unit beat Troll Champion + Goblin Necromancer with 60% left, dealing 330 damage. It also applies on defence. It fell only to three Units.",
+   "An all-caster party with Arcane Choir (Necromancer, Shaman, Priest, Wizard) is the strongest thing I faced: 980-1340 readiness per long fight, 10-13 extra turns. It beat my first four-party with 33% left. Adding a 4th body gained only 8 points over my trio.",
+   "Swapping Human Wizard for Human Knight in that same party turned a 0-33 loss into a 68-0 whatif win and a 76-0 real win. The Knight dealt just 96 damage; armor stopped 45-63.",
+   "Champions are the best healers in the match. Valor restored 200, 203, 184 and 374 health in single fights because summons count as kills and as healed allies. Priests' Mend did 30-175.",
+   "Last Stand does nothing for a Unit that starts alone, but healed the Troll Avenger 124 when its Shaman partner died first. Which of two enemies died first was worth almost 100 health and decided two fights at c1r3.",
+   "Troll Avenger went from pure tank (25-48 damage early) to top damage dealer (324 in 11 turns) at c7r1 through Witness, Vengeance, Chain Reaction and Mossblood stacking."
+  ],
+  "questions": [
+   "Is Arcane Choir too strong, or did only the mix of Choir, Horde and Blast make it so? I never saw Choir in a party without Horde or Blast on a real opponent.",
+   "Overwhelm Hex dealt 24-162 per fight from one powerup. Its 2 Hex cost 6 health per turn, so it punishes fast Units and lone Units most. Is that meant? Its listed trigger, a random enemy, is no randomness against a party of one.",
+   "Forsaken's text says 'enters a Rift alone'. It doesn't say summons are fine or that it holds on defence. Both turned out true.",
+   "Hold the Standard gave 120 healing to one Human thanks to Wolves dying. Should summons that leave corpses feed it?",
+   "How much of Berserk is real? It fired in many lost fights but the one clean comparison was 48 damage versus 29.",
+   "Would Against the Odds stacked on Odd Couple let two Units beat four? It was never offered to me, nor were Mixed Company or Last Stand."
+  ],
+  "strongest": [
+   "oddCouple",
+   "arcaneChoir",
+   "combinedArms",
+   "forsaken",
+   "orc/avenger",
+   "human/champion",
+   "witness"
+  ],
+  "weakest": [
+   "troll/priest",
+   "elf/archer",
+   "berserk",
+   "tubthumping",
+   "elf/beastmaster in four-against-four fights: dead by beat 15-22 after 1-2 turns"
+  ],
+  "feel": "Early cycles reward spreading and small parties, and the condition powerups paid well there: Odd Couple and Forsaken carried a 31-13 lead. From cycle 7 parties of four beat every bonus I had, the lead shrank to 36-32, and the last cycle was tense since retaking one big Rift swings twice its tier. Tubthumping never did anything visible in any fight. Character mismatches: the Champion heals better than the Priest, and an Elf Archer behind a taunting Knight still died at beat 18 because Taunt covers one attack per Knight turn."
+ }
+}

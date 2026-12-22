@@ -1,0 +1,948 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "human",
+    "troll",
+    "elf",
+    "dwarf"
+   ],
+   "claim": "Dwarf Soldier's 7 armor cuts wolf hits (8-11) to about 1-4, so against the wolf-based Guardians it should end a fight above half health with one ally beside it",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Dwarf Soldier lost 29 of 156, armor stopped 49 versus the wolf party",
+    "surprise": 0,
+    "lesson": "armor 7 shuts down wolves"
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "human",
+    "troll",
+    "elf",
+    "dwarf"
+   ],
+   "claim": "Human Wizard's 7 AoE every attack should deal more total damage than any other Unit against the 4-body Fae Beastmaster Guardians, making a 2 Unit party win there",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Wizard 176 damage versus Soldier 58 against 4 bodies",
+    "surprise": 0,
+    "lesson": "4 bodies make Blast dominant"
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "human/soldier",
+    "dwarf/avenger",
+    "dwarf/elementalist"
+   ],
+   "claim": "Human Soldier (about 143 health, 18 damage, 5 armor) is the best lone fighter offered: sent alone it should get the Dwarf Druid Guardian under half of its Bear health or beat it",
+   "confidence": 60,
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Left the Guardian Druid with 38% of total health, so under half, but the rival's Orc Beastmaster alone got it to 18% and dealt more (169 vs 150)",
+    "surprise": 1,
+    "lesson": "Beastmaster with 2 wolves was a better solo than a Soldier"
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "stallWarts",
+    "spellEcho",
+    "masterwork"
+   ],
+   "claim": "Spell Echo turns our Wizard's Blast from 7 to 14 on all while 2+ enemies stand, so wolves (50 health) die by the 4th Wizard turn and Blast is over half of the party's damage",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Echo 72 + Blast 77 of 234 total = 64%; wolves dead at Wizard turn 2-3. Did nothing against the lone Knight.",
+    "surprise": 0,
+    "lesson": "Echo is all or nothing on enemy count"
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/wizard + dwarf/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Echoed Blast kills the 3 Wolves within 4 Wizard turns while the Soldier's larger Size and 7 armor soak most attacks; risk is the Wizard being focused early or the rival also winning here",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Won in 21 beats at 70% health. Wizard took only 3 turns to kill all wolves (last at beat 18): 149 effect damage. It then beat the rival's lone Human Knight in 74 beats at 42%, with Blast ignoring 9 armor for 84 damage.",
+    "surprise": 0,
+    "lesson": "Wizard plus a big body crushes summon Guardians; Blast also ignores armor so it is not that weak against a Knight"
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "A lone Soldier starts with 40 readiness and does about 14 per hit, but the Druid becomes a Bear around beat 37 and then out-damages it (about 20 a hit), so it should lose narrowly",
+   "confidence": 28,
+   "instead": "hold it back or pair the Soldiers here",
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Lost after 92 beats, Druid left at 38%. Dealt 150, took 143.",
+    "surprise": 0,
+    "lesson": "A 2-turn-late Bear still beats a lone Soldier; needed about 40 more damage"
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "dwarf/necromancer",
+   "options": [
+    "human/knight",
+    "dwarf/necromancer",
+    "human/priest"
+   ],
+   "claim": "Dwarf Necromancer pairs with our free Human Soldier and turns fallen Wolves at c1r3 into at least 1 Skeleton that deals 20+ damage there",
+   "confidence": 72,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "2 Skeletons for 36 damage plus 44 from the Necromancer itself",
+    "surprise": 0,
+    "lesson": "wolves feed Raise Dead"
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "aleHearty",
+    "dreamwork",
+    "focusFire"
+   ],
+   "claim": "Dreamwork gives each Soldier roughly one extra attack per turn of its partner: at least 3 free strikes and 40+ extra damage in the next Soldier battle",
+   "confidence": 78,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "42 damage in 3 strikes at c1r3 and 50 in 4 strikes at c1r1",
+    "surprise": 0,
+    "lesson": "adds about 40-50% to a Soldier's output"
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "human/soldier + dwarf/necromancer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Corrosion removes our armor but 230 enemy health should fall to about 4 damage a beat (Soldier + Dreamwork + Necromancer + Skeletons) in 55 beats, before their 3.3 a beat clears our 239. Rival's Knight also dislikes Corrosion so I expect no contest here",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won in 53 beats (predicted 55) at 51% health, no rival contest",
+    "surprise": 0,
+    "lesson": "simple damage-per-beat arithmetic is accurate"
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "elf",
+    "orc",
+    "fae"
+   ],
+   "claim": "Elf Champion (23 damage, 13 rate) should be the top damage dealer of its first battle, about 3 a beat, and the only race giving me two attackers at once that hit before slow orcs and knights",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Champion did 47 (Soldier 56) vs Guardians, 70 vs the rival (Wizard 115). About 2.3 a beat, never top dealer because Dreamwork Soldier and Blast beat it.",
+    "surprise": 1,
+    "lesson": "Champion's real value was Valor: 51 healing from 3 kills"
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "dwarf/knight",
+    "dwarf/avenger",
+    "human/priest"
+   ],
+   "claim": "Dwarf Knight's 11 armor plus Taunt counters Orc Avenger (15) and Human Soldier (18): their hits do 4-7 instead of 15-18, so it should stop over 100 damage at c1r1 and survive",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Stopped 132 damage, lost 113 of 204, survived, dealt 95",
+    "surprise": 0,
+    "lesson": "Taunt fired 7 times and kept the Wolves almost unhurt (20 lost)"
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "hemomancy",
+   "options": [
+    "unerring",
+    "hemomancy",
+    "arcaneChoir"
+   ],
+   "claim": "Hemomancy gives the Necromancer defending c1r3 a Skeleton nearly every turn; in its next battle at least 3 Skeletons appear and together out-damage the Necromancer itself",
+   "confidence": 78,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "28-beat fight versus a lone Ranger: 1 Hemomancy Skeleton + 1 raised, Skeletons dealt 26 vs Necromancer 17, only 2 not 3+",
+    "surprise": 1,
+    "lesson": "At 7 rate a Dwarf Necromancer only gets 2 turns in a short fight; heal of 3 per Skeleton turn was 24 total"
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "dwarf/knight + elf/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "2 Units retake it: their Avenger has -1 armor and Size 7, so Wolves (11+ each, 20 readiness a beat) shred it while the 11 armor Knight soaks. I estimate 42 beats to clear 352 health while losing about 170 of our 399",
+   "confidence": 75,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Won in 55 beats (est. 42) at 40% summed health, lost 178+ of 399 as estimated. Avenger dead at beat 30 after only 5 turns; Wolves did 175 of 369 damage. Rival had drafted Combined Arms (+12% on the Soldier) and still lost.",
+    "surprise": 0,
+    "lesson": "high-armor taunter plus wolves beats an Avenger pair with equal unit count"
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "dwarf/soldier + human/wizard + elf/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Guardians have only 148 health and no armor so they die in under 20 beats; the real risk is the rival's three fresh Units arriving too",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Guardians fell at beat 22 with 80% health kept; then beat the rival's Fae Beastmaster + 3 Wolves in 29 beats at 70%",
+    "surprise": 1,
+    "lesson": "I overfeared a three-unit contest: the rival sent one Unit that beat the tier 2 Guardians alone at 85%"
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "elf/druid",
+    "human/priest",
+    "dwarf/elementalist"
+   ],
+   "claim": "Elf Druid with Silvershot (17 damage, drains 12 readiness) then Bear is my best third body for later trios: in a 3 Unit fight it survives to become a Bear and deals 80+ damage",
+   "confidence": 62,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "In a duo it became a Bear and dealt 110 in 5 turns, dying at beat 56; no trio tested",
+    "surprise": 1,
+    "lesson": "Druid was the best damage dealer of the losing pair"
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "giantSlayers",
+   "options": [
+    "felineGrace",
+    "vulnerability",
+    "giantSlayers"
+   ],
+   "claim": "Rival owns Size 7 Avenger, Size 6 Knight, Size 5 Orc Beastmaster: Wolves and Skeletons (Size 2) should gain 9-15 damage per hit on them, making summons my top damage dealers wherever an orc or knight attacks",
+   "confidence": 80,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "c1r3 defence: 93 extra damage over 7 hits, Skeleton 54 in 2 turns, Avenger (209 health) dead at beat 38. Only 9 extra in the fight vs smaller Fae/Human party.",
+    "surprise": 0,
+    "lesson": "Giant Slayers is a hard counter: huge versus the Avenger, near nothing versus Fae"
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Only a probe since everyone else is stuck holding: 72 health against Knight, Beastmaster and 2 Wolves dies before its third turn, but shows Giant Slayers adding 12 per hit on the Knight",
+   "confidence": 3,
+   "instead": "leave it home",
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Druid died at beat 12 after one 17 damage attack; hit a Wolf so Giant Slayers did nothing",
+    "surprise": 0,
+    "lesson": "a 72 health caster alone lives about one turn against 4 bodies"
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "dwarf/beastmaster",
+   "options": [
+    "dwarf/elementalist",
+    "dwarf/beastmaster",
+    "elf/archer"
+   ],
+   "claim": "Dwarf Beastmaster's Wolves are Size 2 carriers for Giant Slayers: at c1r2 each Wolf should hit the Knight and Orc Beastmaster for 13-20, and the Wolves together out-damage the Beastmaster 2 to 1",
+   "confidence": 72,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Wolves 115 vs Beastmaster 30; Giant Slayers added 117 over 13 hits, about 9 a hit",
+    "surprise": 0,
+    "lesson": "summons carry Giant Slayers"
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "dineInHell",
+   "options": [
+    "diggyHole",
+    "dineInHell",
+    "spreadingCurse"
+   ],
+   "claim": "Dine in Hell with Taunt: the Dwarf Knight holding c1r1 is hit 15+ times in a real defence, each returning about 6 minus armor, so 60+ damage per defence, close to its own attacks",
+   "confidence": 65,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "c1r1 defence: 8 strike-backs for 36 damage in 30 beats, Knight's own attacks did 60. Only 8 hits, not 15+; it helped but is not close to 60.",
+    "surprise": 1,
+    "lesson": "about 4.5 a strike; weak on a 16-damage Dwarf Knight when attackers are few"
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "dwarf/soldier + human/wizard + elf/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "5 enemy bodies make echoed Blast 70 damage per Wizard turn; militia, wolf, recruit and shaman die by beat 45 and Decay speeds that up. Risk: Wizard dead before 4 turns or the rival contesting",
+   "confidence": 57,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Beat Guardians in 39 beats at 62%, then the rival's Avenger+Shaman+Priest in 51 beats at 56%. Echoed Blast 166 of 417 in 3 Wizard turns, then 180 of 536. Priest healed 112 and still lost.",
+    "surprise": 0,
+    "lesson": "Giant Slayers added 99 and 63; the Avenger died on beat 23 after 2 turns"
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "dwarf/beastmaster + elf/druid",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Underdog test: 298 health vs 425, but Giant Slayers wolves hit 13-20. I estimate 6.7 damage a beat vs 7.2 incoming, so it should lose after killing the Orc Beastmaster",
+   "confidence": 28,
+   "instead": "keep them home as fresh Units for next cycle",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Lost after 59 beats, rival at 36%. Dealt 255 of 442, but the Orc Beastmaster (69 of 116) did not die. Opening gave their Wolves 92 extra damage, more than I counted.",
+    "surprise": 0,
+    "lesson": "Opening doubles a Wolfpack: Wolves dealt 220 of their 388 damage"
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "human/archer",
+    "human/priest",
+    "dwarf/elementalist"
+   ],
+   "claim": "Human Archer (20 damage, Size 2) carries Giant Slayers itself: about 23 a hit on their Knight through 9 armor and 30 on the Orc Beastmaster; should out-damage its Beastmaster partner 2 to 1",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Archer 159 vs Beastmaster 23 (133 with Wolves); Giant Slayers 123 over 12 hits",
+    "surprise": 1,
+    "lesson": "Archer is a superb Giant Slayer; Dwarf Beastmaster himself is only a wolf carrier with 2 turns in 35 beats"
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "holdStandard",
+    "entsVisage",
+    "focusFire"
+   ],
+   "claim": "Focus Fire: Dreamwork strikes always follow an ally's hit, and Wolves are numerous, so at least a third of our attacks should collect the +5 in the next battle, about 40+ extra damage",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "c1r2: 5 hits for 25. c1r3: 7 hits for 35 including all 3 Dreamwork strikes. About 40% of attacks, but 25-35 damage not 40+",
+    "surprise": 0,
+    "lesson": "Focus Fire is about 10% extra damage"
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "dwarf/beastmaster + human/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "A pair short of what I think is needed: last pair left them at 36%, the Archer hits steadily where the Druid had to transform but has half its health (88 vs 162), so we should lose narrowly once Wolves reach the Archer. Winning with two keeps the Druid free for the tier 4 Rift",
+   "confidence": 36,
+   "instead": "send Druid, Beastmaster and Archer together (about 65%)",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Lost narrowly: rival at 25% after 56 beats. We dealt 292 of 442; the Archer did 159 alone and died last. Orc Beastmaster died at beat 44.",
+    "surprise": 1,
+    "lesson": "Archer (88 health) outperformed the Druid by 49 damage; a third body would have won"
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "goblin",
+    "fae",
+    "troll"
+   ],
+   "claim": "Horde plus Dreamwork: a Goblin Soldier with 3 allies and 2 Wolves hits for 14+15=29, about twice per 14-rate turn, so it should be top damage dealer of its first battle with 150+ damage",
+   "confidence": 78,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Goblin Soldier top dealer with 384 over 7 turns + 6 Dreamwork strikes; Horde added 162 over 13 hits, 12.5 a hit",
+    "surprise": 2,
+    "lesson": "goblins with Horde scale absurdly in a 4 party with summons"
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "elf/necromancer",
+    "elf/archer",
+    "human/shaman"
+   ],
+   "claim": "Elf Archer (20+3 damage, 13 rate, drains 12) completes a second 4-race party; it should be a top-2 dealer of that party with 100+ damage despite 72 health",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "168 damage in 5 turns, second only to the Soldier's 250; died at beat 35",
+    "surprise": 0,
+    "lesson": "archers are strong glass cannons"
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "overwhelmHex",
+    "vulnerability",
+    "mixedCompany"
+   ],
+   "claim": "Both my new parties have melee, ranged and caster, so Mixed Company gives +20% health/damage/rate to all four, roughly 40% more damage output; without it I would expect to lose at c7r1",
+   "confidence": 80,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "What-if without it: the 78% win at c7r1 became a loss with Guardians at 59%. +78 health, +13 damage, +8 rate in total.",
+    "surprise": 1,
+    "lesson": "Mixed Company is one of the strongest generic powerups in a 4-party"
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "goblin/soldier + dwarf/beastmaster + human/archer + elf/druid",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Horde Goblin hits for 29+, Wolves fuel it, Mixed Company +20% all: about 22 damage a beat clears 620 health plus healing in about 35 beats, against 15.6 a beat incoming on 570 health. Risk: Fae Champion and Orc Ranger kill the 104 health Goblin early",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won in 39 beats (est. 35) at 78% health. Goblin Soldier 384 of 775 damage (Horde 162, Dreamwork 175) and survived; Fae Champion lived to beat 35 but hit others.",
+    "surprise": 2,
+    "lesson": "I expected to barely win; Horde + Dreamwork on one 104 health Unit carried half of a tier 4 win"
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/soldier + dwarf/necromancer + goblin/militia + elf/archer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "565 health of Soldier, Orc Champion, Fae Beastmaster and Wolves versus my 15-18 a beat; Corrosion strips their Soldier. Hemomancy Skeletons raise Horde damage. Should win in about 38 beats with under half health",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won, but in 58 beats rather than 38, with 23% health and one survivor. Human Soldier dealt 250 (125 by Dreamwork); only 1 Skeleton came as the Necromancer died at beat 20 after 1 turn. Changeling stole 60 damage.",
+    "surprise": 1,
+    "lesson": "Changeling and Opening cost me more than estimated; the slow Necromancer is unreliable in quick fights"
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/necromancer",
+   "options": [
+    "human/priest",
+    "human/shaman",
+    "elf/necromancer"
+   ],
+   "claim": "Elf Necromancer at 11 rate fixes the 7-rate Dwarf one: with Hemomancy it should raise 3+ Skeletons (Size 2, so +12 vs the Knight) in one battle and they plus it make over half the party's damage",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "1 Skeleton only; Necromancer 30 + Skeleton 28 of 181 damage. Died at beat 21.",
+    "surprise": 2,
+    "lesson": "rate was not the problem, 72 health was"
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "combinedArms",
+   "options": [
+    "combinedArms",
+    "martyrsZeal",
+    "spreadingCurse"
+   ],
+   "claim": "Combined Arms gives +36% to the Human Archer at c7r1 and Human Soldier at c3r1 (4-parties), on top of Mixed Company; should show about +30 health on the Archer or +50 on the Soldier in the next defence",
+   "confidence": 85,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Archer at c7r1: +38 health, +9 damage, +5 rate from Combined Arms; it dealt 199 in 4 turns. Still lost.",
+    "surprise": 0,
+    "lesson": "stacks with Mixed Company multiplicatively or on the boosted value"
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/soldier + elf/necromancer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Underdog pair vs Knight+Beastmaster+Wolves (442 health): 7 armor Soldier halves Wolf hits while Hemomancy grows Giant Slayer Skeletons. Damage grows from about 5 to 10 a beat, so it wins if the Necromancer survives past beat 30",
+   "confidence": 47,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Lost in 54 beats, rival at 53%. The Elf Necromancer (72 health) died at beat 21 after 1 turn; Soldier dealt 123, stopped 112. Rival Focus Fire added 80 to their Wolves.",
+    "surprise": 1,
+    "lesson": "I underrated Focus Fire on a Wolfpack with Opening; a fragile engine Unit needs a taunter"
+   }
+  },
+  {
+   "id": "A8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/champion + goblin/shaman + human/wizard",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Giant Slayers + Horde make the Size 1 Shaman hit the Avenger for 33 and Blast takes 14 from 4 bodies; about 12 damage a beat clears 425 health in 35 beats. Risk: their Ranger and Wizard kill my two small casters",
+   "confidence": 63,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Lost at beat 37 with the rival at 19%. We dealt 441. The Avenger died at beat 19 as planned (209 lost), but Changeling made one of my own Units deal 69 damage to us, and Glamour deflected the Ranger hit.",
+    "surprise": 2,
+    "lesson": "Changeling's 2 stolen turns were worth more than the 19% margin; it swings every fight that lasts past beat 20"
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "dwarf/avenger",
+    "human/priest",
+    "dwarf/elementalist"
+   ],
+   "claim": "Dwarf Avenger (228 health, Size 6) is a decoy that lets a fragile partner act: next to the Elf Necromancer it should absorb over half the attacks so the Necromancer gets 3+ turns, unlike the 1 turn it had beside the Soldier",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Avenger lost 240 vs Necromancer 90; Necromancer got 3 turns, 3 Hemomancy Skeletons, 106 damage",
+    "surprise": 0,
+    "lesson": "Hemomancy works behind a decoy: 3 Skeletons + 36 healing"
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "masterwork",
+   "options": [
+    "unerring",
+    "saintbane",
+    "masterwork"
+   ],
+   "claim": "Masterwork: my powers name Goblin x2, Soldier, Elf, Wizard, Human, Necromancer, Knight, so Goblin Soldier gets +24%, Wizard +16%, others +8-16%. That should turn the 26% margin of my last c7r1 what-if into a win",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "At c5r1 +42 health, +7 damage, +5 rate and a crushing win; at c7r1 +48 health, +6 damage, +5 rate but still lost at 61%",
+    "surprise": 1,
+    "lesson": "solid stats, about half of Mixed Company per party"
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "goblin/soldier + human/wizard + elf/champion + dwarf/beastmaster",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Rival brings 7+ bodies, so echoed Blast should deal 250+; Horde Goblin and Champion hunt the Size 7 Avenger. Risk: every Wolf the Blast kills feeds Vengeance, Witness and Sevenfold on the Troll Avenger",
+   "confidence": 52,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost with rival at 61%, worse than the what-if's 26%. Blast did deal 294 as claimed, but the Troll Avenger (277 lost, still alive) got 4 Sevenfold Skeletons, +15/+9 Vengeance, 90 Witness readiness; No Loss Too Small gave 60 healing and +24 damage because Blast kills Wolves one by one.",
+    "surprise": 1,
+    "lesson": "AoE into summons is punished by No Loss + Vengeance; the Avenger converts deaths on both sides"
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "goblin/shaman + dwarf/soldier + human/archer + elf/druid",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Mixed Company + Masterwork + Combined Arms give about 25-60% stats; about 21 damage a beat should out-race Mend and War Drums and finish within 30 beats, before the Troll Champion snowballs",
+   "confidence": 57,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won in 27 beats at 95% health. Troll Champion died on beat 9 with 0 turns. Archer 274, Soldier 213 (109 by Dreamwork). Same rival party had crushed my trio at 96%.",
+    "surprise": 3,
+    "lesson": "who strikes first snowballs: 96% loss to 95% win from one extra body, a ranged Unit and Masterwork"
+   }
+  },
+  {
+   "id": "A9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "dwarf/avenger + elf/necromancer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A two-Unit long shot into Avenger+Ranger+Wizard that my trio failed against: should lose, with under 60% of their 425 health removed",
+   "confidence": 25,
+   "instead": "keep them home, or a stronger trio",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 55%; removed 188 of the Avenger's 209 but nobody except a Wolf died",
+    "surprise": 0,
+    "lesson": "attacks landed on the Size 7 Avenger, who survived with about 26 health"
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "elf/ranger",
+    "human/knight",
+    "human/shaman"
+   ],
+   "claim": "Elf Ranger is the ranged body that switches Mixed Company on for the c7r1 party: +20% on all four, plus 25+ damage shots draining 12 readiness; should deal 100+ there",
+   "confidence": 68,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Mixed Company did switch on (+78 health, +12 damage, +9 rate) but the Ranger dealt 66 in 2 turns and died at beat 12",
+    "surprise": 1,
+    "lesson": "99 health with the buffs is still one Avenger turn plus a Witness hit"
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "upperHand",
+   "options": [
+    "unerring",
+    "finalHex",
+    "upperHand"
+   ],
+   "claim": "The c7r1 defenders are all melee, so my Wizard (caster) gets +60%: if it covers Blast, Blast damage per hit goes from 7 to about 11; if only normal attacks, it adds under 30",
+   "confidence": 50,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Blast stayed at exactly 7 (147 over 21 entries). Upper Hand touched only 3 normal Wizard attacks but added 50, more than the 30 I allowed. At c3r1 it added 62 over 4 hits.",
+    "surprise": 1,
+    "lesson": "Upper Hand multiplies after Giant Slayers and does not touch Blast; the text says 'deal 60% extra damage', which suggests it might"
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "goblin/soldier + human/wizard + elf/ranger + dwarf/beastmaster",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Last what-ifs got the rival down to 25-61% without Mixed Company; that power swung 100+ points at c7r1 before, so with it and Upper Hand I should win within 35 beats",
+   "confidence": 57,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost in 19 beats, rival at 61%. The Troll Avenger alone dealt 435 in 5 turns + Witness 185 (11 log entries). Vengeance +30/+18, No Loss +48 damage and 118 healing (which via Rowdy Regrowth gave +132 readiness), Sevenfold 5 Skeletons that die and trigger all of it again.",
+    "surprise": 3,
+    "lesson": "Sevenfold + No Loss + Vengeance + Rowdy Regrowth is a loop: every Skeleton I kill makes the Avenger stronger. More damage from me made it worse, not better."
+   }
+  },
+  {
+   "id": "A10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/beastmaster + dwarf/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "11 armor Taunting Knight cuts Orc Beastmaster and Wolf hits to 1-6 while my Wolves hit for 13-20 with Giant Slayers; wins slowly, around 60 beats, if the Knight outlives beat 45",
+   "confidence": 52,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost in 50 beats, rival at 57%. Elf Beastmaster died at beat 17 after 1 turn despite Taunt; Focus Fire gave their Wolves and Elementals 155 extra damage, Opening 148, Sentinel Runes 2 Elementals dealing 132. Knight stopped 341 and struck back for 77.",
+    "surprise": 2,
+    "lesson": "Flat +5 from Focus Fire doubles small hits and largely undoes armor; Opening + Focus Fire is very strong"
+   }
+  },
+  {
+   "id": "A10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/champion + dwarf/avenger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Another two-Unit long shot: Champion instead of Necromancer behind the same decoy. No Skeletons means less soaking, so it should lose with the rival at 40-60%",
+   "confidence": 24,
+   "instead": "Elf Necromancer with the Avenger, or adding the Avenger to a stronger party",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 60% vs 55% for the Necromancer version; Champion dealt 140 vs Necromancer + Skeletons 188",
+    "surprise": 0,
+    "lesson": "beside a decoy, Hemomancy Necromancer slightly beats a Champion"
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 6,
+   "battle": "c1r2-5-0-1",
+   "change": "without giantSlayers",
+   "expect": "Without Giant Slayers we lose 117 of our 255 damage and the rival keeps about 65-70% health",
+   "before": "lost (0% against 36%)",
+   "after": "lost (0% against 74%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r2-6-0-1",
+   "change": "dwarf/beastmaster replaced by elf/druid",
+   "expect": "Druid replacing the Beastmaster loses the Wolves' bodies, so we do worse: rival keeps 50%+",
+   "before": "lost (0% against 25%)",
+   "after": "lost (0% against 71%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c7r1-7-0-wild",
+   "change": "without mixedCompany",
+   "expect": "Without Mixed Company the fight lasts about 50 beats and is near even: lose, or win under 35%",
+   "before": "won (78% against 0%)",
+   "after": "lost (0% against 59%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "human/wizard replaced by goblin/shaman",
+   "expect": "Goblin Shaman instead of the Wizard: fewer AoE, still a loss with rival above 60%",
+   "before": "lost (0% against 96%)",
+   "after": "lost (0% against 75%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-1-0",
+   "change": "human/archer replaced by human/wizard",
+   "expect": "Human Wizard instead of the Archer loses Mixed Company but echo-Blasts 7+ bodies for about 98 a turn; rival ends lower than 47%, still a loss",
+   "before": "lost (0% against 47%)",
+   "after": "lost (0% against 26%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-7-1-0",
+   "change": "elf/champion replaced by elf/archer",
+   "expect": "Elf Champion replaced by Elf Archer gives Archer, Wizard, Soldier = Mixed Company; closer but still a loss, rival at 60-70%",
+   "before": "lost (0% against 96%)",
+   "after": "lost (0% against 62%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-9-0-1",
+   "change": "elf/champion replaced by elf/necromancer",
+   "expect": "Elf Necromancer steals corpses from Sevenfold and refills Horde; rival ends under 50%",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 25%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-9-0-1",
+   "change": "dwarf/beastmaster replaced by dwarf/avenger",
+   "expect": "Dwarf Avenger lives longer than the Beastmaster and grows with deaths, but Horde loses Wolves; about the same result, rival 50-65%",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 63%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-0-1",
+   "change": "human/wizard replaced by human/archer",
+   "expect": "Archer instead of Wizard kills fewer Wolves and Skeletons, so No Loss, Vengeance and Witness fire less; the rival should end below 61%",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 69%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-0-1",
+   "change": "without spellEcho",
+   "expect": "Without Spell Echo, half the Blast: fewer summons die and the Avenger grows less, but total damage drops; about the same 55-70%",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 74%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "CORRECTED DEBRIEF, replaces my first one, which miscounted the small-party fights. Outnumbered against the rival I went 0 for 6: attacks 1v2 at c1r2 (rival left 100%), 2v3 at c1r3 twice (55%, 60%); defences 2v3 at c1r3 (25%), 3v4 at c5r1 (96%), 2v3 at c1r1 (48%). The other four lost pair attacks, all at c1r2 (36, 25, 53, 57%), were 2 against 2, so they say nothing about small parties.",
+   "Closest outnumbered fight: Human Soldier + Dwarf Necromancer defending c1r3 against Avenger + Ranger + Wizard, rival left at 25%. Giant Slayers (81 extra damage in 8 hits), Dreamwork (89) and Skeletons killed the Size 7 Avenger by beat 33, then the Ranger and Wizard, whom Giant Slayers barely touches, finished us.",
+   "Troll Avenger engine at c7r1: Sevenfold + Witness + Vengeance + No Loss Too Small + Rowdy Regrowth. It took the Rift from my four with 47% left, then held it against two more full parties with 61% left each time. In the last battle it dealt 435 in 5 turns (Witness total 185), with +30/+18 Vengeance and 5 Sevenfold Skeletons; No Loss gave its party +48 damage and 118 healing.",
+   "Snowballing: the Shaman/Priest/Troll Champion/Orc Soldier party beat my trio with 96% left at cycle 7, then lost to my four with 95% left at cycle 9. The Troll Champion died on beat 9 without a turn.",
+   "Goblin Soldier with Horde and Dreamwork did 384 of 775 damage at c7r1 (Horde 162, Dreamwork 175) with 104 base health.",
+   "Mixed Company: a single what-if without it turned my 78% win at c7r1 into a loss with 59% left for the Guardians.",
+   "Focus Fire's flat +5 undoes armor on many small hits: 155 extra damage in 31 hits at c1r2, mostly into my 11 armor Knight, along with Opening 148."
+  ],
+  "questions": [
+   "Can a smaller party beat a bigger one once powerups pile up? Six losses, but only two were attacks I chose against three Units, both rated about 25%, so I never tested a counter pair I believed in.",
+   "How much of c7r1 is Sevenfold, and how much No Loss or Witness? I did not isolate the rival's powerups.",
+   "Vengeance triggers on dead summons (12 log entries with no rival Unit dead). The text only says 'ally'; could it say so?",
+   "Upper Hand did not raise Blast (still 7 a hit). The text 'deal 60% extra damage' reads as if it would."
+  ],
+  "strongest": [
+   "Goblin Soldier with Horde + Dreamwork",
+   "Mixed Company",
+   "Troll Avenger with Sevenfold, Witness and No Loss Too Small",
+   "Human Archer with Giant Slayers and Combined Arms",
+   "Opening + Focus Fire on Wolves"
+  ],
+  "weakest": [
+   "Dwarf Beastmaster himself (0 to 3 turns a battle; his Wolves matter)",
+   "Dwarf Necromancer (7 rate, 1 turn in two of six battles)",
+   "Silvershot Doctrine on a mostly melee Elf roster"
+  ],
+  "feel": "Early arithmetic predicted fights well. Being stuck in a Rift made me think about what to commit, especially before cycle 7. Late battles were hard to predict: of my last six sends rated 47 to 63%, five lost. Character mismatches: a Taunting 11 armor Knight could not keep a 103 health partner alive past beat 17, and the Wizard, meant to answer crowds, feeds a party that profits from dead summons. An Avenger profiting from its own dead summons fits its character; the size of the payoff is the problem."
+ }
+}

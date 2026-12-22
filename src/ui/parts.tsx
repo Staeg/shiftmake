@@ -5,6 +5,7 @@ import { CLASSES, MUTATORS, RACES, baseStats, unitName, type MutatorId, type Sta
 import { POWERS, appliesTo, powerScope, type Power, type PowerId } from '../engine/powers.ts';
 import { drawPuppet, puppetHeight } from '../art/puppet.ts';
 import { idle } from '../art/poses.ts';
+import { STAT_ICONS, type StatIconId } from '../art/icons.ts';
 import { drawBackdrop } from '../art/stage.ts';
 
 const dpr = () => Math.min(3, window.devicePixelRatio || 1);
@@ -53,21 +54,31 @@ export function RiftScene({ units, mutator, seed }: { units: UnitSpec[]; mutator
   return <canvas ref={ref} class="rift-scene" aria-hidden="true" />;
 }
 
-const STAT_LABELS: Record<StatKey, string> = { health: 'Health', damage: 'Damage', rate: 'Rate', armor: 'Armor', size: 'Size' };
-const STAT_HELP: Record<StatKey, string> = {
-  health: 'Dies at 0.',
-  damage: 'Health removed by each attack, before armor.',
-  rate: 'Readiness gained each beat. Acts at 100.',
-  armor: 'Subtracted from each attack. Negative armor adds damage.',
-  size: 'Chance of being targeted. Size 6 is hit three times as often as Size 2.',
-};
+const STATS: StatKey[] = ['health', 'damage', 'rate', 'armor', 'size'];
+
+export function StatIcon({ id }: { id: StatIconId }) {
+  const { tip, parts } = STAT_ICONS[id];
+  return (
+    <span class="stat-icon" role="img" aria-label={id} data-tip={tip}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">{parts.map((p) => <path key={p.d} d={p.d} fill={p.fill} />)}</svg>
+    </span>
+  );
+}
+
+const STAT_WORD = /\b([Hh]ealth|[Dd]amage|[Rr]ate|[Aa]rmor|[Ss]ize|[Rr]eadiness)\b/;
+
+/** Rules text with every stat name shown as its icon. Numbers stay on the same line as theirs. */
+export function StatText({ text }: { text: string }) {
+  // Splitting on a capture group puts the stat names at the odd places.
+  return <>{text.split(STAT_WORD).map((part, i) => (i % 2 ? <StatIcon key={i} id={part.toLowerCase() as StatIconId} /> : part.replace(/([\d%]) $/, '$1\u00a0')))}</>;
+}
 
 export function Stats({ values }: { values: Record<StatKey, number | string> }) {
   return (
     <dl class="stats">
-      {(Object.keys(STAT_LABELS) as StatKey[]).map((key) => (
-        <div key={key} class={`stat stat-${key}`} title={STAT_HELP[key]}>
-          <dt>{STAT_LABELS[key]}</dt>
+      {STATS.map((key) => (
+        <div key={key}>
+          <dt><StatIcon id={key} /></dt>
           <dd>{values[key]}</dd>
         </div>
       ))}
@@ -82,7 +93,7 @@ export function PowerCard({ id, onPick, muted }: { id: PowerId; onPick?: () => v
     <>
       <span class="power-scope">{power.kind === 'synergy' ? 'Synergy' : `${power.kind === 'race' ? 'Race' : 'Class'}: ${powerScope(power)}`}</span>
       <strong>{power.name}</strong>
-      <span class="power-text">{power.text}</span>
+      <span class="power-text"><StatText text={power.text} /></span>
     </>
   );
   const cls = `power power-${power.kind}${muted ? ' muted' : ''}`;
@@ -105,16 +116,16 @@ export function UnitDetails({ unit, powers }: { unit: UnitSpec; powers: PowerId[
       </header>
       <Stats values={baseStats(unit)} />
       <ul class="traits">
-        <li><strong>{cls.trait.name}</strong> {cls.trait.text}</li>
-        {race.trait && <li><strong>{race.trait.name}</strong> {race.trait.text}</li>}
-        {relevant.map((p) => <li key={p.id} class={`trait-${p.kind}`}><strong>{p.name}</strong> {p.text}</li>)}
+        <li><strong>{cls.trait.name}</strong> <StatText text={cls.trait.text} /></li>
+        {race.trait && <li><strong>{race.trait.name}</strong> <StatText text={race.trait.text} /></li>}
+        {relevant.map((p) => <li key={p.id} class={`trait-${p.kind}`}><strong>{p.name}</strong> <StatText text={p.text} /></li>)}
       </ul>
     </div>
   );
 }
 
 export function Mutator({ id }: { id: MutatorId }) {
-  return <p class="mutator"><strong>{MUTATORS[id].name}</strong> {MUTATORS[id].text}</p>;
+  return <p class="mutator"><strong>{MUTATORS[id].name}</strong> <StatText text={MUTATORS[id].text} /></p>;
 }
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose?: () => void; children: ComponentChildren; wide?: boolean }) {

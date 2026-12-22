@@ -1,0 +1,935 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "human",
+    "dwarf",
+    "elf",
+    "orc"
+   ],
+   "claim": "7 armor on Dwarf Soldier blunts small hits: Wolves (8-10 dmg) should do 3 or less per hit, so he alone should beat a Beastmaster plus 2 Wolves with more than a third of his health left.",
+   "confidence": 78,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Never tested solo. In pairs Dwarf Soldier lost 3 and 35 vs Beastmaster+Wolves with ~7 and ~20 stopped, as claimed. But once Horde and Giant Slayers added 10-20 per hit (cycle 4) he lost 195 despite stopping ~70.",
+    "surprise": 1,
+    "lesson": "Flat armor 7 is great on cycle 1 and thin by cycle 4; it needs Stall Warts to scale."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "human",
+    "dwarf",
+    "elf",
+    "orc"
+   ],
+   "claim": "Orc Beastmaster brings three bodies and Frenzy turns chip damage into damage; should win a 1v1 against a lone 100 health Guardian with at least 1 Wolf alive.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "Beastmaster never fought solo. In parties he was usually first to die (beats 10-38) and dealt 0-90; Frenzy gave only +3 to +6.",
+    "surprise": 1,
+    "lesson": "Size 5 and -1 armor make the Orc Beastmaster a decoy for the real carries."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/champion",
+   "options": [
+    "dwarf/knight",
+    "dwarf/necromancer",
+    "orc/champion"
+   ],
+   "claim": "Orc Champion solo should kill the Goblin Soldier Guardian (104 health, 3 armor) in 5-6 hits: 23-3=20 per hit rising with Frenzy, and finish with 40+ of 154 health.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "5 turns, 104 damage, finished at 58% (~90 of 154) - predicted 5-6 hits and 40+.",
+    "surprise": 0,
+    "lesson": "Goblin Soldier hits too weakly to threaten a Champion."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "oddCouple",
+   "options": [
+    "diggyHole",
+    "opening",
+    "oddCouple"
+   ],
+   "claim": "With 2-Unit parties until cycle 3, +25% to three stats is about a 1.9x swing in fighting power; a pair should beat an equal-count pair without it with both Units standing.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Odd Couple gave +68 health, +8 damage, +4 rate over the pair; beat the 1.9x-boosted solo at 50% left. No equal-count unboosted pair met yet.",
+    "surprise": 0,
+    "lesson": "Odd Couple does not boost Wolves, so it is worth less on summoners."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier + orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Soldier (195 health, 20 dmg with Odd Couple) takes 3ish per Wolf hit; pair clears Guardians easily and beats a rival solo or unboosted pair here.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Pair beat Guardians at 95% health, then beat Forsaken Elf Champion at 50% (both standing). But Wolves targeted mostly the Beastmaster; Soldier lost only 3 in the Guardian fight.",
+    "surprise": 0,
+    "lesson": "Forsaken Champion alone does 241 damage in 35 beats: nearly equals a pair."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Beats Guardian with ~50 health left. Rival party of 2 would beat him after; I hold only if the rival skips it or sends a solo.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat Guardian at 58% health, then beat solo Orc Militia+Recruit at 53%. Rival did send only a solo.",
+    "surprise": 1,
+    "lesson": "A solo Champion holds against solos; Valor on a Recruit kill healed 20 so small summons feed Champions."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "orc/soldier",
+    "dwarf/avenger",
+    "dwarf/knight"
+   ],
+   "claim": "Orc Soldier loses only his useless armor in Corrosion; with Shield Drill he should kill the lone Forsaken Ranger (123 health, 33 dmg) in 7 or fewer hits.",
+   "confidence": 85,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Killed Ranger in 6 turns, 123 damage.",
+    "surprise": 0,
+    "lesson": "Fed 13 Frenzy stacks by capped hits: the 3-damage pings actively helped him (+13 dmg)."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "shieldDrill",
+   "options": [
+    "firstBlood",
+    "shieldDrill",
+    "focusFire"
+   ],
+   "claim": "Shield Drill caps the Forsaken Ranger's ~33 damage hits at 3, so 12-20 shots do under 70 damage to the Soldier instead of killing him in 5. Cost: 2 armor vs melee, which shows as ~2 extra damage per melee hit on Dwarf Soldier.",
+   "confidence": 92,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "14 triggers prevented 403 of 442 damage. Dwarf Soldier lost 35 in 42 beats vs Beastmaster+Wolves, with armor still stopping ~20, so the 2 armor cost was minor.",
+    "surprise": 1,
+    "lesson": "Damage cap 3 plus Orc Frenzy is a combo; cost of 2 armor barely visible."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Pure counter pick: Ranger's hits do 3 each; Soldier wins with over 60% health left.",
+   "confidence": 92,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won at 73% health, lost 39 to 13 shots of 3 each; 403 damage prevented.",
+    "surprise": 1,
+    "lesson": "Shield Drill is not a counter, it is an off switch: a single ranged Unit cannot beat a Soldier at all."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "troll",
+    "human",
+    "elf"
+   ],
+   "claim": "Brings two Units at once plus Combined Arms; Human Soldier (143 health, 5 armor, immune to ranged with Shield Drill) should be the last or second-to-last of ours standing in his first mixed-damage fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Human Soldier dealt 175 of 202 damage and survived; Wizard dealt 62+90 in a loss. Combined Arms +21 health/+3 dmg/+2 rate on Soldier in a pair.",
+    "surprise": 1,
+    "lesson": "Human Soldier is the actual carry; the tank label undersells him."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "dwarf/avenger",
+    "orc/militia",
+    "dwarf/knight"
+   ],
+   "claim": "Knight's 11 armor plus Odd Couple health (255) should let him absorb the Forsaken Champion's 37-damage hits for 26 each; he stays standing in a win while dealing under 25% of party damage. In Haze his rate falls to ~4 so offence is poor.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Knight absorbed 160 of 262, armor stopped 55, survived; dealt 27 of 202 (13%). Only 2 turns in 49 beats.",
+    "surprise": 1,
+    "lesson": "Taunt fires only once per own turn, so at rate 4 in Haze it barely exists."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "firstBlood",
+    "dreamwork",
+    "overflow"
+   ],
+   "claim": "Dreamwork should add close to one extra Soldier attack per Soldier turn when an ally is fast enough: Human Soldier with Knight should get at least 2 bonus strikes per battle, Dwarf Soldier with Wolves about double his attacks.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Dreamwork triggered once for 25 damage in Haze: needs ally hits, and the Knight only swung twice.",
+    "surprise": 1,
+    "lesson": "Dreamwork depends on the partner's attack count; pairing with a Knight wastes it."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "dwarf/knight + human/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Forsaken Champion deals ~37x0.17=6 per beat; we have ~590 effective health against him and deal ~3.2 per beat to his 202, so we win around beat 60 with the Knight up.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 49 (predicted ~60) with 56% health; Champion dealt 262 in 49 beats =5.3/beat (predicted 6). Rival's new Giant Slayers added 30.",
+    "surprise": 0,
+    "lesson": "Two armored bodies beat one Forsaken carry comfortably."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion + human/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Champion (192 health, 29 dmg) and Wizard (114 health, Blast) clear Soldier+Druid before Bear Form pays off, then meet a rival party of 2-3 with roughly even odds; Blast shines if they bring Wolves.",
+   "confidence": 52,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Cleared Guardians at 100% health in 33 beats. Lost to Ranger+Beastmaster+Goblin Soldier, who kept 49%. Blast did 90 in 3 turns on 5 bodies as claimed. Goblin Soldier alone dealt 143, with Horde 57 and Giant Slayers 72 bonus.",
+    "surprise": 2,
+    "lesson": "Horde counts Wolves, so a 14-damage Goblin Soldier hits for ~30. Not even odds."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "human/knight",
+   "options": [
+    "orc/militia",
+    "dwarf/elementalist",
+    "human/knight"
+   ],
+   "claim": "In a pair, Human Knight gets +37% (about 256 health, 24 dmg, 11 rate), so unlike the Dwarf Knight he should deal at least 30% of the pair's damage while still absorbing the most.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Dealt 107 of 214 (50%), absorbed 131 of 171.",
+    "surprise": 1,
+    "lesson": "Human Knight with counters equals a Champion in damage: tank out-damaging its role."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "dineInHell",
+   "options": [
+    "seeingRed",
+    "dineInHell",
+    "lastStand"
+   ],
+   "claim": "Dine in Hell pays out without waiting for the Knight's slow rate: a Knight hit 4+ times should deal more with counters than Dwarf Knight's own swings, and at least 25% of a Knight's damage overall.",
+   "confidence": 72,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Dwarf Knight took 1 turn in 46 beats but dealt 111: 91 from 8 counters vs 4 enemies. Human Knight 54 of 107 from 4 counters.",
+    "surprise": 2,
+    "lesson": "Against Recruit swarms Dine in Hell makes a Knight the top damage-per-turn Unit in the match; also gets 3 kills."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Goblin Wizard (60 health) and Orc Champion (154) face 192+256 health and ~8 damage per beat; we win in ~35 beats with both alive even though Corrosion zeroes Knight armor and Giant Slayers hits our Size 5-6 bodies.",
+   "confidence": 74,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 27 with 95% health. Giant Slayers added only 36; Corrosion did not matter.",
+    "surprise": 1,
+    "lesson": "Rate and numbers of the pair bonus dwarf the 9 lost armor."
+   }
+  },
+  {
+   "id": "B4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/soldier + human/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "What-if left them 23%. Shield Drill voids the Ranger, Blast hits 5 bodies, but Horde Goblin Soldier with Giant Slayers likely still outruns us; I lose if the Wizard dies before beat 22.",
+   "confidence": 35,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival at 11%. Horde 45 and Giant Slayers 93 extra. But the Wizard lasted to beat 38; the Soldier died first at 30.",
+    "surprise": 1,
+    "lesson": "Closer than 35% suggested; Ranger did 9 total damage thanks to Shield Drill and Heavy Air."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "dwarf/necromancer",
+   "options": [
+    "dwarf/elementalist",
+    "dwarf/necromancer",
+    "human/archer"
+   ],
+   "claim": "Against 5 enemy bodies the Necromancer should raise at least 2 Skeletons before the fight ends, and his 3 armor / Size 2 keeps him alive longer than the Orc Soldier.",
+   "confidence": 62,
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "One Skeleton, 11 damage; died at beat 45, dealt 42 total. He did outlive the Orc Soldier (21).",
+    "surprise": 2,
+    "lesson": "Raise Dead needs early deaths; Skeletons at 8 rate, 40 health barely act once."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "sunder",
+   "options": [
+    "firstBlood",
+    "sunder",
+    "contagiousZeal"
+   ],
+   "claim": "Rival armor is only 0-3, so Sunder is not a counter here; but armor goes negative, so each Knight hit should add ~10 damage to every later hit on that target. Expect the report to show 30+ damage let in by negative armor in a Knight fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "3 Sunders removed 30 armor and let in ~50+12 extra damage; 209 dealt in 20 beats, win at 100% vs a fight that took 27 beats before.",
+    "surprise": 2,
+    "lesson": "Sunder is generic +10 damage per hit for the team, not an anti-armor tool; works best on unarmored prey."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/soldier + human/wizard + dwarf/necromancer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The pair left them 11%. Losing Odd Couple costs us 25% stats, but Necromancer adds 96 health, a body and Skeletons, and Combined Arms doubles on the Wizard. We win narrowly, 20-40% left.",
+   "confidence": 72,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 19%, worse than the same pair without the Necromancer (11%). Necromancer dealt 42 in 3 turns and raised one Skeleton that dealt 11. Orc Soldier fell at beat 21 instead of 30.",
+    "surprise": 3,
+    "lesson": "Losing Odd Couple cost as much as a whole third Unit gave. Odd Couple punishes growing the party."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "dwarf/soldier + orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Rematch of a fight lost with 9% left against us; same stats, new dice. Recruit swarm with R-selected remains slightly favoured.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival at 43% (last time 9%). R-selected gave +504 readiness, about 5 extra turns.",
+    "surprise": 1,
+    "lesson": "Variance on the same fight is large: 9% to 43% left."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "dwarf/elementalist",
+    "orc/militia",
+    "human/priest"
+   ],
+   "claim": "Human Priest is a support: in his first fight he should deal under 25% of party damage and heal under 60, not enough to change the result of a losing fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Priest dealt 104 in 6 turns/35 beats vs Necromancer's 124 in 7 turns/172 beats (46% of party damage). Healed 72, half of it on herself. Did not change the result.",
+    "surprise": 2,
+    "lesson": "A Human Priest with +37% stats is a damage dealer who also heals: role mismatch."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "stallWarts",
+   "options": [
+    "stallWarts",
+    "duel",
+    "inStep"
+   ],
+   "claim": "Rival wins with many small hits, so a Dwarf hit 5 times has +10 armor and most further hits do under 5. Dwarf Soldier should stop 120+ damage with armor (was ~70) and outlive all partners. The lost rate matters little because Dreamwork and Dine in Hell attack without readiness.",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Dwarf Soldier stopped ~252 (was 70) and was last with the Wizard; Necromancer stopped ~9800. Dreamwork only fired twice though.",
+    "surprise": 2,
+    "lesson": "+2 armor per hit has no cap; only effect damage like Blast beats it."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "dwarf/soldier + orc/beastmaster + human/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Shield Drill voids the Ranger, Stall Warts outgrows the Wolves and Horde Goblin, Blast plus Dreamwork deal ~11 per beat into 409 health. Win with the Dwarf Soldier alive.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won at 21%. Dwarf Soldier alive with 52 health; armor stopped ~252 (Stall Warts +28). Blast 129 over 7 Wizard turns, 5 kills. Damage pace was only ~7 per beat.",
+    "surprise": 1,
+    "lesson": "The growing tank buys time for a Wizard, who is the real killer: 252 of our ~430 damage."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + human/priest",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Two supports with no carry: about 235 health and ~5 damage per beat against a Champion plus 4 Militia bodies doing ~10 per beat. They should lose by beat 35 and leave the rival above 50%.",
+   "confidence": 8,
+   "instead": "orc/soldier + dwarf/necromancer + human/priest, whose Soldier would supply the damage.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost with rival at 68% as predicted, but it took 172 beats, not 35. Necromancer gained +194 armor from 103 hits and stood alone for 137 beats against four attackers.",
+    "surprise": 3,
+    "lesson": "Stall Warts makes any Dwarf, even a caster, near-immortal to attacks. The Priest dealt 104 in 35 beats: more than the Champion opposite per beat."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "troll",
+    "fae",
+    "elf"
+   ],
+   "claim": "Troll bodies (Size 7) feed Giant Slayers, Elves do not. Three new free bodies give me an attack party of four; an Elf in it should be the top damage dealer of that party.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Elf Champion dealt 131, top of party (Avenger 87, Priest 86, Soldier 40).",
+    "surprise": 0,
+    "lesson": "Champion plus Valor heals (50) remains a solid carry."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "dwarf/avenger",
+    "human/archer",
+    "elf/ranger"
+   ],
+   "claim": "Dwarf Avenger (228 health, 3 armor, Size 6) draws the most attacks, so Stall Warts should stack to +15 or more armor on him; he outlives every partner and gains Vengeance from their deaths.",
+   "confidence": 78,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "+100 armor from 65 hits, stopped ~2600, last to die at 95. Vengeance gave +15 dmg/+9 rate but Stall Warts removed 15 rate.",
+    "surprise": 1,
+    "lesson": "Stall Warts and Vengeance cancel each other's rate: named synergy inside Dwarf Avenger is negative."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "spreadingCurse",
+   "options": [
+    "firstBlood",
+    "sentinelRunes",
+    "spreadingCurse"
+   ],
+   "claim": "Rival parties are swarms of 5-8 bodies. After the 2nd and 3rd death everyone has 3 then 7 Hex, i.e. 9-21 damage per enemy turn, ignoring armor. Expect 100+ Hex damage per won fight, and R-selected's extra turns should speed it up.",
+   "confidence": 76,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "CORRECTION: Hex did zero damage. In c5r1-8 the enemy lost 587 and our Units dealt exactly 587, with +247 Hex; same balance in c1r1-10 (430=430, +26 Hex) and c1r2-10 (730=730, +162 Hex).",
+    "surprise": 3,
+    "lesson": "Hex appears inert unless another power (Overwhelm, Crippling, Malediction...) gives it an effect. Spreading Curse alone did nothing in my match, though the report shows it triggering."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/avenger + orc/soldier + elf/champion + human/priest",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "8 bodies with ~27 damage per beat against our 585 health and ~10 per beat. We only win if three small ones die by beat 20 and Spreading Curse snowballs; otherwise we fall by beat 35.",
+   "confidence": 38,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost at 30% rival health. Only one Unit and one Wolf died by beat 49, so the curse never snowballed (19 Hex over 13 applications). Avenger alone from beat 52 to 95. Giant Slayers 717 extra before armor.",
+    "surprise": 1,
+    "lesson": "Goblin Wizard's Blast (117 by effects) is what finally kills an armored Dwarf."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + elf/archer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Archer (90 health, 28 dmg with Silvershot and Odd Couple) must kill 2 Recruits before dying; then the immortal-ish Necromancer outlasts them while Hex ticks. Probably the Archer dies first.",
+   "confidence": 30,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Archer died at beat 20 after 2 turns with 0 kills; Necromancer survived until 76 dealing only 38; rival at 97%.",
+    "surprise": 1,
+    "lesson": "Stall Warts' -6 rate made the Necromancer take 2 turns in 76 beats: survival without offence is just delay."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "orc/avenger",
+    "orc/militia",
+    "human/archer"
+   ],
+   "claim": "Orc Avenger (209 health, no armor, Size 7) is a third dwarfless frontliner; against Giant Slayers his Size gives them +15 per hit, so he should be the first of his party to die despite the most health.",
+   "confidence": 62,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Orc Avenger died at beat 10 from 209 health; first of his party, one turn, 19 damage. Giant Slayers added 84 in 6 hits.",
+    "surprise": 2,
+    "lesson": "Against Giant Slayers a bigger health bar on a Size 7 body is worth less than a Size 2 archer. Vengeance is useless when the Avenger dies first."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "holyConstructs",
+   "options": [
+    "felineGrace",
+    "holyConstructs",
+    "overflow"
+   ],
+   "claim": "In a party of four hurt allies the first two Mends should create 3-4 Elementals (55 health, 12 dmg, 4 armor each): 150+ health of extra bodies and 60+ damage in a 40-beat fight. That should be worth more than a fifth Unit.",
+   "confidence": 74,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "4 Elementals absorbed 160 damage and healed 55, as claimed, but dealt only 42 damage in 6 turns.",
+    "surprise": 1,
+    "lesson": "Elementals are meat shields, not damage; still a very strong pick for a support class."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/avenger + orc/soldier + human/priest + elf/druid",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "This party has no Blast, so Stall Warts works; Shield Drill voids Ranger and Shaman; Holy Constructs adds bodies. Win around beat 45 with the Avenger and an Elemental standing.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won at 82%, but at beat 63 not 45, because Human Soldier healed 90 from Hold the Standard. Avenger survived with 3 Elementals. Dreamwork 115 damage in 6 triggers.",
+    "surprise": 1,
+    "lesson": "Orc Soldier with Dreamwork in a party of four was the top damage dealer (240)."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/wizard + dwarf/soldier + orc/beastmaster + elf/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Blast (48 per turn over 8 bodies) must land 4 times and trigger the curse before the Wizard dies. Throwing Axes made their Beastmaster ranged, so Shield Drill also caps him. Still an underdog.",
+   "confidence": 32,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "CORRECTION: won at 60%, Blast landed 6 turns for 178 and Shield Drill prevented 42 as claimed, but the curse (+247 Hex) did no damage: enemy lost 587, our Units dealt 587. Valor healing 293 was the real swing.",
+    "surprise": 2,
+    "lesson": "Wizard, Champion and Valor over seven bodies won this, not the Hex snowball I credited."
+   }
+  },
+  {
+   "id": "B8.5",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + orc/avenger + elf/archer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Leftovers against a Militia swarm: ~8 damage per beat into 352 health while they deal ~17. Likely lose, Necromancer last.",
+   "confidence": 22,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Wiped in 26 beats, rival 100%. Necromancer fell at 24, Archer last at 26 with 94 damage in 3 turns.",
+    "surprise": 1,
+    "lesson": "Stall Warts needs time to stack: focused early (8 hits, +8 armor) the Necromancer died before it mattered."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "elf/beastmaster",
+   "options": [
+    "human/archer",
+    "elf/beastmaster",
+    "orc/militia"
+   ],
+   "claim": "Elf Beastmaster brings 185 health over three small bodies, which Giant Slayers cannot punish like the Avenger; he and his Wolves should deal more than half of the party's damage.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Elf Beastmaster dealt 29 and Wolves 13 = 42 of 192 (22%); all dead by beat 17. Necromancer dealt 82, Avenger 57.",
+    "surprise": 2,
+    "lesson": "Wolves without Menagerie start at 0 readiness and die before acting (0 and 1 turns). Rival's with Menagerie act 4-7 times."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "passTheTorch",
+   "options": [
+    "seeingRed",
+    "wagesOfVirtue",
+    "passTheTorch"
+   ],
+   "claim": "In fights where we lose 1-2 Units, the survivor gains e.g. +10 damage and +30-50 health per death. Should show at least +60 total health in the next lost or close fight, best when a big body dies first.",
+   "confidence": 66,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "+76 health/+25 dmg in c7r1, +89/+32 in c5r1 (both lost), +66/+13 in the c1r3 win where Orc Champion survived at 36% after the Knight died.",
+    "surprise": 1,
+    "lesson": "Numbers as claimed; decisive only in the close c1r3 defence."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + orc/avenger + elf/beastmaster",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Longshot at the only Rift that can still win the match: 630 health with Blast, Horde and Giant Slayers versus our leftovers. Expect a wipe before beat 35 with rival above 60%.",
+   "confidence": 5,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Wiped at beat 38 (predicted before 35), rival at 79%. Beastmaster died at 17 and Avenger at 20.",
+    "surprise": 0,
+    "lesson": "Rift strength comes from who you locked where: my four best Units sat on tier 1 Rifts all match."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/archer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Forsaken Archer alone (115 health, 35 dmg, 21 rate) has the dps of a pair but no bodies in front; five attackers kill him by beat 15 after at most 1 kill.",
+   "confidence": 4,
+   "instead": "adding him to the c7r1 party's slot by drafting around him, or teaming him with the Necromancer; a glass cannon alone against a swarm is the worst use of Forsaken.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Forsaken Archer died at beat 7 after one attack for 34 and 0 kills; rival 100%.",
+    "surprise": 1,
+    "lesson": "Forsaken scales with toughness; ranged fragile Elves gain little against swarms. Bringing two bodies would have done more."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "human/archer",
+    "dwarf/elementalist",
+    "orc/militia"
+   ],
+   "claim": "Human Archer in a party of four gets +36% (about 120 health, 27 dmg, 16 rate) and should be the top single damage dealer of the leftover party.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Archer dealt 125 in 4 turns, died at 31; Dwarf Necromancer dealt 143 in 4 turns, died last at 54.",
+    "surprise": 1,
+    "lesson": "Archer's per-beat damage was higher; living longer beats hitting harder. Pass the Torch fed the Necromancer +37 dmg."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "thrillHunt",
+   "options": [
+    "firstBlood",
+    "thrillHunt",
+    "shieldAndSpear"
+   ],
+   "claim": "Should do almost nothing: my unboosted Wolves got 0-1 kills in most fights (45 health, 0 starting readiness). I expect at most 1 extra Wolf across both parties this cycle.",
+   "confidence": 72,
+   "instead": "First Blood: three Orcs in my defending and attacking parties would each get a free ~20 damage hit.",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Exactly 1 extra Wolf (34 damage) and +14 total damage in c1r1; did nothing in c5r1.",
+    "surprise": 0,
+    "lesson": "Not as useless as thought: the one kill gave +2 damage to seven allies, but Wolves rarely land last hits."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/soldier + orc/beastmaster + human/wizard + elf/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Blast hits five bodies of 50-150 health; the party that beat 8 bodies at c5r1 should clear 5 before beat 40, with curse snowballing on Recruits. Win with 40%+ left.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 34 with 65% left and nobody dead. Blast 77 over 13 hits, Valor healed 213.",
+    "surprise": 0,
+    "lesson": "Valor heals all allies including Wolves, so a Champion in a seven-body party out-heals a Priest (213 vs 149 best)."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + human/archer + orc/avenger + elf/beastmaster",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Leftovers against a balanced party (Wizard, Champion, Beastmaster, Soldier) that beat a better one of mine with 90% left. Avenger dies first to Giant Slayers; wiped by beat 45.",
+   "confidence": 7,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost, rival 70%, wiped at 54 not 45. Beastmaster died first at beat 9 with 0 turns; Avenger at 25.",
+    "surprise": 1,
+    "lesson": "Four Skeletons dealt 28 damage in total."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "orc/champion replaced by orc/soldier",
+   "expect": "Orc Soldier with Dreamwork and 40 readiness plus Wizard still loses, but leaves the rival under 40% because Shield Drill nullifies the Ranger and Dreamwork strikes follow each Wizard hit.",
+   "before": "lost (0% against 49%)",
+   "after": "lost (0% against 23%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r1-4-0-1",
+   "change": "dwarf/soldier replaced by dwarf/knight",
+   "expect": "Knight with Dine in Hell beats Champion+Militia swarm that beat the Soldier, because 18ish hits trigger counters on 50-health Recruits; we win with 20%+ left.",
+   "before": "lost (0% against 9%)",
+   "after": "won (12% against 0%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r1-6-1-0",
+   "change": "human/priest replaced by orc/soldier",
+   "expect": "Orc Soldier brings more damage than the Priest: rival ends below 68%, still a loss.",
+   "before": "lost (0% against 68%)",
+   "after": "lost (0% against 56%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "human/priest replaced by human/wizard",
+   "expect": "Human Wizard's Blast on 8 bodies (48 per turn) speeds up deaths and starts the Spreading Curse; we win.",
+   "before": "lost (0% against 30%)",
+   "after": "lost (0% against 36%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "without dineInHell",
+   "expect": "Without Dine in Hell (290 damage) the pair loses this fight clearly.",
+   "before": "won (22% against 0%)",
+   "after": "lost (0% against 96%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r3-9-0-1",
+   "change": "without sunder",
+   "expect": "Without Sunder (~226 extra damage let in) we lose to the party of four.",
+   "before": "won (36% against 0%)",
+   "after": "lost (0% against 58%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Dine in Hell is the strongest thing I had. Dwarf Knight, c1r2 cycle 10: 0 turns taken, 566 damage from 26 counters, 5 kills. Cycle 9: 1 turn, 310 damage. What-if without it (c1r2-9-0-1): win at 22% became loss against 96%. The tank is the best damage dealer in the match and wants to be slow and hit often.",
+   "Dine in Hell counters also apply Sunder (12 Sunders from 1 Knight turn). Armor has no floor, so each counter is worth +10 damage per later hit: a target countered 5 times takes +50. What-if without Sunder (c1r3-9-0-1): win at 36% became loss against 58%. Sunder reads as an anti-armor counter but is best against unarmored targets.",
+   "Spreading Curse did literally nothing alone. +247 Hex in c5r1 cycle 8, yet enemy health lost (587) equals our Units' damage (587); same in two other fights. Hex only matters if another power gives it an effect. The text and the report's '+247 hex' line both made me believe it was winning fights.",
+   "Stall Warts makes any Dwarf nearly unkillable by attacks: a Necromancer (96 health caster) stood alone against four attackers for 137 beats, +194 armor, ~9800 damage stopped. But -1 rate per hit removes his offence, so those fights are slow certain losses. Blast is the real answer to it.",
+   "Shield Drill is an off switch, not a counter: 403 of 442 Forsaken Ranger damage prevented. With Orc Frenzy the 3-damage pings even fed him +13 damage. Its -2 armor cost was never noticeable.",
+   "Odd Couple is worth about a full Unit: Orc Soldier + Wizard left the rival at 11%; adding a Necromancer (losing Odd Couple) left them at 19%. Two Odd Couple pairs with Knights held tier 1 Rifts from cycle 3-4; one never lost, the other fell only to four Units in cycle 10.",
+   "Holding a Rift locks Units in it, so early wins put my best four Units (both Knights, Human Soldier, Orc Champion) on tier 1 Rifts for the whole match while tiers 2-4 were decided by leftovers. That lost me the match more than any draft did."
+  ],
+  "questions": [
+   "Is Spreading Curse meant to be inert without a second Hex power? If so the offer should say so, and the report should mark it 'no effect'.",
+   "Should Sunder trigger on Dine in Hell counters, and should armor go below 0 without limit?",
+   "Should a player be able to withdraw from a held Rift? Winning tier 1 early felt like a penalty by cycle 7.",
+   "Giant Slayers had 300-717 extra damage per long fight. Is there any real counterplay except bringing Size 1-2 Units? Big Size already means being hit more, so it punishes the same trait twice.",
+   "Stall Warts removed 15 rate from a 9-rate Avenger: is there a floor, and what is it? The rules do not say.",
+   "How much of Stall Warts' value is just stalling? The what-if limit kept me from testing the Knight without it."
+  ],
+  "strongest": [
+   "Dine in Hell",
+   "Sunder with Dine in Hell",
+   "Dwarf Knight and Human Knight",
+   "Human Wizard (Blast vs swarms)",
+   "Rival's Giant Slayers + Horde + R-selected + Menagerie"
+  ],
+  "weakest": [
+   "Spreading Curse without another Hex power",
+   "Orc Avenger (209 health, dead by beat 10, 20 and 25)",
+   "Dwarf Necromancer's Skeletons (0-11 damage each)",
+   "Beastmaster without Menagerie",
+   "Thrill of the Hunt"
+  ],
+  "feel": "First two cycles were crisp: reading a holder and picking its counter (Shield Drill vs lone Ranger) was the best moment. Mid-game the rival's swarm powers all added flat damage per hit and I had no way back from being locked on tier 1. Cycle 8, retaking tiers 2 and 3 at once, felt great; by cycle 9 the score was out of reach. Character mismatches: tanks are top damage without acting, Priest out-damaged a Necromancer, Avengers with the most health die first, a caster Dwarf out-tanks everyone, and a Champion's Valor (213-293) out-heals a Priest (72-149)."
+ }
+}

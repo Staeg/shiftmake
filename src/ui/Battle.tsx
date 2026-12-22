@@ -3,8 +3,8 @@ import { replay as runReplay } from '../engine/battle.ts';
 import { CLASSES, MUTATORS, RACES, SUMMONS, type ClassId, type SummonId } from '../engine/content.ts';
 import type { BattleRecord, Match } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
-import { drawFrame, fighterAt, sceneAt, stageBattle, type View } from '../art/stage.ts';
-import { Modal, PowerCard, Stats } from './parts.tsx';
+import { drawFrame, fighterAt, mirror, sceneAt, stageBattle, type View } from '../art/stage.ts';
+import { Modal, PowerCard, StatText, Stats } from './parts.tsx';
 import { buildLog, type LogLine } from './log.ts';
 
 const SPEEDS = [0.5, 1, 2, 4];
@@ -19,10 +19,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   // Always show the player on the left, even when they were defending.
   const mirrored = record.players[1] === me;
   const replay = useMemo(() => runReplay(record.input), [record]);
-  const staging = useMemo(() => {
-    const s = stageBattle(replay);
-    return mirrored ? { ...s, spots: s.spots.map((p) => ({ x: 1 - p.x, y: p.y })), replay: { ...s.replay, fighters: s.replay.fighters.map((f) => ({ ...f, side: (1 - f.side) as 0 | 1 })), winner: s.replay.winner === null ? null : ((1 - s.replay.winner) as 0 | 1) } } : s;
-  }, [replay, mirrored]);
+  const staging = useMemo(() => (mirrored ? mirror(stageBattle(replay)) : stageBattle(replay)), [replay, mirrored]);
   const lines = useMemo(() => buildLog(replay), [replay]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const time = useRef(0);
@@ -126,7 +123,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
         <h1>
           <span class="side-a">{sideName(match, record, mySide, me)}</span> against <span class="side-b">{sideName(match, record, (1 - mySide) as 0 | 1, me)}</span>
         </h1>
-        {record.input.mutator && <p title={MUTATORS[record.input.mutator].text}><strong>{MUTATORS[record.input.mutator].name}</strong> {MUTATORS[record.input.mutator].text}</p>}
+        {record.input.mutator && <p><strong>{MUTATORS[record.input.mutator].name}</strong> <StatText text={MUTATORS[record.input.mutator].text} /></p>}
         <button type="button" class="ghost" onClick={() => setShowPowers(true)}>Powerups</button>
       </header>
 
@@ -151,11 +148,11 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
             <ul class="traits">
               {fighter.race ? (
                 <>
-                  <li><strong>{CLASSES[fighter.cls as ClassId].trait.name}</strong> {CLASSES[fighter.cls as ClassId].trait.text}</li>
-                  {RACES[fighter.race].trait && <li><strong>{RACES[fighter.race].trait!.name}</strong> {RACES[fighter.race].trait!.text}</li>}
+                  <li><strong>{CLASSES[fighter.cls as ClassId].trait.name}</strong> <StatText text={CLASSES[fighter.cls as ClassId].trait.text} /></li>
+                  {RACES[fighter.race].trait && <li><strong>{RACES[fighter.race].trait!.name}</strong> <StatText text={RACES[fighter.race].trait!.text} /></li>}
                 </>
-              ) : <li>{SUMMONS[fighter.cls as SummonId].text}</li>}
-              {record.input.sides[fighter.side].powers.map((id) => POWERS[id]!).filter((p) => p && (p.for === fighter.race || p.for === fighter.cls)).map((p) => <li key={p.id} class={`trait-${p.kind}`}><strong>{p.name}</strong> {p.text}</li>)}
+              ) : <li><StatText text={SUMMONS[fighter.cls as SummonId].text} /></li>}
+              {record.input.sides[fighter.side].powers.map((id) => POWERS[id]!).filter((p) => p && (p.for === fighter.race || p.for === fighter.cls)).map((p) => <li key={p.id} class={`trait-${p.kind}`}><strong>{p.name}</strong> <StatText text={p.text} /></li>)}
             </ul>
           </aside>
         )}
@@ -216,7 +213,7 @@ function Log({ lines, current, names, follow, onJump }: { lines: LogLine[]; curr
             <span>
               {line.text.split(/(\{\d+\})/).map((part, j) => {
                 const id = /^\{(\d+)\}$/.exec(part)?.[1];
-                return id === undefined ? part : <b key={j} class={names[Number(id)]!.side === 0 ? 'side-a' : 'side-b'}>{names[Number(id)]!.name}</b>;
+                return id === undefined ? <StatText key={j} text={part} /> : <b key={j} class={names[Number(id)]!.side === 0 ? 'side-a' : 'side-b'}>{names[Number(id)]!.name}</b>;
               })}
             </span>
           </button>

@@ -1,0 +1,3286 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 444,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r2-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1723627363,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork",
+       "upperHand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 50,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     57
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4048857616,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork",
+       "upperHand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 41,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     60
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1693206736,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork",
+       "upperHand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 19,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2649351260,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork",
+       "upperHand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 19,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     61
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3837875982,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 31,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     48,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1822290008,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     55
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2188920274,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 27,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     95,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 193363780,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms",
+       "masterwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 26,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     61
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2727431619,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 30,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     57
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-8-0-1",
+   "cycle": 8,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1803826622,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 54,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     53
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-8-0-1",
+   "cycle": 8,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3046863985,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 37,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     19
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 3358749485,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire",
+       "witness"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany",
+       "combinedArms"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     47,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3760592722,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 58,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     23,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 979703352,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums",
+       "gargantuanZeal",
+       "rowdyRegrowth",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     96,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-0-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2409827263,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire",
+       "gallowsworn",
+       "horde",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     78,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-6-0-1",
+   "cycle": 6,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3644168160,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 56,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     25
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4168342219,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall",
+       "warDrums"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 54,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     25,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1889263359,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 59,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     36
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 798539391,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "militia"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "human",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     62,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2834846114,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "militia"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "human",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 51,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     55,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-1",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1562963454,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers",
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling",
+       "noLossTooSmall"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 51,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     56,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 130482802,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 12,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1275617109,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 58,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     23
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-4-1-0",
+   "cycle": 4,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2935765589,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms",
+       "changeling"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy",
+       "giantSlayers"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 33,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     64,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1426232904,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 55,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     40,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1294283646,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 28,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     89
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3724569031,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "ranger"
+       },
+       {
+        "race": "elf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 22,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     80,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2461531146,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "ranger"
+       },
+       {
+        "race": "elf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     85,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3380212694,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork",
+       "silvershot",
+       "hemomancy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening",
+       "glamour",
+       "combinedArms"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 29,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     70,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3908404493,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 41,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     21,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-2-1-wild",
+   "cycle": 2,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2069190384,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold",
+       "opening"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 22,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     99,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-0-wild",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1301622648,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "spellEcho",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 53,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     51,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3078760583,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 21,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     70,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3304295114,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sevenfold"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 88,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     41,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 322085142,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sevenfold"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 74,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     42,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3583222308,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 92,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     38
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1955951777,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sevenfold"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 90,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     18
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 977819004,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sevenfold"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 59,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     21
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 37,
+   "essence": 0,
+   "races": [
+    "dwarf",
+    "human",
+    "elf",
+    "goblin"
+   ],
+   "roster": [
+    {
+     "race": "dwarf",
+     "cls": "soldier",
+     "id": "0-dwarf/soldier",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "0-human/wizard",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "0-human/soldier",
+     "rift": "c3r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "necromancer",
+     "id": "0-dwarf/necromancer",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "0-elf/champion",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "0-dwarf/knight",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "0-elf/druid",
+     "rift": "c5r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "beastmaster",
+     "id": "0-dwarf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "0-human/archer",
+     "rift": "c5r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "shaman",
+     "id": "0-goblin/shaman",
+     "rift": "c5r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "soldier",
+     "id": "0-goblin/soldier",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "militia",
+     "id": "0-goblin/militia",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "0-elf/archer",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "necromancer",
+     "id": "0-elf/necromancer",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "0-dwarf/avenger",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "0-elf/ranger",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "spellEcho",
+    "dreamwork",
+    "silvershot",
+    "hemomancy",
+    "giantSlayers",
+    "dineInHell",
+    "focusFire",
+    "gallowsworn",
+    "horde",
+    "mixedCompany",
+    "combinedArms",
+    "masterwork",
+    "upperHand"
+   ],
+   "discovered": [
+    {
+     "race": "fae",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "dwarf",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "necromancer"
+    },
+    {
+     "race": "fae",
+     "cls": "militia"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "human",
+     "cls": "shaman"
+    },
+    {
+     "race": "fae",
+     "cls": "champion"
+    },
+    {
+     "race": "orc",
+     "cls": "ranger"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 16
+  },
+  {
+   "name": "B",
+   "vp": 41,
+   "essence": 0,
+   "races": [
+    "human",
+    "orc",
+    "fae",
+    "troll"
+   ],
+   "roster": [
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "1-human/knight",
+     "rift": "c1r2"
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "1-orc/avenger",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "1-orc/beastmaster",
+     "rift": "c1r2"
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "1-human/soldier",
+     "rift": "c7r1"
+    },
+    {
+     "race": "fae",
+     "cls": "shaman",
+     "id": "1-fae/shaman",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "1-fae/ranger",
+     "rift": "c1r3"
+    },
+    {
+     "race": "fae",
+     "cls": "beastmaster",
+     "id": "1-fae/beastmaster",
+     "rift": "c7r1"
+    },
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "1-orc/champion",
+     "rift": "c7r1"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": "c1r3"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "1-troll/champion",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "1-troll/elementalist",
+     "rift": "c1r1"
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "1-troll/avenger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "1-orc/soldier",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c1r1"
+    },
+    {
+     "race": "orc",
+     "cls": "knight",
+     "id": "1-orc/knight",
+     "rift": "c1r1"
+    },
+    {
+     "race": "fae",
+     "cls": "wizard",
+     "id": "1-fae/wizard",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "sevenfold",
+    "opening",
+    "glamour",
+    "combinedArms",
+    "changeling",
+    "noLossTooSmall",
+    "warDrums",
+    "gargantuanZeal",
+    "rowdyRegrowth",
+    "focusFire",
+    "witness",
+    "sentinelRunes",
+    "dreamwork"
+   ],
+   "discovered": [
+    {
+     "race": "fae",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "dwarf",
+     "cls": "druid"
+    },
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "necromancer"
+    },
+    {
+     "race": "fae",
+     "cls": "militia"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "human",
+     "cls": "shaman"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 13
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "momentum",
+   "guardians": [
+    {
+     "race": "fae",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "quakes",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "druid"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "necromancer"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "fae",
+     "cls": "militia"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "human",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "fae",
+     "cls": "champion"
+    },
+    {
+     "race": "human",
+     "cls": "priest"
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist"
+    },
+    {
+     "race": "orc",
+     "cls": "ranger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  }
+ ]
+}

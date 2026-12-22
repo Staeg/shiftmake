@@ -1,0 +1,1076 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "human",
+    "dwarf",
+    "goblin",
+    "fae"
+   ],
+   "claim": "Dwarf Avenger's 228 health and 3 armor should win solo Rifts: it should beat the Necromancer or Shaman Guardian alone in cycle 1 with over 80 health left. Dwarf Elementalist also pairs with Fae summons.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Avenger beat the Necromancer Guardian alone with 140/228 HP. In parties it also beat Orc Knight, Champion, and dealt 162-173 in c3r1. Best solo-Guardian race of my four.",
+    "surprise": 0,
+    "lesson": "Dwarf bodies hold tier 1 Rifts alone vs one Unit, never vs two."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "human",
+    "dwarf",
+    "goblin",
+    "fae"
+   ],
+   "claim": "Each Fae brings a Wolf, so a solo Fae Ranger is really two bodies. The Wolf should soak at least 2 attacks and let the Ranger win a solo Rift against a caster Guardian; if the Ranger is hit first and dies before getting 4 shots, this is wrong.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "The Ranger never fought a caster Guardian alone. Solo vs Orc Knight the Wolf took 50 of 118 damage and the Ranger got 12 turns, so the decoy half held.",
+    "surprise": 0,
+    "lesson": "Fae Wolf doubles effective health of the 60-68 HP Fae."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "dwarf/soldier",
+   "options": [
+    "fae/druid",
+    "fae/elementalist",
+    "dwarf/soldier"
+   ],
+   "claim": "Dwarf Soldier has 7 armor, so a Troll Shaman (12 dmg) or goblin-type 14 dmg hits only for 5-7. Expect it to win a solo Rift against a caster Guardian and beat a rival's ~14-20 damage unit 1v1.",
+   "confidence": 78,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Beat Troll Shaman (62% left) and Elf Ranger twice (6%, 13% left), but all in Corrosion, so the 7 armor claim was never tested there. Lost to Champion+Archer in 24 beats.",
+    "surprise": 1,
+    "lesson": "Its value was Diggy Hole + Drilled + 156 HP, later Dreamwork; not its armor."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "diggyHole",
+   "options": [
+    "diggyHole",
+    "wagesOfVirtue",
+    "passTheTorch"
+   ],
+   "claim": "With two Dwarves, Diggy Hole gives each a free opening attack and -1 rate (~10-14%) to enemies. A solo Dwarf should always land the first hit, and enemies should take about one fewer turn per fight. If enemies had already filled readiness by beat 10 anyway and strike right after, it's worth little.",
+   "confidence": 60,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Whatif: without it the Soldier loses to the Ranger (0 vs 17%), with it wins (6%). Always landed the first hit: +100 readiness in every fight.",
+    "surprise": 1,
+    "lesson": "Worth roughly one full turn plus one rate per Dwarf fight."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/avenger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Avenger 228 HP, 14-3=11 per hit, needs 9 hits on Necromancer (96 HP + 4 decay per own turn). Necromancer deals 12 per hit at rate 6, so Avenger wins with >120 health. Danger is only a rival party arriving.",
+   "confidence": 65,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Guardian fight as predicted: won with 140/228 HP (61%). Then lost to rival Dwarf Knight + Elf Archer, the danger I named; Avenger dealt only 18 damage in 6 turns because Taunt aimed it at 11 armor (14-11=3) and Dine in Hell returned 42.",
+    "surprise": 1,
+    "lesson": "14 damage is nothing against a taunting Dwarf Knight; solo parties die to Knight+Archer."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Corrosion strips the Soldier's 7 armor, so this is the wrong Rift for it, but Shaman still only does 12 per hit at rate 6 vs 156 HP and I do 16 per hit vs 104 HP + 6 regen. ~10 turns to win; I should end with about 70+ HP. A rival with full unarmored damage beats me.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat Shaman with 96/156 HP, then beat an Elf Ranger with only 9 HP left (dealt 77, lost 147). Unarmored it lost 21 per hit.",
+    "surprise": 1,
+    "lesson": "Diggy Hole's opening hit decided this fight: 7 Ranger attacks landed and an eighth would have killed."
+   }
+  },
+  {
+   "id": "A1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "fae/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Heavy Air halves ranged damage and the Orc Knight has 7 armor, so the Ranger will do about 1-3 per hit: it should lose with the Knight above half health.",
+   "confidence": 4,
+   "instead": "Leaving the Ranger home or stacking it in c1r2; no cost to try, though.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Lost, but the Ranger dealt 72 in 12 turns (6 per hit, not 1-3) and Knight ended at 56%. Heavy Air halves before armor would give 2; seen ~6, so the halving seems to come after armor. Frenzy took Knight to 35 damage.",
+    "surprise": 2,
+    "lesson": "Heavy Air is applied after armor, so it is milder on tanks than I computed."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "fae/druid",
+   "options": [
+    "dwarf/necromancer",
+    "fae/wizard",
+    "fae/druid"
+   ],
+   "claim": "Fae Druid becomes a Bear after 3 turns (~30 beats): 154 HP, 25 dmg, 13 rate. With a Dwarf Avenger (Size 6) and Wolf in front it should reach Bear alive more than 70% of the time and then out-damage every other Unit of mine.",
+   "confidence": 68,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Went Bear in both battles, 125 of 193 damage vs Knight and 52 of 126 vs Champion: my top damage dealer in both. Lost 0 and 25 health.",
+    "surprise": 1,
+    "lesson": "Druid behind a Size 6 tank is safe and becomes the carry."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "upperHand",
+   "options": [
+    "changeling",
+    "shadowsEmbrace",
+    "upperHand"
+   ],
+   "claim": "Rival is Archer+Ranger+Knight. My melee Dwarves should hit Elf Archer/Ranger for 21 instead of 16, killing a 77 HP Ranger in 4 hits not 5; expect the report to show at least 15 extra damage per fight against ranged Units.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Soldier vs Elf Ranger: 20 extra damage over 4 hits, killed 77 HP in 4 hits rather than 5, surviving with 21 HP. Ranger's next shot would have dealt 36.",
+    "surprise": 0,
+    "lesson": "Upper Hand saved exactly one turn, enough to hold a solo Rift against a scaling Unerring Ranger."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "dwarf/avenger + fae/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Avenger (Size 6) soaks ~8 Knight turns of 19-35 damage while the Druid turns Bear and hits 7 armor for 18. Guardian should die within 90 beats. Lose if the Druid dies before Bear, or Knight+Archer come too.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Guardian died at beat 76 (predicted <90); Avenger took 107, Druid 0 and dealt 125 of 193. Then beat a solo Elf Champion losing 1% of my health.",
+    "surprise": 1,
+    "lesson": "Tank + Bear works; the third body (Wolf) also added 26+35."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "goblin",
+    "orc",
+    "elf"
+   ],
+   "claim": "Orc Beastmaster brings 3 bodies whose Wolves each gain +1 per ally; with a Fae Wolf that's 3 Wolves hitting for ~13. Champion (154 HP, 23 dmg, 12 rate) should beat the rival's Elf Champion 1v1. First Blood adds a free 23 hit at start. Expect the Orcs to out-damage my Dwarves in every shared fight.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Beastmaster + 2 Wolves dealt 69ish vs Elementalist's 109 in the lost fight; Orc -1 armor and Size 5 fed Giant Slayers. In the Guardian fight they did lead (~150).",
+    "surprise": 2,
+    "lesson": "Orc bodies are great vs squishy parties, bad vs Knights."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "dwarf/elementalist",
+   "options": [
+    "dwarf/elementalist",
+    "orc/militia",
+    "orc/soldier"
+   ],
+   "claim": "My other Dwarves are locked in Rifts, so this lets me field a 3-race party now. It should summon at least 1 Elemental in a 40+ beat fight, and every summon gives each of my Wolves +1 damage through Pack. If it dies before turn 2 or deals under 30 with its Elementals, I was wrong.",
+   "confidence": 58,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Summoned 1 and 3 Elementals in the two fights; it dealt 109 itself. Elementals dealt only 29 in total, but one with 13 vs Guardians. It lasted 82 beats, the longest of all my Units.",
+    "surprise": 1,
+    "lesson": "The summoner itself, not its Elementals, does the work; Elementals (12 dmg) can't dent 9 armor."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "lastStand",
+   "options": [
+    "stallWarts",
+    "shieldDrill",
+    "lastStand"
+   ],
+   "claim": "My solo Rift holders and close losses should flip: the last Unit gets half its health back and 1.4 x 1.4 = ~2x output. For a solo Soldier it should fire at the very start of battle (+40% damage and rate, healing wasted). If it doesn't fire for solo parties it is weaker than I think.",
+   "confidence": 55,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Did nothing for solo Soldier (c1r3-3-1-0) and solo Champion (c1r2-3-0-1). In the 3-party it fired once: Elementalist +48 HP, +5 dmg, +3 rate, still lost with rival at 31%.",
+    "surprise": 2,
+    "lesson": "Last Stand never fires for parties that start alone; text 'the first time only one is left' is ambiguous."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/beastmaster + fae/ranger + dwarf/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "6 bodies at start, so 3 Wolves hit for 8+5=13 each (7 through the Knight's 6 armor). Guardians die in under 50 beats. Against a rival Elf Champion + Ranger party my 3 Wolves absorb over a third of the attacks.",
+   "confidence": 62,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Guardians died at beat 44 (<50 ok) with 65 Pack damage. But rival brought Human Knight+Elf Ranger+Dwarf Elementalist: my 3 Wolves dealt only 39 total and died by beat 25, Dine in Hell returned 204 damage over 20 hits, Human Knight dealt 330 with 5 kills. Lost with rival at 31%.",
+    "surprise": 3,
+    "lesson": "Many small attackers are the worst thing to send at a taunting Knight with Dine in Hell. A 'tank' was the top damage dealer of the match."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Champion hits an 11 armor taunting Knight for ~15 with Upper Hand not applying (melee v melee): 23-11=12, takes 60% strike back and Archer fire. It should lose with the rival above 50% health.",
+   "confidence": 8,
+   "instead": "keeping it home; there's no third Orc slot and it can only gain here",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Dealt 62 in 3 turns, rival left on 72%. Giant Slayers added 27 vs Size 5 and Dine in Hell 30.",
+    "surprise": 0,
+    "lesson": "Solo Champion lives 25 beats vs Knight+Archer."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "fae/wizard",
+   "options": [
+    "orc/militia",
+    "fae/wizard",
+    "orc/avenger"
+   ],
+   "claim": "Blast ignores armor and isn't a normal attack, so it can't be struck back: vs the c3r1 party of 3 plus Elementals each Wizard turn should deal ~21+ total. If it gets 3+ turns it deals 70+ damage, matching the Ranger's 52-95 there.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "3 turns: 30 + 77 by Blast = 107 damage in 37 beats, more than the Ranger's 52-95 in the same slot; Blast hit 11 times.",
+    "surprise": 1,
+    "lesson": "Wizard is good vs 3+ enemies even with 60 HP."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "stallWarts",
+    "trueForm",
+    "openWounds"
+   ],
+   "claim": "My many-body Beastmaster party feeds this: ~10 hits in 30 beats turn the taunting Human Knight's 9 armor into 0 or below, so Wolves go from 1-5 per hit to 12+. Knight, untouched before (survived with ~60 HP), should now die.",
+   "confidence": 72,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "-18 armor in 53 beats; armor stopped on the Knight fell from ~180 to ~39 and it took 229 instead of 150. But it did not die.",
+    "surprise": 1,
+    "lesson": "The anti-armor function works exactly as imagined; strike back is the remaining problem."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/soldier + fae/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Whatif with Soldier already got the rival to 18% left. Open Wounds stripping the Knight plus Blast on 3 targets should tip it. If Dine in Hell still returns 150+ and Knight lives, wrong.",
+   "confidence": 63,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 16%. Open Wounds removed 18 armor and Knight's armor stopped only ~39 (vs 180 before), Knight took 229, but Combined Arms/decay left it standing on ~15 HP and Dine in Hell returned 157 over 15 hits. Rival also drafted Diggy Hole (-6 rate total).",
+    "surprise": 2,
+    "lesson": "Taunt funnels all damage into the Knight while an Elf Ranger free-fires (196 damage). Need damage that ignores Taunt."
+   }
+  },
+  {
+   "id": "A4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/champion + dwarf/elementalist + fae/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "4 bodies, ~370 HP vs Elf Champion + Human Archer (225 HP, no armor here). Champion and Ranger hit for 19-23 plus growing Open Wounds. Should win within 40 beats with one or two Units lost.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 25 with 79% health, no Unit lost. Champion dealt 115, First Blood 30, Valor healed 60.",
+    "surprise": 1,
+    "lesson": "Champion is excellent against squishy, unarmored parties."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "dwarf/necromancer",
+    "fae/elementalist",
+    "orc/avenger"
+   ],
+   "claim": "I'm short on Orcs for 3-race parties, and with Fae/Orc Wolves dying around it, each death gives +5 damage and +3 rate. In a party with 2+ Wolves it should pass 25 damage and out-damage my Champion in any fight over 40 beats.",
+   "confidence": 55,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "With one Wolf: 180 damage in 70 beats, average 22 net per hit; ended at 15+5+16=36 damage, well above 25. Champion's best is 115 in 25 beats, so per beat the Champion is still ahead (4.6 vs 2.6).",
+    "surprise": 1,
+    "lesson": "Frenzy (+16) gave three times what Vengeance (+5) did."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "whimsy",
+   "options": [
+    "whimsy",
+    "martyrsZeal",
+    "contagiousZeal"
+   ],
+   "claim": "Every party of mine has one fragile Fae (60-68 HP). Each hit makes it untouchable until its next turn, so it should last about one or two turns longer: Wizard should get 4+ turns instead of 3 in the next 3v3.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Correction of my earlier 'confirmed': whatif without Whimsy replays c5r1-5-0-1 identically (every Unit's turns, damage and losses the same; 21% left, beat 49). Whimsy changed nothing in that fight. The Wizard's 4th turn was luck.",
+    "surprise": 3,
+    "lesson": "I credited a power by turn count alone; it had no measurable effect. Whimsy may be not firing or only rarely matters for Size 1 Units that are seldom picked anyway."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/soldier + fae/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Corrosion removes armor so Wolves hit for 13+ from the start. Guardians total ~270 HP and die by beat 35. If rival brings Champion+Archer+Soldier (~390 HP, no strike back) my 6 bodies at ~10 damage a beat should win narrowly; I lose if a Knight with Dine in Hell shows up.",
+   "confidence": 56,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Guardians dead at beat 25 (65% left); then beat Champion+Archer+Soldier with 21% left at beat 49. Wolves dealt 166 of ~391, Pack 54 extra, Open Wounds -20 armor (all negative, in Corrosion). Beastmaster died at 28.",
+    "surprise": 0,
+    "lesson": "Wolves + Corrosion + Open Wounds is a real combo when no Knight is present."
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/avenger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Alone nobody can die for it, so Vengeance is dead text; 15 damage into 11 armor. Should fall within 35 beats, leaving rival above 60%.",
+   "confidence": 5,
+   "instead": "keep it home and wait for a proper party; it is only a scouting attack",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 31, 46 damage, rival 76%. Giant Slayers added 72 vs Size 7.",
+    "surprise": 0,
+    "lesson": "Size 7 vs Giant Slayers takes +15 per Archer shot."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "fae/knight",
+   "options": [
+    "orc/knight",
+    "fae/knight",
+    "fae/elementalist"
+   ],
+   "claim": "Fae Knight brings a Taunt body plus a Wolf in one slot. Next to an Orc Avenger (Size 7) it takes hits meant for it; the Wolf's death also feeds Vengeance. Expect the Knight's armor to stop 40+ damage and the pair to survive 50+ beats against 2 rivals.",
+   "confidence": 58,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Armor stopped ~48, survived with 35 HP through 70 beats; its Wolf died at 27 and gave Vengeance +5 dmg/+3 rate.",
+    "surprise": 0,
+    "lesson": "Tank + Wolf in one slot is good value."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "berserk",
+   "options": [
+    "berserk",
+    "forestFriends",
+    "contagiousZeal"
+   ],
+   "claim": "A dying Orc becomes an invulnerable Size 5-7 decoy for about 9 beats and gets one extra attack. I should see at least 2 enemy attacks wasted on it (0 damage) plus one more hit of 20+ per Orc death.",
+   "confidence": 67,
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Whatif without Berserk: rival 36% left instead of 38%, no gain. Berserk triggered once on the Beastmaster (-91 readiness). It got 2 turns vs 1, dealing 51 vs 29, but losing 91 readiness meant the extra turn came ~9 beats later.",
+    "surprise": 2,
+    "lesson": "Berserk gives about one extra 20-damage hit; enemies' wasted hits are not reported so I can't see the decoy value."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/avenger + fae/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "395 HP in 3 bodies vs 276. Open Wounds takes the 11 armor Knight down to ~3 after 8 hits. Archer with Giant Slayers does 35 to the Avenger, so it comes down to whether Taunt pulls half its shots onto my Knight. I expect a close loss.",
+   "confidence": 42,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Won at beat 70 with 24% left, where I leaned to a close loss. Avenger lost 160 of 209 and dealt 180 of 276; Knight lost 101. Archer died at beat 28 after only 3 turns, so the Archer-damage race never happened. Open Wounds -14 armor.",
+    "surprise": 1,
+    "lesson": "Killing the Archer before Taunt locks in decides fights versus Knight+Archer."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "goblin",
+    "troll",
+    "human"
+   ],
+   "claim": "Troll Avenger (247 HP, 17 dmg) next to 3 Wolves: every Wolf death gives +5 dmg +3 rate, so after 3 deaths it is 32 dmg at rate 17. In my 4-Unit party it should be the top or second damage dealer. Risk: rate 8 is terrible in Haze (4), so I give up some of tier 4.",
+   "confidence": 62,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Troll Avenger was top damage dealer in c5r1: 193 in 7 turns (next Beastmaster 132). Vengeance +10/+6 from 2 Wolf deaths, Mossblood +8, Gargantuan Zeal +30.",
+    "surprise": 0,
+    "lesson": "Wolves + Avenger is a natural combo: their deaths fuel it."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "orc/knight",
+   "options": [
+    "orc/knight",
+    "dwarf/necromancer",
+    "troll/champion"
+   ],
+   "claim": "Second Orc Unit outside the locked Rifts: 187 HP, 7 armor, Taunt and Frenzy. As in cycle 1 the Orc Knight Guardian gained 17 damage while tanking, so in a 60 beat fight it should pass 30 damage per hit.",
+   "confidence": 62,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "3 turns, 90 damage = 30 per hit (incl. First Blood) and +10 Frenzy, but dead at beat 39 of 55, not surviving 60.",
+    "surprise": 1,
+    "lesson": "Size 7 cancels the value of 7 armor against Giant Slayers (armor stopped 91, Giant Slayers gave the rival 159)."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "giantSlayers",
+   "options": [
+    "aleHearty",
+    "martyrsZeal",
+    "giantSlayers"
+   ],
+   "claim": "Three Size 2 Wolves and a Size 1 Wizard hit Size 4-6 enemies: +6 to +15 per hit. At ~20 hits in the c5r1 fight I expect 120+ extra damage in the report, which is more than the rival's 38% margin (~185 HP) together with my 4th Unit.",
+   "confidence": 80,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "93 extra damage from 15 entries (6.2 each) vs my 120+ prediction from 20. Wolf hits averaged 19-22 as predicted. Fight won by ~160 HP.",
+    "surprise": 1,
+    "lesson": "Strong with small bodies; the rival's got +108 from the same card since my Trolls and Orcs are Size 5-7. It punishes the owner of big Units more than it needs small attackers."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/soldier + fae/wizard + troll/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Same trio lost to these three with 38% left; now +1 Troll Avenger (247 HP) and Giant Slayers. 8 bodies vs 3. Wolves should hit for 20+. Expect a win with 30%+ left within 45 beats.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won with 26% left at beat 61 (predicted 30%+ within 45). Rival's new Sevenfold added 4 Skeletons and ate time. Troll Avenger took 256 damage and survived thanks to Mossblood's save; no Orc or Dwarf died.",
+    "surprise": 1,
+    "lesson": "Adding one 247 HP body plus Giant Slayers swings a 38% loss to a 26% win."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "orc/knight + troll/shaman",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "All Enhances land on the Knight: by turn 4 of the Shaman it is +15 dmg, +10 rate on top of Frenzy. If the Shaman survives 40 beats we may win, but two bodies vs three with an Elf Ranger free firing likely isn't enough.",
+   "confidence": 20,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival 67%. Shaman only got 2 turns: On the Hunt drained 201 readiness, so Enhance gave just +9/+6. Knight reached 3 turns, 90 damage.",
+    "surprise": 1,
+    "lesson": "Ranger readiness drain shuts down slow Trolls completely: rate 7 vs -30 per shot."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "orc/militia",
+    "dwarf/knight",
+    "fae/shaman"
+   ],
+   "claim": "I lack a free Dwarf for a 4-race party. Dwarf Knight (204 HP, 11 armor, Taunt) should make Elf Ranger shots of 21-30 deal ~10-20 and absorb 150+ damage by armor in the c3r1 fight.",
+   "confidence": 68,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Armor stopped 121 (<150), it got 1 turn and dealt 11 damage. Also it shares the class Knight with my other free tanks so it broke my party building.",
+    "surprise": 2,
+    "lesson": "Rate 6 vs readiness drain means no Taunt at all: Taunt triggered once. Check class overlap before drafting."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "fervor",
+   "options": [
+    "rowdyRegrowth",
+    "shieldDrill",
+    "fervor"
+   ],
+   "claim": "Pairs with Gargantuan Zeal: every Unit starts with 1 Zeal, so each hit gains half its Size (Avenger +3, Knights +2-3) for the entire battle, plus 6% rate. I expect Gargantuan Zeal to report 50+ extra damage per 3v3+ fight, versus 25-30 now.",
+   "confidence": 76,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Gargantuan Zeal reported 73, 68, 48 and 19 extra damage (was 25-30 before Fervor), plus Fervor's rate. Still lost all four fights.",
+    "surprise": 1,
+    "lesson": "The Zeal pair doubled its value, ~10% of my party damage, less than Giant Slayers' 171."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/knight + orc/avenger + troll/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "(I forgot all my free tanks are Knights, so no 4-race party.) 517 HP vs ~400. Few, large hits keep Dine in Hell under 100; Zeal gives +3 a hit. The Ranger is the danger: it dealt 160-196 last times, and if it lives past beat 40 I lose.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 38%. Elf Ranger got 11 turns and dealt 306 (Giant Slayers +171 team, On the Hunt -270 readiness); it never died. My Dwarf Knight got exactly 1 turn in 49 beats. Dine in Hell was 81 (<100).",
+    "surprise": 1,
+    "lesson": "Ranger + On the Hunt locks slow parties: 270 readiness is ~2.7 of my turns. The Ranger must be killed first and Taunt prevents it."
+   }
+  },
+  {
+   "id": "A8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/knight + troll/shaman",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Two Units vs Human Archer+Dwarf Soldier+Orc Avenger. Without a Ranger draining it, the Shaman should get 3+ Enhances off and the Knight should pass 35 damage; still a loss with rival at 30-60%.",
+   "confidence": 12,
+   "instead": "adding a third race (Fae Knight can't join a Knight); an Orc Avenger party here would be better, I'm testing stacked Enhance on a duo",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost, rival 62%. Knight did 154 damage in 3 turns (51 per hit, above the 35 claimed; Gargantuan Zeal +48, First Blood 33) but Shaman gave only 2 Enhances (+6/+4), not 3+.",
+    "surprise": 1,
+    "lesson": "Zeal on a Size 7 Unit is what scales; Shaman at rate 7 can't stack Enhance before the fight ends."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "fae/elementalist",
+    "fae/shaman",
+    "troll/champion"
+   ],
+   "claim": "Troll Champion (182 HP, 25 dmg, Size 5) fills the only class free for my c3r1 party. With Zeal +2-3 and melee vs ranged +30% it should kill the Elf Ranger in 2-3 hits if it gets to pick her; expect 100+ damage. If On the Hunt keeps it at 3 or fewer turns, wrong.",
+   "confidence": 57,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "3 turns, 92 damage, dead at beat 46, Ranger died only at beat 46. I set '3 or fewer turns' as the failure mark.",
+    "surprise": 1,
+    "lesson": "Troll rate 9 plus drain wastes a 25-damage body."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "aleHearty",
+    "dreamwork",
+    "arcaneChoir"
+   ],
+   "claim": "My Soldier stands next to 6 other attackers at c5r1, so it should trigger every one of its turn gaps: rival's Dreamwork did 72-174 damage per fight. I expect 5+ free Soldier attacks and 90+ damage, plus 5 more Open Wounds.",
+   "confidence": 85,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "87 extra damage but from just 3 triggers (29 each), not 5+. Soldier 183 total in 4 turns, my best at c5r1.",
+    "surprise": 1,
+    "lesson": "Dreamwork about doubled the Soldier's output."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/soldier + fae/wizard + troll/elementalist",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Whatif said swapping the Size 7 Avenger for the Size 3 Elementalist flips a 20% loss to a 13% win: small bodies starve Giant Slayers. Dreamwork adds ~90. Expect a win with 20-35% left.",
+   "confidence": 68,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 34%. Giant Slayers did fall to 33 (from 90), and Dreamwork gave 87, but Wolves died at beats 10, 23, 30 and Human Soldier still dealt 324 (8 turns). The whatif win (13%) did not repeat even with Dreamwork added.",
+    "surprise": 2,
+    "lesson": "A single whatif flip is inside the noise: same party plus an extra powerup did 47 points worse. The rival's Human Soldier with Combined Arms+Masterwork+Dreamwork dealt 250-327 in each c5r1 fight."
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "dwarf/avenger + orc/knight + fae/druid + troll/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "~710 HP, 5 bodies vs ~410 HP. Ranger can only drain one Unit per shot, so with 4 real attackers she can't lock us as she did the trio. Druid's Bear hits the 9 armor Knight for 20+. Win with 20%+ left.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 68 with 11% left (predicted 20%+). Ranger again 254 damage, -201 readiness, but only died at 46. Druid dealt 197, Avenger 162 (Vengeance +15/+9). Gargantuan Zeal +101.",
+    "surprise": 1,
+    "lesson": "Took 4 Units and four attempts to dislodge 3 holders: defenders' synergy scales, Dine in Hell 127."
+   }
+  },
+  {
+   "id": "A9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/avenger + fae/knight + troll/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "3 vs 3, Dwarf Knight + Orc Soldier + Human Wizard (~500 HP). Enhance and Zeal go on the Avenger/Knight. Even-ish, but Giant Slayers likes my Size 7 and 5.",
+   "confidence": 36,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival 55%. Giant Slayers +72 vs my Size 7/5, their Dreamwork 131, Orc Soldier 301 damage in 7 turns. Shaman gave 3 Enhances only.",
+    "surprise": 1,
+    "lesson": "Dreamwork Soldier is the top carry when it has 2+ allies."
+   }
+  },
+  {
+   "id": "A9.6",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/avenger + dwarf/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Leftover duo vs Archer+Soldier+Orc Avenger. Archer should do +15 a shot to the Troll. Two Units can't out-trade three: rival should stay above 35%.",
+   "confidence": 13,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Rival at 67%. Giant Slayers +195, Human Archer 268 in 8 turns. Dwarf Knight stopped 187 with armor and had Last Stand +102 HP, lasting 53 beats.",
+    "surprise": 0,
+    "lesson": "Last Stand on a Knight is a big body, but it can't kill."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "troll/priest",
+    "orc/soldier",
+    "orc/militia"
+   ],
+   "claim": "Mend heals 9 to every ally: next to 6 other bodies (3 Wolves) that's up to 63 a turn. With ~3 turns in a 50 beat fight I expect 80-130 effective healing, less than the ~180 damage an Avenger would give in the same slot.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "90 Mend healing over 10 entries in 3 turns, inside 80-130; the Priest also dealt 88 damage itself (Giant Slayers, Upper Hand vs melee). Both together ~178, equal to an Avenger.",
+    "surprise": 1,
+    "lesson": "A Troll Priest dealt 29 per hit: caster beats melee + Giant Slayers + Zeal turn a healer into a damage dealer."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "stallWarts",
+    "spellEcho",
+    "spreadingCurse"
+   ],
+   "claim": "Blast did 91-133 in each c5r1 fight; the echo should bring it to 200+ since at least 2 enemies always stand there until the last seconds. That is larger than the 20-34% I lost by last time for a third of it.",
+   "confidence": 85,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Blast 140 + Echo 135 = 275 (was 91-133 before). Wizard was my best Unit at 396 total damage in 5 turns with 60 HP.",
+    "surprise": 0,
+    "lesson": "Spell Echo exactly doubles; vs a Sevenfold party with 5-7 bodies it is worth more than any other power I had. Still not enough."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/soldier + fae/wizard + troll/priest",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "I expect the Priest to heal ~100 where the Troll Avenger deals 109-193 and soaks 250+. Wolves have only 50 HP and die in 2 hits, so 9 health per turn rarely saves one. Spell Echo may rescue it anyway; without it this would be a clear loss.",
+   "confidence": 45,
+   "instead": "Troll Avenger in the Priest's place, with which I'd say 57%",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost at 24%, but the 'better' Troll Avenger in whatif lost at 42% (Wizard died at beat 22 there rather than 59). Rowdy Regrowth added: 29% left, +72 readiness, +6 damage.",
+    "surprise": 2,
+    "lesson": "The Priest was not the inferior choice; Size 3 vs Size 7 matters more than role."
+   }
+  },
+  {
+   "id": "A10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/avenger + dwarf/knight + troll/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "vs Dwarf Knight+Orc Soldier+Human Wizard. Compared with last cycle's 55% loss I swap Shaman for Elementalist (caster +30% vs melee) and Fae Knight for the Dwarf one. Heavy, slow and big: Giant Slayers should still add 70+ to them.",
+   "confidence": 33,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost but rival had 13% left, far closer than last cycle's 55%. Orc Avenger was enormous: 344 damage in 10 turns, Gargantuan Zeal +134, Frenzy +18, Vengeance +15/+9, Last Stand +105 HP. Elementalist only 51. Giant Slayers did +147.",
+    "surprise": 2,
+    "lesson": "Size 7 + Zeal pair + Last Stand + Vengeance made the Avenger a one-Unit combo: every ally death feeds it and it is last alive."
+   }
+  },
+  {
+   "id": "A10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/avenger + fae/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "The Wolf gives one Vengeance trigger, otherwise the same duo as last cycle which lost at 67%. Expect a loss with rival above 45%.",
+   "confidence": 13,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival 57%. Troll Avenger 2 turns, 67 damage, 284 HP gone in 31 beats; Giant Slayers +120.",
+    "surprise": 0,
+    "lesson": "Duos don't beat trios even with 11 powers."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r3-1-0-1",
+   "change": "without diggyHole",
+   "expect": "Without Diggy Hole the Soldier loses to the Elf Ranger, since it won with 9 HP.",
+   "before": "won (6% against 0%)",
+   "after": "lost (0% against 17%)"
+  },
+  {
+   "cycle": 2,
+   "battle": "c1r2-1-0-1",
+   "change": "dwarf/avenger replaced by dwarf/soldier",
+   "expect": "Without the... swapping the Avenger for the Dwarf Soldier still loses, 16 dmg vs 11 armor is only 5 per hit.",
+   "before": "lost (0% against 79%)",
+   "after": "lost (0% against 75%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "orc/beastmaster replaced by orc/champion",
+   "expect": "Champion instead of Beastmaster: single big hits suffer less from 9 armor and strike back, so we should win or lose closer than 31%.",
+   "before": "lost (0% against 31%)",
+   "after": "lost (0% against 24%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "dwarf/elementalist replaced by dwarf/soldier",
+   "expect": "Avenger or Soldier... Soldier in place of Elementalist: armored, takes less strike back, but I expect a loss of about the same size.",
+   "before": "lost (0% against 31%)",
+   "after": "lost (0% against 18%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c3r1-4-0-1",
+   "change": "fae/wizard replaced by fae/ranger",
+   "expect": "Ranger instead of Wizard: more single target damage but struck back... no, all attacks are struck. Expect a similar or slightly worse loss.",
+   "before": "lost (0% against 16%)",
+   "after": "lost (0% against 35%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c3r1-4-0-1",
+   "change": "orc/beastmaster replaced by orc/champion",
+   "expect": "Champion instead of Beastmaster: fewer hits into Dine in Hell but less Open Wounds. Expect coin flip.",
+   "before": "lost (0% against 16%)",
+   "after": "lost (0% against 21%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "without whimsy",
+   "expect": "Without Whimsy the Wizard dies around beat 30 and we lose or barely win.",
+   "before": "won (21% against 0%)",
+   "after": "won (21% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "without openWounds",
+   "expect": "Without Open Wounds the fight, with armor already 0 in Corrosion, is about 45 damage weaker and turns into a narrow loss.",
+   "before": "won (21% against 0%)",
+   "after": "won (14% against 0%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c5r1-6-1-0",
+   "change": "without berserk",
+   "expect": "Without Berserk the loss is about the same, rival a bit above 38%: the Beastmaster took no visible extra turn.",
+   "before": "lost (0% against 38%)",
+   "after": "lost (0% against 36%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c5r1-6-1-0",
+   "change": "orc/beastmaster replaced by orc/avenger",
+   "expect": "Orc Avenger for Beastmaster: fewer Wolves but bigger body; I expect a loss of similar size.",
+   "before": "lost (0% against 38%)",
+   "after": "lost (0% against 45%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "without giantSlayers",
+   "expect": "Without Giant Slayers we lose ~93 damage; I expect a very close fight or a narrow loss.",
+   "before": "won (26% against 0%)",
+   "after": "won (10% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "without mossblood",
+   "expect": "Without Mossblood the Troll Avenger dies at about 40 beats and we still barely win.",
+   "before": "won (26% against 0%)",
+   "after": "won (31% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "troll/avenger replaced by troll/elementalist",
+   "expect": "Dwarf Avenger instead of the Soldier isn't possible with Troll Avenger; Troll Elementalist instead of Troll Avenger: casters get +30% vs four melee, but I lose 247 HP. Expect a worse loss than 20%.",
+   "before": "lost (0% against 20%)",
+   "after": "won (13% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "fae/wizard replaced by fae/druid",
+   "expect": "Druid instead of Wizard: loses 133 armor-ignoring Blast damage, gains Bear. Expect a worse loss.",
+   "before": "lost (0% against 20%)",
+   "after": "lost (0% against 11%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "without dreamwork",
+   "expect": "Without Dreamwork: worse loss, ~45% left.",
+   "before": "lost (0% against 34%)",
+   "after": "lost (0% against 51%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "troll/elementalist replaced by troll/avenger",
+   "expect": "Troll Avenger back in for the Elementalist: with Giant Slayers against Size 7, I expect about the same loss (30-40%).",
+   "before": "lost (0% against 34%)",
+   "after": "lost (0% against 19%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-0-1",
+   "change": "troll/priest replaced by troll/avenger",
+   "expect": "Troll Avenger for Priest would have won narrowly.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 42%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-0-1",
+   "change": "with rowdyRegrowth",
+   "expect": "With Rowdy Regrowth the Priest, regenerating and mending itself, gains 24+ readiness and 2 damage a turn: perhaps one extra turn, a smaller loss.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 29%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Dine in Hell makes Knights the top damage dealer: Human Knight dealt 330 with 5 kills in one 3v3 (c3r1-3-0-1), 204 of it strike-back. Hexless counters to it don't exist in what I saw; many small attackers are punished most. A tank won duels against damage dealers.",
+   "On the Hunt + Elf Ranger drained 201, 270, 201 and 285 readiness in four fights and dealt 160-306 damage. My Dwarf Knight got 1 turn in 49 beats. With Taunt in front the Ranger is almost never reached. It held a tier 2 Rift against 5 attacks; only a 4v3 dislodged it (11% left).",
+   "Giant Slayers was the biggest number in nearly every late report: +93 to +252 for me, +33 to +267 for the rival. Both had it, and it made Size 7 Orc/Troll Avengers and Knights a liability: Size already raises the chance to be hit, so they pay twice.",
+   "Dreamwork Soldiers were the rival's top carry: Human Soldier 250, 327, 324, 333 damage at c5r1, of which 96-157 from Dreamwork, in 6-10 turns. My own Soldier went from 91 to 183.",
+   "Whimsy: whatif without it replayed c5r1-5-0-1 identically, and it never appears in any breakdown. I had first praised it, wrongly.",
+   "Healer as damage dealer: Troll Priest dealt 88 in 3 turns (29 a hit) plus 90 Mend, equal to Troll Avenger's 109-193. In a whatif the Avenger did worse (rival 42% vs 24%).",
+   "Combos compared: Gargantuan Zeal + Fervor rose from 25-30 to 68-134 extra damage a fight and made the Orc Avenger deal 344. Wolves + Open Wounds + Corrosion won a 3v3 on 21%. Wizard + Spell Echo 275 Blast damage. Fae Wolves + Vengeance +10-15 dmg. Rival's Sevenfold+Dreamwork+Combined Arms+Masterwork beat all of those three times out of four at c5r1.",
+   "Tier 4 Guardians (boosted 38-47% with a Priest and Avenger, in Haze) were never beaten: rival's full 4-Unit party lost at 33%. Four cycles of 4 VP went to nobody.",
+   "Troll in 4 races felt the weakest for me: rate 7-9 against readiness drain gave 2-3 turns a fight for Shaman, Champion, Elementalist."
+  ],
+  "questions": [
+   "Does Whimsy work at all? No line, no difference in a whatif.",
+   "Last Stand's text doesn't say it never fires for a party that starts with one Unit. Also it triggers when the last Unit is a fresh one like a Wizard at full health (0 healing).",
+   "What does Berserk really buy? The report shows only '-91 readiness'. How many enemy attacks were wasted on the invulnerable Orc isn't shown.",
+   "How noisy is one battle? A one-slot swap flipped c5r1 from rival 20% to me 13%, then the same party with an extra powerup lost at 34%.",
+   "Is Heavy Air applied before or after armor? A Fae Ranger did 6 a hit to 7 armor where halving first would give 2-3.",
+   "Should Units locked in tier 1 Rifts be recallable? By cycle 8, 7-8 of my Units held 1 VP Rifts while tier 3-4 needed them; overcommitting early felt like a trap I couldn't undo."
+  ],
+  "strongest": [
+   "dineInHell",
+   "onTheHunt",
+   "giantSlayers",
+   "dreamwork",
+   "spellEcho",
+   "fervor + gargantuanZeal",
+   "fae/wizard",
+   "human/soldier",
+   "elf/ranger with a Knight in front"
+  ],
+  "weakest": [
+   "whimsy",
+   "berserk",
+   "troll/shaman",
+   "lastStand for small parties",
+   "dwarf/knight without Dine in Hell (1 turn in 49 beats)",
+   "upperHand (4-40 damage a fight)"
+  ],
+  "feel": "Cycles 1-6 were tense and I led on income, 5 to 3. From cycle 7 the rival's five synergy powers for all their Units outgrew my spread-out set and I lost four fights in one cycle. Fights were close (many at 10-35% left) but holding feels strong: the same holder won five defenses. Knights and Rangers together decide too much. Mistake of mine: three free Knights in cycle 8 blocked a full party; the class rule bites at draft time and the offer could warn about it."
+ }
+}

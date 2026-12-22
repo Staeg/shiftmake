@@ -1,0 +1,1028 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "human",
+    "orc",
+    "dwarf",
+    "elf"
+   ],
+   "claim": "The Human Knight (187 health, 9 armor, 8 rate) should take the majority of incoming attacks through Taunt and Size 6, and cut 13-21 damage hits by 9, so it survives tier 1 fights with over half its health. Wrong if it is dead or under a third health at the end.",
+   "confidence": 72,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Knight won or held at tier 1 to 3 with allies (lost 14 of 187 in c1r1, 146 in c5r1 while stopping 108), but died in every duel or outnumbered fight: c1r3 twice, c1r1 and c5r1 defences, stopping 144-198 each time.",
+    "surprise": 1,
+    "lesson": "Knight is a party piece. Its armor roughly doubles its health; its 97-157 damage a fight is the price."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "human",
+    "orc",
+    "dwarf",
+    "elf"
+   ],
+   "claim": "An Elf Ranger behind a Knight should be the main damage source: 21 damage at 13 rate growing 1 per turn beats a Knight's 18 at 8 rate by about 2x. Wrong if the Ranger deals less than 1.5x the Knight's damage or usually dies first.",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Behind the Knight, Ranger 139 to 75, 58 to 52, 244 to 131, 121 to 114. Average 1.5x, and it outlived the Knight in none of the losses.",
+    "surprise": 0,
+    "lesson": "Works as a duo; ratio nearer 1.5x than 2x."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "elf/champion",
+    "human/priest",
+    "human/soldier"
+   ],
+   "claim": "Elf Champion (126 health, 23 damage, 13 rate) can hold a tier 1 Rift alone: it should out-duel the Dwarf Ranger in Haze, 20 per hit against 102 health, and finish above 20 health. Wrong if it loses or cannot out-damage the Knight.",
+   "confidence": 70,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Held c1r2 alone at 56 health; dealt 102 in 66 beats, against the Knight's 145 in 113.",
+    "surprise": 0,
+    "lesson": "Elf Champion is a self-sufficient solo holder at tier 1."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "onTheHunt",
+   "options": [
+    "felineGrace",
+    "onTheHunt",
+    "againstOdds"
+   ],
+   "claim": "Draining 30 readiness per hit from a Ranger acting about 1.3x as often as its target removes roughly a third of the target's turns, so a lone Ranger should beat Units with more health and similar damage. Wrong if a drained enemy still gets about as many turns as its rate implies.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "In c1r1 cycle 2, 7 hits drained 135 readiness; two Elementals got 0 turns and the Elementalist 4 turns in 26 beats at 18 a beat (about 4.7 expected plus). In cycle 1 6 hits drained 150 but the Ranger still died alone.",
+    "surprise": 0,
+    "lesson": "Drain is best on slow enemies, and needs someone else to keep the Ranger alive."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Lone Ranger kills the Elementalist in 3 hits and the Wolf in 2-3, with drain costing them turns, and survives at low health. Fails if an Elemental appears early or the rival contests with two Units.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "refuted",
+    "evidence": "Lost to the Guardians alone after 33 beats. Ranger spent its first 6 turns largely on Wolf and Elementals (Elementalist lost only 23 of 64). Two Elementals arrived and their 4 armor stopped 16.",
+    "surprise": 1,
+    "lesson": "A lone attacker with random targeting cannot race a summoner; every summon is also a decoy."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Champion needs 6 hits at 9 rate (about 67 beats); the Ranger lands about 5 hits of 18 in that time, so the Champion wins with around 35 health left. Lost if the rival contests with a pair.",
+   "confidence": 58,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Won in 66 beats with 6 turns against 5; dealt 102, lost 90, ended at 56 of 126 (36 plus 20 from Valor), as calculated.",
+    "surprise": 0,
+    "lesson": "Plain 1v1 duels can be worked out exactly by hand."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "The Knight's 9 armor cuts the Militia to 4 a hit and the Recruit to 1, so it wins nearly unhurt (over 100 health) despite acting only 8 a beat. Even a melee rival pair should struggle to get through 9 armor.",
+   "confidence": 68,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Beat the Guardians but took 113 beats and ended at 57% (81 lost, 69 to Militia through Frenzy). Then lost to Champion+Shaman in 58 beats: lost 187 while armor stopped 198, dealing only 37 in 4 turns. A pair went through 9 armor with no trouble.",
+    "surprise": 2,
+    "lesson": "Flat damage growth (Enhance, Frenzy, Pack) passes entirely through armor. A lone Knight has no offence to profit from its bulk."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "elf/archer",
+    "human/priest",
+    "human/wizard"
+   ],
+   "claim": "Blast takes 6 health from every enemy each turn and the rival brings Wolves (45 health) and Fae (64 health), so against 3+ enemies the Human Wizard should deal at least 25 total per turn, more than the Champion's 23. Wrong if it averages under 20 per turn in such fights.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Wizard dealt 130 plus 212 over 7 turns in c3r1, 49 per turn against 8 bodies, though it also died in every fight so far.",
+    "surprise": 2,
+    "lesson": "Against summoners the Wizard is by far the top damage Unit."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "felineGrace",
+    "anointed",
+    "focusFire"
+   ],
+   "claim": "Knight plus Ranger should often hit the same target; +5 ignores proportionally more armor and should add at least 15% to party damage. Wrong if random targeting means it triggers on under a third of hits.",
+   "confidence": 60,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Focus Fire triggered on 5 of 12 attacks for 25 of 214 damage (12%, a little under my 15%) with 4 enemy bodies around.",
+    "surprise": 1,
+    "lesson": "Its value is highest against few bodies; random targeting dilutes it."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "human/knight + elf/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Knight pulls the Elementalist's and Wolf's attacks for 4 each, so the Ranger survives and clears in under 35 beats with the Knight above 70% health. The rival's free Druid plus one new Unit should then lose, since a Druid needs 3 turns to become a Bear and the Changeling waits 20 beats.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Cleared in 31 beats at 86% health. Knight lost 14, Ranger 23; armor stopped 45. On the Hunt drained 135 readiness over 7 hits and called 2 Wolves. The rival Druid never reached us: it lost to a 2% Elementalist.",
+    "surprise": 0,
+    "lesson": "Knight plus Ranger is a clean core; Conjured Elementals got 0 turns against it."
+   }
+  },
+  {
+   "id": "B2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "human/wizard",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A lone Wizard against Champion, Shaman and Wolf should lose within 35 beats having dealt 3 Blasts of about 6 each to 3 enemies, under 90 damage in total. Wrong if it kills anything beyond the Wolf.",
+   "confidence": 4,
+   "instead": "Keep the Wizard home, or pair it with another race",
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Wizard died at beat 20 after 1 turn, dealing 15 plus 18 Blast. Rival kept 94%.",
+    "surprise": 1,
+    "lesson": "83 health with 9 rate means a lone Wizard acts once. It needs a wall."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "troll",
+    "goblin",
+    "fae"
+   ],
+   "claim": "Troll Avenger (247 health, 17 damage) gives us the biggest body, and Gargantuan Zeal gives +7 damage to an Avenger or +6 to a Knight. Troll in the party should add over 20 damage per battle through the Zeal and take the most damage of any Unit. Wrong if the Zeal mostly lands on small casters and adds under 15.",
+   "confidence": 62,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Gargantuan Zeal added 48, 74 and 81 in three-Unit fights; Avenger lost 271 and 295, the most of any Unit.",
+    "surprise": 0,
+    "lesson": "Troll Avenger is the real damage sponge."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "troll/priest",
+    "troll/shaman",
+    "human/soldier"
+   ],
+   "claim": "Human Soldier (143 health, 18 damage, 5 armor, starts at 40 readiness) is the best third body beside Avenger and Champion: it should act first or second and live through a tier 2 fight. Wrong if it deals the least damage in the party or dies first even though its armor is useless in Corrosion.",
+   "confidence": 60,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Soldier dealt 131 and 202, the most of the party in both, and was the last to die, with armor nullified. Avenger dealt 49 and 88 while losing 271.",
+    "surprise": 2,
+    "lesson": "The Soldier out-damaged the Champion (126 and 186). 40 starting readiness and not being targeted matters more than 23 vs 18 damage."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "fervor",
+   "options": [
+    "tubthumping",
+    "vulnerability",
+    "fervor"
+   ],
+   "claim": "Fervor plus Gargantuan Zeal: every ally starts with 1 Zeal, worth +2 to +3 damage from Size as well as 6% rate. With a Troll present Gargantuan Zeal should add at least 40 damage in a three-Unit battle. Wrong if it adds under 25.",
+   "confidence": 68,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Gargantuan Zeal added 48 and 74 damage in the two three-Unit fights, against 6 or fewer for the rival with only 2 Zeal.",
+    "surprise": 0,
+    "lesson": "One Zeal on everyone multiplies a Zeal payoff far more than two on one Unit."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/champion + human/soldier + troll/avenger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "516 health and about 75 damage per round against 300ish health of Guardians without positive armor: the Guardians should fall in about 40 beats with all three standing. The rival has only a Druid and new Units free, so a second fight should be about even or better for us.",
+   "confidence": 68,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Beat the Guardians in 36 beats at 78% with all three standing, as said. But the rival's Druid+Priest+Beastmaster won the second fight at 93% health in 71 beats. We dealt 476; their 5 Wolves absorbed 225 and dealt 200, Mend healed 93, Bear Form added 90 health, Changeling stole 2 turns.",
+    "surprise": 2,
+    "lesson": "Three nominally weak Units (95-104 health and a 64 health caster) bring 8 bodies and beat 516 health of front line. Summons are worth more than stats at equal Unit count."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "human/wizard + troll/elementalist",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Two slow casters in Haze against a lone Elven Ranger that Forsaken probably still boosts to about 123 health and 34 damage: they need around 5 turns between them but it kills each in 3-4 hits, so we lose. If Forsaken does not apply on defence we win easily.",
+   "confidence": 22,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Forsaken applied on defence (+46 health, +13 damage, +8 rate). Ranger took 7 turns in 35 beats and killed both; the Elementalist got 0 turns. We dealt 53 plus 12 self-hit effects.",
+    "surprise": 1,
+    "lesson": "Forsaken stays on while defending, making one Ranger worth two slow casters."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "elf/beastmaster",
+   "options": [
+    "elf/beastmaster",
+    "troll/champion",
+    "troll/shaman"
+   ],
+   "claim": "Elf Beastmaster brings three bodies (95 + 45 + 45 health) and Pack bonuses, so it plus its Wolves should deal more damage in a three-Unit fight than our Champion did (126-186). Wrong if they deal under 100 together.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Beastmaster 73, Wolves 83 and 69: 225 together, over the Champion's 186 and 130 against the same party.",
+    "surprise": 1,
+    "lesson": "Two Wolves out-damage their master; Pack and body count carry it."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "shieldDrill",
+   "options": [
+    "tubthumping",
+    "shieldDrill",
+    "menagerie"
+   ],
+   "claim": "Shield Drill should turn the rival's Forsaken Ranger from 34 damage a hit into 3, letting one Soldier beat it alone with over 60% health. Losing 2 armor should cost little because Pack and Zeal already punch through 5. Wrong if the lone Soldier drops below half health against the Ranger.",
+   "confidence": 82,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Shield Drill prevented 448 damage in one battle for 2 lost armor; Soldier kept 66%.",
+    "surprise": 2,
+    "lesson": "The '2 less armor' price is trivial against the benefit. It is a hard counter to a lone ranged attacker."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "human/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Ranger does at most 3 a hit for about 10 hits, so the Soldier loses about 40 health and kills 123 health in 5-6 swings, roughly 60-75 beats in Haze.",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Soldier beat the Forsaken Ranger in 69 beats, losing 48 (17 attacks at 3) and dealing 123 in 6 swings. Ended at 66%.",
+    "surprise": 0,
+    "lesson": "Shield Drill turned a 100% loss for two casters into a safe solo win."
+   }
+  },
+  {
+   "id": "B4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "human/wizard + troll/avenger + elf/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Blast hits 6-8 bodies for 6 each turn and two Wolves of our own trade with theirs; the replay with Champion in place of Beastmaster still lost 0-60, so this is about even. If the Wizard dies within 3 turns we lose; if it gets 6 or more turns we win.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Lost with the rival at 3% after 71 beats, so even was right. But the Wizard got 7 turns (130 plus 212 Blast) and we still lost; Mend, Forest Friends and Regeneration restored over 270 and the Druid absorbed 253.",
+    "surprise": 2,
+    "lesson": "Healing plus summons outlasts 340 damage of Wizard. The Priest's 9 to all is multiplied by 8 bodies."
+   }
+  },
+  {
+   "id": "B4.5",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/champion + troll/elementalist",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Champion mirrors Champion; our Elementalist (104 health plus Elementals) should outlast a 64 health Shaman, but Enhance and Changeling favour them. Lost if Changeling grabs our Champion around beat 20.",
+   "confidence": 45,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at 64% in 57 beats. Changeling triggered but Champion dealt 177 and healed 40; Valor gave 86 in total, Elementalist regenerated 24 and dealt 88 against the Shaman's 40.",
+    "surprise": 1,
+    "lesson": "Valor heals ALL allies on each kill, so the Champion supports as well as a Priest in short fights."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "troll/priest",
+    "human/priest",
+    "troll/champion"
+   ],
+   "claim": "Troll Champion (182 health, 25 damage, 9 rate) should out-damage the Troll Avenger per turn from the first turn, while having 65 less health. Wrong if in similar fights it deals less per turn than the Avenger's 22-35.",
+   "confidence": 62,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "181 damage in 5 turns (36 a turn) for the Champion alone, vs the Avenger's 149 in 5 (30) and 277 in 8 (35). The Champion had the 2 extra Zeal (40 damage).",
+    "surprise": 0,
+    "lesson": "Close per turn: the Avenger catches up through Vengeance and has 65 more health."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "huntersZeal",
+   "options": [
+    "tubthumping",
+    "huntersZeal",
+    "againstOdds"
+   ],
+   "claim": "With Fervor everyone already has 1 Zeal, so every ally gains 6 readiness after each turn even without a Ranger present: over 90 readiness in a long three-Unit fight, about one free turn. Wrong if it reports as doing nothing without a Ranger.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Without a Ranger: 120 readiness at c3r1, 96 at c1r3, 90 for the lone Champion, 18 for the Soldier.",
+    "surprise": 1,
+    "lesson": "Text says Ranger, but with any other Zeal source it is a party-wide tempo aura for everyone. The restriction is nominal."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "human/wizard + troll/avenger + elf/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Same party that lost with the rival at 3%, now with Hunter's Zeal readiness. That is about one extra turn, so slightly better than even. Wrong if the rival wins with over 30% left.",
+   "confidence": 57,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Lost with the rival at 70% in 50 beats. Hunter's Zeal gave 120 readiness, but the rival took Fervor, worth 31 Gargantuan damage and 6% rate, and Opening rose to 68 damage. Wizard got only 3 turns.",
+    "surprise": 2,
+    "lesson": "The same fight swings between 3% and 70%: the Wizard's survival decides it. Random targeting makes a single 83 health carry a coin flip."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "A single Champion against 441 health of Guardians that heal and turn into a Bear should die within 60 beats having killed nobody, since damage is split over three targets.",
+   "confidence": 2,
+   "instead": "Send Champion with Wizard and Beastmaster to c5r1, or nobody",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Killed nobody and died at beat 72 rather than 60. It dealt 181, 83 of it more than the 45 Mend restored, and left Guardians at 90%.",
+    "surprise": 1,
+    "lesson": "A lone Troll Champion deals 36 per turn; Guardians' split health and Mend waste it."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "elf/druid",
+    "human/archer",
+    "human/priest"
+   ],
+   "claim": "The rival's Druids absorbed 192-275 and dealt 115-168 a fight. Ours (72 health, 11 rate) behind Knight Taunt should reach its third turn and as a Bear deal over 90 damage in a three-Unit fight. Wrong if it dies before turning.",
+   "confidence": 66,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Druid lived to turn 12, dealt 274 (top of the party) and lost 64.",
+    "surprise": 1,
+    "lesson": "Behind a Taunt a Druid is the best carry of the party, over a Troll Champion with 25 damage."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "felineGrace",
+    "crackExploits",
+    "mixedCompany"
+   ],
+   "claim": "Wizard + Ranger + Avenger gets +20% health, damage and rate on all three: about 80 more health and around 40% more damage over a fight. Should turn the c3r1 replay's 10% finish into over 30%. Wrong if the party still loses or ends under 15%.",
+   "confidence": 74,
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Added 81 health, 10 damage and 7 rate in total, but we lost at 0% against 56%.",
+    "surprise": 2,
+    "lesson": "+20% to three Units is only about +3 damage and +2 rate each. The rival's 126 Pack damage and 205 healing dwarf it."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "human/wizard + elf/ranger + troll/avenger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The replay with a Ranger won at 10% without Mixed Company. Ranger kills feed Hunter's Zeal, whose readiness snowballs; with +20% stats it should win within 50 beats unless the Ranger is picked off in its first 3 turns.",
+   "confidence": 74,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Lost, rival at 56%, after 61 beats. Wizard died at beat 21 after 3 turns despite 100 health; Ranger got 7 turns (174) and only 1 kill, against 16 turns and 4 kills in the replay. Hunter's Zeal gave 150 readiness rather than 582.",
+    "surprise": 3,
+    "lesson": "The Ranger plus Hunter's Zeal engine is all or nothing: a kill early snowballs, otherwise it dies. I trusted one replay too much."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "human/knight + troll/champion + elf/druid",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Guardian hits of 9-17 lose 9 to the Knight's armor and Taunt pulls them there, so the Knight should stop over 100 damage. Champion at 36 a turn carries. The rival has only Elf Champion, Troll Elementalist and one new Unit free. Fails if the Guardian Avenger's Frenzy outgrows the armor.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won at 61% in 113 beats with all three alive. Knight's armor stopped 108 and it lost 146; Frenzy added 10 damage to the Avenger, which still dealt only 126 in 8 turns. Druid carried with 274, Champion 209, Knight 157.",
+    "surprise": 1,
+    "lesson": "Armor is worth it against several modest hits; Knight's Taunt kept the Druid at 64 lost."
+   }
+  },
+  {
+   "id": "B6.5",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "human/soldier + elf/beastmaster",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Four bodies against a lone Forsaken Druid with about 115 health: roughly 115 damage lands by beat 21-25, just as it turns into a Bear. Shield Drill keeps its caster hits at 3 on the Soldier. We win even if it turns.",
+   "confidence": 76,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "A single Forsaken Druid beat four bodies and ended at 100% health. It took 12 turns in 70 beats, dealt 286, took 164 and got 187 healing from Forest Friends. Shield Drill prevented only 17, because after 3 turns the Bear attacks in melee.",
+    "surprise": 3,
+    "lesson": "Lone Forsaken Druid plus Forest Friends beats a two-Unit party. The Druid leaves the caster class of attack before anti-caster tools matter."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "goblin",
+    "fae",
+    "orc"
+   ],
+   "claim": "Orc Ranger (94 health) and Orc Soldier let us field two parties of four with melee, ranged and caster, so Mixed Company is on in both. Berserk gives each falling Orc one more turn, and Seeing Red should trigger at least once per party of ours. Wrong if both powers together show under 2 triggers in the first two Orc battles.",
+   "confidence": 66,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Seeing Red triggered on 5 Orc kills over three fights for 375 readiness; Berserk did nothing in all three because no Orc died. Mixed Company was on in both parties of four.",
+    "surprise": 1,
+    "lesson": "Seeing Red on an Orc Ranger is a chain engine; its armor cost never mattered."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "troll/shaman",
+    "troll/priest",
+    "human/priest"
+   ],
+   "claim": "Human Priest (88 health, mends 9 to all at 10 rate) lets us field a third party with Beastmaster and Orc Militia: with 6 bodies, Mend should restore over 80 health in a fight, more than any other unit's worth of damage prevented. Wrong if Mend restores under 60.",
+   "confidence": 66,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Mend restored 135 over 6 Priest turns in 91 beats; the Priest itself dealt 75.",
+    "surprise": 0,
+    "lesson": "Mend scales with body count."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "kindredBlades",
+   "options": [
+    "holdStandard",
+    "stormRods",
+    "kindredBlades"
+   ],
+   "claim": "10 readiness per normal attack is a tenth of a turn for free: about 10% more turns for every party with 2+ Units, over 200 readiness in a four-Unit fight. Wrong if it reports under 150 there.",
+   "confidence": 80,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "250, 220 and 180 readiness in the four, four and three-Unit fights; 170 at c5r1.",
+    "surprise": 0,
+    "lesson": "Reliable for any party of two or more."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/ranger + human/wizard + troll/avenger + orc/soldier",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "The rival's free Units are all one new race so no big party can contest. With Mixed Company we have about 660 health and roughly 25% more output than the boosted Guardians; Elf Soldier (25 damage, 17 rate) is the main danger. Lost if both Ranger and Wizard die before 25 beats.",
+   "confidence": 58,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at 63% in 35 beats. Elf Soldier dealt 105 and died at 24; our Ranger died only at 31. Orc Soldier 148, Avenger 140, Ranger 163, Wizard 100+102. The only rival visitor was a lone Goblin Shaman, dead in 9 beats.",
+    "surprise": 1,
+    "lesson": "Tier 4 Guardians boosted 38% fall easily to a four-Unit synergy party the first cycle they appear."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "orc/ranger + elf/champion + troll/elementalist + human/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Four Units with +20% each against the three that keep winning at 56-70%: the extra body brings about 560 health and 90+ damage a round. Should win with over 25% left. Fails if Wolves pile up past 5 with the Druid still alive.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at 94% in 34 beats against the trio that had beaten us four times. Orc Ranger 252, Champion 208, Soldier 159. Hunter's Zeal 360 readiness and 17 Zeal, Kindred Blades 250, Seeing Red 225, Valor 91. Druid got 4 turns.",
+    "surprise": 3,
+    "lesson": "The fourth Unit plus tempo powers flips 56-70% losses into a rout. Killing faster than Mend ticks matters more than total health."
+   }
+  },
+  {
+   "id": "B7.6",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/priest + elf/beastmaster + orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Six bodies against the lone Forsaken Druid. Soldier plus Beastmaster dealt 271 to its side; this has two more attackers plus Mend, so enough to kill 115+90 health before Forest Friends restores it all. Wrong if the Druid again ends near full.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at 33% in 91 beats. The lone Druid still dealt 336, took 305 and healed 228 through Forest Friends. Militia dealt 195, Mend healed 135.",
+    "surprise": 2,
+    "lesson": "One 72 health caster needed three Units and three summons to remove. Forsaken Druid plus Forest Friends is the most cost-efficient holder seen."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "human/archer",
+    "troll/shaman",
+    "orc/champion"
+   ],
+   "claim": "Human Archer (88 health, 20 damage, 12 rate) switches Mixed Company on for Troll Champion and Elf Druid at c5r1. I expect it to deal over 110 there, more than the Knight's 97 in the lost defence. Wrong if it dies before 4 turns or deals less than the Knight did.",
+   "confidence": 63,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Archer dealt 40 in 2 turns and died at beat 13, against the Knight's 97 in 4 turns before.",
+    "surprise": 2,
+    "lesson": "Archer needs 3 attacks for Volley and rarely gets them without a front line that pulls attacks."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "felineGrace",
+    "spellEcho",
+    "noLossTooSmall"
+   ],
+   "claim": "Spell Echo doubles Blast to 12 per enemy per turn. Our Wizard at c7r1 dealt 102 with Blast in 5 turns; against a party of 4+ it should pass 150. Wrong if the Wizard's Blast stays under 120 in its next fight at c7r1.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "The Wizard fought once after the draft (c7r1 cycle 8): one turn, 12 Blast plus 12 Echo against two Units, over in 14 beats. Nobody attacked c7r1 again.",
+    "surprise": 0,
+    "lesson": "A power for one Unit is wasted if that Unit is locked in a Rift nobody contests."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/archer + troll/champion + elf/druid",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The Militia and Fae Avenger won last time with only 18% left, against us without Mixed Company. +20% on all three and an Archer in place of the Knight should kill the Recruits sooner and win with over 20% left. Lost if the Druid is hit down before turn 3 without Taunt.",
+   "confidence": 57,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost with the rival at 2%. The Druid did reach Bear (7 turns, 180) but the Archer died at beat 13 after 2 turns with 106 health. Horde added 78 damage in 8 hits (Militia 166 total), Overwhelm Hex 40, Witness 47.",
+    "surprise": 1,
+    "lesson": "A 76 health Goblin Militia with Horde plus R-selected hits like a Troll. Removing the taunting Knight exposed the soft carry."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A lone Knight against Champion, Elementalist, Wizard and Wolf fails: armor does not stop Blast or Zeal-boosted 25 damage hits, and it kills at most one of them. It should die within 60 beats while armor stops over 80.",
+   "confidence": 4,
+   "instead": "Keep the Knight in the c5r1 party or at home",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 43 after 3 turns, dealing 23. Armor stopped 171, Blast did 24; Elven Champion alone dealt 93 in 6 hits through 9 armor. Rival 99%.",
+    "surprise": 1,
+    "lesson": "Best-armored Unit in the game, 171 absorbed, and still only 43 beats. Changeling also cost it a turn or more of its own."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "troll/priest",
+    "orc/avenger",
+    "elf/soldier"
+   ],
+   "claim": "Orc Avenger (209 health) as the fourth body at c5r1 turns a 2% loss into a clear win: it should absorb over 100 damage and, with Seeing Red or Vengeance, deal over 100. Wrong if it deals under 80 or we end under 25%.",
+   "confidence": 74,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Orc Avenger dealt 218 in 8 turns and absorbed 209, and was the only survivor, but we ended at 0% rather than over 25%.",
+    "surprise": 2,
+    "lesson": "Avenger is the last-standing carry: +20 damage and +12 rate from Vengeance."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "anointed",
+   "options": [
+    "forsaken",
+    "anointed",
+    "againstOdds"
+   ],
+   "claim": "Champions finishing the weakest enemy should produce at least 2 kills per Champion per fight and trigger Valor and early removal of 60 health casters. Wrong if the Champion spends its turns on Wolves and Recruits and Valor restores under 40.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Troll Champion got 4 kills and Elf Champion 2. Valor restored 140 in c3r1 but 0 in c5r1, and the kills were mostly Wolves and Recruits; Fae Druid was untouched.",
+    "surprise": 1,
+    "lesson": "Least health means Wolves first against summoners. Doubled healing (140 Valor, 60 Regeneration) was the real value."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/avenger + human/knight + elf/champion + troll/elementalist",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "626 health with a 9 armor Taunt against 393 health including summons. In the replay the Knight's armor stopped 225 here. The extra Orc Avenger should make it a win above 35%. Fails if Horde Militia survives past 60 beats.",
+   "confidence": 86,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Held, but with Orc Avenger at essentially 0% health after 73 beats, not above 35%. Four Units with 626 health barely beat a 76 health Militia and a 152 health Avenger. Militia lived to beat 67 and dealt 174 (99 of it Horde), Fae Avenger 338 with Witness 104 and Vengeance +25 damage.",
+    "surprise": 3,
+    "lesson": "Two Units with a stack of matched powers equal four without. Vengeance and Witness turn every Recruit's death into an Avenger attack, so killing chaff first is punished."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/ranger + human/soldier + elf/druid + troll/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Mixed Company party of about 590 health. The last meeting ended with only their Avenger (at 25) and Druid alive. Troll Champion with Anointed should remove Goblin Wizard and Fae Druid early. Even fight; lost if Troll Avenger gets more than 6 turns through Vengeance and Witness.",
+   "confidence": 52,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost at 62% in 38 beats. Troll Avenger 6 turns and 367 damage with Witness 147 of it. Champion killed 4 Wolves/others but never reached Goblin Wizard (lost 19) or Fae Druid (lost 0). Berserk triggered once for Ranger; Seeing Red 0.",
+    "surprise": 2,
+    "lesson": "Weakest-first targeting feeds Vengeance and Witness, a self-inflicted loss."
+   }
+  },
+  {
+   "id": "B9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/archer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A lone Archer at half damage against Champion, Elementalist and Wizard should die inside 20 beats and deal under 40.",
+   "confidence": 1,
+   "instead": "Leave the Archer home; Heavy Air halves its damage",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 14 after 1 turn dealing 10. Rival 100%.",
+    "surprise": 0,
+    "lesson": "A soft ranged Unit alone in Heavy Air is worth nothing."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/shaman",
+   "options": [
+    "orc/champion",
+    "elf/soldier",
+    "troll/shaman"
+   ],
+   "claim": "Troll Shaman (104 health) gives the second party its fourth Unit and activates Gargantuan Zeal's 2 extra Zeal; Enhance should add over 10 damage in total to Soldier, Beastmaster and Militia, who win at c1r3. Wrong if Enhance gives under 8 damage or we lose there.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at c1r3 at 51% in 42 beats. Enhance gave 12 damage and 8 rate, Shaman dealt 45, survived.",
+    "surprise": 0,
+    "lesson": "Solid fourth body in a melee party."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "rowdyRegrowth",
+   "options": [
+    "rowdyRegrowth",
+    "mercy",
+    "againstOdds"
+   ],
+   "claim": "With a Priest, Regeneration and Valor, the Troll Champion regained health about 13 times in the replay. Rowdy Regrowth should then give it over 120 readiness and over 12 damage (possibly doubled by Anointed), and it should deal over 220 rather than 159. Wrong if it dies with fewer than 8 triggers.",
+   "confidence": 64,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "11 healing events: 132 readiness and 22 damage (damage doubled by Anointed, readiness not). Champion dealt 190, over the 159 before but under 220; healed 212 and absorbed 466 of 218 max health.",
+    "surprise": 1,
+    "lesson": "Anointed doubles the damage half of Rowdy Regrowth only. The Champion becomes a 466-damage sponge, more a tank than the Knight in Corrosion."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/priest + troll/champion + elf/druid + orc/ranger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "We need c3r1 and one tier 1 Rift to win 39-37. The replay with this party lost at 69%, so only the snowballing Champion from Rowdy Regrowth can turn it. Their Avenger with Witness is the likely killer again.",
+   "confidence": 30,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at 39% in 45 beats, up from 69% and 62%. Troll Avenger dealt 588 in 9 turns, 223 through Witness, +30 damage and +18 rate from Vengeance; it killed 3 of 4.",
+    "surprise": 2,
+    "lesson": "Avenger with Witness, Vengeance and disposable Wolves is the strongest thing on the board; every kill we made fed it."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/soldier + troll/shaman + elf/beastmaster + orc/militia",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Shield Drill holds Elementalist and Wizard to 3 a hit on the Soldier, and four Units plus three summons (about 575 health) face 335. Should win with over 40% left; only Elf Champion hits hard.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at 51% in 42 beats. Soldier lost only 38 (33 prevented by Shield Drill), Militia dealt 120. Wizard with Blast did 142 effect damage, more than the Champion's 54.",
+    "surprise": 1,
+    "lesson": "Shield Drill works, though Blast itself is loss of health and is not capped by it."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "human/soldier replaced by human/wizard",
+   "expect": "Still a loss, but Blast on 6-8 enemies removes over 100 health including most of the Wolves, so the rival ends clearly below the 93% it had.",
+   "before": "lost (0% against 93%)",
+   "after": "lost (0% against 60%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-5-1-0",
+   "change": "elf/beastmaster replaced by elf/ranger",
+   "expect": "Ranger drain of 30 a hit slows only one of eight bodies, and it dies fast to Wolves. I expect a loss about as heavy as the 70%.",
+   "before": "lost (0% against 70%)",
+   "after": "won (10% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "human/archer replaced by human/knight",
+   "expect": "Taunt and 9 armor hold the Militia's Horde hits (about 20-29) to 11-20 and keep the Druid clean; without Mixed Company it should still be within 25% either way, and I lean to a win.",
+   "before": "lost (0% against 2%)",
+   "after": "won (5% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-9-1-0",
+   "change": "human/soldier replaced by human/priest",
+   "expect": "Mend, doubled on the Champion, restores about 120, but losing 65 damage and 172 health of Soldier leaves it a loss at a similar 50-70%.",
+   "before": "lost (0% against 62%)",
+   "after": "lost (0% against 69%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-1-0",
+   "change": "without anointed",
+   "expect": "Without weakest-first targeting the Champion spreads hits and loses doubled healing (about 110 health). Fewer Wolf kills means fewer Witness strikes; I expect about the same result, near 40% left.",
+   "before": "lost (0% against 39%)",
+   "after": "lost (0% against 61%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-0-1",
+   "change": "human/knight replaced by human/soldier",
+   "expect": "Losing 44 health, 9 armor and Taunt should make the defence fall faster and leave the rival well above 21%, if armor and Taunt are worth what the reports suggest.",
+   "before": "lost (0% against 21%)",
+   "after": "lost (0% against 64%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Avenger with Witness is a carry, not a tank. Rival Troll Avenger dealt 417, 367 and 588 damage in three c3r1 fights, 152, 147 and 223 of it from Witness, plus up to +30 damage and +18 rate from Vengeance. Its triggers were its own disposable Wolves dying.",
+   "A lone Forsaken Elf Druid (72 health caster) with Forest Friends beat Soldier + Beastmaster + 2 Wolves and ended at 100% health (286 dealt, 187 healed). It took three Units plus three summons to remove it, and we ended at 33%.",
+   "Two Units (Goblin Militia 76 health, Fae Avenger 152) with Horde, R-selected, Vengeance and Witness fought our four Units with 626 health to a 0% finish; earlier they beat trios with 18% and 2% left. Horde alone added 78-108 damage per fight.",
+   "The fourth Unit and tempo powers flip fights completely: the trio that beat us four times at 93, 3, 70 and 56% lost to our four at 94% in 34 beats, with 360 readiness from Hunter's Zeal, 250 from Kindred Blades and 225 from Seeing Red.",
+   "Armor buys less than it looks when alone: a lone Knight stopped 171 and still died in 43 beats dealing 23. But in a party it is worth a lot: replacing Knight with Soldier in our last c5r1 defence moved the rival from 21% to 64% left (one replay).",
+   "Shield Drill prevented 448 damage in one duel for the price of 2 armor, but only 17 against a Druid that had become a melee Bear.",
+   "The same matchup swings wildly: near-identical parties at c3r1 lost with 3% and 70% left, driven by how many turns the 83 health Wizard got (7 vs 3)."
+  ],
+  "questions": [
+   "Is there any real answer to Avenger + Witness + summons? Killing chaff feeds it, and nothing I drafted lets me choose to hit the Avenger first. Anointed Executioner makes it worse in theory, yet dropping it in a replay took the rival from 39% to 61% left.",
+   "Does removing armor matter? I never saw Sunder or Open Wounds in 10 drafts, and the rival fielded almost no positive armor, so the armor-removal question is untested by me.",
+   "Gargantuan Zeal says 'If a Troll is present', yet parties without a Troll still got extra damage from it (16-28 for Knight + Ranger). Is the damage half meant to work without a Troll? The text misled me.",
+   "Hunter's Zeal is filed under Ranger but gave 90-120 readiness to parties without any Ranger once Fervor was owned. Intended?",
+   "Trigger counts are confusing: Vengeance x12 for 6 deaths, Rowdy Regrowth x22 for 11 heals, Berserk x2 for one use.",
+   "Does Berserk help? It fired in six or more fights and the report only shows lost readiness, so I could not tell whether the extra turn was ever worth anything.",
+   "Should a holder's party be unable to leave? A party holding an uncontested Rift (our best four at c7r1) sat idle for three cycles while the rest lost."
+  ],
+  "strongest": [
+   "troll/avenger with Witness",
+   "elf/druid with Forest Friends and Forsaken",
+   "Hunter's Zeal plus Fervor",
+   "Horde",
+   "orc/ranger with Seeing Red",
+   "Shield Drill versus ranged and casters"
+  ],
+  "weakest": [
+   "human/archer (40 and 10 damage in two fights)",
+   "human/knight alone",
+   "Berserk",
+   "Spell Echo when the Wizard is locked in a Rift",
+   "troll/elementalist (one or two Elementals per fight, often with 0 turns)"
+  ],
+  "feel": "Close until the end, 34-42, with two c5r1 fights lost or won by under 3% of health. Character mismatches: the Avenger reads as a protector and plays as the deadliest attacker; the Druid is a caster that holds a Rift alone better than a Soldier or Knight; the Priest's healing works through body count and feels right; the Knight feels right in a party and helpless alone. Fights being decided by random targeting of one soft Unit made predictions hard. Locked holders and freed losers make losing a Rift oddly helpful for regrouping."
+ }
+}

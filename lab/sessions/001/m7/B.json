@@ -1,0 +1,944 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "goblin",
+    "troll",
+    "human",
+    "orc"
+   ],
+   "claim": "Orc Champion (23 dmg, 12 rate, Frenzy) should solo the Necromancer Guardian (72 HP) in 4-5 of its own attacks while losing under half its health. Frenzy should add at least 5 damage by the end of longer fights.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Champion needed only 3 turns against the Necromancer and ended at 86%. Frenzy +9 in the champion mirror.",
+    "surprise": 0,
+    "lesson": "Orc Champion is an excellent tier 1 solo."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "goblin",
+    "troll",
+    "human",
+    "orc"
+   ],
+   "claim": "Human Knight's 9 armor should cut the Fae Knight's 16 damage to 7 and win solo with more than half of 187 health left. Humans also open Wizard and Archer to pair with Orc melee.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Knight's 9 armor cut 16 to 7 as computed and it won, but with 43% left, not more than half.",
+    "surprise": 0,
+    "lesson": "Armor math works exactly; slow offence is the cost."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "orc/soldier",
+    "human/soldier",
+    "human/priest"
+   ],
+   "claim": "Orc Soldier is one body that can solo a tier 1 Rift. Drilled (40 readiness) plus Frenzy should have it hitting for 25+ by the end of a long duel. Against high armor it should beat Human Soldier because growth outpaces armor.",
+   "confidence": 60,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "In c1r1-3-0-1 the Orc Soldier dealt 122 in 5 turns with +11 Frenzy (29 damage by the end) and got 2 kills. As a cycle 1 solo it barely won (9%). Never met high armor.",
+    "surprise": 0,
+    "lesson": "Frenzy pays per hit taken, so many small hits (Wolves, Recruits, Decay) feed it best."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "berserk",
+   "options": [
+    "berserk",
+    "duel",
+    "passTheTorch"
+   ],
+   "claim": "Berserk gives each dying Orc one more attack at its peak Frenzy damage, worth about 25-30 damage in place of 0. It should flip at least one close battle in the first 4 cycles.",
+   "confidence": 60,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "In c1r1-2-1-0 the Soldier died at beat 44 after Berserk and killed 1; we won with the Wizard at 16% total. The cycle 1 what-if showed Berserk = +25 damage (66 vs 41) and 10 extra beats of soaking.",
+    "surprise": 1,
+    "lesson": "Berserk gives an attack plus invulnerable beats in which enemy attacks are wasted on it."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Necromancer has 72 HP and no corpse to use alone. Champion needs 4 hits, about 34 beats, so it takes 3-4 hits of 17 plus Decay and wins with 60+ HP left. If rival contests with one Unit it is a coin flip, Berserk favours us.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat Necromancer in 25 beats, 3 turns, 86% health left; then beat the Elven Champion with 28% left (dealt 106, lost 131, healed 20) without Berserk firing. Frenzy gave +9 damage in the second fight.",
+    "surprise": 0,
+    "lesson": "In a champion mirror, Orc Frenzy (+9 damage over 42 beats) outweighs elf rate; Decay also feeds Frenzy."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Knight takes 7 per hit from Fae Knight and maybe 3-8 from the Wolf, deals 12. Needs about 12 hits, 150 beats, taking 12-13 knight hits and some wolf bites: finishes near 50 HP. Wolf (Pack) may be the real threat.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Won with 43% (81 HP) rather than ~50 HP. 187 beats. Fae Knight dealt 84, Wolf only 22 over 22 turns: armor 9 reduced it to minimum damage, armor stopped 306 in total.",
+    "surprise": 1,
+    "lesson": "9 armor makes Wolves and recruits irrelevant; the Wolf was not the threat. Knight fights are slow, though."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Near mirror: the Guardian is the same Orc Soldier, so Quakes randomness decides, and our Berserk adds one attack, tilting it to about 60%.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Beat the Guardian mirror with only 9% left and Berserk unused, then lost fresh to Archer+Shaman with Odd Couple in 31 beats, rival at 93%. Shaman Enhance gave +12 damage and +8 rate, Odd Couple +34 HP.",
+    "surprise": 1,
+    "lesson": "A lone Unit cannot contest a pair; the contest, not the Guardian, decides contested Rifts."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "human/priest",
+    "human/archer",
+    "human/wizard"
+   ],
+   "claim": "Wizard's Blast ignores armor and hits the Wolf, Archer and Shaman at once, so against 3 bodies it should deal at least 30 damage per turn and out-damage my Soldier per turn.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "131 in 5 turns = 26 per turn, below my 30, because the Wolf died at beat 15 and the Archer at 28. It did beat the Soldier: 21 per turn over 4 turns. Blast was 52 of 131.",
+    "surprise": 1,
+    "lesson": "Blast loses value quickly as targets die: 9 hits in 5 turns instead of 15."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "combinedArms",
+   "options": [
+    "combinedArms",
+    "martyrsZeal",
+    "passTheTorch"
+   ],
+   "claim": "Combined Arms gives a Human +12% health, damage and rate in a pair now, and +36% in a party of 4. It should show at least +9 health and +2 damage on the Wizard each battle; it scales as race count grows.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Log: +10 health, +2 damage, +1 rate on the Wizard in a pair. Did nothing for the lone Knight.",
+    "surprise": 0,
+    "lesson": "A third of what the rival's Odd Couple gives a single member in a pair; needs 3-4 Unit parties."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/soldier + human/wizard",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Rival pair has about 215 HP including the Wolf and deals about 6.5 per beat; my pair has about 236 HP plus a Berserk turn and deals about 6. A near coin flip that turns on whether the Soldier (Size 5) soaks the Archer's shots for the Wizard (Size 2).",
+   "confidence": 48,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won with 16% left, i.e. a coin flip as expected. The Soldier soaked 143 of the damage and died at beat 44, the Wizard lost only 57 and survived. Wizard dealt 131, Soldier 84.",
+    "surprise": 0,
+    "lesson": "A big body beside a Size 2 Wizard works as protection by Size weighting alone."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "dwarf",
+    "troll",
+    "goblin"
+   ],
+   "claim": "Troll bodies are the best answer to fragile fast elves: Mossblood gives each Troll a second life at 25 health, and the Avenger (247 HP, Size 7) soaks for Size 2 allies, then gains 5 damage and 3 rate per dead ally. In a 3-Unit loss of two allies it should show +10 damage and +6 rate.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Troll Avenger tanked 261-290 in c3r1 fights and Mossblood gave +17 damage. But Vengeance fired once in 5 battles (+5/+3 in c3r1-7) and the Avenger died at beat 45, the same beat as the Champion.",
+    "surprise": 1,
+    "lesson": "Trolls were good, but through healing-triggered growth and not through Vengeance."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "human/soldier",
+    "human/priest",
+    "troll/priest"
+   ],
+   "claim": "Human Soldier with Combined Arms in a pair (160 HP, 20 damage, 12 rate) should pair with Troll Champion to beat the solo Forsaken Ranger, dealing at least 50 damage thanks to Drilled.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Human Soldier dealt 40, not 50+, over 3 turns, because Feline Grace ate its Drilled opener. It did soak 99 (15 stopped by armor) and we won.",
+    "surprise": 1,
+    "lesson": "Feline Grace specifically cancels Drilled-type openers."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "vulnerability",
+   "options": [
+    "seeingRed",
+    "vulnerability",
+    "malediction"
+   ],
+   "claim": "Should be the worst of the three for me: it only works with my single Wizard, and at 25% per target I expect 1-3 Hex per battle, each adding only 3 damage per later Blast. Total extra damage should stay under 20 per battle.",
+   "confidence": 75,
+   "instead": "seeingRed",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "c1r1-3-0-1: 2 Hex applied in 4 Wizard turns over 16 Blast hits; Blast total 96 = exactly 16 x 6 flat, so the Hex added 0 damage this battle.",
+    "surprise": 1,
+    "lesson": "16 rolls at 25% gave 2 Hex and no extra damage; the snowball never starts when the Wizard gets 4 turns."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight + troll/avenger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "633 HP plus Berserk and Mossblood against fragile elves. The Guardians (246 HP, one 7-armor Knight) should fall within 45 beats. If the rival brings Archer+Shaman+one, we should win because 9 armor Knight and Size 7 Avenger soak most hits. Avenger gains Vengeance only if we lose someone.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Guardians fell in 50 beats at 94%; then beat Archer+Shaman+Beastmaster at 51% with nobody lost. Avenger took 261 of 476 damage, and healed 64 (Regeneration 24, Valor 40). Valor healed 120 in total. Berserk and Vengeance never triggered.",
+    "surprise": 1,
+    "lesson": "Valor scaled by party size was the largest sustain (120 of 144 healing), larger than Regeneration. Avenger works as a tank precisely when nobody dies, i.e. not through its own ability."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/champion + human/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Forsaken Ranger is about 123 HP, 34 damage, 21 rate: roughly 7 damage per beat. We bring 342 HP and deal 4.6 per beat, and Decay costs it 4 per its frequent turns. It should die in about 25-30 beats with both of ours alive.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Won in 30 beats, both alive, 35% left. Ranger took 7 turns and dealt 219 alone; Feline Grace blocked 20.",
+    "surprise": 1,
+    "lesson": "A Forsaken Ranger at 21 to 28 rate deals 7.3 per beat: as much as a whole pair, and comes close to beating two melee bodies."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "troll/shaman",
+   "options": [
+    "troll/shaman",
+    "orc/militia",
+    "human/archer"
+   ],
+   "claim": "Troll Shaman completes an orc/human/troll trio. Its Enhance should land mostly on the Orc Soldier (only non-caster) for 4+ stacks: +12 damage and +8 rate per battle, and Mossblood should give it one extra life.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Enhance logged +18 damage and +12 rate (6 casts), Soldier went from 122 damage in 5 turns to 202 in 9. The Shaman itself dealt 76, lost 59, healed 30 and never needed the second life.",
+    "surprise": 1,
+    "lesson": "Shaman added about 80 damage via Soldier plus 76 of its own: more than the Wizard's 128."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "sevenfold",
+   "options": [
+    "tubthumping",
+    "sevenfold",
+    "kindredBlades"
+   ],
+   "claim": "The rival brings 1-3 Wolves and Recruits per party. If those leave corpses, the Avenger should raise at least 2 Skeletons per defence from the first corpse on, adding about 80 soaking health. If only main Units leave corpses it will do almost nothing, since they die late.",
+   "confidence": 50,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "c1r2 cycle 6: 2 summons after Wolves died; what-if with Wizard at c5r1 gave 5. But the c1r2 Skeletons took 0 turns and soaked 17. In c3r1 cycle 4 there were no corpses and it did nothing.",
+    "surprise": 1,
+    "lesson": "Summons do leave corpses. Sevenfold needs early kills, so it depends on a Wizard more than on the Avenger."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/soldier + human/wizard + troll/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "My pair lost here last cycle with 125 enemy health left. A 104 HP Troll Shaman with a second life, plus Enhance on the Soldier, should cover that gap; Blast hits 4 to 5 bodies again for 90+ damage. Fails if Quakes hands the Militia repeated turns.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at 41%. Orc Soldier took 9 turns, dealt 202, 6 kills, with Enhance +18 damage/+12 rate shared over the trio. Blast only 66 (11 hits, below my 90+). Wizard died at beat 40.",
+    "surprise": 1,
+    "lesson": "A Shaman on a single melee ally turned an 11-rate Soldier into 9 turns in 50 beats, more than double its previous output. Rate stacking is the real snowball."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "human/archer",
+    "troll/elementalist",
+    "orc/avenger"
+   ],
+   "claim": "Orc Avenger (209 HP, 11 rate, Frenzy, Berserk) should soak more damage than any ally as the largest body (Size 7) and, if an ally dies, gain +5 damage/+3 rate on top of Frenzy, ending above 30 damage per hit.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Avenger lost 209, less than the Troll Champion's 243, was first to die at beat 34, so Vengeance never fired. -1 armor let in 16 extra. Dealt 102 in 6 turns.",
+    "surprise": 2,
+    "lesson": "The biggest body dies first, so it never sees an ally die: Avenger's Size works against Vengeance."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "chainReaction",
+   "options": [
+    "holdStandard",
+    "graveVigor",
+    "chainReaction"
+   ],
+   "claim": "With summon-heavy fights I should see 3+ ally kills per battle, each giving my slowest Unit 60 readiness: about 2 extra turns per battle for an Avenger or Knight.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "c1r1-5-0-1: 3 kills gave +180 readiness, about 1.8 turns for the 7-rate Troll Shaman, who took 5 turns. In c5r1 with no kills it gave 0.",
+    "surprise": 0,
+    "lesson": "Win-more: strong in fights you are already winning, zero in the one we needed."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/avenger + human/soldier + troll/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Guardians have about 530 HP but 228 of it behind 11 armor. I have about 590 HP and similar output. I expect the soft targets to die within 30 beats, then a slow grind on the Knight. Momentum helps my slow Trolls most in percent. If the rival also clears it, I expect a near even fight.",
+   "confidence": 47,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Soft targets were not dead by beat 30: we killed nobody in 47 beats. 388 damage was spread over 8 bodies, Dwarven Knight absorbed 187 plus 143 stopped by armor via 6 Taunts. Wolves dealt 211 with Pack +105.",
+    "surprise": 2,
+    "lesson": "Taunt plus 11 armor next to Wolves and an Elementalist protects a snowballing summon team; without kills Chain Reaction, Sevenfold and Valor all did nothing."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "human/priest",
+    "troll/elementalist",
+    "orc/beastmaster"
+   ],
+   "claim": "Mend plus Rowdy Regrowth: every Priest turn should heal a wounded Troll, giving it 12 readiness and 1 damage. With about 5 Priest turns in a battle I expect 100+ healing and at least +8 damage on a Troll.",
+   "confidence": 70,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Mend 108 healing in 5 Priest turns; Rowdy Regrowth +132 readiness and +11 damage on Troll Champion (22 entries = 11 triggers). Priest also dealt 50.",
+    "surprise": 1,
+    "lesson": "As sustain the Priest gave 108 health plus over a turn of Troll readiness, similar to a second fighter in a 44 beat fight."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "rowdyRegrowth",
+   "options": [
+    "rowdyRegrowth",
+    "triumphantZeal",
+    "menagerie"
+   ],
+   "claim": "All three of my parties contain a Troll, and Regeneration alone triggers this each turn: effectively +12% rate and +1 damage per turn, more with Valor. Expect +5 damage and +60 readiness per Troll per battle.",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "c1r2: +132 readiness, +11 damage, above my +60/+5. c1r1: did nothing, because the Shaman was struck to 25 health by Mossblood, which switches Regeneration off, and earlier turns were at full health.",
+    "surprise": 2,
+    "lesson": "Mossblood and Rowdy Regrowth, both Troll powers, work against each other: Mossblood ends Regeneration, the engine for Rowdy Regrowth."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "troll/champion + orc/avenger + human/priest",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Troll Champion+Soldier alone took this party to 40%. Orc Avenger adds 209 HP; Priest swaps Soldier output for about 3 healing per beat and Troll growth. Three Wolves die early and leave corpses, so Sevenfold should summon 2+ Skeletons. We win with 35%+.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won with 46%. Troll Champion 7 turns/208 damage versus 3 turns/82 last time against a similar party. Mend 108, Valor 88, Sevenfold 2 summons as claimed. The Avenger died at the last beat (lost 236).",
+    "surprise": 1,
+    "lesson": "Priest+Rowdy Regrowth+Chain Reaction all funnel readiness into the slow Troll Champion and more than doubled its turns."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "human/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A lone Unit into a Forsaken Champion (202 HP, 37 damage, 21 rate) should lose badly: about 32 damage per hit after armor means death in 5 hits, about 25 beats, with me dealing under 70 (first hit missed by Feline Grace).",
+   "confidence": 4,
+   "instead": "adding nobody here, or sending the Soldier to c1r2 in place of the untested Priest",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 24, dealt 34, armor stopped 25 of 168. The rival finished at 100% thanks to Valor.",
+    "surprise": 0,
+    "lesson": "5 armor is meaningless against 37-damage hits; Forsaken beats any single non-Forsaken body."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "goblin",
+    "elf",
+    "fae"
+   ],
+   "claim": "Elf Ranger and Archer bring the damage per beat my free Human Soldier lacks, and Forsaken lets a spare Elf Beastmaster (152 HP, 22 damage, 16 rate, plus Wolves) challenge the rival's lone Champion with a near even chance. Elves should deal over 40% of their party's damage while taking under 25%.",
+   "confidence": 65,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "c5r1-7: Ranger 199 of 725 damage (27%), took 126 of 512 (25%). c7r1-8: Archer 135 of ~531 (25%), took 54 of 276 (20%). Below the 40% claimed. Solo Forsaken Beastmaster and Druid both lost to the Champion.",
+    "surprise": 1,
+    "lesson": "Elves are efficient, not dominant: the big gain was enabling Mixed Company."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "elf/champion",
+    "troll/priest",
+    "elf/necromancer"
+   ],
+   "claim": "Troll Priest supplies the caster slot for Mixed Company with the only free troll/human/elf trio. Mend at about 9 rate should heal 80+ over a 50 beat fight while Mossblood lets it survive one lethal hit.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Mend 270 healing over 36 beats, not 80; 11 turns instead of about 4. Rowdy Regrowth +240 readiness/+20 damage; +360 readiness from Chain Reaction too. Claim held but by three times, so I mispredicted the size.",
+    "surprise": 3,
+    "lesson": "Priest is a Troll carry under Rowdy Regrowth, not a support."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "seeingRed",
+    "onTheHunt",
+    "mixedCompany"
+   ],
+   "claim": "In a Soldier/Ranger/Priest trio this gives +20% to three stats each, about +70% fighting value, and should show as roughly +75 health and +10 damage in the log. It does nothing for my three existing garrisons.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Log: +65 health, +10 damage, +6 rate across 3 Units, close to my +75/+10. Did nothing for the c1r1, c3r1 garrisons.",
+    "surprise": 0,
+    "lesson": "Solid, visible value whenever a ranged Unit is available."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/soldier + elf/ranger + troll/priest",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "With Mixed Company and Combined Arms the Soldier starts near 206 HP/26 damage/16 rate and the Ranger near 28 damage/16 rate. Fae Wizard (60 HP) and Druid (72 HP before Bear) are soft; if the Druid dies before its third turn we win. Orc Avenger draws most hits though, which is the danger.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won with 77% in 36 beats, far more than a 55% call suggested. The Druid DID become a Bear (lost 212) and we still won. Top damage was the Troll Priest: 309 in 11 turns, 4 kills, ahead of Soldier 217 and Ranger 199.",
+    "surprise": 3,
+    "lesson": "I had the wrong carry. Troll Priest+Rowdy Regrowth: each own turn triggers Regeneration and Mend (2x12 readiness, +2 damage), so the healer snowballs into the best damage dealer."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/beastmaster",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Forsaken Beastmaster (152 HP, 22 damage, 16 rate) with 2 Wolves has 242 HP and about 6 damage per beat against a Forsaken Champion with 202 HP and about 7.8 per beat. Wolves (Size 2 each) take some of its 37-damage hits, wasting overkill. Slightly under even.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 43 with the Champion at 48%. Together we dealt 161 (Feline Grace prevented 21, Valor healed 20). Took 242, exactly my HP pool.",
+    "surprise": 0,
+    "lesson": "Valor pays the enemy when a lone real Unit dies among summons; Forsaken boosts the Unit but not its Wolves."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "elf/necromancer",
+    "elf/druid",
+    "orc/militia"
+   ],
+   "claim": "Forsaken Druid alone gets 115 HP, 22 damage and 18 rate; Bear at its third turn adds 90 HP, so 205 HP and 34 damage in all. Silvershot drains 12 readiness per caster hit. Against a 202 HP Champion it depends on reaching turn 3 (about beat 17) while taking a 37 hit every 5 beats: 3-4 hits is 111-148, so it probably dies just before Bear Form.",
+   "confidence": 55,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Reached turn 3 and became a Bear (+90 health logged) before dying at beat 30 after 5 turns, against my claim that it would probably die first.",
+    "surprise": 1,
+    "lesson": "Silvershot's 24 drained readiness plus 18 rate buys the transformation, but not the win."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "spreadingCurse",
+   "options": [
+    "firstBlood",
+    "triumphantZeal",
+    "spreadingCurse"
+   ],
+   "claim": "With Vulnerability Hex, each enemy death should add 1-2 Hex to everyone, and each Hex adds 3 damage per Blast target. In my Wizard party against 5+ bodies I expect Blast above 12 per target after three deaths and at least 150 Blast damage in total. In parties with no Wizard it does nothing.",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "c7r1: +16 Hex from Spreading Curse, +2 from Vulnerability, Blast 114 over 11 hits = 10.4 per hit against base 6, below my 150 total and 12 per hit, because it ended in 24 beats. c1r1: +18 Hex with no effect, as predicted without a Wizard.",
+    "surprise": 1,
+    "lesson": "Spreading Curse supplied 8 times the Hex of Vulnerability; Vulnerability is good as a payoff, bad as a source."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/champion + human/wizard + troll/avenger + elf/archer",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Mixed Company + Combined Arms gives about 700 HP and 16 damage per beat against 525 HP and 17 per beat. Fae Archer (90 HP, -2 armor) and Wolf die first and start the Hex snowball; Troll Avenger should soak 40%+ of hits. If the rival also clears it, fresh fight favours us because their bodies are frailer.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Beat 41%-boosted Guardians in 24 beats at 100% health; the rival's two attempts at the same Guardians lost with 27% and 14% left. Wizard dealt 180 in 3 turns (Blast 114). Archer 135, Avenger 128. But Avenger took 95 of 276 (34%), not 40%+, and the Fae Archer died last, not first.",
+    "surprise": 3,
+    "lesson": "Stacked party-wide stats (Mixed Company +111 HP/+15/+9, Combined Arms +36/+6/+4) let us kill before growth on their side starts."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/soldier + human/knight + troll/shaman + elf/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Two Units cannot hold against four: about 680 HP including Wolves against 250 HP plus Elementals. Elementalist must die by beat 30, before a third Elemental. Expect to finish with 40%+.",
+   "confidence": 84,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won at 77%, as called, but the Elementalist lived to beat 53 and made its third Elemental. Glamour, +43 health from Pass the Torch and Goblin Knight Taunts protected it. Spreading Curse gave 18 Hex with zero effect (no Wizard).",
+    "surprise": 1,
+    "lesson": "Wolves got 4 of 6 kills. A knight in front does protect a caster, only not enough against double numbers."
+   }
+  },
+  {
+   "id": "B8.5",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Beastmaster left the Champion at 48%. The Druid is likely to be killed at about beat 17-20, just before or just after Bear Form. If it does become a Bear with over 40 health left it wins.",
+   "confidence": 33,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Became a Bear (205 HP lost in total, 114 dealt) and still lost with the rival at 86%. I had said a Bear with 40+ health would win; it did not, or it changed with less.",
+    "surprise": 1,
+    "lesson": "Bear Form comes too late in a solo fight; losing 24 to Feline Grace and 20 to Valor removed what was left."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/beastmaster",
+    "elf/wizard",
+    "elf/champion"
+   ],
+   "claim": "Orc Beastmaster completes orc/human/troll/elf with 2 Wolves, 6 bodies. Troll Priest's Mend then heals 6 targets per turn, so Mend should total over 200, and Wolves with 5 allies hit for 13+ each. Wolves should deal over 80 damage together.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Mend 312 healing over 41 entries (>200); Wolves dealt 50+58=108 (>80), 4 kills, Pack +50.",
+    "surprise": 0,
+    "lesson": "Beastmaster multiplies party-wide heals and spreads damage; it soaked 226 with its Wolves."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "shadowsEmbrace",
+   "options": [
+    "tubthumping",
+    "shadowsEmbrace",
+    "contagiousZeal"
+   ],
+   "claim": "My free Ranger gets double damage on full-health targets (about 28 extra on 2-3 opening hits) and is untargetable after each attack, so it should take under 60 damage and survive in the next battle.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Shadow's Embrace +56 damage over 2 hits; Ranger lost only 32, survived, and was the top damage dealer with 247 in 8 turns.",
+    "surprise": 1,
+    "lesson": "Works as written: a 92 HP Unit became nearly unhittable. The cost is that allies take the hits (Soldier lost 184), which Mend repaid."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/beastmaster + human/soldier + elf/ranger + troll/priest",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "About 650 HP plus 4+ healing per beat and 15 damage per beat, against 565 HP and about 12 per beat. The Goblin Necromancer with Horde (29 damage per hit) is their real damage and has only 64 HP. I expect to win in about 45 beats with 40% left and the Troll Priest among my top two damage dealers.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won in 42 beats as timed, but at 100% health, not 40%. Ranger 247 and Troll Priest 228 were the top two dealers, as claimed. Necromancer died at beat 25 after only 2 turns; Mend healed 312, Chain Reaction gave +660 readiness from 11 kills.",
+    "surprise": 2,
+    "lesson": "Summon-heavy enemies feed Chain Reaction: 11 kills x 60 readiness = 6.6 extra Priest turns, each a mass heal and Rowdy trigger. The Priest was our slowest Unit, so all snowballs met in it."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "One Forsaken Unit against four plus Wolves should be a rout: dead within 15 beats, before Bear Form if Momentum gives 26 readiness per beat (third turn about beat 12), dealing under 80 damage.",
+   "confidence": 2,
+   "instead": "leaving the Druid at home, or sending the 4-Unit party here instead of c3r1",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 6 after 1 turn, dealt 25. Took 115 in 6 beats.",
+    "surprise": 1,
+    "lesson": "Momentum plus First Blood kills a lone Unit about twice as fast as I estimated; Forsaken has no use against full parties."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "troll/elementalist",
+    "human/archer",
+    "elf/champion"
+   ],
+   "claim": "Human Archer turns my free Champion/Avenger/Druid into a Mixed Company party (+20% three stats on four Units, roughly +110 HP and +14 damage). Heavy Air halves its shots, so it should itself be the weakest dealer of the party.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Mixed Company +110 health/+15 damage/+8 rate, as claimed. But the Archer dealt 48 in 4 turns, above the Druid's 42 and near the Avenger's 53, despite Heavy Air halving ranged attacks.",
+    "surprise": 1,
+    "lesson": "Combined Arms +36% plus Mixed Company +20% nearly cancel Heavy Air on a Human Archer."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "malediction",
+   "options": [
+    "firstBlood",
+    "martyrsZeal",
+    "malediction"
+   ],
+   "claim": "With Spreading Curse, Malediction gives Hex a reason to exist in Wizardless parties: 7% less enemy damage per Hex, so after 3 deaths (4+ Hex each) enemies deal about 30% less. In the c7r1 defence it also starts Blast at +100% on one target.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "c7r1: Blast 395 over 32 hits = 12.3 each (base 6); Spreading Curse +59 Hex. c1r1 (no Wizard): 2+11 Hex, rival party dealt 199 in 42 beats, but the log gives no number for damage prevented by Malediction, so the 30% claim is unmeasurable.",
+    "surprise": 1,
+    "lesson": "Malediction's log line 'aura active' hides its real effect; I cannot tell whether it did anything."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/champion + orc/avenger + elf/druid + human/archer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Four Units (about 690 HP with Mixed Company) against one 202 HP Forsaken Champion doing about 7.8 per beat, cut 14% by Malediction. It should die within 25 beats with none of mine dead. I choose this safe 2-point swing over the 6-point c5r1 because I lead by 5 and only a c7r1 loss threatens me.",
+   "confidence": 96,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won in 23 beats at 100% with nobody lost; the Champion dealt 127 in 4 turns.",
+    "surprise": 0,
+    "lesson": "Forsaken holds a tier 1 Rift against solos for 9 cycles, but folds to any full party."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r1-1-0-1",
+   "change": "without berserk",
+   "expect": "I expect the Soldier deals about 25 less without Berserk (one fewer attack) and loses anyway.",
+   "before": "lost (0% against 93%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 3,
+   "battle": "c1r3-2-0-1",
+   "change": "human/knight replaced by orc/champion",
+   "expect": "Forsaken Elven Champion hits for 37 at 21 rate. I expect our Champion also loses but deals far more than the Knight's 34 damage, around 80, since damage beats armor against a fast solo.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 3,
+   "battle": "c1r1-2-1-0",
+   "change": "without berserk",
+   "expect": "The battle was won at 16%; without Berserk I expect a loss, or a win under 10%.",
+   "before": "won (16% against 0%)",
+   "after": "lost (0% against 9%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-1-wild",
+   "change": "human/soldier replaced by human/wizard",
+   "expect": "Blast hits 7-8 bodies and ignores the Knight's Taunt and armor. I expect 200+ Wizard damage and Guardian health below the 34% the Soldier left, maybe a win.",
+   "before": "lost (0% against 34%)",
+   "after": "won (56% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "without rowdyRegrowth",
+   "expect": "Troll Priest should fall from 11 turns/309 damage to about 6 turns/70 damage; the fight becomes close, around 50-50.",
+   "before": "won (77% against 0%)",
+   "after": "won (65% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c3r1-7-0-1",
+   "change": "without mossblood",
+   "expect": "Without Mossblood, the Troll Avenger keeps Regeneration but loses +17 damage and 25 HP. I expect a slightly worse loss: rival above 61%.",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 69%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-1-wild",
+   "change": "without spreadingCurse",
+   "expect": "Blast should fall from 114 to about 66-75 and the win take longer, about 28 beats, but still a win above 70%.",
+   "before": "won (100% against 0%)",
+   "after": "won (100% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "troll/priest replaced by troll/champion",
+   "expect": "More upfront damage and 78 more HP but Mixed Company is lost, so I expect a loss about as bad, rival near 85%.",
+   "before": "lost (0% against 90%)",
+   "after": "lost (0% against 92%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-9-1-0",
+   "change": "without chainReaction",
+   "expect": "Priest falls from 10 turns to about 5, Mend from 312 to about 160. I expect we still win but at 50-70% health.",
+   "before": "won (100% against 0%)",
+   "after": "won (48% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "human/priest replaced by human/soldier",
+   "expect": "Loses anyway, but rival below 40% left: Soldier's 160 HP and armor help more than 108 healing against Horde burst.",
+   "before": "lost (0% against 40%)",
+   "after": "lost (0% against 40%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-0-1",
+   "change": "without spreadingCurse",
+   "expect": "Blast should fall from 395 to about 180; still a win but slower and with under 60% left.",
+   "before": "won (72% against 0%)",
+   "after": "won (60% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-0-1",
+   "change": "without vulnerability",
+   "expect": "Blast falls to about 6 x 40 = 240 or less (flat 6 each, no Hex scaling); win under 60%.",
+   "before": "won (72% against 0%)",
+   "after": "won (80% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "A healer was my best carry. Troll Priest with Rowdy Regrowth dealt 309 damage in 11 turns with 4 kills (c5r1-7), ahead of Human Soldier 217 and Elf Ranger 199, while mending 270. Base damage is only 10. Each own turn heals it twice (Regeneration and Mend), so +24 readiness and +2 damage per turn. The what-if without Rowdy Regrowth: 160 damage in 9 turns.",
+   "Chain Reaction was the biggest quiet accelerator. In c3r1-9 it gave +660 readiness from 11 kills, all to the slowest Unit, the Priest. Without it the same fight went from 100% to 48% health left and Mend from 312 to 194. Enemy summons feed it, so a summon party is punished for summoning.",
+   "Vengeance almost never fires. In about 9 Avenger battles it triggered in 2 (each a single +5/+3), because Size 6-7 makes the Avenger the first or last to go. Avengers were good tanks (261, 290, 236 lost) but their signature ability was not why.",
+   "Vulnerability Hex alone is a dud: 1-2 Hex per battle in cycles 3-5 with 0 bonus damage in one (96 Blast = 16 hits x 6). With Spreading Curse and Malediction at cycle 10, Blast did 395 in 32 hits. But dropping Vulnerability there still won, 80% against 72% left, with Blast 216, so the spectacular number did not decide the fight.",
+   "A tier 3 Guardian party flipped from a loss at 34% Guardian health to a win at 56% when a Human Wizard replaced a Human Soldier (what-if, c5r1-5): Blast 243 damage, 8 kills feeding Chain Reaction (+480), Valor (82) and Sevenfold (5). One battle, but a very large swing for an 83 HP Unit."
+  ],
+  "questions": [
+   "What is the counterplay to kill-triggered snowballs? What stopped mine was having no kills: Dwarf Knight Taunt with 11 armor (c5r1-5: 0 kills in 47 beats, Chain Reaction, Sevenfold and Valor all 0) or being burst first (c5r1-8: rival at 90% in 25 beats). Is that enough of a choice for a player to act on?",
+   "Mossblood ends Regeneration, which is the engine of Rowdy Regrowth. Both are Troll powers. In c1r1-6 Rowdy Regrowth did nothing after Mossblood fired. Is this conflict intended? The text does not hint at it. The c3r1-7 what-if says Mossblood was still a net gain (61% against 69% rival health).",
+   "Does Malediction do anything visible? The log says only 'aura active', with no damage prevented.",
+   "Does Forsaken count summons as company? It did fire for a Beastmaster with 2 Wolves, yet the Wolves get no bonus. The text 'enters a Rift alone' leaves both open.",
+   "Spreading Curse gave 53 and 77 Hex in a party with no Hex payoff and did nothing. Should Hex and Zeal have some small effect of their own?"
+  ],
+  "strongest": [
+   "Rowdy Regrowth with Troll Priest",
+   "Chain Reaction",
+   "Mixed Company (+111 health, +15 damage, +9 rate on 4 Units)",
+   "Human Wizard against summon parties",
+   "Horde (rival: 105 extra damage in 6 attacks from one Necromancer)"
+  ],
+  "weakest": [
+   "Vulnerability Hex without another Hex source",
+   "Vengeance as an ability",
+   "Human Knight (4 turns, 89 damage, 232 lost in c3r1-7; 34 damage solo)",
+   "Forsaken outside solo duels",
+   "Sevenfold Skeletons (usually 0-2 turns each)"
+  ],
+  "feel": "Early cycles were readable coin flips where arithmetic worked. From cycle 7 on, stacked triggers made my size estimates wrong by two to three times even when the winner was right (55% call won at 77%, 62% at 100%, 68% at 100%). Best moments: discovering the Priest carry, and the Hex avalanche in the final defence. Fantasy mismatches: healer as top killer, Avenger who avenges nobody, Knight armor irrelevant to 37-damage hits. Garrisons locked in place meant most new powers went to whoever was free, and a lone Champion sat on a tier 1 Rift for 9 cycles because sending a full party there never felt worth it."
+ }
+}

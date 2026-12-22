@@ -1,0 +1,900 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "goblin",
+    "orc",
+    "human",
+    "fae"
+   ],
+   "claim": "The Human Knight's 9 armor cuts typical 13-16 damage hits to 4-7, so with 187 health it should survive 25+ hits and beat a tier-1 Guardian alone.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Solo Knight took 46+ enemy turns from the Fae Beastmaster party and won with 41% left, armor stopping 423. But in a replay it lost to the solo Druid Guardian (6% left), and it lost 1v2 to Soldier+Wizard, with 84 damage from Blast bypassing armor.",
+    "surprise": 1,
+    "lesson": "Armor 9 walls small hits. Bear Form's bigger hits and Blast get through it."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "goblin",
+    "orc",
+    "human",
+    "fae"
+   ],
+   "claim": "Orc Avenger (209 health, 15 damage, 11 rate, Frenzy +1 damage per loss) should reach 30+ damage before dying and win solo against any single Guardian party in cycle 1.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Avenger reached +17 Frenzy vs Beastmaster and lost with 21% enemy health left; lost to the Druid too in a replay (17% left).",
+    "surprise": 2,
+    "lesson": "Biggest stat stick still loses 1v1 to single guardian parties."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/soldier",
+    "orc/beastmaster",
+    "orc/militia"
+   ],
+   "claim": "A lone Orc Beastmaster is really three bodies: with 2 Wolves it should put about 2.6 damage per beat into a Druid and win against single unit parties, taking c1r2 alone.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Lone Beastmaster lost to Druid (18% left). Its trio dealt 169 in ~54-90 beats, about 1.9 per beat.",
+    "surprise": 2,
+    "lesson": "Three bodies die one at a time and lose output."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "sevenfold",
+   "options": [
+    "tubthumping",
+    "sevenfold",
+    "menagerie"
+   ],
+   "claim": "A lone Avenger facing summon-heavy parties should raise a Skeleton after each kill, and each Skeleton death should add +5 damage/+3 rate, so it snowballs: at least 2 Skeletons raised in its first Beastmaster fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "0 Skeletons in its first Beastmaster fight, 2 against Soldier+Wizard at c1r1, where they dealt 16 total after the fight was decided.",
+    "surprise": 1,
+    "lesson": "Sevenfold needs someone else to provide early corpses."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Wolves deal 11 minus 9 armor = 2 per hit to the Knight, so it should clear Beastmaster plus 3 Wolves with over 80 health left.",
+   "confidence": 65,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Knight beat Guardians with 41% (77 of 187) after 88 beats, just under the 80 claimed; armor stopped 423. Then lost to rival Soldier+Wizard: Wizard effects dealt 84, ignoring armor.",
+    "surprise": 1,
+    "lesson": "Knight walls wolves, but Pack rises with each ally and armor-ignoring Blast answers it."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/beastmaster",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Three attackers kill the 96 health Druid around or shortly after beat 38 when it becomes a Bear; loses if the Bear gets several turns.",
+   "confidence": 60,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Druid turned Bear before dying; it had dealt 216 total and won with 18% left after 90 beats. BM+Wolves dealt 169, needed 186.",
+    "surprise": 1,
+    "lesson": "Druid is effectively 186 health; must be killed before its third turn."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/avenger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Avenger should kill a Wolf by turn 3-4 and start raising Skeletons, which absorb hits and feed Vengeance. Fails if it is dead before the second kill.",
+   "confidence": 48,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Avenger dealt 142 in 6 turns, but spread over targets: no kill at all, Sevenfold did nothing. Dead at beat 59.",
+    "surprise": 1,
+    "lesson": "Random targeting spreads damage, so a lone Avenger gets no early kills against 3 bodies."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "opening",
+   "options": [
+    "tubthumping",
+    "opening",
+    "inStep"
+   ],
+   "claim": "Opening makes each Beastmaster hit trigger 2 Wolf attacks of ~11, adding ~2 damage per beat, roughly doubling the trio's output; the Druid at c1r2 should die by about beat 38, before or just as it turns Bear.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Opening dealt 30 of 99 in only 2 Beastmaster turns, equal to the wolves' own attacks (62 total wolf damage). Druid died at 22, faster than 38.",
+    "surprise": 1,
+    "lesson": "Opening doubles wolf output and focuses it."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "human/soldier",
+    "human/archer",
+    "human/wizard"
+   ],
+   "claim": "Human Soldier (143 health, 5 armor, 18 damage, 11 rate) beats the Archer as partner to an Orc: it should survive or deal at least 80 damage in its first fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Human Soldier dealt 84 before dying at beat 33.",
+    "surprise": 0,
+    "lesson": "Solid all-round partner."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/avenger + human/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Each Blast strike gives Avenger +1 damage from Frenzy (two per turn with Spell Echo), so by its 6th turn it hits for 30+; kill Wizard then Dwarf Soldier. Fails if Blast effects exceed 200 damage.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Won at 21%. Blast+Echo dealt 112 (under 200), Frenzy +13 by turn 8, Wizard died beat 27 before the Soldier. But Avenger averaged only 17 per turn, not 30+; Human Soldier died at beat 33.",
+    "surprise": 1,
+    "lesson": "Frenzy ramps slower than I assume; armor 7 eats most of it."
+   }
+  },
+  {
+   "id": "B2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/beastmaster + human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Opening plus Knight damage kills the Druid before the Bear matters; Knight Taunt keeps Beastmaster alive. Loses only to a full rival party.",
+   "confidence": 75,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Druid dead at beat 22 after 1 turn, party at 99%. No Bear.",
+    "surprise": 1,
+    "lesson": "Killing before transformation trivialises a Druid that beat three of my solo units (in one battle and two replays)."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "fae",
+    "goblin",
+    "dwarf"
+   ],
+   "claim": "Every Fae brings a Wolf, so a Fae with my Beastmaster means 3 Wolves triggering Opening for ~12 each. Fae Ranger's party should clear c3r1's 148 total health within 40 beats.",
+   "confidence": 62,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "3 Wolves + Opening cleared c3r1 Guardians in 25 beats, but the Fae Ranger's party died in 28 beats having removed only 11%.",
+    "surprise": 1,
+    "lesson": "Fae value is on the Beastmaster, not the Ranger."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "fae/beastmaster",
+   "options": [
+    "fae/beastmaster",
+    "fae/elementalist",
+    "orc/soldier"
+   ],
+   "claim": "Fae Beastmaster comes with 3 Wolves, so with Opening each of its hits deals about 13+3x11=46. One Unit should clear c3r1's 148 health Guardians in about 20-25 beats.",
+   "confidence": 78,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "25 beats, 85% left. Opening dealt 66 of 188 damage.",
+    "surprise": 0,
+    "lesson": "Fae Beastmaster plus Opening is a real one-Unit party against squishies."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "combinedArms",
+   "options": [
+    "combinedArms",
+    "martyrsZeal",
+    "chainReaction"
+   ],
+   "claim": "Both my holding parties contain a Human next to an ally. I expect Wolves to count as allied Units for +12% each: Knight next to Beastmaster and 2 Wolves would get +36% (187 to about 250 health). If only drafted Units count it is +12%.",
+   "confidence": 50,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Knight beside Beastmaster and 2 Wolves got +22 health = 12%; Priest with 2 Units got 24%. Summons do not count.",
+    "surprise": 1,
+    "lesson": "Unit means drafted Unit only. The text should say so."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "fae/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "A single stacked Unit clears the Ranger and Necromancer Guardians easily; I lose the Rift only if the rival sends 2-3 Units with the Wizard, whose double Blast deals 14 to each of my 4 bodies.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Cleared Guardians in 25 beats with 85% left; then lost to a full 3-Unit party with 70% of theirs left. Wizard effects dealt 95 of my 234 health.",
+    "surprise": 0,
+    "lesson": "Many small bodies are exactly what Blast with Spell Echo eats."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "fae/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Ranger plus Wolf deals ~3.5 per beat against 239 health and should die around beat 35-45 with half the enemy health left; Quicken and Glamour are not enough for a 1 v 2.",
+   "confidence": 8,
+   "instead": "Keep the Ranger home, since I have no ally of another race free to pair it with.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 28 with rival at 89% (I expected ~50%, dying at 35-45). Ranger dealt 57 in 3 turns.",
+    "surprise": 1,
+    "lesson": "68 health with -2 armor gives a Ranger no time to Quicken."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "orc/champion",
+   "options": [
+    "orc/champion",
+    "fae/elementalist",
+    "orc/soldier"
+   ],
+   "claim": "Orc Champion (154 health, 23 damage, 12 rate) on a team with 3 Wolves gets big value from Valor: each kill heals 20 to up to 6 bodies. I expect 1+ kill and 40+ healing at c3r1.",
+   "confidence": 62,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Champion dealt 80 in 3 turns, but 0 kills, so Valor never fired. Allies stole every kill.",
+    "surprise": 1,
+    "lesson": "Valor needs last hits; with 5 other attackers a Champion rarely gets them."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "changeling",
+   "options": [
+    "changeling",
+    "dreamwork",
+    "upperHand"
+   ],
+   "claim": "Changeling takes 2 enemy turns after beat 20 and turns them against the rival: worth ~20-50 damage dealt plus the same avoided in any fight lasting past beat 25.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "47 damage at c1r3 (58 beats) but just 9 at c3r1 (33 beats).",
+    "surprise": 0,
+    "lesson": "Value depends on who is charmed, and on fights lasting beyond beat 25."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "fae/beastmaster + human/soldier + orc/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "My ~14 damage per beat should finish their 365 armorless health in about 30 beats, before Blast (up to 84 per Wizard turn against my 6 bodies) wears me down.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won in 33 beats at 64% left. Wizard effects dealt 151 but total rival output could not outpace us.",
+    "surprise": 1,
+    "lesson": "Mass summons can outrace Blast when backed by real bodies."
+   }
+  },
+  {
+   "id": "B4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/avenger + fae/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Shaman Enhances the Avenger every turn (+3/+2) on top of Frenzy, and a dead Wolf adds Vengeance, so Avenger exceeds 30 damage by its 5th turn and beats Soldier plus Necromancer. Fails if Skeletons spread its hits.",
+   "confidence": 48,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Avenger dealt 128 in 5 turns (25.6 avg), died beat 38. Hemomancy/Raise Dead gave 5 Skeletons and Giant Slayers added 93 damage, mostly on my Size 7 Avenger. 23% rival left.",
+    "surprise": 1,
+    "lesson": "Size is a double penalty once Giant Slayers is around."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "human/priest",
+    "fae/wizard",
+    "orc/militia"
+   ],
+   "claim": "Human Priest with two allies gets +24% (109 health, ~11 rate) and Mend outheals Decay: 9 health to 4 bodies about every 9 beats against ~4 lost per own turn. Expect 100+ healing in its first real fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Mend healed 186 and 112 in two battles. Decay did about 204 to both sides, so roughly 100 to us.",
+    "surprise": 0,
+    "lesson": "Priest with four plus bodies is a good healer; +24% Combined Arms helped (109 health)."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "noLossTooSmall",
+   "options": [
+    "seeingRed",
+    "shieldDrill",
+    "noLossTooSmall"
+   ],
+   "claim": "With 3-7 summons per party, the rival's Blast killing Wolves now feeds my Units +2 damage and 5 health each time. Expect +12 or more damage across Units in a c3r1-size battle.",
+   "confidence": 55,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "+12 damage and 24 healing vs Guardians, only +4 and 10 healing in the lost duel, nothing at c1r2.",
+    "surprise": 1,
+    "lesson": "Needs summons that die early while Units still stand."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/avenger + human/priest + fae/shaman",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "I expect the Shaman (10 damage a turn plus +3/+2) to add less than the Ranger's 19-damage shots, so this party should beat Guardians only narrowly and lose to a rival trio, with the Avenger focused by Giant Slayers.",
+   "confidence": 36,
+   "instead": "Send the Fae Ranger in the Shaman's place; it dealt 133 against the Shaman's 50 in the same fight.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Beat Guardians with 55% (not narrow), then lost to rival trio with 56% theirs left. Shaman dealt 19-45 direct but Enhance gave +18 damage/+12 rate. Avenger died beat 23 after 2 turns, focused by Giant Slayers as claimed.",
+    "surprise": 1,
+    "lesson": "Shaman was not the main weakness; the Avenger dying at beat 23 was."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "human/wizard",
+    "fae/militia",
+    "orc/soldier"
+   ],
+   "claim": "The rival Necromancer party at c1r3 fields up to 4-5 bodies through Skeletons, so my Wizard's Blast (7 each) should deal at least 50 effect damage there and cut down the Skeleton wall that beat my Avenger+Shaman.",
+   "confidence": 66,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Blast dealt 105 effect damage over 15 hits, Wizard 164 total, top damage of my party.",
+    "surprise": 1,
+    "lesson": "Wizard is excellent into Skeleton parties."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "warDrums",
+   "options": [
+    "holdStandard",
+    "warDrums",
+    "fervor"
+   ],
+   "claim": "War Drums turns Enhance from +3/+2 on one ally into +3/+2 on every ally: with 4 allies it is worth 4 times as much. My next Shaman battle should log +30 damage or more from Enhance.",
+   "confidence": 78,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Enhance logged +36 damage and +24 rate in 25 beats (was +18/+12 over 51 beats without War Drums).",
+    "surprise": 0,
+    "lesson": "War Drums makes the Shaman worth its slot in a 4-Unit party."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/avenger + fae/ranger + human/wizard",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Avenger+Ranger lost this with 3% left in a replay; a third body with area damage tips it. Loses if Giant Slayers kills the Avenger by beat 35 again before the Soldier dies.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won with 25% left in 54 beats. Avenger died at beat 33 after 3 turns dealing 36, but Ranger (138) and Wizard (164) carried.",
+    "surprise": 2,
+    "lesson": "The small Size 1 Ranger lived because the Size 7 Avenger soaked everything; role was decoy, not fighter."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "elf",
+    "dwarf",
+    "troll"
+   ],
+   "claim": "Rowdy Regrowth makes every Mend and every Regeneration give the Troll +12 readiness and +1 damage. With my Priest, a Troll Champion should act at least 1.5 times as often as its 9 rate implies and gain +8 damage in a 40 beat fight.",
+   "confidence": 72,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Rowdy Regrowth gave +84 readiness = 0.84 of a turn over 25 beats and +7 damage; Champion took 4 turns (rate 9 alone gives ~2.25), but Enhance rate and Decay contributed too.",
+    "surprise": 1,
+    "lesson": "More than half its triggers came from the Priest and Valor (14 log lines for 7 heals), not from its own Regeneration (3)."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "orc/soldier",
+    "human/archer",
+    "fae/elementalist"
+   ],
+   "claim": "I need an Orc body to fill a party of four. Orc Soldier (143 health, 18 damage) should soak 100+ and deal 80+ at c5r1.",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Orc Soldier dealt 71 and lost 88 in a 25 beat battle; below the 80 and 100 claimed because the battle ended early.",
+    "surprise": 0,
+    "lesson": "Fine filler."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "firstBlood",
+    "triumphantZeal",
+    "focusFire"
+   ],
+   "claim": "My parties make many small hits, and Opening sends every Wolf at the same target, so Focus Fire's +5 should apply to nearly half my attacks: 40+ extra damage in one 4-Unit battle.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "9 hits for 45 with the Beastmaster party at c3r1, only 2 hits for 10 at c5r1 with 4 attackers.",
+    "surprise": 1,
+    "lesson": "Focus Fire needs Opening or Dreamwork; random targets alone rarely repeat."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/champion + human/priest + fae/shaman + orc/soldier",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Every Mend, Regeneration and Valor heal procs Rowdy Regrowth (Decay keeps the Troll hurt), and War Drums adds +3/+2 per Shaman turn to all. I beat the trapped trio with 30%+ left. Fails if Blast plus Giant Slayers kills the Troll before beat 25.",
+   "confidence": 77,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won in 25 beats at 96%. Rowdy Regrowth +84 readiness/+7 damage on 7 triggers, Enhance +36/+24, Mend 130, Valor 56. The rival trio had beaten my earlier trio with 56% left.",
+    "surprise": 3,
+    "lesson": "Healing plus Rowdy Regrowth plus War Drums is far stronger than one additional body; I expected about 30-50% left."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "human/archer",
+    "fae/militia",
+    "orc/militia"
+   ],
+   "claim": "Human Archer (88 health, 20 damage, 12 rate) deals more per beat than any other pick, 60+ in its first fight, though it will be fragile.",
+   "confidence": 60,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Archer dealt 119 in 6 turns, losing 104 health by beat 30.",
+    "surprise": 1,
+    "lesson": "Best damage per beat of my singles."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "witness",
+   "options": [
+    "seeingRed",
+    "witness",
+    "lastStand"
+   ],
+   "claim": "If Wolves count as allies killed (they did for Vengeance), a Troll Avenger beside my 3 Wolves gets 3+ free attacks and 90+ readiness in a c7r1 fight, worth 60+ damage.",
+   "confidence": 64,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "67 damage and +60 readiness from 2 deaths (Wolf and Champion), so Wolves count; fewer triggers than the 3+ claimed.",
+    "surprise": 1,
+    "lesson": "Witness about equals an extra 2 Avenger turns per fight."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "fae/beastmaster + human/soldier + orc/champion + troll/avenger",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "830 health and ~19 damage per beat against ~620 health and ~20: my larger health pool wins narrowly. Lost if the Goblin Soldier (384 damage against Guardians with Horde+Dreamwork) stays up past beat 30.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won in 25 beats, 47% left. Not by health: Opening 135, Witness 67, Troll Avenger 175 damage in 3 turns with 3 Skeletons. Avenger lost 0 health; dealt 175. Goblin Soldier dealt 238 but died beat 24.",
+    "surprise": 2,
+    "lesson": "Beastmaster Wolves feed the Avenger (Vengeance, Witness, Sevenfold corpses): that package outran a trapped 4-Unit party in half the time."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/archer + troll/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "203 health of squishies against Beastmaster, 2 Wolves and a Dwarf Knight with Dine in Hell: the Elementalist needs 2 turns before its first Elemental and should summon at most 2 before my side collapses around beat 30.",
+   "confidence": 14,
+   "instead": "Hold both back as reserves for next cycle, or draft something sturdier to front for them.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 30, one Elemental, rival 57% left. Archer dealt 119 and Volley 35.",
+    "surprise": 1,
+    "lesson": "Better than expected damage under Momentum, but Elementalist gives a single 19 damage Elemental in 18 beats."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/knight",
+   "options": [
+    "orc/knight",
+    "human/shaman",
+    "orc/militia"
+   ],
+   "claim": "Orc Knight (~187 health, 7 armor) is the front my Archer and Elementalist lacked at c1r1: Taunt should pull half the hits so the Archer survives past beat 30.",
+   "confidence": 63,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Knight lost 175 of the side's 293 lost health; the Archer lost only 40 and lived.",
+    "surprise": 0,
+    "lesson": "Taunt plus Size 7 really protects. The Knight in a tank role works."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "sentinelRunes",
+   "options": [
+    "tubthumping",
+    "sentinelRunes",
+    "contagiousZeal"
+   ],
+   "claim": "Sentinel Runes adds 2 Elementals (110 health, 12 damage each) to both Knight parties, triggered within the first 20 beats because most attacks land on allies. They should soak or deal 80+ in total.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "2 rune Elementals dealt 116 damage and soaked 45 in 31 beats, while Dine in Hell on the rival Knight dealt 66.",
+    "surprise": 1,
+    "lesson": "Sentinel Runes is effectively a fourth party member in a three-Unit party."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/knight + human/archer + troll/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Two of these alone left the defenders at 57%; a Knight plus 2 rune Elementals doubles my health, so I expect a win near beat 45. Fails if wolves with Focus Fire drop the Archer before beat 20.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 31 with 48% left, faster than 45. Archer 145 damage, rune Elementals 116 damage.",
+    "surprise": 1,
+    "lesson": "A front line plus runes turned a 57% loss into a 48% win."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "fae/wizard",
+   "options": [
+    "fae/wizard",
+    "fae/elementalist",
+    "fae/militia"
+   ],
+   "claim": "Fae Wizard's Blast hits all 5+ bodies at c3r1 (4 Units, a Recruit, Skeletons) for 7 each: 35+ effect damage per turn, 80+ in the battle.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "35 Blast damage in its single turn (5 bodies x 7, as computed), but the Wizard died at beat 18, so 35 in total instead of 80+.",
+    "surprise": 1,
+    "lesson": "Per-turn Blast maths was right; a 60 health caster did not live to repeat it."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "seeingRed",
+    "dreamwork",
+    "arcaneChoir"
+   ],
+   "claim": "Dreamwork gives each Soldier roughly double attacks (rival's logged 90-175 per battle). My Human Soldier at c7r1 with +36% stats should get 80+ damage from it and improve my hold there.",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Dreamwork dealt 60 at c7r1 in 19 beats (not 80+), 31 at c3r1. Held c7r1 at 61%, about the same as the 61% of the previous cycle without it, against a different party.",
+    "surprise": 1,
+    "lesson": "Dreamwork scales with battle length; one battle does not show that it improved the hold."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/champion + human/priest + orc/soldier + fae/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "I believe the Wizard is weaker here than the Shaman: Blast's ~35 a turn from a 60 health body does not match War Drums' +3/+2 to five allies plus Rowdy Regrowth on the Troll. I expect a narrow loss.",
+   "confidence": 41,
+   "instead": "Send the Fae Shaman with War Drums in the Wizard's place, the party that won c5r1 with 96% left.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost as predicted, but not narrowly: rival at 100% after 19 beats. The replay with the Shaman instead also lost against 100%, so my reason (Wizard worse than Shaman) is not supported.",
+    "surprise": 3,
+    "lesson": "The slot I agonised over did not matter. The rival's Mixed Company, Masterwork and Combined Arms on a complete four did."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r2-1-1-wild",
+   "change": "orc/beastmaster replaced by human/knight",
+   "expect": "Knight solo: Druid deals 4 per hit, Bear 16; about even, I lean slight loss.",
+   "before": "lost (0% against 18%)",
+   "after": "lost (0% against 6%)"
+  },
+  {
+   "cycle": 2,
+   "battle": "c1r2-1-1-wild",
+   "change": "orc/beastmaster replaced by orc/avenger",
+   "expect": "Avenger solo: single target focus, 209 health and Frenzy; close win.",
+   "before": "lost (0% against 18%)",
+   "after": "lost (0% against 17%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r3-4-1-0",
+   "change": "fae/shaman replaced by fae/ranger",
+   "expect": "Fae Ranger instead of Shaman: more direct damage; about even, maybe a narrow win.",
+   "before": "lost (0% against 23%)",
+   "after": "lost (0% against 3%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r3-4-1-0",
+   "change": "orc/avenger replaced by orc/champion",
+   "expect": "Champion instead of Avenger: Size 5 takes 6 less from Giant Slayers and hits harder early; should win.",
+   "before": "lost (0% against 23%)",
+   "after": "lost (0% against 25%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "fae/shaman replaced by fae/ranger",
+   "expect": "Ranger instead of Shaman still loses, but leaves rival at maybe 45% instead of 56%.",
+   "before": "lost (0% against 56%)",
+   "after": "lost (0% against 35%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "orc/avenger replaced by orc/champion",
+   "expect": "Champion instead of Avenger does better: smaller target for Giant Slayers and faster hits. Still a loss, ~35% left.",
+   "before": "lost (0% against 56%)",
+   "after": "lost (0% against 52%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-1-0",
+   "change": "without opening",
+   "expect": "Without Opening (-135 damage) this becomes a close fight, possibly a loss.",
+   "before": "won (47% against 0%)",
+   "after": "won (28% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-1-0",
+   "change": "troll/avenger replaced by troll/elementalist",
+   "expect": "With the Troll Elementalist in place of the Avenger I lose: no big body, no Witness.",
+   "before": "won (47% against 0%)",
+   "after": "lost (0% against 65%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "with dreamwork",
+   "expect": "The Troll Champion died at beat 9 without a turn, which looks like bad luck. With Dreamwork on my Orc Soldier (+80 damage or so) it is still a loss but with rival under 60%.",
+   "before": "lost (0% against 95%)",
+   "after": "lost (0% against 81%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-1-0",
+   "change": "fae/wizard replaced by fae/shaman",
+   "expect": "Shaman instead of Wizard still loses, but leaves the rival clearly under 100%, maybe 60%.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-0-1",
+   "change": "without witness",
+   "expect": "Without Witness (-185 damage, -180 readiness) the hold becomes close, perhaps lost.",
+   "before": "won (61% against 0%)",
+   "after": "lost (0% against 13%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Across this match no party with fewer Units beat a larger player party: 0 of 6 (my Knight 1v2, Fae Ranger 1v2, Fae Beastmaster 1v3; the rival's Druid 1v2 and two 2v3 attacks at c1r3). The only outnumbered win was Fae Beastmaster + Opening over 2 unupgraded Guardians, 85% left in 25 beats.",
+   "Troll Avenger next to a Fae Beastmaster became the strongest thing I had: 175, 229, then 435 damage in three c7r1 battles (435 in 5 turns, about two thirds of the party's damage). In the last, Vengeance gave +30 damage/+18 rate and Witness 185 damage/+180 readiness, fed by 6 dead summons. Replaying it without Witness turned a 61% win into a loss with 13% rival left.",
+   "The same Troll Champion + Priest + Shaman + Orc Soldier party won c5r1 at 96% in cycle 7, then lost it at 0% against 95% in cycle 9 to a different four-Unit party. The Champion died at beat 9 with 0 turns, so Rowdy Regrowth got 1 trigger instead of 7.",
+   "Orc Avenger (Size 7) died first or early in most fights: beat 30, 38, 33, 19 and 23. With Giant Slayers against me it worked as a decoy: the Size 1 Fae Ranger beside it then dealt 138, 99, 122 and 105.",
+   "Sentinel Runes behaved like an extra party member: 2 Elementals dealt 116 at c1r1 and 132 at c1r2."
+  ],
+  "questions": [
+   "Can a single Unit with every matching powerup beat 3-4 upgraded Units? I never tested it: my Troll Avenger's growth came from Wolves and a Beastmaster, so I cannot say how strong it is alone.",
+   "Was the cycle 9 loss of c5r1 mostly bad targeting luck or a bad matchup? The Champion also died at beat 9 in the Dreamwork replay, so the replay did not separate the two.",
+   "Combined Arms says 'allied Unit' and does not count summons, while 'ally' in Vengeance, Witness and Pack does. The texts never state that distinction.",
+   "Rowdy Regrowth with a Troll Champion or Avenger: how much is the Troll and how much the healer? I never ran it without the Priest or Valor.",
+   "Changeling damage appears in reports from before I owned Changeling (cycle 3, apparently Glamour), and one report lists it both as 17 damage and as 'did nothing'. Is it a labelling bug?"
+  ],
+  "strongest": [
+   "troll/avenger beside fae/beastmaster (Witness, Sevenfold, Vengeance)",
+   "opening",
+   "witness",
+   "sentinelRunes",
+   "fae/ranger behind a large decoy"
+  ],
+  "weakest": [
+   "troll/elementalist: 1 Elemental in its first 18 beats, and swapping it in for the Avenger turned a c7r1 win into a loss",
+   "fae/wizard: one turn, then dead",
+   "glamour: one redirected attack per battle at most",
+   "fae/ranger alone"
+  ],
+  "feel": "Trapping made timing interesting: the rival's best trio sat locked in c5r1 while I built the party to beat it. But committing few did not pay against players. Many powerups I saw count allies (Combined Arms, Horde, Opening, War Drums, Pack) or pay per party member (Mixed Company, Mend), so they add to big parties, and both players' powerups apply everywhere. Character mismatches: the Orc Avenger is a decoy more than an avenger, and the Champion rarely gets the kills Valor needs."
+ }
+}

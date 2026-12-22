@@ -1,0 +1,918 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "fae",
+    "orc",
+    "elf",
+    "goblin"
+   ],
+   "claim": "Orc Beastmaster plus 2 Wolves is three bodies for one Unit slot (~206 total health, ~14+3x8 damage). It should beat a lone tier 1 Guardian without me needing a second Unit; wolves should deal at least 40% of the damage.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Wolves dealt 58 of 88 damage (66%) in c1r2, no losses.",
+    "surprise": 0,
+    "lesson": "The Wolves are the Beastmaster early on."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "fae",
+    "orc",
+    "elf",
+    "goblin"
+   ],
+   "claim": "The free Wolf more than repays -20% health: Fae Ranger + Wolf should out-damage any single starter, and wolves add Pack damage together with the Beastmaster (5 bodies from 2 Units). Weakness to check: Fae Ranger at -2 armor and 68 health dies first in most fights.",
+   "confidence": 65,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Fae Ranger + Wolf dealt 230 total damage vs Priest+Knight; Ranger actually outlived the Wolf (Size 1 vs 2).",
+    "surprise": 1,
+    "lesson": "Size 1 protects a fragile Fae better than expected; the Wolf went first."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "orc/soldier",
+    "fae/shaman",
+    "fae/druid"
+   ],
+   "claim": "143 health with 3 armor and 40 starting readiness makes the Orc Soldier my best solo holder: it should beat a tier 1 Guardian alone with over half its health left, which the two 64-health Fae casters could not.",
+   "confidence": 72,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "83% health left against the Guardian.",
+    "surprise": 0,
+    "lesson": "Solid solo holder."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "giantSlayers",
+   "options": [
+    "glamour",
+    "shadowsEmbrace",
+    "giantSlayers"
+   ],
+   "claim": "Wolves are Size 2 and Fae Size 1, so against Size 3+ targets nearly all my attacks gain 3-9 damage. Versus the Orc Guardians (Size 3) a Wolf's hit should go from about 11 to 14; against Size 5-7 tanks it doubles. It should do nothing for my Orcs, who are Size 5.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "15 extra vs Size 3 in c1r2, 141 extra in 12 hits vs Size 3/6 in c1r3. Did nothing for the Orc Soldier (Size 5).",
+    "surprise": 2,
+    "lesson": "+15 a hit for a Size 1 attacker vs a Knight is close to doubling a Ranger; scales by opponent, not by investment."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "15 damage per hit vs 96 health and 6 mend per slow (rate 4) turn: Priest dies in about 7 Soldier turns while dealing only 8 a hit. Only a rival Unit can stop this.",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Priest died on Soldier turn 7 for 8 a hit; then beat the rival Dwarf Soldier with 27% left after 152 beats.",
+    "surprise": 0,
+    "lesson": "Frenzy added +8 damage in the long Soldier mirror, and beat 7 armor. Haze favours the higher base rate."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/beastmaster",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Heavy Air does not touch melee; 2 Wolves at ~14 a hit and the Beastmaster at 15 kill the Elementalist before its first Elemental (3rd turn, beat 30).",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Elementalist dead at beat 25, no Elemental, 0 damage to Beastmaster.",
+    "surprise": 0,
+    "lesson": "Wolves are fast enough to finish a tier 1 caster before its third turn."
+   }
+  },
+  {
+   "id": "A1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "fae/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Ranger at 26 a hit (Giant Slayers + negative armor) and Wolf at 13 kill the 88-health Archer by about beat 27; it needs 3-4 hits for the Ranger and the Wolf soaks some.",
+   "confidence": 58,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Archer died at beat 24 as claimed, but I lost the Rift to Troll Priest + Dwarf Knight. Still the Ranger dealt 186 alone, 141 pre-armor from Giant Slayers.",
+    "surprise": 1,
+    "lesson": "A solo party beats the Guardian but not a pair. Giant Slayers makes a Size 1 Ranger nearly beat two Units."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "orc/militia",
+   "options": [
+    "orc/militia",
+    "fae/shaman",
+    "fae/druid"
+   ],
+   "claim": "The only non-Fae offered, so the only one that can stand beside my Ranger. Militia + Recruit adds ~145 health and two fast (13/11 rate) hitters; at c1r3 they should absorb at least half the hits so the Ranger survives this time.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Enemies landed 74 damage, all on Wolf (45) and Recruit (29); Militia side dealt 155, Ranger lost 0.",
+    "surprise": 1,
+    "lesson": "Free summons are the best tank against slow attackers."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "berserk",
+    "dreamwork",
+    "openWounds"
+   ],
+   "claim": "My army is many small fast attackers and the rival plays Dwarves with 7-11 armor. With 4 bodies the Knight's 11 armor should be gone within ~11 attacks (about 30 beats), and Wolf/Recruit hits on it should rise from about 9 to 20+. Should be worth over 60 damage at c1r3.",
+   "confidence": 78,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "19 armor removed; the Knight's armor stopped only 65 of ~288, Priest took 28 extra from negative armor. In c1r1 a lone Soldier dealt 152 through 7 armor.",
+    "surprise": 1,
+    "lesson": "Open Wounds trivialises Knights at 4+ attackers and keeps paying below 0 armor."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "fae/ranger + orc/militia",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Alone, the Ranger took them to 41%. Adding Militia+Recruit and Open Wounds should beat Priest+Knight with the Ranger alive, killing within ~50 beats even through Mercy.",
+   "confidence": 84,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 49 with both Units at 100%; Mercy triggered once and did not matter.",
+    "surprise": 1,
+    "lesson": "4 bodies vs 2 slow tanks: the fragile side took no Unit damage at all."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "dwarf",
+    "elf",
+    "goblin"
+   ],
+   "claim": "Horde with my 1-2 summons per Unit should add 6-15 damage to every Goblin hit, and Size 1-2 Goblins get the most out of Giant Slayers. In a party with 4+ bodies a Goblin Necromancer should out-damage the Orc beside it.",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Necromancer 96 damage in 3 turns vs Orc Soldier 65; Horde +12 a hit.",
+    "surprise": 0,
+    "lesson": "Horde works as the text suggests, but only while bodies stand; it fell to +6 once Barrage landed."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "fae/shaman",
+   "options": [
+    "orc/champion",
+    "fae/shaman",
+    "orc/elementalist"
+   ],
+   "claim": "A Fae is the missing third race for my free Units. Enhance on Orc Soldier (+2 damage, +1 rate a turn) plus a Wolf adds a 5th body for Horde. I expect the Shaman's own damage to be small (<60) and its Enhance to add under 40 damage: the Wolf and body count are the real value.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Shaman itself dealt 72 in 3 turns (vs Guardians) and 56 in 2; Enhance gave +6 damage/+3 rate total.",
+    "surprise": 2,
+    "lesson": "A support Shaman hits for ~25 a turn with flat bonuses; Enhance is the small part."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "glamour",
+    "thrillHunt",
+    "focusFire"
+   ],
+   "claim": "With 5 attackers and 3 or fewer enemies, over 40% of my hits should repeat the last target, so +5 on those. Expect 8+ triggers a battle and it should be best against a last survivor or a big Size 6 Knight.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "8 triggers of 11 attacks (40 damage) at c3r1, 7 (35) vs rival, 9 of 10 vs lone Knight (45).",
+    "surprise": 1,
+    "lesson": "Closer to 70% uptime than 40%."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/soldier + goblin/necromancer + fae/shaman",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Corrosion strips Dwarf armor. Five bodies with Horde: Necromancer should hit for 14+12 (Horde)+Size bonus, about 30 a turn, making it my top damage dealer over the Orc Soldier. Beats Guardians and then a Knight/Priest/X trio.",
+   "confidence": 66,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Guardians fell at 76% health left and the Necromancer led with 96. Against the rival it hit 31 and 44 but died at beat 21; Barrage dealt 275 and the untouched Archer won it.",
+    "surprise": 2,
+    "lesson": "Many small bodies are the ideal food for Barrage: 60% to all beats my whole team's output (306 vs 343 with one Unit doing 275)."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "goblin/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Should fail: alone it has no Horde, 14 damage vs 7 armor in Haze, against two Units. It dies with the pair above 50% health.",
+   "confidence": 6,
+   "instead": "Wait and send it with a partner; nothing legal is free this cycle, but it might bait nothing and teach how a solo Goblin fares.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Pair stayed at 70%; I dealt 89. Horde did nothing.",
+    "surprise": 0,
+    "lesson": "Giant Slayers barely covers a solo Goblin."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "orc/champion",
+   "options": [
+    "goblin/shaman",
+    "orc/champion",
+    "orc/archer"
+   ],
+   "claim": "154 health, 23 damage, 12 rate: about 7 Barrage hits of ~15 to kill, where my casters fall in 4. At c3r1 it should be alive at the end or die last, and top or nearly top my damage.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "170 damage, second only to Goblin Soldier's 191; died at beat 43 of 48.",
+    "surprise": 0,
+    "lesson": "Robust body matters against Barrage."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "gallowsworn",
+   "options": [
+    "gallowsworn",
+    "shadowsEmbrace",
+    "againstOdds"
+   ],
+   "claim": "I field one Goblin per party and they tend to die mid-fight. The last attack at double damage with Horde and Giant Slayers included should be 50+ damage, worth about two extra turns. If Horde bonus is not doubled it will be nearer 30.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Death attack dealt 31, not 50+: by then no allies stood, so Horde gave nothing.",
+    "surprise": 1,
+    "lesson": "Gallowsworn and Horde anti-synergise: the Goblin that dies last has no allies left."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/soldier + fae/shaman",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Last time they survived with 36%. Champion and Goblin Soldier have 258 health instead of 207 and the Goblin acts at beat 5. That should be enough to kill the Archer or Priest by beat 20 and win narrowly.",
+   "confidence": 62,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "They ended at 17%, not dead; I killed the Avenger at beat 25, not the Archer or Priest. Archer again 288 damage, Mercy + Mossblood kept the Priest alive, Shaman got 1 turn.",
+    "surprise": 2,
+    "lesson": "Random targeting puts half my damage in the Size 6 Avenger; the Size 2 Archer is hard to reach. Size protects carries strongly."
+   }
+  },
+  {
+   "id": "A4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/soldier + goblin/necromancer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "A solo Orc Soldier did 152 to this pair and a solo Goblin 89, together near their 260 health. With Open Wounds, Focus Fire and the Necromancer's Skeleton after the first death, I should win with one Unit alive.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won with both alive at 39%.",
+    "surprise": 1,
+    "lesson": "Necromancer dealt 166, more than the Orc Soldier's 131, losing only 17 health at Size 1."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "goblin/wizard",
+   "options": [
+    "goblin/wizard",
+    "orc/archer",
+    "fae/wizard"
+   ],
+   "claim": "A Size 1 Wizard gets +12-15 from Giant Slayers versus Size 5-6 Knights/Champions on top of its Blast on everyone. At c1r2 it should out-damage the Orc Champion next to it despite 13 base damage.",
+   "confidence": 66,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Wizard 214 in 4 turns (53 a turn) vs Champion 266 in 9 turns (30 a turn). Lower total because it died at beat 34.",
+    "surprise": 1,
+    "lesson": "Per turn the Wizard is far ahead; it needs protection."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "oddCouple",
+   "options": [
+    "seeingRed",
+    "rSelected",
+    "oddCouple"
+   ],
+   "claim": "+25% to health, damage and rate is about double the fighting value of a duo, so a duo should perform like a trio. It covers both Rifts I already hold with pairs (c1r1, c1r3) plus c1r2 now. It is dead at c5r1 with a trio. I expect it to decide at least one battle in the next two cycles.",
+   "confidence": 75,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "c1r2: +54 health, +9 damage, +6 rate and a win over a 2-Unit party with 391 base health; c1r1 defence flawless.",
+    "surprise": 0,
+    "lesson": "Best when many Rifts are held by pairs, exactly what the tier 1s ask for."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/wizard",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "With Odd Couple: Champion 192 health/29 damage/15 rate, Wizard ~37 a hit plus 12 Blast at rate 14. About 80 damage every 7 beats kills Knight + Troll Champion (~470 effective) in under 45 beats with my Champion standing.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Won with the Champion at 46% overall, but at beat 60 not 45, and the Wizard died at beat 34. Champion dealt 266.",
+    "surprise": 1,
+    "lesson": "Combined Arms, Regeneration and two Valor heals stretch fights by a third."
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/beastmaster + goblin/soldier + fae/shaman",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Their Barrage Archer is locked at c3r1, so six bodies are safe here: Goblin Soldier gets +15 from Horde for ~40 a hit and Wolves do 20+. Beats the Guardians, and then a Dwarf/Troll/new Human trio. Refuted if a second area attacker shows up.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Beat Guardians at 37% and the rival trio fresh at 55%, although it did bring an area attacker (Wizard, 108 Blast). Goblin Soldier 139 in 5 turns, about 28 a turn plus.",
+    "surprise": 1,
+    "lesson": "Blast at 6 per body is survivable; Barrage at ~15 is not."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "goblin/shaman",
+   "options": [
+    "orc/avenger",
+    "fae/druid",
+    "goblin/shaman"
+   ],
+   "claim": "For the tier 4 Rift next cycle I want one Goblin carry: with 5+ allies Horde gives it +15 or more per hit from Size 1. In that party it should be a top-2 damage dealer although it is labelled a support, with Enhance adding under 15 damage total.",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Shaman 116 total in 3 turns, second to the Avenger's 125 (4 turns). Enhance total only +6 damage.",
+    "surprise": 0,
+    "lesson": "A Goblin Shaman is an attacker in costume."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "finalHex",
+   "options": [
+    "berserk",
+    "finalHex",
+    "noLossTooSmall"
+   ],
+   "claim": "Should fail: this is my first Hex power, so Hex does nothing until 5 stacks, and a Shaman gets 3-6 turns with random targets. I predict at most 2-3 Hex on any one enemy, and zero instant kills over the next two battles with a Shaman.",
+   "confidence": 80,
+   "instead": "No Loss Too Small, since my c5r1 holders field 3 Wolves and each death would give all three Units 2 damage.",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "3, 3 and 2 Hex placed in three battles, zero instant kills.",
+    "surprise": 0,
+    "lesson": "Alone, Final Hex does literally nothing; it needs another Hex source or a fight of 15+ Shaman turns."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "elf",
+    "troll",
+    "human"
+   ],
+   "claim": "Elves bring three attackers at once and Forsaken lets spare ones fight alone: +60% health, damage and rate makes a lone Elf Champion 202 health/37 damage/21 rate, worth about 4 normal Champions. Elf Beastmaster adds 3 fast bodies for Horde at c7r1 in Haze.",
+   "confidence": 74,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Forsaken gave +76 health/+14 damage/+8 rate but 215 damage and a loss; Elf Beastmaster party lost c7r1 with 98 damage from it and its Wolves.",
+    "surprise": 1,
+    "lesson": "Forsaken is priced for 1v1, but by cycle 7 nobody defends alone."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "fae/wizard",
+    "orc/elementalist",
+    "orc/avenger"
+   ],
+   "claim": "Size 7 of my roughly 18 total Size at c7r1 means the Avenger should soak about 40% of enemy hits for the Size 1 Shaman and the Beastmaster, with 209 health. Its damage will be the lowest of the three Units; Vengeance triggers from Wolves dying.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Soaked 209 of 458 damage (46%) as claimed, but was also top damage with 125 in 4 turns: Vengeance +15/+9, Frenzy +10.",
+    "surprise": 2,
+    "lesson": "The Orc Avenger is a damage dealer as well as a tank."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "firstBlood",
+   "options": [
+    "firstBlood",
+    "forestFriends",
+    "arcaneChoir"
+   ],
+   "claim": "All my held Rifts have an Orc in them. One free hit is 20-30 damage each battle, i.e. one extra turn out of 3-10; about a 5-8% swing. Useful but small; I expect 1 trigger per battle.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "1 trigger per battle as said, but 23, 8 and 7 damage, not 20-30: the opening hit meets full armor with no Open Wounds.",
+    "surprise": 1,
+    "lesson": "First Blood fires before any armor is stripped, so it is weakest against Knights."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/beastmaster + goblin/shaman + orc/avenger",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Six bodies, Haze favours my fast ones. Shaman with +15 Horde hits for ~40. I am one Unit short of a full four, so the Guardians (about 700 health boosted) are close to even and a rival quartet would be favoured.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost to Guardians boosted 38% with them at 52%; the rival quartet beat the same Guardians with 42% left.",
+    "surprise": 1,
+    "lesson": "I missed the boost: Guardians were much stronger than close to even. One missing Unit is decisive at tier 4."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Forsaken Champion deals ~45 a hit at 21 rate, about 300 before it dies near beat 33 to a full-damage single-target Archer. Barrage's 60% penalty disappears against one target, so I expect a loss with the rival at 20-40%.",
+   "confidence": 28,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Lost and died at beat 30 as said, dealt 215 not 300, rival at 82% not 20-40%. Archer dealt 135 to it at full single-target damage.",
+    "surprise": 2,
+    "lesson": "Mixed Company + Combined Arms + Shield and Spear added 85 health and 35 prevented; Forsaken cannot beat three synergised Units."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "elf/archer",
+    "goblin/militia",
+    "orc/archer"
+   ],
+   "claim": "23 damage with Silvershot at 13 rate from Size 2, draining 12 readiness a hit: in a duo with Odd Couple and Against the Odds it fires about every 6 beats even in Haze and should out-damage a melee partner.",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "323 damage in 8 turns by beat 45 vs Soldier 276; drained 82 readiness; the Troll Elementalist never acted.",
+    "surprise": 1,
+    "lesson": "Silvershot's drain denies slow casters entirely."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "againstOdds",
+   "options": [
+    "berserk",
+    "warDrums",
+    "againstOdds"
+   ],
+   "claim": "Stacks with Odd Couple: a duo attacking a quartet starts at +65% health, damage and rate, which is ~4.5x the value per Unit, so my duos should beat full quartets. The only doubt is whether summons count toward outnumbering; my two main duos have none.",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Both duos beat quartets at 64% and 50% left. At c1r1 it counted 1 (3 vs 2 Units) even with 4 bodies vs 4, so summons are not counted.",
+    "surprise": 2,
+    "lesson": "Against the Odds + Odd Couple makes sending 2 better than sending 4; it inverts the party-size curve."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/champion + orc/avenger",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "+65% each: Champion 208 health/38 damage/21 rate, Avenger 345 health. Flat -4 Haze hurts high rates least. I compute ~1200 damage per 100 beats against ~720 effective health, so a win around beat 60 with the Avenger alive.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 61 with 64% left; 640 damage in 61 beats; Against the Odds gave +167 health/+20 damage/+12 rate.",
+    "surprise": 2,
+    "lesson": "Two Units beat a synergised quartet on 4 VP with room to spare. It was predicted by arithmetic, but it should not be this easy."
+   }
+  },
+  {
+   "id": "A8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/soldier + elf/archer",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Same trick: Soldier 236 health and Archer ~38 damage at 21 rate. Goblin Wizard's Blast has only 2 bodies to hit. Win around beat 60; it fails if the Human Knight's 254 health and 9 armor eats half my shots.",
+   "confidence": 64,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 48 with 50% left; Archer 323, Soldier 276 vs four Units.",
+    "surprise": 1,
+    "lesson": "Fewer bodies also dodges Blast: 57 damage vs 117 against six bodies the cycle before."
+   }
+  },
+  {
+   "id": "A8.5",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "goblin/soldier + orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "+45% as a duo versus a trio, two Wolves feed Horde (+9). About 320 enemy health plus summons should fall by beat 50.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 53 with 66%; Goblin Soldier 235 damage, Horde 90 of it.",
+    "surprise": 0,
+    "lesson": "Duo bonus and Horde coexist when the partner brings Wolves."
+   }
+  },
+  {
+   "id": "A8.6",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "fae/shaman + goblin/necromancer + elf/druid",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Should fail: an all-caster party of 200 total health, with equal numbers so no bonus, into Barrage. Dead by about beat 30 with the rival above 60%; the Druid never becomes a Bear.",
+   "confidence": 7,
+   "instead": "Elf Beastmaster + Goblin Shaman as a duo for the +45%.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 29, rival 84%, no Bear, Barrage 266.",
+    "surprise": 0,
+    "lesson": "Barrage punishes low-health casters; Druid died after 2 turns, one short of Bear."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/elementalist",
+   "options": [
+    "fae/elementalist",
+    "fae/wizard",
+    "orc/elementalist"
+   ],
+   "claim": "With 97 health it is my healthiest free Orc and gets First Blood. In a duo it should survive to its third turn (beat ~21 at 14-15 rate) at c3r1 and get one Elemental out; I expect under 100 damage from it.",
+   "confidence": 55,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "183 damage in 6 turns, more than the Beastmaster (125), and two Elementals which never acted.",
+    "surprise": 2,
+    "lesson": "Casters attack like everyone else; the Elementals are only a sponge (55 lost each, 0 turns)."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "fervor",
+   "options": [
+    "seeingRed",
+    "explosion",
+    "fervor"
+   ],
+   "claim": "One Zeal with no other Zeal power is only +6% rate, so +1 a Unit after rounding (maybe +0 on slow ones): below one extra turn per Unit per battle. It should change no result, and at -4 Haze it is a bit better than it looks.",
+   "confidence": 75,
+   "instead": "Seeing Red: every duo I hold has an Orc and 75 readiness per kill is nearly a full extra turn.",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Replay of c5r1 without Fervor: won with 49% instead of 45%, at beat 41 instead of 42. Elf Archer 8 turns vs 7. No result changed.",
+    "surprise": 0,
+    "lesson": "Fervor alone is worth nothing visible, but with Triumphant Zeal added (replay of c1r2) 49% became 82% and 15 beats faster: the second Zeal power is where it pays."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "As a duo versus a trio I get +45% for ~280 health plus Wolves, but Barrage hits all four bodies for ~20 each and kills the Wolves by beat 21. Expect a loss with the rival at 30-60%, far better than the all-caster trio's 84%.",
+   "confidence": 27,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 59%; Archer Barrage 363 damage in 6 turns, both Wolves dead by beat 18.",
+    "surprise": 0,
+    "lesson": "The duo bonus does not beat Barrage plus Mixed Company + Combined Arms + Mend."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "fae/elementalist",
+   "options": [
+    "fae/elementalist",
+    "goblin/militia",
+    "fae/druid"
+   ],
+   "claim": "Low stakes pick on the last cycle: 64 health and -2 armor make it worse than the Orc Elementalist I already have, so it stays home. If it fought it would die to 3 Barrage hits before conjuring.",
+   "confidence": 70,
+   "instead": "Goblin Militia, which gets Horde from its own Recruit.",
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "Never sent; the Orc Elementalist dealt 199 at c3r1 with the slot.",
+    "surprise": 0,
+    "lesson": "By cycle 10 a new Unit has no Rift to go to."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "spreadingCurse",
+   "options": [
+    "whimsy",
+    "vulnerability",
+    "spreadingCurse"
+   ],
+   "claim": "This is my second Hex power, after Final Hex. It needs a kill first, and my Shaman puts 1 Hex a turn on random targets, so even after the first death others hold about 2-3. I expect under 4 Hex spread per battle and still no Final Hex kill; without a Shaman present Hex has no effect at all.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Spread 5, 10 and 1 Hex in three battles without a Shaman, more than the 4 I guessed at c5r1, but with no Hex effect owned those Hexes did nothing. In the one Shaman battle nobody died, so it did nothing. No Final Hex kill.",
+    "surprise": 1,
+    "lesson": "The spreading works on its own (+10 from 4 deaths), the payoff is missing: Final Hex only pays inside Shaman parties."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "goblin/shaman + orc/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "+45% as a duo with no summons for Barrage to eat at the start. Shaman ~17 damage at 17 rate, about 5 turns and 5 Hex spread over three enemies. Expect a loss with the rival at 45-70%, and no instant kill.",
+   "confidence": 15,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost, no instant kill, 3 Hex placed; but rival at 77%, worse than the 45-70% claimed. Shaman got 3 turns and died at beat 18, not 5.",
+    "surprise": 1,
+    "lesson": "Fewer bodies also means the full 60% Barrage plus Avenger land on the Shaman."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 6,
+   "battle": "c1r2-5-0-1",
+   "change": "without oddCouple",
+   "expect": "Without it I lose, with the rival at 10-30% health.",
+   "before": "won (46% against 0%)",
+   "after": "lost (0% against 27%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-4-0-1",
+   "change": "fae/shaman replaced by fae/ranger",
+   "expect": "Ranger instead of Shaman: more single hits and Giant Slayers, enough to turn 17% rival health into a narrow win.",
+   "before": "lost (0% against 17%)",
+   "after": "lost (0% against 16%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "with malediction",
+   "expect": "Malediction works with the Shaman's Final Hex stacks: 14% less damage from the Knight is not enough by itself, but it may flip a loss at 24%. I expect 30-50 less damage taken and still no Final Hex kill.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 24%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-0-1",
+   "change": "without againstOdds",
+   "expect": "With only +25% the duo loses to the quartet, rival left at 30-50%.",
+   "before": "won (64% against 0%)",
+   "after": "lost (0% against 69%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "without oddCouple",
+   "expect": "With +40% only, close to even; I guess a narrow loss with the rival under 25%.",
+   "before": "won (50% against 0%)",
+   "after": "lost (0% against 54%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-1-0",
+   "change": "without fervor",
+   "expect": "Still a win, within 15 points of 45%: Fervor is worth about one turn in total.",
+   "before": "won (45% against 0%)",
+   "after": "won (49% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-1-0",
+   "change": "with triumphantZeal",
+   "expect": "Champion made 3 kills, but late. Fervor's Zeal is also paid, so about +8% damage and rate from beat 0 and more later: ends 5-15 points healthier than 49%.",
+   "before": "won (49% against 0%)",
+   "after": "won (82% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Against the Odds + Odd Couple makes two Units better than four. A duo facing a quartet starts at +65% health, damage and rate (additive from base). At c7r1 Elf Champion + Orc Avenger beat a four-Unit party with 64% left, then defended with 100% and 89%. One-battle replays: without Against the Odds the duo lost with the rival at 69%; at c5r1 without Odd Couple it lost with the rival at 54%.",
+   "The outnumbered bonus rewards the smaller attacker so much that sending MORE Units can be worse: my c5r1 duo ended at 45% against a rival quartet but only 19% against a rival trio with weaker Units (different party, so suggestive only).",
+   "Barrage was the strongest single powerup I faced: 275, 288, 135, 266, 363 and 192 damage in six fights at c3r1, and that Rift never fell. Its Size 2 Archer was rarely hit (0 health lost in cycle 3) while the Size 6 Avenger ate my attacks. 60% to everybody beats Wolves, Recruits and casters completely.",
+   "Giant Slayers taken first gave 141 extra damage in 12 hits to a solo 68-health Fae Ranger against Priest + Knight. Being Size 1 is a defence and, with this, also the best offence. It punishes Knights, who are meant to protect.",
+   "Open Wounds with 4+ attackers made Knights a liability: a Dwarf Knight with 11 armor fell at beat 42 and beyond 0 armor every hit gains damage. One Dwarf Knight attacked alone at c1r1 and dealt 0 damage.",
+   "Zeal is worth little until the second Zeal power: replaying c5r1 without Fervor changed 45% to 49% (nothing). Adding Triumphant Zeal beside Fervor in a replay of c1r2 changed 49% to 82% and ended it at beat 27 instead of 42. That is mostly Triumphant Zeal itself, a good first pick on its own for a Champion.",
+   "Final Hex alone did nothing in 5 battles with a Shaman: 3, 3, 2, 1 and 3 Hex placed, never 5 on one enemy, no kill. Spreading Curse spread up to 10 Hex in a battle with no owned effect to use them.",
+   "Overwhelm Hex, used by the rival, was a fine first Hex pick because it brings both the 2 Hex and an effect: 24 to 114 damage per battle, more in long ones."
+  ],
+  "questions": [
+   "Is the +20% per missing Unit in Against the Odds meant to add to Odd Couple? Is there any situation where a player owning both should send 3 or 4?",
+   "How should anyone answer Barrage? I tried bodies, robust bodies, a solo Forsaken Champion, casters and two duos, and never left the rival under 17%. Is Size weighting (Archer 2 vs Avenger 6) making the carry unreachable by design?",
+   "Would Malediction plus Spreading Curse be good? In a replay Malediction alone with Final Hex changed nothing (rival 24% either way), but I could not test it with 10 spread Hex.",
+   "Does Hex need a visible payoff in each Hex power? Hex from Final Hex and Spreading Curse reads as a debuff but has no effect by itself; a new player would think their Hexes are doing something.",
+   "Do Elementals ever matter? They mostly died with 0 turns at 7 rate, and in Haze 3 rate. They only soaked 55 damage each.",
+   "The c7 Guardians were boosted 38%, which the Rift view did not show before I sent a party. Should it?",
+   "Three of the four later Rifts and one starter had Haze. How much of my duo success comes from flat -4 rate hurting slow Dwarves and Trolls far more than my +65% rate duos?"
+  ],
+  "strongest": [
+   "againstOdds with oddCouple",
+   "barrage",
+   "giantSlayers",
+   "openWounds",
+   "horde with summon partners",
+   "triumphantZeal (replay)",
+   "goblin/soldier",
+   "elf/champion",
+   "orc/avenger"
+  ],
+  "weakest": [
+   "finalHex as a first Hex power",
+   "spreadingCurse without an effect",
+   "fervor alone",
+   "forsaken after cycle 6",
+   "gallowsworn (10-34 damage per death)",
+   "firstBlood versus armor (7-31)",
+   "fae/shaman's Enhance (+6 damage a battle)",
+   "dwarf/knight against many attackers"
+  ],
+  "feel": "Tense until cycle 7, when four fresh rival Units with Goblins flipped 22-12 into 22-22; then one powerup decided it at once and I never lost a defence again. Character mismatches: Shamans and other casters attack like damage dealers (Goblin Shaman 116 in 3 turns) while their support effect is a footnote; the Orc Avenger is tank and top damage at once; Knights soak but do not protect a win; free Wolves are better tanks than Knights against slow parties. Holders being locked in place makes cycle-8 style mass retakes very strong because the holder has no free Units left to respond."
+ }
+}

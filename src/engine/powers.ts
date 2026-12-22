@@ -13,7 +13,7 @@
  * powerups give them effects. All of a team's effects apply to every stack.
  */
 import type { Battle, Fighter, SideHooks, UnitHooks } from './battle.ts';
-import { CLASS_IDS, CLASSES, RACE_IDS, RACES, type ClassId, type RaceId, type SummonId } from './content.ts';
+import { CLASS_IDS, CLASSES, RACE_IDS, RACES, type ClassId, type RaceId, type Style, type SummonId } from './content.ts';
 
 export type PowerId = string;
 export type PowerKind = 'race' | 'class' | 'synergy';
@@ -51,20 +51,20 @@ function raise(b: Battle, me: Fighter, via: string, usedCorpse: boolean): void {
   }
 }
 
-function blast(b: Battle, me: Fighter, via = 'Blast'): void {
+function blast(b: Battle, me: Fighter, via = 'Blast', mayEcho = true): void {
   const own = b.owned[me.side];
   const elementals = own.has('stormRods') ? b.allies(me.side).filter((f) => f.cls === 'elemental').length : 0;
   const strike = (label: string) => {
     for (const foe of b.foes(me.side)) {
-      const base = 6 + elementals * 2;
+      const base = 7 + elementals * 2;
       const bonus = own.has('vulnerability') ? Math.round((base * 50 * foe.hex) / 100) : 0;
       b.hurt(foe, base + bonus, label, me);
       if (own.has('vulnerability') && foe.alive && b.rng.chance(25)) b.stack(foe, 'hex', 1, 'Vulnerability Hex');
     }
   };
-  const echoes = own.has('spellEcho') ? Math.floor(b.foes(me.side).length / 2) : 0;
+  const echo = mayEcho && own.has('spellEcho') && b.foes(me.side).length >= 2;
   strike(via);
-  for (let i = 0; i < echoes; i++) strike('Spell Echo');
+  if (echo) strike('Spell Echo');
 }
 
 function shapeshift(b: Battle, me: Fighter): void {
@@ -89,8 +89,8 @@ function enhance(b: Battle, me: Fighter): void {
   const pool = fighters.length ? fighters : eligible;
   const chosen = own.has('warDrums') ? eligible : [b.rng.pick(pool)].filter((f): f is Fighter => !!f);
   for (const ally of chosen) {
-    b.gain(ally, 'damage', 2, 'Enhance');
-    b.gain(ally, 'rate', 1, 'Enhance');
+    b.gain(ally, 'damage', 3, 'Enhance');
+    b.gain(ally, 'rate', 2, 'Enhance');
     if (own.has('graveVigor')) {
       ally.mem.vigor = me.id + 1;
       ally.fading = true;
@@ -105,7 +105,7 @@ function mend(b: Battle, me: Fighter): void {
   const own = b.owned[me.side];
   for (const ally of b.allies(me.side)) {
     const weak = own.has('mercy') && ally.hp * 4 < ally.maxHp;
-    const restored = b.heal(ally, weak ? 12 : 6, 'Mend');
+    const restored = b.heal(ally, weak ? 18 : 9, 'Mend');
     if (restored && own.has('bolstering')) {
       if (ally.hp === ally.maxHp) {
         b.gain(ally, 'damage', 1, 'Bolstering Light');
@@ -171,7 +171,7 @@ export const CLASS_TRAITS: Record<ClassId, Power> = {
     },
   }),
   elementalist: classTrait('elementalist', {
-    on: { turnEnd: (b, me, { u }) => { if (u === me && me.turns % 3 === 0) b.summon(me.side, 'elemental', me, 'Conjure'); } },
+    on: { turnEnd: (b, me, { u }) => { if (u === me && me.turns % 2 === 0) b.summon(me.side, 'elemental', me, 'Conjure'); } },
   }),
   knight: classTrait('knight', {
     on: {
@@ -200,8 +200,8 @@ export const CLASS_TRAITS: Record<ClassId, Power> = {
   }),
   priest: classTrait('priest', { on: { turnEnd: (b, me, { u }) => { if (u === me) mend(b, me); } } }),
   ranger: classTrait('ranger', { on: { turnEnd: (b, me, { u }) => { if (u === me) b.gain(me, 'rate', 1, 'Quicken'); } } }),
-  shaman: classTrait('shaman', { on: { turnEnd: (b, me, { u }) => { if (u === me) enhance(b, me); } } }),
-  wizard: classTrait('wizard', { on: { hit: (b, me, { a, kind }) => { if (a === me && (kind === 'normal' || me.mem.rods)) blast(b, me); } } }),
+  shaman: classTrait('shaman', { on: { start: (b, me) => enhance(b, me), turnEnd: (b, me, { u }) => { if (u === me) enhance(b, me); } } }),
+  wizard: classTrait('wizard', { on: { hit: (b, me, { a, kind }) => { if (a === me && kind === 'normal') blast(b, me); } } }),
 };
 
 export const SUMMON_TRAITS: Partial<Record<SummonId, Power>> = {
@@ -260,10 +260,13 @@ const RACE_POWERS: Power[] = [
       on: { hit: (b, me, { a, t }) => { if (a === me && me.style !== 'melee') b.readiness(t, -12, 'Silvershot Doctrine'); } },
     },
   }),
-  race('forsaken', 'elf', {
-    name: 'Forsaken',
-    text: 'An Elf that enters a Rift alone starts with +60% health, damage and rate.',
-    unit: { on: { start: (b, me) => { if (b.units(me.side).length === 1) bolsterAll(b, me, 60, 'Forsaken'); } } },
+  race('unerring', 'elf', {
+    name: 'Unerring',
+    text: 'Each time an Elf attacks an enemy it has hit before, it deals 3 more damage than the last time.',
+    unit: {
+      dealt: (_b, me, t) => 3 * (me.mem[`aim${t.id}`] ?? 0),
+      on: { hit: (_b, me, { a, t }) => { if (a === me) me.mem[`aim${t.id}`] = (me.mem[`aim${t.id}`] ?? 0) + 1; } },
+    },
   }),
 
   race('gallowsworn', 'goblin', {
@@ -304,7 +307,7 @@ const RACE_POWERS: Power[] = [
 
   race('gargantuanZeal', 'troll', {
     name: 'Gargantuan Zeal',
-    text: 'If a Troll is present, a random ally starts with 2 Zeal. Allies deal extra damage equal to half their Size per Zeal.',
+    text: 'If a Troll is present, a random ally starts with 2 Zeal. With or without a Troll, allies deal extra damage equal to half their Size per Zeal.',
     side: {
       on: {
         start: (b, side) => {
@@ -372,11 +375,12 @@ const RACE_POWERS: Power[] = [
   }),
   race('stallWarts', 'dwarf', {
     name: 'Stall Warts',
-    text: 'Whenever a Dwarf is hit by a normal attack, it gains 2 armor and loses 1 rate.',
+    text: 'The first 5 times a Dwarf is hit by a normal attack, it gains 2 armor and loses 1 rate.',
     unit: {
       on: {
         hit: (b, me, { t, kind }) => {
-          if (t !== me || kind !== 'normal') return;
+          if (t !== me || kind !== 'normal' || (me.mem.warts ?? 0) >= 5) return;
+          me.mem.warts = (me.mem.warts ?? 0) + 1;
           b.gain(me, 'armor', 2, 'Stall Warts');
           if (me.rate > 3) b.gain(me, 'rate', -1, 'Stall Warts');
         },
@@ -500,7 +504,7 @@ const CLASS_POWERS: Power[] = [
   }),
   klass('barrage', 'archer', {
     name: 'Barrage',
-    text: 'Archers attack every enemy at once, for 60% damage if there is more than one. Replaces Volley.',
+    text: 'Archers attack every enemy at once, for 50% damage if there is more than one. Replaces Volley.',
     unit: {},
   }),
   klass('hexingShots', 'archer', {
@@ -527,12 +531,12 @@ const CLASS_POWERS: Power[] = [
   }),
   klass('witness', 'avenger', {
     name: 'Witness',
-    text: 'When an ally is killed, Avengers become fully ready and attack the killer.',
+    text: 'When an ally is killed, Avengers attack the killer and gain 30 readiness.',
     unit: {
       on: {
         death: (b, me, { u, by }) => {
           if (u === me || u.side !== me.side) return;
-          if (me.ready < 100) b.readiness(me, 100 - me.ready, 'Witness');
+          b.readiness(me, 30, 'Witness');
           if (by && by.side !== me.side) b.attack(me, { target: by, via: 'Witness' });
         },
       },
@@ -557,10 +561,7 @@ const CLASS_POWERS: Power[] = [
     text: "Beastmasters attack from range, have 1 less Size, and deal extra damage equal to 10% of the target's current health.",
     unit: {
       on: {
-        start: (b, me) => {
-          me.style = 'ranged';
-          b.gain(me, 'size', -1, 'Throwing Axes');
-        },
+        start: (b, me) => b.gain(me, 'size', -1, 'Throwing Axes'),
       },
       dealt: (_b, _me, t) => Math.round(t.hp / 10),
     },
@@ -593,7 +594,7 @@ const CLASS_POWERS: Power[] = [
 
   klass('anointed', 'champion', {
     name: 'Anointed Executioner',
-    text: 'Champions always target the enemy with the least health. Healing and stat gains on them are doubled.',
+    text: 'Champions always target the enemy with the least health. Healing and stat gains on them are half again as big, rounded up.',
     unit: {},
   }),
   klass('duel', 'champion', {
@@ -673,8 +674,8 @@ const CLASS_POWERS: Power[] = [
 
   klass('dineInHell', 'knight', {
     name: 'Dine in Hell',
-    text: 'Knights strike back at anyone who hits them with a normal attack, for 60% damage.',
-    unit: { on: { hit: (b, me, { a, t, kind }) => { if (t === me && kind === 'normal' && me.alive && a.alive) b.attack(me, { target: a, pct: 60, via: 'Dine in Hell' }); } } },
+    text: 'Knights strike back at anyone who hits them with a normal attack, for 40% damage.',
+    unit: { on: { hit: (b, me, { a, t, kind }) => { if (t === me && kind === 'normal' && me.alive && a.alive) b.attack(me, { target: a, pct: 40, via: 'Dine in Hell' }); } } },
   }),
   klass('sentinelRunes', 'knight', {
     name: 'Sentinel Runes',
@@ -696,8 +697,8 @@ const CLASS_POWERS: Power[] = [
   }),
   klass('sunder', 'knight', {
     name: 'Sunder',
-    text: 'Knight attacks remove 10 armor.',
-    unit: { on: { hit: (b, me, { a, t }) => { if (a === me) b.gain(t, 'armor', -10, 'Sunder'); } } },
+    text: 'Knight attacks destroy all armor on the target.',
+    unit: { on: { hit: (b, me, { a, t }) => { if (a === me) b.gain(t, 'armor', -Math.max(0, t.armor), 'Sunder'); } } },
   }),
 
   klass('rSelected', 'militia', {
@@ -864,22 +865,20 @@ const CLASS_POWERS: Power[] = [
 
   klass('stormRods', 'wizard', {
     name: 'Storm Rods',
-    text: 'Wizards start with 1 Elemental. Blast deals 2 extra damage per allied Elemental. Every third turn, Wizards strike 2 extra times.',
+    text: 'Wizards start with 1 Elemental. Blast deals 2 extra damage per allied Elemental. Every third turn, Blast strikes 2 extra times.',
     unit: {
       on: {
         start: (b, me) => { b.summon(me.side, 'elemental', me, 'Storm Rods'); },
         turnEnd: (b, me, { u }) => {
           if (u !== me || me.turns % 3) return;
-          me.mem.rods = 1;
-          for (let i = 0; i < 2; i++) b.attack(me, { via: 'Storm Rods' });
-          me.mem.rods = 0;
+          for (let i = 0; i < 2; i++) blast(b, me, 'Storm Rods', false);
         },
       },
     },
   }),
   klass('spellEcho', 'wizard', {
     name: 'Spell Echo',
-    text: 'Blast repeats once for every 2 enemies on the field.',
+    text: 'Blast strikes a second time while at least 2 enemies stand. The extra strikes of Storm Rods do not echo.',
     unit: {},
   }),
   klass('vulnerability', 'wizard', {
@@ -902,6 +901,8 @@ function saintbane(b: Battle, me: Fighter, u: Fighter): void {
   raise(b, me, 'Saintbane', true);
 }
 
+const BEATS: Record<Style, Style> = { melee: 'ranged', ranged: 'caster', caster: 'melee' };
+
 const SYNERGY_POWERS: Power[] = [
   synergy('kindredBlades', {
     name: 'Kindred Blades',
@@ -912,18 +913,20 @@ const SYNERGY_POWERS: Power[] = [
       if (ally) b.readiness(ally, 10, 'Kindred Blades');
     } } },
   }),
-  synergy('oddCouple', {
-    name: 'Odd Couple',
-    text: 'A party of exactly 2 Units starts with +25% health, damage and rate.',
-    side: { on: { start: (b, side) => { if (b.units(side).length === 2) for (const u of b.units(side)) bolsterAll(b, u, 25, 'Odd Couple'); } } },
-  }),
-  synergy('againstOdds', {
-    name: 'Against the Odds',
-    text: 'For each Unit you are outnumbered by, your Units start with +20% health, damage and rate.',
+  synergy('masterwork', {
+    name: 'Masterwork',
+    text: 'Your Units start with +8% health, damage and rate for each of your powerups that names their race or class.',
     side: { on: { start: (b, side) => {
-      const gap = b.units(side === 0 ? 1 : 0).length - b.units(side).length;
-      for (const u of b.units(side)) bolsterAll(b, u, 20 * gap, 'Against the Odds');
+      for (const u of b.units(side)) {
+        const fitting = [...b.owned[side]].filter((id) => POWERS[id]?.for === u.race || POWERS[id]?.for === u.cls).length;
+        bolsterAll(b, u, 8 * fitting, 'Masterwork');
+      }
     } } },
+  }),
+  synergy('upperHand', {
+    name: 'Upper Hand',
+    text: 'Your Units deal 60% extra damage to the style they beat: melee beats ranged, ranged beats caster, caster beats melee.',
+    side: { dealt: (_b, _side, a, t, damage) => (!a.summoned && BEATS[a.style] === t.style ? Math.round((damage * 60) / 100) : 0) },
   }),
   synergy('mixedCompany', {
     name: 'Mixed Company',
@@ -934,9 +937,9 @@ const SYNERGY_POWERS: Power[] = [
   }),
   synergy('arcaneChoir', {
     name: 'Arcane Choir',
-    text: 'At the end of a caster turn, all other allied casters gain 20 readiness.',
+    text: 'At the end of a caster turn, all other allied casters gain 12 readiness.',
     side: { on: { turnEnd: (b, side, { u }) => {
-      if (u.side === side && u.style === 'caster') for (const ally of others(b, u)) if (ally.style === 'caster') b.readiness(ally, 20, 'Arcane Choir');
+      if (u.side === side && u.style === 'caster') for (const ally of others(b, u)) if (ally.style === 'caster') b.readiness(ally, 12, 'Arcane Choir');
     } } },
   }),
   synergy('shieldAndSpear', {
@@ -999,8 +1002,8 @@ const SYNERGY_POWERS: Power[] = [
   }),
   synergy('spreadingCurse', {
     name: 'Spreading Curse',
-    text: 'Whenever an enemy dies, every other enemy gains 1 Hex plus all the Hex it had.',
-    side: { on: { death: (b, side, { u }) => { if (u.side !== side) for (const foe of b.foes(side)) b.stack(foe, 'hex', 1 + u.hex, 'Spreading Curse'); } } },
+    text: 'Whenever an enemy dies, every other enemy gains 1 Hex, or 2 if the dead one had Hex.',
+    side: { on: { death: (b, side, { u }) => { if (u.side !== side) for (const foe of b.foes(side)) b.stack(foe, 'hex', u.hex ? 2 : 1, 'Spreading Curse'); } } },
   }),
   synergy('chainReaction', {
     name: 'Chain Reaction',
@@ -1035,8 +1038,8 @@ const SYNERGY_POWERS: Power[] = [
   }),
   synergy('openWounds', {
     name: 'Open Wounds',
-    text: 'Whenever an ally makes a normal attack, the target loses 1 armor.',
-    side: { on: { hit: (b, side, { a, t, kind }) => { if (a.side === side && t.side !== side && kind === 'normal') b.gain(t, 'armor', -1, 'Open Wounds'); } } },
+    text: 'Whenever an ally makes a normal attack, the target loses 1 armor, down to 0.',
+    side: { on: { hit: (b, side, { a, t, kind }) => { if (a.side === side && t.side !== side && kind === 'normal' && t.armor > 0) b.gain(t, 'armor', -1, 'Open Wounds'); } } },
   }),
   synergy('passTheTorch', {
     name: 'Pass the Torch',

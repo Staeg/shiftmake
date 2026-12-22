@@ -284,7 +284,7 @@ export class Battle {
 
   heal(u: Fighter, amount: number, via: string): number {
     if (!u.alive || amount <= 0 || u.mem.berserk) return 0;
-    if (this.boosted(u)) amount *= 2;
+    if (this.boosted(u)) amount = Math.ceil((amount * 3) / 2);
     const restored = Math.min(amount, u.maxHp - u.hp);
     if (restored > 0) {
       u.hp += restored;
@@ -303,7 +303,7 @@ export class Battle {
       amount = 1;
       via = 'Tubthumping';
     }
-    if (amount > 0 && this.boosted(u)) amount *= 2;
+    if (amount > 0 && this.boosted(u)) amount = Math.ceil((amount * 3) / 2);
     if (stat === 'health') {
       u.maxHp = Math.max(1, u.maxHp + amount);
       u.hp = Math.max(1, Math.min(u.maxHp, u.hp + Math.max(0, amount)));
@@ -316,7 +316,7 @@ export class Battle {
     else if (stat === 'armor') this.emit('armorLost', { u });
   }
 
-  /** Anointed Executioner doubles everything good that happens to a Champion. */
+  /** Anointed Executioner makes everything good that happens to a Champion half again as big. */
   private boosted(u: Fighter): boolean {
     return u.cls === 'champion' && this.owned[u.side].has('anointed');
   }
@@ -342,7 +342,7 @@ export class Battle {
     const u = this.blank(side, id, def.name, def.style);
     Object.assign(u, {
       hp: def.stats.health, maxHp: def.stats.health, damage: def.stats.damage, rate: def.stats.rate,
-      armor: def.stats.armor, size: def.stats.size, summoned: true, owner: owner?.id ?? null, fading: def.fading,
+      armor: def.stats.armor, size: def.stats.size, summoned: true, owner: owner?.id ?? null, fading: def.fading, ready: def.ready,
     });
     const classUpgrades = id === 'recruit' ? this.classPowers(side, 'militia') : [];
     u.powers = [SUMMON_TRAITS[id], ...classUpgrades].filter((p): p is Power => !!p);
@@ -534,7 +534,7 @@ export class Battle {
   private act(u: Fighter): void {
     if (u.cls === 'archer' && this.owned[u.side].has('barrage')) {
       const targets = this.targetsFor(u);
-      const pct = targets.length > 1 ? 60 : 100;
+      const pct = targets.length > 1 ? 50 : 100;
       for (const t of targets) this.attack(u, { target: t, kind: 'normal', pct, via: 'Barrage' });
       return;
     }
@@ -575,6 +575,8 @@ export class Battle {
     const upgrades = [...this.owned[side]]
       .map((id) => POWERS[id])
       .filter((p): p is Power => !!p?.unit && ((p.kind === 'race' && p.for === spec.race) || (p.kind === 'class' && p.for === spec.cls)));
+    // Set before battle starts, so party-wide powerups already count it as ranged.
+    if (spec.cls === 'beastmaster' && this.owned[side].has('throwingAxes')) u.style = 'ranged';
     u.powers = [RACE_TRAITS[spec.race], CLASS_TRAITS[spec.cls], ...upgrades].filter((p): p is Power => !!p);
     this.fighters.push(u);
   }

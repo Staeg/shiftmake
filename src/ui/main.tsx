@@ -8,6 +8,7 @@ import { Battle } from './Battle.tsx';
 import { Game } from './Game.tsx';
 import { Menu } from './Menu.tsx';
 import { leaveBattle, useApp } from './store.ts';
+import { installTips } from './tips.ts';
 
 function App() {
   const app = useApp();
@@ -25,4 +26,5 @@ function App() {
   );
 }
 
+installTips();
 render(<App />, document.getElementById('app')!);

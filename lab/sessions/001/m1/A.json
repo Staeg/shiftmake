@@ -1,0 +1,863 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "orc",
+    "elf",
+    "human",
+    "dwarf"
+   ],
+   "claim": "Dwarf Soldier's 7 armor should cut ordinary 14-22 damage hits by a third to a half, so it can hold a tier 1 Rift alone, taking under 60% of its health from the Guardians.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Soldier held c1r2 solo with 54% against the Archer and 68% against the Human Priest; armor stopped 63 and 70.",
+    "surprise": 0,
+    "lesson": "Dwarf Soldier alone holds a tier 1 Rift comfortably."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "orc",
+    "elf",
+    "human",
+    "dwarf"
+   ],
+   "claim": "Orc Champion's 23 damage at rate 12 with Frenzy gives me the damage dealer the slow Dwarves lack; it should out-damage any other starting Unit I meet per battle.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Champion dealt 197, 187 and 318 in its three fights, more than any other Unit in the match so far (Human Knight 156-187, Priest 188).",
+    "surprise": 0,
+    "lesson": "Orc Champion is the best solo starter."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "orc/militia",
+    "dwarf/necromancer",
+    "orc/avenger"
+   ],
+   "claim": "Orc Avenger's ~209 health lets Frenzy stack: alone it should reach 23+ damage by its eighth hit and so beat a full-health Champion about half the time.",
+   "confidence": 55,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "0 wins from 2 against serious opposition: lost to the Champion with 135 of 154 dealt, dealt 101 before dying to Beastmaster + Wolves. The rival's own Avenger dealt 126 to my Champion and lost.",
+    "surprise": 1,
+    "lesson": "Avenger is mostly a big target; Size 7 draws the hits."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "berserk",
+   "options": [
+    "berserk",
+    "shieldDrill",
+    "shieldAndSpear"
+   ],
+   "claim": "Berserk gives each dying Orc one more full-Frenzy swing of about 25-35 damage. In close solo fights that swing should decide at least one battle in the next three cycles.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Orcs died twice (c1r1 cycles 1 and 3), both times Berserk fired and both fights were lost anyway; two Units' swings of ~25-40 decided nothing in three cycles.",
+    "surprise": 1,
+    "lesson": "An extra swing at death is small when the fight is already lost."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Heavy Air halves the Troll Archer's 22 to 11, and 7 armor takes that to 4 or less a hit, so the Soldier beats the Guardian having lost under 60 health even through Regeneration.",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Won with 54% health left, but lost 72 health in 9 Archer turns = 8 per hit, not 4: halving seems to apply after armor ((22-7)/2 = 8).",
+    "surprise": 1,
+    "lesson": "Half-damage rules apply after armor, so armor and halving do not compound as strongly as hoped."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Champion hits the -2 armor Fae Avenger for 25+ and rising; it needs about 7 hits for Avenger plus Wolf and takes about 20 a round, so it wins with little health left.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "7 turns for 197 damage exactly as computed; lost 156, healed 40 by Valor, ended at 25%. Without Valor's 40 it would have died at the finish.",
+    "surprise": 1,
+    "lesson": "Valor pays even with no allies: the Champion heals itself. A solo Champion gets 20 per kill including on summons."
+   }
+  },
+  {
+   "id": "A1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/avenger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "209 health against the Champion's 154: both need about 8-9 hits, and Berserk's extra turn tips it. I expect either winner to end under 40 health.",
+   "confidence": 40,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 72, Champion left with 12% (19 health). Avenger dealt 135 in 7 turns, Champion got 9 turns to 7 thanks to rate and Quakes.",
+    "surprise": 0,
+    "lesson": "Alone, 55 extra health does not make up for the Avenger's 8 lower damage."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "dwarf/elementalist",
+   "options": [
+    "dwarf/avenger",
+    "dwarf/necromancer",
+    "dwarf/elementalist"
+   ],
+   "claim": "In fights over 80 beats the Dwarf Elementalist should bring 2+ Elementals, and their 4 armor plus 55 health each should absorb more damage than the Elementalist itself takes.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "113 beats at c1r1: two Elementals absorbed 110 (armor stopped 56), the Elementalist 96 (armor 33). Still lost to Beastmaster + Necromancer.",
+    "surprise": 0,
+    "lesson": "Elementals work as a wall but bring only 43 damage in a whole fight."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "anointed",
+   "options": [
+    "firstBlood",
+    "anointed",
+    "malediction"
+   ],
+   "claim": "Anointed doubles the Champion's Frenzy (+2 a hit taken) and Valor (40 a kill). In its next fight with 5+ hits taken it should gain 10+ damage and end 40+ health better off than without.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Solo Champion took 203, gained +32 damage from 16 Frenzy, healed 160 from 4 kills (without Anointed 16 and 80) and beat Priest + Beastmaster + 2 Wolves 1v4 with 72% left.",
+    "surprise": 2,
+    "lesson": "Anointed on an Orc Champion makes one Unit beat two; Wolves feed it 40 health each."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/avenger + dwarf/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Only a lone Orc Champion defends. Two bodies with 300 health in total against 154: the Champion needs 11+ hits, we need about 8, so we win with the Avenger probably still standing.",
+   "confidence": 88,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 54 with 65% left, Avenger alive having lost 86. Champion got 6 attacks, plus one from First Blood, split over three bodies.",
+    "surprise": 0,
+    "lesson": "A second body, even a caster, decides cheap fights against solo holders."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "troll",
+    "goblin",
+    "fae"
+   ],
+   "claim": "Mossblood and Anointed double up on the Troll Champion: +2 damage per hit taken, 12 regeneration a turn and a second life at 25 health. It should end its first losing-or-winning fight with 40+ damage per hit.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "In its two fights Mossblood gave +14 then +54 damage, regeneration was 12 a turn (120 over 10), final damage about 79 a hit.",
+    "surprise": 2,
+    "lesson": "Mossblood + Anointed + Troll Champion is my strongest combination."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "troll/shaman",
+    "orc/militia",
+    "orc/soldier"
+   ],
+   "claim": "Orc Soldier (143 health, 3 armor, about 18 damage) should be a useful Orc for mixed parties: I expect it to deal at least 25% of its party's damage and armor to stop 15+ in this cycle's fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Dealt 116 of 187 (62%), far over the 25%. But armor stopped nothing: Sunder's -70 armor let in ~48 extra on it.",
+    "surprise": 1,
+    "lesson": "Against Sunder a Soldier's armor is a liability, its damage is what counts."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "seeingRed",
+   "options": [
+    "seeingRed",
+    "martyrsZeal",
+    "overflow"
+   ],
+   "claim": "With Anointed picking off the weakest, Seeing Red should trigger 2+ times in the Orc Champion's next multi-enemy defense, giving about 1.5 extra turns there.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "At c1r3 the Champion faced a lone Avenger: Seeing Red fired once, on the last kill, worth nothing. At c1r1 it gave 75 readiness for one Wolf kill to the Avenger.",
+    "surprise": 1,
+    "lesson": "Kill-triggered tempo is dead against single enemies."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/champion + dwarf/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Guardians have 195 health and die in about 45 beats. Against a rival trio of Champion, Priest and newcomer, Mossblood with Anointed must carry: the Troll Champion needs to reach 40+ damage. I expect that fight to be close.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Not close: won with 60% left, Dwarf Soldier alive. Troll Champion dealt 449, lost 472 and healed 360; Mossblood gave +54 damage, so it passed 40 damage a hit (25+54).",
+    "surprise": 2,
+    "lesson": "Doubled Mossblood plus doubled Valor makes a 182 health Unit absorb 472. Every summon the enemy brings is 40 healing."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/elementalist + orc/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "The lone Knight deals about 2 health a beat, Sunder included; we deal about 1.8 against its 187 through 9 armor and have about 270 effective health. We win after roughly 95 beats, probably with one Unit nearly dead.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Beat the Knight at beat 100 (predicted 95), but 47% health left and nobody near death: Knight dealt 180, and splitting over two targets plus 36 Regeneration kept both safe.",
+    "surprise": 0,
+    "lesson": "Even with Sunder a lone Knight loses to any pair; Sunder let in only ~58 extra over 7 turns here."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "orc/beastmaster",
+    "troll/priest",
+    "dwarf/necromancer"
+   ],
+   "claim": "A Troll Priest makes a full trio for retaking c1r1. Mend should restore 60+ in a 80 beat fight, more than the 40-50 damage its own weak attacks add.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "In 82 beats Mend healed 54 (claimed 60+), its attacks dealt 77 thanks to Mossblood. So it out-damaged its healing.",
+    "surprise": 2,
+    "lesson": "A Troll Priest with Mossblood is as much a bruiser (189 absorbed) as a healer. Mend is only about 11 a turn for two wounded allies."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "diggyHole",
+   "options": [
+    "diggyHole",
+    "martyrsZeal",
+    "shieldAndSpear"
+   ],
+   "claim": "Diggy Hole gives each Dwarf roughly 60-90 readiness at beat 10 and slows every enemy about 9%. The Dwarf Soldier should take nothing in the first 10 beats and get one more turn than before per fight; the cost is its partner being focused.",
+   "confidence": 65,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "+100 readiness net effect on the Dwarf and -1 rate on each of 3 enemies, but the Troll Champion took everything early and died at beat 44 (243 lost), and the Dwarf Soldier still got just 6 turns with 69 damage.",
+    "surprise": 1,
+    "lesson": "Hiding the tank for 10 beats exposes the damage dealer it should protect. Diggy Hole reads like a bonus for casters, not for front line Dwarves."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/avenger + dwarf/elementalist + troll/priest",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "The same Avenger and Elementalist lost with the rival at 36%. A third body with 104 health, Mend and Mossblood should flip it, unless the Goblin Necromancer (Size 1) again goes unhit and out-summons us from corpses.",
+   "confidence": 70,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 87%, worse than without the third body (36%). Newly bought Hemomancy summoned 4 Skeletons and healed 265 in 82 beats; Wolf Pack added 107 damage thanks to more bodies.",
+    "surprise": 3,
+    "lesson": "Hemomancy + Wolves is a swarm engine: every Skeleton also feeds Pack, and their heals (3 to all) scale with body count."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "orc/militia",
+    "troll/archer",
+    "dwarf/avenger"
+   ],
+   "claim": "Dwarf Avenger (about 228 health, 3 armor) should be the better Dwarf wall when Sunder is around: it should absorb 180+ damage before dying in a trio fight, where the Dwarf Soldier managed 156.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "At c5r1 the Dwarf Avenger absorbed 337 (228 plus Torch and healing), dealt 180 and died last, though without Sunder in that fight. The Dwarf Soldier absorbed 156-176 in his losses.",
+    "surprise": 1,
+    "lesson": "A Dwarf Avenger with Torch and Vengeance is a stronger wall than the Dwarf Soldier and finally hits hard once allies die."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "gargantuanZeal",
+    "dreamwork",
+    "oddCouple"
+   ],
+   "claim": "Dreamwork should nearly double my Soldiers' output: one extra attack between each of their turns. The Dwarf Soldier should deal 120+ in its next trio fight against 69 last cycle.",
+   "confidence": 72,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Dwarf Soldier dealt 139 in 8 turns, 56 from 5 Dreamwork attacks, versus 69 in 6 turns last cycle.",
+    "surprise": 0,
+    "lesson": "Dreamwork adds roughly 65% to a Soldier, not 100%, as it needs an ally to land a hit in between."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/champion + dwarf/avenger + troll/priest",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Every rival Unit but a new draft is tied to a Rift, so only Guardians matter: 260 health, no armor. The Anointed Champion eats Recruit, Wolf and Ranger one by one for 40 health each, and we end above 50%.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 33 with 88% left. Champion took 3 of the 5 kills, healed 115 and got 225 readiness from Seeing Red; 8 turns and 243 damage in 33 beats.",
+    "surprise": 0,
+    "lesson": "Swarmy Guardians are fuel for an Anointed Champion."
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/champion + orc/avenger + dwarf/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The pair lost here with the rival at 81%. 209 more health to soak and Dreamwork's extra Soldier attacks should get the Troll Champion to 45+ damage before he dies. Sunder on the Dwarf still hurts, so a near coin flip.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "Lost 0% to 44%. Troll Champion reached 25+16=41, dying at beat 71; Sunder let in 120 extra on the Champion and 60 on the Avenger, just 18 on the Dwarf. New Focus Fire added 75.",
+    "surprise": 2,
+    "lesson": "Sunder is worth most against units that had NO armor: -10 armor is simply +10 damage for the whole enemy team."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/beastmaster",
+    "troll/shaman",
+    "dwarf/necromancer"
+   ],
+   "claim": "Orc Beastmaster's two Wolves add three bodies to a trio with a Dreamwork Soldier: the Wolves' frequent hits should trigger Dreamwork every Soldier turn. I expect the Beastmaster plus Wolves to deal at least 30% of the party's damage at cycle 7.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Beastmaster 28 + Wolves 78 = 106 of 398 (27%), slightly under 30%, and Dreamwork fired 5 times in 5 Soldier turns.",
+    "surprise": 0,
+    "lesson": "Wolves are the ideal Dreamwork triggers."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "passTheTorch",
+   "options": [
+    "stallWarts",
+    "crackExploits",
+    "passTheTorch"
+   ],
+   "claim": "When a first ally dies the heir gains about 10 damage and 45 health, twice that for a Champion with Anointed. In a fight where a non-Champion dies first and the Champion inherits, he should gain 20+ damage at once.",
+   "confidence": 60,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "At c3r1 cycle 8 the Torch fired for Knight and Avenger: +38 damage and +168 health in total. The replay without it fell from 63% to 25% left.",
+    "surprise": 1,
+    "lesson": "Torch is a top comeback power in parties of four with Combined Arms donors."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/avenger + dwarf/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "This pair already lost here before Hemomancy and Focus Fire existed. Now the swarm should beat it inside 80 beats with over 70% health left.",
+   "confidence": 7,
+   "instead": "Send Troll Champion + Orc Beastmaster + Dwarf Soldier here, which I'd give about 60%. I hold them back so they are not tied to a tier 1 Rift when tier 4 opens.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost by beat 60 as predicted, but the rival kept only 46%, not 70%+, better than the trio with Troll Priest two cycles ago (87%). Pass the Torch gave the Elementalist +13 damage and +52 health.",
+    "surprise": 2,
+    "lesson": "Fewer bodies on my side was not worse here; results at this Rift with Quakes swing a lot between tries."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "elf",
+    "human",
+    "goblin"
+   ],
+   "claim": "Brings Priest, Knight, Soldier and Combined Arms. In a party of four a Human starts with +36% health, damage and rate, so the Human Knight should have about 250 health and be the last of ours to die or absorb the most damage in the party.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Human Knight started with +67 health, absorbed 215 of 512, the most in the party, and survived. The Human Soldier dealt 205.",
+    "surprise": 0,
+    "lesson": "Combined Arms at party size 4 is worth about 1.36 cubed on one Unit."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "troll/avenger",
+   "options": [
+    "human/archer",
+    "troll/avenger",
+    "dwarf/shaman"
+   ],
+   "claim": "A second free Troll lets me field two parties of four, each worth +36% to its Human. The Troll Avenger itself is just a body: about 247 health plus a second life; I expect under 20% of its party's damage from it.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "45 of 398 party damage (11%), absorbed 83 of 165.",
+    "surprise": 0,
+    "lesson": "Avengers are just bodies unless allies die."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "aleHearty",
+   "options": [
+    "aleHearty",
+    "bolstering",
+    "shieldAndSpear"
+   ],
+   "claim": "+50% rate with 25% lost turns is a net 12% more Dwarf turns, a small gain. Per 60 beats a Dwarf Soldier should go from about 6 to 7 real turns, visible but not deciding a fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Dwarf Soldier got 10 turns in 72 beats against 8 in 90 earlier; Dwarf Avenger 8 turns in 39 beats under Momentum. That is +50% or so, more than my net 12%.",
+    "surprise": 2,
+    "lesson": "Stumbles seem rarer or the turns shown include them; still a solid boost."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/champion + human/knight + dwarf/soldier + orc/avenger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "800 health against 445. The Human Knight at 254 health and 24 damage with Combined Arms and Taunt should absorb most of it, so the Troll Champion survives past beat 70 this time and we win with 20-50% left.",
+   "confidence": 75,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won, 54% left at beat 72. Knight absorbed 215 (Avenger 209), but the Troll Champion survived because he was barely hit: 22 lost, just +2 from Mossblood and 0 kills, his weakest fight.",
+    "surprise": 1,
+    "lesson": "Taunt starves Mossblood and Frenzy. A tank who protects the Units that want to be hit lowers their damage."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/avenger + human/soldier + dwarf/elementalist + orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Beastmaster and Necromancer kept only 46% against a pair. The Human Soldier (+36%, about 24 damage at rate 15, Dreamwork) should be top damage with 150+, ending it before the Skeleton engine gets past 4 Skeletons.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Beat 35, 88% left; Human Soldier dealt 205 in 5 turns (102 from Dreamwork), took 6. Rival made 3 Skeletons.",
+    "surprise": 1,
+    "lesson": "A Human Soldier with Combined Arms and Dreamwork is the best damage dealer in the match per beat: 5.9 a beat. A tanky class outdamages Champions."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "troll/shaman",
+    "dwarf/knight",
+    "human/wizard"
+   ],
+   "claim": "With Combined Arms at four, the Human Wizard should Blast all enemies for 6 about once per 5 beats under Momentum. I expect 80+ damage from Blast alone in the next fight, and it lowers small enemies into the Anointed Champion's range.",
+   "confidence": 60,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Blast dealt 72 in 4 turns over 24 beats, just short of 80; once per 6 beats. It also dealt 78 by normal attacks, so 150 in total, second in the party.",
+    "surprise": 1,
+    "lesson": "Wizard gains from every enemy summon. The rival's Spell Echo Wizard dealt 298 by Blast in 2 turns before dying."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "holyConstructs",
+   "options": [
+    "tubthumping",
+    "holyConstructs",
+    "fervor"
+   ],
+   "claim": "With the Troll Priest in, all four allies should each produce an Elemental within the first Mend or two: 220 extra health with 4 armor. That should absorb 100+ damage in the fight and be worth more than a fifth Unit.",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "4 Elementals appeared, absorbed 302 of 650 damage dealt to us and dealt 71 in a 24 beat fight.",
+    "surprise": 1,
+    "lesson": "Best single power I drafted besides Anointed: one Priest = four free bodies almost at once."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/champion + dwarf/avenger + troll/priest + human/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Three of these lost here with the rival at 54%. The boosted Wizard plus up to four Elementals should tip it: I expect to win with 30-60% left.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won at beat 24 with 100% left, far above the 30-60% I expected. Champion alone: 255 damage, 4 kills, 143 healed, +300 readiness from Seeing Red; Valor healed 447 in total over 8 bodies.",
+    "surprise": 2,
+    "lesson": "Holy Constructs multiplies Valor and Mend, since every summoned body is healed too. This party beat a team with Focus Fire, Mossblood and Spell Echo without losing a Unit."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "troll/shaman",
+    "dwarf/knight",
+    "orc/militia"
+   ],
+   "claim": "Against small hits (Wolves 10ish, Skeletons 11, Necromancer 14) the Dwarf Knight's 11 armor should reduce most hits to 1-8 even with Focus Fire. With Taunt, armor should stop 150+ damage at c1r2, where nobody has Sunder.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Armor stopped 121, not 150+, and it lost 114: roughly half of each blow. It dealt just 49 in 6 turns. Useful as a wall and alive at the end; more stopped than most Units have in health.",
+    "surprise": 1,
+    "lesson": "Dwarf Knight does what it looks like against small hits, but brings nearly no damage."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "mitosis",
+   "options": [
+    "gargantuanZeal",
+    "mitosis",
+    "fervor"
+   ],
+   "claim": "With Holy Constructs and an Elementalist in the party we make 4+ Elementals, and Mitosis doubles any that live two turns. I expect 6+ Elementals over the fight and 30+ damage from their deaths.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "c1r2: 4 Elementals, 1 split, no deaths. c1r1: 1 split. c5r1: 5 Elementals, 2 splits, 20 death damage. Never 6+ and never 30+ damage.",
+    "surprise": 1,
+    "lesson": "Fights end before Elementals take two turns, and the split is squeezed by the 8 fighter cap. Mitosis is a modest add-on."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/elementalist + orc/soldier + human/priest + dwarf/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "A Knight who shrugs off Wolves plus an Elemental wall should beat Beastmaster, Necromancer and Troll Priest. Main danger is the Skeletons filling the field while our damage is low. I expect a slow win past 60 beats.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won at beat 72, 82% left, nobody lost. But damage was not low: the Orc Soldier alone dealt 457 of 865 with 6 kills, and only 1 Skeleton appeared because the Necromancer died at beat 14.",
+    "surprise": 2,
+    "lesson": "Dreamwork (10 procs, 212) plus Seeing Red (+450 readiness) turns a Soldier into the carry. Kill the Necromancer early and the swarm is harmless."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/shaman",
+   "options": [
+    "troll/archer",
+    "troll/shaman",
+    "orc/militia"
+   ],
+   "claim": "A Shaman alone has nobody to Enhance, so its trait does nothing. Sent alone it should deal under 80 damage against three enemies, with only Mossblood and Regeneration working.",
+   "confidence": 85,
+   "instead": "Orc Militia, which brings a second body and could at least split hits.",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lone Troll Shaman dealt 23 in 1 turn and lost 129. Enhance never fired. The rival's lone Troll Shaman at c1r2 in cycle 7 dealt 74 in 3 turns.",
+    "surprise": 0,
+    "lesson": "A Shaman alone has no trait at all."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "sunder",
+   "options": [
+    "stallWarts",
+    "sunder",
+    "spreadingCurse"
+   ],
+   "claim": "My Human Knight at c3r1 should gain: hits on the rival's Knight (9 armor) go from about 15 to 25, and on armorless Champions +10 for the whole team after one hit. If c3r1 is attacked, let-in damage below 0 armor should exceed 100.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "The rival did not attack either Rift where I had a Knight (c3r1, c1r2) in the last cycle, and the what-ifs for the cycle were used up.",
+    "surprise": 0,
+    "lesson": "None yet for my own Sunder. As a victim I saw it let in 120 extra on a 1 armor Champion."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "troll/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "One 104 health caster against Priest, Avenger and Shaman in Haze: it should die within about 6 of its own turns, with the rival above 70%.",
+   "confidence": 3,
+   "instead": "Keep it home; a full four-Unit party would be needed here but all my others hold Rifts.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 37 after one own turn, rival at 99%.",
+    "surprise": 1,
+    "lesson": "In Haze a rate 7 Unit has rate 3 and acts once. Flat rate changes nearly delete slow Units."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without anointed",
+   "expect": "Without Anointed the Troll Champion gains +1 per hit and heals half as much. I expect we lose narrowly, rival keeping 10-30%.",
+   "before": "won (60% against 0%)",
+   "after": "lost (0% against 88%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without mossblood",
+   "expect": "Without Mossblood the Champion hits for 25 all fight and has no second life. I expect a loss too, by a wider margin than dropping Anointed.",
+   "before": "won (60% against 0%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c3r1-4-1-0",
+   "change": "without diggyHole",
+   "expect": "With the Dwarf Soldier above ground from the start he soaks some early hits, so the Troll Champion lives past beat 44, but we still lose with the rival above 50%.",
+   "before": "lost (0% against 81%)",
+   "after": "lost (0% against 58%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-5-0-1",
+   "change": "without dreamwork",
+   "expect": "Dwarf Avenger in place of Soldier is refused or not, but swapping the Orc Avenger for the Orc Champion is impossible, so I test the wall: without Dreamwork we lose at about 60% for the rival instead of 44%.",
+   "before": "lost (0% against 44%)",
+   "after": "lost (0% against 50%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "without holyConstructs",
+   "expect": "Without Holy Constructs we still win but between 30 and 60% left, with one or two Units dead: Spell Echo's Blast then hits fewer bodies too.",
+   "before": "won (100% against 0%)",
+   "after": "won (67% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-1-0",
+   "change": "without passTheTorch",
+   "expect": "Dropping Pass the Torch turns this 63% win into a near coin flip, because the Champion loses +20 damage and most of the 168 health.",
+   "before": "won (63% against 0%)",
+   "after": "won (25% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "without dreamwork",
+   "expect": "Without Dreamwork the Orc Soldier falls to about 200 damage and we still win, but slower (90+ beats) and under 60% left.",
+   "before": "won (82% against 0%)",
+   "after": "won (94% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-1-0",
+   "change": "without anointed",
+   "expect": "Without Anointed the Orc Champion gains 9 instead of 18 damage and heals half; the Troll Avenger who dealt 440 then beats us or we end under 30%.",
+   "before": "won (70% against 0%)",
+   "after": "won (59% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Spell Echo is far beyond any other powerup. One rival Wizard dealt 892 effect damage in 6 turns at c5r1 (664 from Spell Echo), and a Goblin Wizard dealt 469 in 4 turns to clear the tier 4 Guardians (+47% boost) in 21 beats with 81% left. Each Blast scales with enemy count twice: hits everyone, and repeats per 2 enemies. It ignores armor and also makes summons a liability.",
+   "Sunder is not a counter to armor, it is a general damage buff. It gained most against Units without armor: +120 damage let in on my 1 armor Troll Champion and +60 on my -1 armor Avenger in one fight, against +18 on the 7 armor Dwarf Soldier. In solo it did beat the Dwarf Soldier: 156 dealt in 6 turns with 108 let in below zero.",
+   "Soldiers, a tank class, were my best damage dealers. Human Soldier with Dreamwork and Combined Arms: 205, 316 and 281 damage in 35, 54 and 48 beats. Orc Soldier dealt 457 in 72 beats. Champions of the same parties or cycles dealt 117 to 327.",
+   "Anointed on an Orc or Troll Champion makes a one-Unit army: a solo Orc Champion beat Priest + Beastmaster + 2 Wolves with 72% left; the Troll Champion dealt 449, healed 360 and absorbed 472 in one fight. Replayed without Anointed, that 60% win became an 88% win for the rival.",
+   "Holy Constructs gives 4 Elementals within about 10 beats for one Priest. They absorbed 302 of 650 damage, and every heal-all effect (Valor 447, Mend 101) grew with the body count.",
+   "The third body made things worse at c1r1: Avenger + Elementalist + Troll Priest lost with the rival at 87%, while the pair alone lost at 36% and 46%. The rival had bought Hemomancy in between (265 healing).",
+   "Rowdy Regrowth, Mossblood and Vengeance on the rival's Troll Avenger: 440 damage in 9 turns, the largest single-Unit normal-attack total of the rival."
+  ],
+  "questions": [
+   "Anointed says 'Healing and stat gains on them are doubled'. Does 'them' mean the Champions or the enemies with the least health? It turned out to be the Champions. Two readers could disagree.",
+   "Are Units that can never leave a held Rift meant to make winning a tier 1 Rift a trap? In cycle 6 I deliberately held back my best trio so it would not be stuck at tier 1 when tier 4 opened, and I am still not sure whether that was right.",
+   "Can a heavily armored Unit ever be the reason for a win? My Dwarf Knight stopped 121 damage but dealt 49 in 6 turns; replays would be needed with a damage dealer in its place.",
+   "Does Taunt hurt Mossblood and Frenzy parties? With the Human Knight taunting, my Troll Champion lost only 22 health and gained just +2 damage in a 72 beat fight, his weakest showing, against +54 without a Knight.",
+   "Is a stumble from Ale and Hearty counted as a turn in the report? The Dwarf Soldier showed 10 turns in 72 beats against 8 in 90 before, more than the net 12% I expected.",
+   "How do summons beyond 8 fighters resolve for Holy Constructs and Mitosis: lost or delayed? The report does not say.",
+   "The draft offered Dwarf Shaman and Troll Archer although the race lists do not include those classes."
+  ],
+  "strongest": [
+   "Spell Echo (Wizard)",
+   "Anointed Executioner with an Orc or Troll Champion",
+   "Dreamwork with Human or Orc Soldier",
+   "Holy Constructs",
+   "Combined Arms in a party of four",
+   "Mossblood"
+  ],
+  "weakest": [
+   "Berserk: fired in 8+ fights and never visibly decided one",
+   "Orc Avenger: a Size 7 body, 64-124 damage before dying",
+   "Crackling Mitosis outside long fights: 1-2 splits, 20-59 damage",
+   "Seeing Red against few enemies",
+   "Diggy Hole on front line Dwarves: exposes the ally they should cover; replay without it took the rival from 81% to 58%"
+  ],
+  "feel": "Early solo duels were tense and easy to reason about. From cycle 5 results snowballed: most fights ended 60-100% to 0%, and one powerup flipped them. Holding Rifts locks your best Units into whatever they won first, which made cycles 6-7 the most interesting decision of the match. Tanks look right as walls but the fun and the power are in kill, heal and summon engines. The tier 4 Rift sat unclaimed for three cycles, so its reward felt out of reach until Spell Echo."
+ }
+}

@@ -1,0 +1,864 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "troll",
+    "dwarf",
+    "orc",
+    "goblin"
+   ],
+   "claim": "Orc Champion (23 dmg, 12 rate, Frenzy) kills a lone tier 1 Guardian in about 5 to 10 turns by itself, so I can split parties from cycle 1. Orc also gives access to Militia and Beastmaster summoners.",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Champion killed the Shaman in 4 turns; rival's Champion killed the Avenger in 10. But my Champion lost to the Druid.",
+    "surprise": 1,
+    "lesson": "Orc Champion is fine against Guardians, not unbeatable vs scaling casters."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "troll",
+    "dwarf",
+    "orc",
+    "goblin"
+   ],
+   "claim": "Dwarf Knight's 11 armor should cut most cycle 1-3 attackers (8-19 damage) to under 8 per hit, so it can hold a Rift alone, especially Heavy Air where ranged hits become 1 damage. Wrong if it loses a solo hold to an unupgraded unit.",
+   "confidence": 70,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Knight alone beat Avenger and an Orc Champion at c1r2 (204 health, armor stopped ~369 in the duel).",
+    "surprise": 0,
+    "lesson": "Armor is king in cycle 1."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "dwarf/soldier",
+   "options": [
+    "dwarf/necromancer",
+    "orc/avenger",
+    "dwarf/soldier"
+   ],
+   "claim": "Dwarf Soldier (7 armor, 16 dmg) can solo tier 1 Guardians and hold alone; ranged attackers in Heavy Air should do about 1-3 per hit to it. Preferred over the Necromancer, which has no corpses to raise in 1v1.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Soldier won 2 solo fights, and in the third fell after 259 beats to Militia+Beastmaster (156 health lost in ones, 5 from Exhaustion). 5 bodies hitting for 1 plus exhaustion beat 17 armor.",
+    "surprise": 2,
+    "lesson": "Summon swarms beat stacked armor through the minimum-1 rule, just slowly (125+ hits)."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "stallWarts",
+   "options": [
+    "stallWarts",
+    "triumphantZeal",
+    "shieldAndSpear"
+   ],
+   "claim": "Stall Warts makes an attacked Dwarf nearly immune (+10 armor, hits drop to 1), but the -5 rate cripples the Knight (6 to 1). Net good only on the Soldier or in Momentum (+8 readiness). Expect Knight in Momentum to lose under 60 health to the Avenger.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Knight dealt 64 damage in 163 beats at c3r1 (5 turns), stopped ~1251 armor but could not kill anything. In Momentum the Knight fell to a Frenzy Champion in 80 beats.",
+    "surprise": 1,
+    "lesson": "Stall Warts turns Dwarves into passive walls: good for stalling, bad for winning."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Champion kills the 96 health Shaman in 5 hits (about 42 beats), losing about 30 health. Rival may contest; Corrosion hurts armored rivals, not my 0 armor Champion.",
+   "confidence": 70,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Shaman died at beat 33 after 4 turns (predicted 42), but the rival's Elven Druid beat a healthy Champion with 4% left (159 dealt vs 154). Bear Form's +90 health turned a 72 health caster into a Champion-beater by its third turn (~27 beats).",
+    "surprise": 2,
+    "lesson": "A Druid is a duelist, not a support: kill it before turn 3 or treat it as a 162 health melee unit. A drop of luck decides it otherwise."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Knight + Stall Warts under Momentum: Avenger hits fall 3 to 1, Knight still acts at rate 9 and wins with over 140 of 204 health; rival melee also gets reduced to 1 damage per hit.",
+   "confidence": 75,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat the Avenger with 86% (29 lost), rate only fell 3 because the log caps the loss, then beat rival Champion with only 17% left: Champion's Frenzy (+10 damage) outpaced the +10 armor, dealing 170.",
+    "surprise": 1,
+    "lesson": "Frenzy is a natural counter to stacked armor; Stall Warts is not immunity against Orcs."
+   }
+  },
+  {
+   "id": "A1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Soldier takes 2 then 1 per hit from the halved Ranger and wins despite dropping to rate 4; Quicken makes the Ranger faster but it should still land under 60 hits before dying.",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Lost 51 to 36 Ranger hits, won at 67%. Then beat Militia+Recruit at 58%, taking 65 from 54 attacks; armor stopped ~888.",
+    "surprise": 0,
+    "lesson": "Many small hits do nothing to Stall Warts armor; Recruits dealt 1 a hit."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "orc/soldier",
+    "dwarf/avenger",
+    "orc/militia"
+   ],
+   "claim": "Dwarf Avenger (228 health, Size 6) soaks more than half the hits meant for the Champion at c1r1, so the Champion ends above 60% health. Later it should profit from dying summons (Vengeance). Wrong if it takes under half the damage.",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Took 236 of 410 damage at c1r1 (58%) but in 42 beats acted only twice for 25 damage: Stall Warts took its rate from 9 to 4 while Corrosion voided the armor. Cycle 2's fight was too short to show.",
+    "surprise": 2,
+    "lesson": "Stall Warts in Corrosion is purely negative: all rate loss, no armor. My own power sabotaged my defence."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "firstBlood",
+   "options": [
+    "firstBlood",
+    "dineInHell",
+    "overflow"
+   ],
+   "claim": "First Blood gives the Champion a free 23 damage hit, so the 72 health Elven Druid dies by its 4th hit around beat 25, before Bear Form at about beat 27.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "First Blood dealt 23 of the Druid's 72 health; it died at beat 17.",
+    "surprise": 0,
+    "lesson": "First Blood is about one free turn, best vs low-health ramp units."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/champion + dwarf/avenger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Two bodies plus First Blood should kill the Druid before beat 27, without it ever becoming a Bear.",
+   "confidence": 93,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Druid dead at beat 17, never a Bear; Champion took a single 14 hit and healed it.",
+    "surprise": 0,
+    "lesson": "First Blood plus focus kills fragile scalers before they scale."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "elf",
+    "fae",
+    "troll"
+   ],
+   "claim": "Elf brings two bodies that each pair with a free Dwarf: Beastmaster (195 total health with Wolves) and Ranger (21 dmg, ramping rate). Two real 2-Unit parties this cycle instead of one. Wrong if either pair loses to a rival party of equal size.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Ranger pair lost to a lone Champion; Beastmaster's trio lost to an equal trio at 0% vs 100%.",
+    "surprise": 2,
+    "lesson": "Bodies without upgrades lose to stacked upgrades."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "elf/champion",
+    "orc/soldier",
+    "dwarf/elementalist"
+   ],
+   "claim": "Orc Soldier (143 health, 18 dmg, First Blood) completes a 3-race party with Knight and Beastmaster, a better body than the Dwarven Elementalist, whose first Elemental would only arrive around beat 25. Wrong if fights last over 60 beats, where Elementals would have caught up.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Orc Soldier was the top damage dealer both times: 87 vs Guardians, 234 of 447 vs the rival. The fight did last 163 beats though.",
+    "surprise": 0,
+    "lesson": "Orc Soldier is a solid all-round body."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "fervor",
+   "options": [
+    "unerring",
+    "duel",
+    "fervor"
+   ],
+   "claim": "Fervor gives a flat 6% rate, which rounds to 0 or 1 rate for my slow Dwarves. It should not change the outcome of any battle this cycle; dropping it in a what-if should leave the same winner.",
+   "confidence": 75,
+   "instead": "Unerring: my Ranger and Beastmaster would add 3 damage per repeat hit, far more than 6% rate.",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "What-if without Fervor replayed c1r2 with identical results: 47 beats, same turns, 42% Champion left.",
+    "surprise": 1,
+    "lesson": "Fervor alone literally changed nothing; it only matters with other Zeal sources."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "dwarf/soldier + elf/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Silvershot Ranger (24 dmg, 12 drain, ~21 rate in Momentum) deals over half of the damage to the lone Champion. Anointed makes it hunt the Ranger, which dies in 3-4 hits and heals it 40, but the Soldier should finish the duel.",
+   "confidence": 78,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Ranger dealt 72, but Champion took 9 turns, dealt 233 and healed 80 from 2 kills; it ended at 42%. Dwarven Soldier dealt 98 and dropped 5 rate from Stall Warts. Beastmaster instead of Ranger was worse (Champion healed 160 from 4 kills, 58% left).",
+    "surprise": 3,
+    "lesson": "Anointed makes a lone Champion beat 2 Units at once: every kill is worth 40 health, so weak bodies feed it. Frenzy doubled (+20 damage) also erases Stall Warts."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/soldier + dwarf/knight + elf/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Three melee bodies plus 2 Wolves crush Wizard+Militia; Pack Wolves (8 + 4 per hit) should out-damage the Beastmaster itself. A rival party of Druid plus two should lose to 5 bodies.",
+   "confidence": 75,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Guardians crushed at 81% left and the two Wolves dealt 80 vs Beastmaster 42. But lost to Druid+Troll Priest+Orc Soldier with rival at 100%: Mend 206 + Forest Friends 171 + Regeneration 41 = 418 healing vs my 447 damage.",
+    "surprise": 3,
+    "lesson": "Healing on Druid+Priest nearly matched my whole party's output; Knight dealt 64 in 163 beats. Must burst, not grind."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "orc/avenger",
+    "dwarf/necromancer",
+    "elf/militia"
+   ],
+   "claim": "Orc Avenger (209 health) next to a Beastmaster gets Vengeance from two dying Wolves: +10 damage and +6 rate. Expect it to be top damage dealer in c1r3 if both Wolves fall.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Avenger was top single dealer (109, 4 kills) but only one Wolf died, at beat 34 of 54: Vengeance gave just +5/+3, Frenzy +9.",
+    "surprise": 1,
+    "lesson": "Frenzy beat Vengeance as the Orc Avenger's scaling in this fight; need earlier deaths."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "onTheHunt",
+   "options": [
+    "diggyHole",
+    "onTheHunt",
+    "noLossTooSmall"
+   ],
+   "claim": "On the Hunt plus Silvershot makes each Ranger hit drain 42 readiness; at 22 rate in Momentum that should halve the Champion's turns: under 5 turns in the first 25 beats at c1r2 (it took 9 in 47).",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "-59 readiness in 3 hits (-24 more from Silvershot), Champion got 1 turn in 13 beats at 20 readiness per beat instead of about 2.6. It also called a Wolf. But fight too short to separate from burst.",
+    "surprise": 1,
+    "lesson": "Drain is capped by the readiness the target has: 83 of a possible 126."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/soldier + dwarf/knight + elf/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Orc Soldier's First Blood and head start plus Ranger drain (42 per hit) kill the lone Anointed Champion before it gets a second kill, in under 30 beats.",
+   "confidence": 90,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Champion dead at beat 13 with 1 turn and 20 damage; 154 dealt: Orc Soldier 72, Ranger 68, First Blood 18 included.",
+    "surprise": 1,
+    "lesson": "Burst before the first kill is the answer to Anointed; drain helps lock it."
+   }
+  },
+  {
+   "id": "A4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/avenger + dwarf/soldier + elf/beastmaster",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "About 560 health of bodies against about 345 for Militia+Beastmaster and summons; Dwarf armor makes Wolves and Recruits hit for 1. Avenger grows as my Wolves die.",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at 59%. Orc Avenger took 140 of 269 damage and dealt 109 with 4 kills; the Beastmaster plus Wolves dealt 170 in total.",
+    "surprise": 0,
+    "lesson": "Beastmaster+Wolves as a package (72+62+36) out-damages any single body here."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/beastmaster",
+    "elf/militia",
+    "dwarf/shaman"
+   ],
+   "claim": "Orc Beastmaster is three bodies (116 + 2x50 health) from one draft; as my only free Unit next cycle it should out-damage any single body I could draft. Its Wolves should deal more than it does itself.",
+   "confidence": 70,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Beastmaster dealt 100, its Wolves 62+54=116; the package 216 dealt and 240 absorbed vs Avenger 172 dealt/260 absorbed and Druid 252.",
+    "surprise": 0,
+    "lesson": "A Beastmaster equals a full frontliner even without upgrades; more than half is in the Wolves, and their deaths fed Vengeance."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "martyrsZeal",
+   "options": [
+    "diggyHole",
+    "martyrsZeal",
+    "upperHand"
+   ],
+   "claim": "With Fervor's 1 Zeal, Martyr's Zeal restores 4 health per turn to each of my Units from the start, about 40 to 70 health per fight per party, even if no Soldier dies. Turns the useless Fervor into something.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "c1r1: 28 healing in 7 triggers against 410 damage taken; a two-Unit party of slow bodies got little. Under the 40-70 I predicted.",
+    "surprise": 1,
+    "lesson": "4 per turn on rate-10 units is under 10% of incoming damage."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "elf/druid",
+    "dwarf/shaman",
+    "dwarf/elementalist"
+   ],
+   "claim": "Elf Druid with Silvershot (17 dmg, 12 drain per caster hit, then a 162 health Bear with 26 dmg at rate 14) should be top or second damage dealer at c3r1 if it survives three turns (about 25 beats). Better than the Dwarven Elementalist, whose Elementals come too late.",
+   "confidence": 70,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Druid was top dealer with 252 of 640 over 11 turns and took 206 before dying at beat 80.",
+    "surprise": 0,
+    "lesson": "Druid is again the best single body in play."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "dineInHell",
+   "options": [
+    "diggyHole",
+    "dineInHell",
+    "shieldAndSpear"
+   ],
+   "claim": "Dine in Hell only helps my one Knight, so it affects one party of three. When c1r2 is attacked the Knight should still deal more by counterstrikes (about 10 each) than by its own rate 6 turns. I expect it not to change who wins.",
+   "confidence": 65,
+   "instead": "Diggy Hole, which touches every Dwarf in all my parties and slows all enemies by 1 rate.",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "c1r2: counters dealt 89 in 12 hits (7.4 each) vs 43 from 4 own turns: held, but that fight ended at 18% health so 89 damage probably did decide it. In c7r1 it dealt 273 of 1386.",
+    "surprise": 2,
+    "lesson": "I underrated it: the deliberately worse pick was maybe my best powerup."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/beastmaster + dwarf/avenger + elf/druid",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Five bodies with First Blood against Druid+Priest+Soldier. My damage of about 8 per beat must beat their 2.6 healing per beat before their Bear stabilises. If any of their Druid or Priest dies before beat 40 I win; if both live past 60 I lose.",
+   "confidence": 38,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost at 0% vs 69%, but killed the Soldier (beat 63) and a Wolf. Their 385 healing (Mend 193, Forest Friends 147, Regen 42) vs my 640 damage; Rowdy Regrowth gave +168 readiness, +14 dmg and the Priest dealt 170. Neither Druid nor Priest died, so the losing condition I named held.",
+    "surprise": 1,
+    "lesson": "The Troll Priest with RR is both healer (193) and striker (170). Vengeance is good next to a Beastmaster: +20 dmg/+12 rate."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "troll",
+    "goblin",
+    "human"
+   ],
+   "claim": "Combined Arms makes a Human in a 4-party +36% health, damage and rate: Knight about 254 health, 24 dmg, 11 rate, 9 armor, which with Dine in Hell should be the best single Unit I own. Preferred over Goblin (Necromancer/Wizard), whose 60 health bodies feed the Anointed Champion.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Human Knight started at +67 health/+6 dmg/+3 rate, dealt 507 and took 385 at c7r1: best single-battle output of the match for me.",
+    "surprise": 0,
+    "lesson": "Humans in a 4-party are premium."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "dwarf/necromancer",
+   "options": [
+    "dwarf/necromancer",
+    "elf/militia",
+    "dwarf/ranger"
+   ],
+   "claim": "The Dwarven Necromancer raises at most one Skeleton per turn (every 13 beats), so about 2 or 3 in a 40 beat fight at c5r1, and 50 health Skeletons are 40-health meals for the Anointed Champion. Expect its Skeletons plus itself to deal under 80 damage.",
+   "confidence": 65,
+   "instead": "Dwarven Ranger: 19 ramping damage with 30 readiness drain per hit from On the Hunt, a real answer to that Champion.",
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "Raised 2 Skeletons as predicted but the package dealt 111 (45+33+33), over my 80 line, and absorbed 286 damage (144+81+61).",
+    "surprise": 1,
+    "lesson": "Skeletons are worth more as damage sponges than as attackers."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "stormRods",
+   "options": [
+    "unerring",
+    "stormRods",
+    "openWounds"
+   ],
+   "claim": "Storm Rods turns the Human Wizard's Blast to 9+ on every enemy with a triple Blast each third turn: against 5 bodies at c5r1 it should average over 60 damage per turn and be my top dealer by far. The Elemental should also be bait for Anointed.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "213 blast damage in 4 Wizard turns (53/turn, 64 with its attack), 257 of 613 total: top dealer. The Elemental died first at beat 16 as bait.",
+    "surprise": 0,
+    "lesson": "Wizard with Storm Rods pays off vs summon-heavy parties."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/knight + dwarf/avenger + elf/druid + orc/beastmaster",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "About 860 health of mine against about 760 for the tier 4 Guardians. Combined Arms Knight with Dine in Hell should be top damage dealer through counterstrikes and hold the Goblin Champion off; Wolves dying feed my Avenger.",
+   "confidence": 50,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won with 8% left after 155 beats. Knight dealt 507 (273 from 23 counterstrikes) and absorbed 385 + 216 stopped; Avenger dealt 454 with Vengeance +25 dmg/+15 rate from 5 ally deaths, 8 kills.",
+    "surprise": 1,
+    "lesson": "Tank Knight as top dealer via Dine in Hell; Vengeance Avenger cleaned up endless Elementals (10 summoned, dealt 71 total)."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "orc/champion + human/wizard + dwarf/necromancer",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Storm Rods Wizard clears both Wolves within 4 turns and their corpses feed the Necromancer. I still expect to lose more often than not: Blast also feeds Frenzy and Mossblood, and Valor heals 40.",
+   "confidence": 30,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost 0% vs 76%. Wolves died at beats 26 and 45. Wizard dealt 257 in 4 turns; rival healed 456 (Valor 321 from 4 kills) and Troll Avenger dealt 342.",
+    "surprise": 1,
+    "lesson": "Anointed+Valor with many allies: 80 healing a kill across the party. My Elemental and Skeletons fed it."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/elementalist",
+   "options": [
+    "elf/elementalist",
+    "human/priest",
+    "dwarf/elementalist"
+   ],
+   "claim": "Elven Elementalist plus Storm Rods Wizard: an Elemental about every 18 beats, each adding 2 to every Blast and taking hits off my casters. Expect at least 2 Elementals from it at c3r1 and Blast plus Storm Rods over 150 damage. Wrong if the fight ends before the second.",
+   "confidence": 65,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "2 Elementals conjured from 6 turns; Storm Rods 114 + Blast 207 = 321. Elementalist itself dealt 80 and drained 60, the 3 Elementals 72 damage and absorbed just 40.",
+    "surprise": 1,
+    "lesson": "In a winning fight Elementals mattered as Blast batteries, not as bodies."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "passTheTorch",
+   "options": [
+    "felineGrace",
+    "duel",
+    "passTheTorch"
+   ],
+   "claim": "Pass the Torch turns early deaths of my fragile casters into about +6-12 damage and +20-38 health on a survivor. In a lost Unit case at c7r1 (Druid as Bear 26 dmg) it is worth about one extra Unit turn's damage every turn after. Wrong if it hands stats to summons or never triggers in winning fights.",
+   "confidence": 55,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "c7r1: +45 damage and +151 health over 3 triggers, yet we lost at 81% left for them. Did nothing in the c3r1 win.",
+    "surprise": 1,
+    "lesson": "Only pays when already losing; +15 dmg/+50 health per death is big on paper but too late."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/champion + human/wizard + dwarf/necromancer + elf/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "About 11 damage per beat against 319 health and at most 1.5 healing per beat early: their 72 health Druid dies before its third turn (beat 27) from two Blasts plus random hits, so no Bear and no Forest Friends. Win by beat 45.",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won at 79% after 54 beats, no Unit lost. But their Druid became a Bear and called 2 Wolves; it died last. The Wizard's 321 effect damage (207 Blast + 114 Storm Rods) did it, hitting the Wolves too.",
+    "surprise": 2,
+    "lesson": "The party that beat me twice with healing lost to AoE: Wizard dealt 383 of 704. The extra Wolves only gave Blast more targets."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/militia",
+   "options": [
+    "dwarf/ranger",
+    "orc/militia",
+    "dwarf/shaman"
+   ],
+   "claim": "Orc Militia goes to c5r1 instead of the Beastmaster because it brings only one weak summon for the Anointed Champion to eat (40+ health a kill). Expect it with its Recruit to deal over 70 damage and feed Vengeance once.",
+   "confidence": 55,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Militia 105 + Recruit 24 = 129 dealt, Vengeance twice. But the what-if with Beastmaster gave the same 53% vs 52% (139 dealt, rival Valor 74 vs 80), so my reason for choosing Militia was wrong.",
+    "surprise": 2,
+    "lesson": "Wolves did not feed the Champion here: it only killed one Unit before dying at beat 43."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "aleHearty",
+   "options": [
+    "aleHearty",
+    "huntersZeal",
+    "overflow"
+   ],
+   "claim": "Ale and Hearty is worth more than its nominal 12% to me: Stall Warts takes a flat 5 rate, so my Avenger would sit at 8 instead of 4, or about 6 after stumbles. Expect it to take more turns per beat than at c1r1 in cycle 5 (2 turns in 42 beats).",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Avenger took 8 turns in 65 beats at c5r1 (117 dmg), 12.3 per 100 beats against 4.8 at c1r1 in cycle 5; part is Vengeance +6 rate. One stumble logged at most.",
+    "surprise": 0,
+    "lesson": "Ale and Hearty is the antidote to Stall Warts, which I should not have taken: dropping Warts improved c1r3 from 74% to 59% rival health."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/knight + dwarf/avenger + elf/druid + orc/militia",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Combined Arms Knight with Dine in Hell should be top dealer again, if the Champion hits it. Risk: Anointed ignores it, kills Recruit then Druid, and heals 40 each. I need the Champion dead by beat 45.",
+   "confidence": 45,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at 52%. Knight top dealer: 309, 154 from 12 counters, 280 absorbed. Champion died at beat 47 after a single kill (Recruit at 36), healing just 40; Valor total 80 vs 321 last time.",
+    "surprise": 1,
+    "lesson": "Deny Anointed kills by having no fragile bodies: rival healing fell by three quarters."
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/beastmaster + human/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Mirror of Beastmasters plus my Human Soldier (160 health, 40 readiness) against a 77 health Ranger. Corrosion voids armor both ways. Wins if their Ranger dies before beat 30; it dealt 193 last time.",
+   "confidence": 52,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won with 8%. The Ranger died last (beat 51, not under 30) after 200 damage; I won because the Wolves lived (126 damage, 54 lost) while the Soldier dealt 121.",
+    "surprise": 1,
+    "lesson": "Enemies wasted hits on the big Size 5 Beastmaster while its Wolves outlived it. Rangers left alone deal 25 a turn."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "dwarf/ranger",
+    "human/archer",
+    "elf/champion"
+   ],
+   "claim": "Human Archer as fourth member gets +36% (about 120 health, 27 dmg, 16 rate), but Heavy Air halves its hits to about 13 at c1r3. Still expect over 100 damage from it because Shield bodies stand in front.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Archer started +32 health/+7 dmg/+4 rate and dealt 344 in 17 turns despite Heavy Air, top of my 991 total; it raised the result from 74% rival left (cycle 9 trio) to 15%.",
+    "surprise": 2,
+    "lesson": "I expected 100+, got 344. Heavy Air is too weak a deterrent for an upgraded Archer; Pass the Torch (+54 dmg across the party) probably helped."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "diggyHole",
+   "options": [
+    "diggyHole",
+    "sentinelRunes",
+    "malediction"
+   ],
+   "claim": "Diggy Hole should be a small loss or a wash: my Dwarves are the armored bodies that should be hit first, and hiding them for 10 beats sends about 6 early attacks onto casters and Rangers. The -1 enemy rate is under 10%. Expect non-Dwarves to die earlier than before.",
+   "confidence": 60,
+   "instead": "Sentinel Runes: two free Elementals in both my Knight parties, including the tier 3 hold.",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "What-ifs without it: c5r1 went from rival 88% to 100%, c3r1 stayed at 100% (38 vs 45 beats). The Druid died at beat 20 with it and 17 without, so the early-attacks argument did not show.",
+    "surprise": 1,
+    "lesson": "Diggy Hole is about neutral to slightly positive; it does not visibly sacrifice the others."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/soldier + elf/beastmaster + orc/avenger + human/archer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "The same trio lost here with the rival at 74%; a buffed Archer adds about 2 dmg per beat and 120 health. Priest+Druid healing (about 225 in 78 beats) should still win more often. I win only if the Druid dies before beat 40.",
+   "confidence": 35,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 15% after 138 beats. Druid died at beat 100, not before 40. Rival healed 570 (Mend 257, Forest Friends 253, Regeneration 60); Rowdy Regrowth gave +240 readiness and +20 damage and the Priest dealt 288.",
+    "surprise": 1,
+    "lesson": "Healing trio wins long fights; the Priest outdamaged both of my melee bruisers."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c1r2-3-0-1",
+   "change": "without fervor",
+   "expect": "Same winner, within 10% of the same Champion health: Fervor is too small to matter.",
+   "before": "lost (0% against 42%)",
+   "after": "lost (0% against 42%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c1r2-3-0-1",
+   "change": "elf/ranger replaced by elf/beastmaster",
+   "expect": "Two Wolves are lowest-health bait for the Anointed Champion; each kill heals it 40, so I expect to lose, by a wider margin than with the Ranger.",
+   "before": "lost (0% against 42%)",
+   "after": "lost (0% against 58%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c1r2-7-1-0",
+   "change": "without dineInHell",
+   "expect": "Without 89 counter damage the 18% win becomes a loss.",
+   "before": "won (18% against 0%)",
+   "after": "lost (0% against 54%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "dwarf/necromancer replaced by dwarf/avenger",
+   "expect": "An Avenger profits from the Elemental and Champion dying; a bit closer but still a loss, because the kills keep healing them.",
+   "before": "lost (0% against 76%)",
+   "after": "lost (0% against 42%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "orc/militia replaced by orc/beastmaster",
+   "expect": "Two Wolves are extra meals for the Anointed Champion but more damage; I expect still a win, with less health left than 52% and over 150 rival Valor healing (was 80).",
+   "before": "won (52% against 0%)",
+   "after": "won (53% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r3-9-1-0",
+   "change": "without stallWarts",
+   "expect": "Without Stall Warts the Dwarven Soldier acts faster but dies earlier; against Open Wounds armor is worth little, so still a loss with rival health a bit lower than 74%.",
+   "before": "lost (0% against 74%)",
+   "after": "lost (0% against 59%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-1-0",
+   "change": "without diggyHole",
+   "expect": "Druid lives past beat 20 because the Avenger draws some early hits; still a loss but the rival ends under 88%.",
+   "before": "lost (0% against 88%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-1-0",
+   "change": "without diggyHole",
+   "expect": "Nearly identical loss: only the small Necromancer is hidden.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 100%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Anointed Executioner plus Orc Champion won a 1v2 at c1r2 in cycle 3 (233 dealt, 80 healed, 42% left). Doubled Valor pays 40 health a kill and doubled Frenzy gave +20 damage. Swapping my Ranger for a Beastmaster made it worse: 4 kills, 160 healing, 58% left. It lost only when burst down in 13 beats, or when offered no fragile targets (c5r1, cycle 9: 1 kill, 40 healed).",
+   "Troll Priest with Rowdy Regrowth is healer and striker at once: 193 healed/170 dealt (cycle 6), 133/174 (cycle 9), 257/288 (cycle 10, top dealer of its party). Alongside Druid with Forest Friends that party healed 385 to 570 per battle and won 4 of the 5 party fights I saw (one was the loss to my Wizard).",
+   "The same healing party lost at cycle 8 to Storm Rods Wizard + Elementalist + Necromancer + Champion with my side at 79%. Blast plus Storm Rods did 321 of 704; the Bear's two Wolves just gave Blast more targets. The Wizard does punish summons.",
+   "Dine in Hell, which I took as a deliberately worse pick, was my best powerup: 89 to 273 counter damage per battle. Without it in the c1r2 cycle 7 what-if, an 18% win became a loss at 54% rival. The Human Knight was top or near-top dealer in all four of its battles: 507, 338, 309, 309.",
+   "Stall Warts hurt more than it helped. In Corrosion the Avenger lost 5 rate for no armor and acted twice in 42 beats. Dropping it at c1r3 in cycle 9 improved the result from 74% to 59% rival left. Against Open Wounds the 10 armor is stripped anyway.",
+   "Fervor alone did literally nothing: replaying c1r2 without it gave the same beats, turns and health.",
+   "Vengeance with my own summons works: Dwarven Avenger next to a Beastmaster got +25 dmg/+15 rate at c7r1, dealt 454 and took 8 kills, mostly Elementals.",
+   "Beastmaster needs no powerup to be good: at c3r1 cycle 6 it dealt 100 and its Wolves 116, absorbing 240 together; at c1r1 cycle 9 the Wolves did 126 of 293 and survived. Enemies shoot the Size 5 master first.",
+   "Elementalist and Necromancer summons are weak as attackers: 3 Elementals dealt 72 in 54 beats, 10 tier 4 Guardian Elementals dealt 71 in total, and in cycle 10 three Skeletons died without a turn to Blast. They are Blast batteries and sponges."
+  ],
+  "questions": [
+   "Is there any reason not to pack a healing trio? Only AoE or a very strong burst beat it. What is the counter for a player never offered a Wizard?",
+   "Winning can lock you out: after taking all three tier 1 Rifts in cycle 4 I had 8 Units held and one free for the tier 3 opening, and the rival took it unopposed for 4 cycles. Is trapping meant to punish the leader of the cheap Rifts this hard? I never worked out how to value 1 VP per cycle against keeping Units free.",
+   "Fervor's text hides that Zeal has other uses. A player reading 6% rate cannot see it rounds to nothing on rate 6-13 Units. Should it be 10% or more?",
+   "Combined Arms says allied Unit and does not count summons (Knight got exactly +67 = 36% with two Wolves beside it). The text could say so, since Horde says summons included.",
+   "Do attackers have an edge? In cycle 10 I lost a tier 2 and a tier 3 hold with rivals at 100% and 88%. The holder cannot adapt while the attacker picks the counter.",
+   "How much of Pass the Torch matters? It gave +45 dmg/+151 health in a fight lost at 81%, and I could not tell if it ever changed a winner."
+  ],
+  "strongest": [
+   "Anointed Executioner on an Orc Champion",
+   "Troll Priest with Rowdy Regrowth",
+   "Human Knight with Dine in Hell and Combined Arms",
+   "Storm Rods Wizard against 4+ bodies",
+   "Druid"
+  ],
+  "weakest": [
+   "Fervor",
+   "Stall Warts (bad in Corrosion and against Open Wounds)",
+   "Dwarven Knight before Dine in Hell: 64 damage in 163 beats",
+   "Necromancer: Skeletons dealt 33 each at best",
+   "Hold the Standard outside long 4-party fights"
+  ],
+  "feel": "Character mismatches: the Priest out-damages bruisers, the Knight out-damages Champions, and the armor powerup makes Dwarves worse. Matches: Wizard punishes summons, Avenger loves dying Wolves, Anointed Champion feasts on small bodies. The best moment was cycle 9, sweeping two Rifts with leftovers. The worst was cycle 5: everything held, nothing to do. From cycle 7 on, rival powerups stacked (Mixed Company, Focus Fire, Open Wounds) and my scattered ones felt outclassed; my early powerups were chosen for one race each."
+ }
+}

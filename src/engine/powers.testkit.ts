@@ -28,7 +28,9 @@ export function testPowers(kind: PowerKind): void {
         const rng = new Rng(seed + 100);
         const party = partyFor(power, rng, 1 + (seed % 4));
         // Hex, Zeal and stat-loss effects need a source, so both runs get one.
-        const base = ['fervor', 'malediction'].filter((id) => id !== power.id);
+        // Masterwork needs a powerup that names someone in the party: one per race covers everyone.
+        const fitting = power.id === 'masterwork' ? ['holdStandard', 'silvershot', 'gallowsworn', 'mossblood', 'aleHearty', 'seeingRed', 'glamour'] : [];
+        const base = ['fervor', 'malediction', ...fitting].filter((id) => id !== power.id);
         const foes = side(rollGuardians(rng, 3), ['diggyHole']);
         const without = replay(input(seed, side(party, base), foes));
         const withIt = replay(input(seed, side(party, [...base, power.id]), foes));

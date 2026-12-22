@@ -1,0 +1,983 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "orc",
+    "elf",
+    "fae",
+    "dwarf"
+   ],
+   "claim": "Elf Champion (126 hp, 23 dmg, 13 rate) has about double the damage per beat of any other starter, so it should beat any tier 1 Guardian alone and be my top damage dealer in cycle 1-3 battles.",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The lone Elf Champion never faced a Guardian for me; the rival's did and won at 44%. Mine was top damage at c1r3 in cycles 1, 4, 5, 6 and 8 (86-353). Elves held or took 4 different Rifts.",
+    "surprise": 0,
+    "lesson": "Strong early, but the reason Elves carried cycles 2-6 was Forsaken, not raw stats."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "orc",
+    "elf",
+    "fae",
+    "dwarf"
+   ],
+   "claim": "Fae opens Shaman and brings a free Wolf per Unit. The wolf should soak attacks for the fragile bodies: Fae Druid should survive to become a Bear in more than half of its battles. A dwarf would be sturdier.",
+   "confidence": 55,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "The Fae Druid became a Bear in nearly every fight, 2 of 2 alone. Fae Size 1 Units often took zero hits: Wizard 0 (cycles 6, 9), Ranger 0 over 71 beats, Shaman 23.",
+    "surprise": 2,
+    "lesson": "Fae read as fragile (-20% hp, -2 armor) but Size 1 plus a Wolf makes them among the safest Units in a party."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "fae/shaman",
+   "options": [
+    "fae/wizard",
+    "fae/shaman",
+    "elf/archer"
+   ],
+   "claim": "Shaman gives +3 damage/+2 rate each turn mostly to a non-caster. Next to one Champion it should raise him by 6+ damage by his 5th attack. I expect it adds less total damage than an Archer body would over a short fight, but more in fights beyond 60 beats.",
+   "confidence": 55,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Lost to Champion+Elementalist: Enhance x8 gave +12 dmg/+8 rate, but the Shaman itself dealt 40 in 57 beats. In cycle 1, +15/+10 in 58 beats made a flawless win. The 6+ damage by the 5th attack held; long-fight advantage not shown.",
+    "surprise": 1,
+    "lesson": "Enhance spreads over Wolves and Champion; when the Champion died at beat 43 the investment vanished."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "changeling",
+   "options": [
+    "changeling",
+    "trueForm",
+    "againstOdds"
+   ],
+   "claim": "Changeling: against 1-3 body enemies the stolen 2 turns should redirect at least 25 damage onto their own side or deny it from us in fights beyond 20 beats. Against a lone enemy it should simply deny 2 turns.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "What-if without Changeling flipped c5r1 from an 18% win to a 25% loss. It has triggered twice in every fight past 20 beats.",
+    "surprise": 1,
+    "lesson": "A quiet 2-turn steal decides close fights; strongest against small parties with big hitters."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/champion + fae/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Champion does ~22 per hit to 105 hp Militia: dead in 5 hits (~40 beats) while Wolf and Shaman share the incoming blows. If the rival comes too, Champion plus Enhance out-damages an even pair.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat Militia in 30 beats (4 Champion turns, 86 dmg, 97% health left). Then beat rival Human Knight in 58 beats at 100% health. Rival sent one Unit, so the even-pair part is untested.",
+    "surprise": 1,
+    "lesson": "The free Wolf dealt 69 of 187 into the Knight, with 0 damage taken in both fights; Taunt never made it matter."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "fae/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Momentum gives +8 readiness so the Druid turns Bear around beat 17 and then has 150ish hp and 25 damage against a 64 hp Elementalist. Should beat Guardians; loses to any 2-Unit rival party.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Became Bear as planned and dealt 142, but only 15 hit the Elementalist itself. The three Elementals, Wolf absorbed 154 of my output and it died at beat 45 with Guardians at 77%.",
+    "surprise": 2,
+    "lesson": "Momentum speeds Conjure as much as Bear Form. A size 1 summoner behind Size 3 summons is almost never hit by a single attacker."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "elf/ranger",
+    "fae/wizard",
+    "fae/elementalist"
+   ],
+   "claim": "With Forsaken, a lone Elf Ranger has ~123 hp, 33 damage, 21 rate. It should beat a rival's lone Champion with over half its health left. Better than a Fae Wizard, who would add 6 Blast damage per slow turn.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Beat the lone Champion with 100 of 123 hp left, 126 damage in 4 turns.",
+    "surprise": 0,
+    "lesson": "Ranger is a fine Forsaken carrier."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "forsaken",
+   "options": [
+    "forsaken",
+    "trueForm",
+    "menagerie"
+   ],
+   "claim": "Forsaken multiplies health, damage and rate each by 1.6, about 4x fighting value for a lone Elf. A single Elf should beat 2-Unit rival parties and be stronger alone than with a second Unit beside it, at least until parties reach 3.",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Alone it beat Champion; Wizard+Elementalist (91% left); Soldier; Soldier+Beastmaster (100% left). Lost to Knight+Ranger, to Champion+Elementalist (5% rival left), and twice to a trio (33%, 64%). The what-if without it: 100% win became 94% rival win.",
+    "surprise": 2,
+    "lesson": "One powerup is worth more than a second Unit until parties reach 3."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "elf/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Ranger at ~17 rate under Haze kills the 126 hp Champion in 4 hits, around beat 24, while the Champion at rate 9 lands 1-2 hits of 23. Loses only if the attacker faces something reinforced.",
+   "confidence": 82,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "4 Ranger hits, dead at beat 22, Champion landed exactly 1 hit of 23. Forsaken gave +46 hp, +13 dmg, +8 rate.",
+    "surprise": 0,
+    "lesson": "A lone Forsaken Elf comfortably beats an equal-tier lone Unit."
+   }
+  },
+  {
+   "id": "A2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "fae/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Repeat of last cycle's loss: single-target Druid gets walled by Wolf and Elementals. I expect to lose to the Guardians again unless the random targets favour me.",
+   "confidence": 15,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 47, but with Guardians at 2%: 168 dealt, Elementalist lost 65 of 66. Elementals and Wolf soaked the rest.",
+    "surprise": 1,
+    "lesson": "Same fight went 77% to 2% remaining; random targeting among summons is a huge swing."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "orc",
+    "troll",
+    "dwarf"
+   ],
+   "claim": "Troll gives access to Priest and tanky casters. The Priest's 9 healing per ally at rate 7 is about 0.6 health per beat each; I expect its party to end with more health but the Priest to contribute less than a Champion would. Orc Champion is likely the stronger body; I take this to test supports.",
+   "confidence": 60,
+   "instead": "orc for Champion plus Seeing Red",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Priest party ended at 100% and 93% health; Priest itself dealt 47 and healed 93 plus regen over 71 beats, versus rival Champion 186 damage. Whether an Orc Champion would have been better is still unseen.",
+    "surprise": 1,
+    "lesson": "Priest output (47 dmg + ~93 heal in 5 turns) is about 140, not far from a damage dealer when 6+ bodies are present."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "elf/beastmaster",
+   "options": [
+    "fae/wizard",
+    "troll/avenger",
+    "elf/beastmaster"
+   ],
+   "claim": "Beastmaster brings 2 Wolves. With the Fae Wolf that makes 3, each hitting for 8 + 5 Pack = 13. I expect Wolves together to deal more than the Beastmaster and Druid combined in party fights.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Guardian fight: Wolves 170 vs Beastmaster+Druid 85. Rival fight: Wolves 200 vs 245 (Druid as Bear 155).",
+    "surprise": 1,
+    "lesson": "Wolves dominate short fights, the Bear takes over in longer ones."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "forestFriends",
+   "options": [
+    "silvershot",
+    "forestFriends",
+    "fervor"
+   ],
+   "claim": "Forest Friends gives a Druid party 2 more Wolves at the Bear turn and 10 healing per Druid turn on each summon. I expect at least 40 total healing per battle and the late Wolves to deal 40+ damage if the Druid lives to its third turn.",
+   "confidence": 60,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Rival fight: 35 healing (I said 40+), 2 late Wolves dealt 49+0 as one died with no turn.",
+    "surprise": 0,
+    "lesson": "About 85 value in a 71-beat fight; fine but not dominant."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/beastmaster + fae/druid + troll/priest",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Wolf swarm does ~9 damage a beat against 306 Guardian health while the many bodies split ~6 a beat coming back. Priest over the Elementalist because summon slots (8) will fill anyway and Mend heals 6+ bodies at once; expect Mend to restore 60+. Guardians 80%, then the rival's Champion/Wizard party is a coin flip as Blast hurts Wolves.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Beat Guardians at 100% health and then rival Champion+Avenger+Soldier at 93% (71 beats, 540 damage). Mend healed 52 and 93. But the rival brought melee rather than the Wizard, so the Blast part never appeared. Pack added 73, Gargantuan Zeal 32.",
+    "surprise": 1,
+    "lesson": "Many bodies turned rival damage (476) into spillover: their hits were spent on Wolves. Changeling also turned 2 of their turns."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Lone Elementalist against Knight plus Ranger with Focus Fire: the first Elemental arrives around beat 14 under Momentum, but two attackers should kill 104 health before it matters. I expect a loss with under 60 damage to the pair.",
+   "confidence": 8,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 13 after one turn and 10 damage; no Elemental ever arrived.",
+    "surprise": 0,
+    "lesson": "Conjure on every second turn at rate 7 is far too slow alone."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "elf/druid",
+   "options": [
+    "elf/druid",
+    "fae/wizard",
+    "troll/shaman"
+   ],
+   "claim": "An Elf Druid is another Forsaken carrier: alone it starts at ~115 hp, 22 dmg, 17 rate, becomes a Bear on turn 3 with ~34 damage and calls 2 Wolves through Forest Friends. It should become a Bear in most lone fights. A Troll Shaman would have no partner to buff.",
+   "confidence": 65,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Became Bear alone, called 2 Wolves, healed 80 through Forest Friends and absorbed 275 damage.",
+    "surprise": 0,
+    "lesson": "Forsaken + Druid gives huge staying power."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "opening",
+   "options": [
+    "glamour",
+    "opening",
+    "noLossTooSmall"
+   ],
+   "claim": "Opening: each Beastmaster hit makes 3-5 Wolves hit for ~13 each. In the c3r1 garrison that should add 100+ damage per battle, more than the Beastmaster's own damage, and shorten fights by a third.",
+   "confidence": 80,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "Only 39 damage: the Beastmaster died at beat 11 after a single turn.",
+    "surprise": 2,
+    "lesson": "Opening hangs on a Size 4, 95 hp body in the front of a swarm; the trigger Unit dies before the swarm."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Druid Bear needs ~45 beats to chew through a taunting Knight (24 a hit after armor) and the Ranger, while they deal ~9 a beat into ~230 total health. The Ranger's 30-readiness drain should cost the Druid a third of its turns. Likely loss, but Forsaken keeps it closer than 40% rival health.",
+   "confidence": 30,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 39 with rival at 33% left. 164 dealt, 168 into the Knight and only 9 into the Ranger; Taunt fired 6 times. Ranger drained 178 readiness and dealt 244.",
+    "surprise": 0,
+    "lesson": "Knight + Ranger is a real pairing: Taunt perfectly protected a 77 hp Ranger who does twice the Knight's damage."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "troll/avenger",
+    "fae/avenger",
+    "troll/champion"
+   ],
+   "claim": "Troll Champion (182 hp, 25 dmg, rate 9) is the body my Shaman lacks: tough enough to live long enough to use Enhance. With the Shaman I expect at least +9 damage on him by his 6th turn and top damage in his party.",
+   "confidence": 60,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Top damage in party (123 in 7 turns), survived with 71 lost, 56 healed. Shared +21 dmg/+14 rate of Enhance across three.",
+    "surprise": 0,
+    "lesson": "Troll Champion is a sturdy Enhance target."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "fervor",
+   "options": [
+    "glamour",
+    "huntersZeal",
+    "fervor"
+   ],
+   "claim": "Fervor's Zeal feeds Gargantuan Zeal: every ally gets +half Size damage in Troll parties as well as +6% rate. Rival had 81 extra damage from that pair last cycle; I expect 40+ per long fight for us.",
+   "confidence": 75,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Gargantuan Zeal extra damage 51 at c1r1 and 31 at c3r1, up from 4-32 before Fervor.",
+    "surprise": 0,
+    "lesson": "Fervor supplies the Zeal for everyone where Gargantuan Zeal alone picks one."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Forsaken Champion alone: 202 hp and ~39 a hit at rate 22 against 230 enemy health plus late Elementals. Kills within ~35 beats before their ~5.5 a beat kills him. This does better than the same Champion with a Shaman did last cycle (lost, 64% left).",
+   "confidence": 68,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 54 with rival at 5%. 353 damage dealt alone; two Elementals soaked 110+16 armor. Clearly better than Champion+Shaman (64% rival health left) in the same fight, as claimed, but my 68% was too high.",
+    "surprise": 1,
+    "lesson": "Forsaken Champion alone (353 dmg) beats Champion + Shaman (193 plus Wolf 9). The Champion hit Elementals instead of the Elementalist twice."
+   }
+  },
+  {
+   "id": "A5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Shield Drill caps the caster form at 3 for 3 turns, but the Bear is melee and hits for ~32. Needs about 55 beats; the Soldier deals ~120 of my 205 health in that time. Druid counters Shield Drill where the Ranger could not.",
+   "confidence": 75,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Won in 43 beats at 100%: Shield Drill stopped 51 in caster form, then Bear hits killed 143 hp. Took only 45.",
+    "surprise": 0,
+    "lesson": "Bear Form sidesteps Shield Drill; the Soldier hits far too seldom under Haze."
+   }
+  },
+  {
+   "id": "A5.5",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/champion + fae/shaman + elf/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Momentum fixes slow Troll and Shaman rates, so Enhance fires every ~5 beats. 3 on 2: Ranger and Champion do ~10 a beat to 264 health, minus armor on the Knight. Should win by beat 35; the Shaman should add 12+ damage of buffs in that time.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Won in 38 beats at 71%. Enhance x14 gave +21 damage and +14 rate. Troll Champion 123 dmg, Ranger 76 before dying at beat 20.",
+    "surprise": 0,
+    "lesson": "Momentum makes Shaman strong: 7 turns in 38 beats."
+   }
+  },
+  {
+   "id": "A5.6",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/elementalist",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Lone Elementalist at rate 3 under Haze cannot act more than once or twice; loses to Guardians.",
+   "confidence": 2,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "One turn, 22 damage, dead at beat 42.",
+    "surprise": 0,
+    "lesson": "Elementalists are useless alone in Haze."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "fae/wizard",
+   "options": [
+    "troll/avenger",
+    "fae/wizard",
+    "fae/elementalist"
+   ],
+   "claim": "What-ifs showed a Fae Wizard doing 108-133 damage where the Shaman did 39-40 plus buffs. With Champion and Elementalist it should be top-two in damage, with Blast hitting the enemy Elementals that walled my lone Champion.",
+   "confidence": 70,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Wizard second in damage: 70 (30 from Blast), hit by nothing, 1 kill in 3 turns.",
+    "surprise": 0,
+    "lesson": "Size 1 next to Size 4 and a Wolf: the Wizard was never hit."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "mossblood",
+   "options": [
+    "mossblood",
+    "shadowsEmbrace",
+    "kindredBlades"
+   ],
+   "claim": "Mossblood only affects the one Troll per party: about +5 to +8 damage by the end and one saved death worth 25 health. I think it changes no result this match, while Kindred Blades would give every party roughly 10% more turns, more with Wolves.",
+   "confidence": 65,
+   "instead": "kindredBlades",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Mossblood +2 damage at c1r3 and +7 at c3r1; the Priest still died at beat 49. No result changed.",
+    "surprise": 0,
+    "lesson": "Mossblood does little on supports: extra damage on a rate 7 Priest is wasted."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "elf/champion + fae/wizard + troll/elementalist",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "3 against 2: the same rival pair barely beat the lone Forsaken Champion (5% left). Blast clears Elementals, Changeling steals 2 turns after beat 20, Troll brings 2 Zeal. Should win within 45 beats with the Champion the main target.",
+   "confidence": 84,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won in 33 beats at 100%. Champion 118 in 5 turns, took 0; Valor restored 78.",
+    "surprise": 0,
+    "lesson": "3 vs 2 is decisive; the third body matters more than which body."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "dwarf",
+    "goblin",
+    "human"
+   ],
+   "claim": "Horde gives a Goblin +3 damage per other ally. A Goblin Militia (11 dmg, rate 16) with 5 allies would hit for 26, top of my roster per beat. Units bring a second Shaman to compare too. Humans would be sturdier bodies.",
+   "confidence": 62,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Militia hit for 18 on average over 10 turns, not 26, as Knight armor and Recruit deaths cut Horde down. The race still flipped a tier 3 Rift.",
+    "surprise": 1,
+    "lesson": "Horde decays through the fight."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "fae/avenger",
+   "options": [
+    "goblin/soldier",
+    "troll/shaman",
+    "fae/avenger"
+   ],
+   "claim": "Fae Avenger (152 hp, Vengeance +5 dmg/+3 rate per ally death) next to disposable Recruits and a Wolf. I expect at least 3 Vengeance triggers and it to be the last of my bodies standing.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "5 ally deaths x2 effects = +25 dmg/+15 rate, last body standing, 3 kills, 234 damage.",
+    "surprise": 1,
+    "lesson": "Vengeance counts summon deaths, so Avenger + Recruits/Wolves is a real engine."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "rSelected",
+   "options": [
+    "glamour",
+    "rSelected",
+    "oddCouple"
+   ],
+   "claim": "R-selected gives Militia 3 Recruits and +24 readiness a turn, and each Recruit adds +3 Horde damage. The Militia should hit for 25+ about every 5 beats and be the top damage dealer by far.",
+   "confidence": 72,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "R-selected gave +264 readiness over 16 triggers and the 2 extra Recruits lifted Horde to 108 damage, but Militia (180) came second to the Avenger (234).",
+    "surprise": 1,
+    "lesson": "Recruits themselves are chaff (32 damage), worth it as Horde count and soak."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "goblin/militia + fae/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "2 Units but 6 bodies: Militia ~27 a hit with Horde plus Avenger growing as Recruits die, about 10 damage a beat, against Knight+Champion+Druid with ~430 health. The Knight's 9 armor blanks Recruits (8 dmg). They need ~45 beats to clear my 390 health. Close.",
+   "confidence": 40,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won with 18% left after 81 beats, not 45. Militia 180 (108 from Horde), Avenger 234 with 10 Vengeance triggers (+25 dmg/+15 rate). Recruits only 32 damage in 7 turns; Knight armor stopped 153.",
+    "surprise": 2,
+    "lesson": "Two Units beat three because five disposable bodies ate hits and fed the Avenger."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "goblin/shaman",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "A lone Shaman has nobody to Enhance and 9 damage a hit against 558 health of Guardians; it should die having dealt under 30, Overwhelm Hex included.",
+   "confidence": 1,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "One turn, 7 damage, dead at beat 9.",
+    "surprise": 0,
+    "lesson": "A Shaman alone is worth nothing."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "troll/avenger",
+   "options": [
+    "goblin/soldier",
+    "troll/avenger",
+    "elf/archer"
+   ],
+   "claim": "Troll Avenger: 247 hp front body whose Size 7 draws hits, Vengeance fed by Wolf deaths. Should absorb the most damage in its party and end above 35 damage per hit.",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost 277 of ~552 party losses, dealt 417 in 7 turns plus Witness strikes, ending near 17+25+8 = 50 damage a hit, 3 kills.",
+    "surprise": 2,
+    "lesson": "Troll Avenger is both best tank and best damage dealer with chaff around it."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "witness",
+   "options": [
+    "silvershot",
+    "witness",
+    "chainReaction"
+   ],
+   "claim": "Witness: if summon deaths count as they do for Vengeance, each Recruit or Wolf death gives a free full-damage Avenger strike. I expect 4+ triggers per battle at c5r1, 80+ extra damage.",
+   "confidence": 60,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "c3r1: 152 damage and +239 readiness from 5 deaths. c5r1: only 47 damage, +102 readiness from 2 deaths. Summon deaths do count.",
+    "surprise": 1,
+    "lesson": "Text says 'ally is killed'; that includes Wolves and Recruits, which makes it far stronger."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/beastmaster + fae/druid + goblin/wizard + troll/avenger",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Swarm of 7-8 bodies: Goblin Wizard with Horde at +18 hits for ~30 plus Blast, Opening makes Wolves strike, deaths feed Witness. Rival's Orc Ranger and Champion killed my trio in 34 beats at 94% health; with a fourth Unit of 247 hp I expect an even fight.",
+   "confidence": 45,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won with 36% left in 32 beats, but the plan was off: Beastmaster got 1 turn, Goblin Wizard 2 turns (106 damage). The Troll Avenger dealt 417 of ~665 alone, with Witness 152 and Vengeance +25/+15.",
+    "surprise": 3,
+    "lesson": "The Avenger is the whole party; everyone else is best used as fuel for its death triggers."
+   }
+  },
+  {
+   "id": "A8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Same matchup the Forsaken Druid lost with rival at 33%, no new power for it except luck. It reached 336 damage; needs ~120 more.",
+   "confidence": 22,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 64%. 251 dealt but Priest's Mend healed 176 across 21 heals.",
+    "surprise": 1,
+    "lesson": "A Human Priest at rate 10 with 6 bodies undid 70% of the Druid's damage. Mend scales with body count."
+   }
+  },
+  {
+   "id": "A8.5",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "troll/priest + goblin/shaman",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "All-support pair into the strongest party. Mend 9 and Enhance on the Priest cannot matter: expect under 60 total damage and a loss before beat 25.",
+   "confidence": 1,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost in 14 beats; Priest never acted, Shaman once. 26 damage in total, enemies healed back to 100%.",
+    "surprise": 0,
+    "lesson": "Rate 7 supports in fast 4-unit fights do not get a turn at all."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "fae/ranger",
+   "options": [
+    "goblin/soldier",
+    "fae/ranger",
+    "troll/shaman"
+   ],
+   "claim": "Fae Ranger (68 hp, 19 dmg, rate 12 rising) is the plain damage dealer my free supports lack. It should deal the most damage in the c1r2 party unless the Druid reaches Bear early.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "231 damage of ~475, zero damage taken, 12 turns under Haze at +11 rate.",
+    "surprise": 1,
+    "lesson": "Fae Ranger at Size 1 is nearly untouchable: 68 hp and -2 armor did not matter."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "glamour",
+   "options": [
+    "glamour",
+    "trueForm",
+    "overflow"
+   ],
+   "claim": "Every one of my parties has a Fae. Glamour turns one rival hit of 20-35 per Fae back at them, worth ~50 health swing per battle; at c5r1, won with 2% left last cycle, that could decide it.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Triggered once in 5 of 6 battles, never twice. c5r1 was still lost in cycle 9. One redirected hit of ~20-35 in fights of 500+ damage.",
+    "surprise": 1,
+    "lesson": "Only one Fae per party and only when aimed at Size 1 bodies, so the powerup barely shows."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/druid + troll/priest + goblin/shaman + fae/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "The lone Forsaken Druid lost with 64% rival health left. This swaps Forsaken for two supports and a Ranger. Haze leaves the Priest at rate ~4, so Mend happens maybe 3 times. The Ranger and Enhance on the Druid Bear must carry; about 6 bodies against 6.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won in 71 beats, 77% left. Ranger 231 damage in 12 turns. Priest acted twice (37 Mend, 17 dmg); Shaman acted twice (+6/+4, 44 dmg with Horde) and died at beat 27.",
+    "surprise": 1,
+    "lesson": "The two supports together did ~98 damage+healing + small buffs; the Ranger alone did 231 and was never hit. The extra bodies soaked."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "goblin/soldier",
+    "goblin/necromancer",
+    "elf/archer"
+   ],
+   "claim": "Elf Archer (72 hp, 20 dmg, rate 13) is simply a third body with +60% of the Avenger's early damage. The pair killed all but the last Berserk Avenger here, so ~80 extra damage should tip it.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "114 damage and one kill in 6 turns; won at 21% with all three Units alive.",
+    "surprise": 0,
+    "lesson": "A plain ranged damage dealer is a reliable third body."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "whimsy",
+   "options": [
+    "whimsy",
+    "vulnerability",
+    "spreadingCurse"
+   ],
+   "claim": "Whimsy: the Fae Avenger (152 hp, -2 armor, lost last at beat 73) becomes untargetable after each hit, moving about a third of the hits it took onto Recruits and Wolf, whose deaths feed Witness. I expect it to survive c5r1.",
+   "confidence": 68,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Avenger survived, but with 1 of 152 health left. What-if without Whimsy: Avenger died at beat 51 and we still won with 39%.",
+    "surprise": 1,
+    "lesson": "Whimsy on a Size 5 Avenger only delays; no measurable team benefit in this fight."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "goblin/militia + fae/avenger + elf/archer",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Last cycle the pair lost to these four with only an unkillable Berserk Orc Avenger left (0% vs 0%). Adding an Archer and Whimsy should win it within 70 beats.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won in 60 beats, 21% left, against 4 Units. Avenger 235, Militia 147 (108 Horde), Archer 114.",
+    "surprise": 1,
+    "lesson": "3 Units with 4 summons beat 4 Units with one."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "troll/priest replaced by troll/elementalist",
+   "expect": "Slightly worse: the Elementalist deals ~80 and gives 2 Elementals if there is a slot, but the lost 93 Mend healing means another body dies. Still a win, 60-80% health.",
+   "before": "won (93% against 0%)",
+   "after": "won (52% against 0%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r3-4-1-0",
+   "change": "fae/shaman replaced by fae/wizard",
+   "expect": "A Wizard adds Blast 6 to 2-4 bodies plus 14 per hit, ~100 damage against the Shaman's 40 + buffs. I expect still a loss but closer, rival under 45%.",
+   "before": "lost (0% against 64%)",
+   "after": "lost (0% against 20%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c1r1-5-0-1",
+   "change": "fae/shaman replaced by fae/wizard",
+   "expect": "Blast under Momentum fires ~6 times for 6 on 2-3 enemies = ~90 plus ~90 from hits. I expect Wizard to match or beat the Shaman: a win around 70%.",
+   "before": "won (71% against 0%)",
+   "after": "won (70% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-5-1-0",
+   "change": "troll/priest replaced by troll/champion",
+   "expect": "Troll Champion deals ~120 instead of 36 but loses 153 Mend healing. I expect a win with fewer Wolves alive, about 55%.",
+   "before": "won (70% against 0%)",
+   "after": "won (100% against 0%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r2-6-1-0",
+   "change": "without forsaken",
+   "expect": "Without Forsaken the 72 hp Druid dies before or just after turning Bear: a clear loss with rival above 50%.",
+   "before": "won (100% against 0%)",
+   "after": "lost (0% against 94%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c3r1-6-1-0",
+   "change": "troll/priest replaced by troll/champion",
+   "expect": "As last time: Champion adds more by killing and Valor healing than Mend's 105. Win at 65%+.",
+   "before": "won (56% against 0%)",
+   "after": "won (63% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "without changeling",
+   "expect": "Losing 2 stolen enemy turns (~50 damage swing) turns an 18% win into a narrow loss.",
+   "before": "won (18% against 0%)",
+   "after": "lost (0% against 25%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "without rSelected",
+   "expect": "Two fewer bodies and 264 less readiness: clear loss, rival above 40%.",
+   "before": "won (18% against 0%)",
+   "after": "lost (0% against 67%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-0-1",
+   "change": "without witness",
+   "expect": "Without 152 damage and 239 readiness the Avenger dies around beat 30: a loss with rival near 25%.",
+   "before": "won (36% against 0%)",
+   "after": "lost (0% against 60%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-0-1",
+   "change": "goblin/wizard replaced by goblin/shaman",
+   "expect": "Shaman loses ~100 damage of Wizard, gives perhaps +6 dmg/+4 rate to someone. I expect a loss or a win under 20%.",
+   "before": "won (36% against 0%)",
+   "after": "won (58% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "troll/priest replaced by troll/champion",
+   "expect": "Champion adds ~100 damage and Valor heals versus Mend's 37. Win faster, 85%+ left.",
+   "before": "won (77% against 0%)",
+   "after": "won (74% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "goblin/shaman replaced by goblin/wizard",
+   "expect": "Wizard adds Blast on 6 bodies, 36 per turn, plus Horde. Win faster by ~15 beats with similar health.",
+   "before": "won (77% against 0%)",
+   "after": "won (76% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-0-1",
+   "change": "without whimsy",
+   "expect": "Avenger takes 30+ more damage and dies; still a win on Archer's damage but under 15%.",
+   "before": "won (21% against 0%)",
+   "after": "won (39% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-1-0",
+   "change": "troll/avenger replaced by troll/priest",
+   "expect": "Without the 588-damage Avenger the party collapses: loss with rival above 70%.",
+   "before": "won (39% against 0%)",
+   "after": "lost (0% against 100%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Troll Avenger + Witness is far above everything else. Three c3r1 battles in cycles 8-10 against full 4-Unit parties: 417, 367 and 588 damage, all won. No other Unit of mine passed 353 in any battle. Vengeance (+5 dmg, +3 rate per death) and Witness (full readiness + free strike) both count summon deaths, so Wolves and Recruits dying is a pure gain. What-if without Witness: 36% win became 60% loss. Swapping the Avenger for a Priest: 100% loss.",
+   "Priest was replaceable. Same battles with Troll Champion instead: cycle 5 70%->100% left, cycle 6 56%->63%, cycle 9 77%->74% but 16 beats faster. Champion's Valor out-healed Mend in the first: 191 vs 153. Priest did beat Elementalist (93% vs 52%).",
+   "Mend scales with bodies and rate. In a 6-body party the rival's rate 10 Human Priest healed 176 in 5 turns at c1r2, undoing 70% of my Druid's 251 damage. My rate 7 Troll Priest under Haze acted twice in 71 beats for 37.",
+   "Shaman vs Wizard in the same slot: loss with 64% rival left vs 20% (cycle 4); 71% vs 70% win but 38 vs 27 beats (cycle 5); at c3r1 beside the Troll Avenger 58% vs 36% in the Shaman's favour (cycle 8); 77% vs 76% (cycle 9). Shaman is about on par; its own damage is 20-95 a battle and it always feels passive.",
+   "Forsaken: a lone 72 hp Elf Druid beat Soldier + Beastmaster + 2 Wolves with 100% health left. Without Forsaken the same battle was a 19-beat loss with the rival at 94%.",
+   "Two Units (Goblin Militia + Fae Avenger) with R-selected and Horde took a tier 3 Rift from three Units, held it against three, and fell only at 0% vs 0% to four. Without R-selected: 67% loss. Without Changeling: 25% loss.",
+   "Shield Drill made one Human Soldier beat a Forsaken Ranger who took 16 turns: 448 damage prevented. A hard counter to an entire attack type in one common powerup."
+  ],
+  "questions": [
+   "Is the Avenger meant to profit from Wolves and Recruits dying? The text says 'ally dies'/'ally is killed'. Valor says summons do not count, Vengeance is silent.",
+   "Is Shaman balanced, or just hidden? Battle results swing 58/36 one way and 20/64 the other, so four single replays do not settle it.",
+   "Gargantuan Zeal's text opens with 'If a Troll is present', but its damage applied to parties with no Troll at all (my lone Elf Druid with Fervor, x11). Is only the 2 Zeal conditional?",
+   "Likewise Hunter's Zeal and Fervor: any Zeal source turns on every Zeal powerup for all parties. A Ranger powerup gave the rival 100-680 readiness a battle, often with no Ranger in the party.",
+   "Effect counters are confusing: Vengeance x10 is 5 deaths, Bear Form x5 is one transformation, Changeling x2 is one steal of two turns. I could not tell how many turns Changeling really used on whom.",
+   "Units holding a Rift are locked in. I never knew for certain whether recall works on a holder; the view should say so."
+  ],
+  "strongest": [
+   "Witness with an Avenger and any summons",
+   "Troll Avenger",
+   "Forsaken in cycles 2-6",
+   "R-selected + Horde",
+   "Changeling",
+   "Fae Ranger (Size 1, untouched in 71 beats)",
+   "Fervor + Gargantuan Zeal"
+  ],
+  "weakest": [
+   "Elementalist (alone 3 losses: 10, 22 damage; first Elemental often arrives too late)",
+   "Troll Priest in Haze or fast fights (0-3 turns)",
+   "Mossblood on supports (+2 to +8 damage)",
+   "Glamour (one trigger a battle)",
+   "Opening (39-68 damage, Beastmaster dies first)",
+   "Shaman or Priest without a party"
+  ],
+  "feel": "The best moments were small odd parties beating bigger ones. Character mismatches: the Avenger, described by its sorrow over fallen allies, wants its allies to die. The Champion heals the team better than the Priest. Fae look fragile but get hit least, and the Beastmaster, who should command from behind his Wolves, dies before them at Size 4. Late game the locked garrisons meant only new drafts and beaten parties could move. I made only two deliberately worse choices, both draft picks: from cycle 7 the match was too close to give a Rift away, so inferior sends are undertested."
+ }
+}

@@ -1,0 +1,1027 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "troll",
+    "goblin",
+    "dwarf",
+    "orc"
+   ],
+   "claim": "Dwarf Soldier's 7 armor should cut the tier-1 Guardians' hits (11-20 damage) to 4-13, so it beats any single tier-1 Guardian alone with over half its health left.",
+   "confidence": 85,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Dwarven Soldier beat the tier-1 Dwarf Priest alone at 77% health, losing 4 per hit, armor stopping 63 of 99.",
+    "surprise": 0,
+    "lesson": "Armor 7 trivialises an 11 damage caster."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "troll",
+    "goblin",
+    "dwarf",
+    "orc"
+   ],
+   "claim": "Troll health plus Regeneration should outlast in 1v1s: the Troll Priest restores about 12 a turn to itself, so it wins alone against at least one tier-1 Guardian although it only deals 13 damage.",
+   "confidence": 55,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "No Troll Priest solo was fought. In the three c1r3 battles it healed itself 12-ish per turn but had only 2-4 turns, losing 46, 49 and 128; Regeneration restored 6-12 per battle.",
+    "surprise": 2,
+    "lesson": "Per-turn regeneration on a 7 rate Unit is nearly nothing: 2 procs in 49-62 beats."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "dwarf/knight",
+   "options": [
+    "troll/elementalist",
+    "dwarf/knight",
+    "troll/shaman"
+   ],
+   "claim": "Dwarf Knight (about 11 armor, 200 health) should take 1-9 per hit from tier-1 Guardians and Taunt attacks off its partner, so it finishes battles having taken most hits but above half health.",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Vs Archer lost 67, armor stopped 66. Vs Ranger lost 181 and vs Ranger+Militia 223, because Giant Slayers adds 15 per hit against Size 6 and Open Wounds removed 19 armor in total.",
+    "surprise": 2,
+    "lesson": "Taunt plus Size 6 becomes a liability versus Giant Slayers: it gathers all the bonus damage."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "mercy",
+   "options": [
+    "stallWarts",
+    "mercy",
+    "shieldAndSpear"
+   ],
+   "claim": "Mercy should save at least one of my Units at 1 health per contested battle with the Priest present, buying at least one extra turn; if the saved Unit is hit again before acting, it does nothing.",
+   "confidence": 55,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Triggered once (Knight) in c1r3-2, enemies had about 22 attacks in 49 beats so the 1 health bought almost nothing; Mend healed 30 total. Lost anyway with rival at full Unit health.",
+    "surprise": 1,
+    "lesson": "Mercy eats a single attack; swarms with Recruits and Wolves ignore it."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "The Dwarf Priest does 11-7=4 per hit to my Soldier while I do 13 per turn against its 6 heal, both at about equal rate under Haze, so I win near full health. The risk is a rival pair.",
+   "confidence": 65,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Guardian half held: hits did exactly 4, I won with 77% health in 12 turns against 54 healed. But the rival's solo Orc Soldier then beat my Soldier with 27% left: 156 dealt in 11 turns against my 104 in 8.",
+    "surprise": 1,
+    "lesson": "Dwarf Soldier loses a mirror to Orc Soldier: 11 vs 9 rate and +8 Frenzy damage beat 4 extra armor. It took a single Unit, not the pair I feared."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/knight + troll/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Archer hits Knight for about 9 and is taunted off the Priest; Quakes hands my slow Knight the fast Archer's readiness. We win with both alive and could also beat a rival pair by outlasting.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat the Archer at 73% and the rival Ranger+Wolf at 41%. Knight had 6 turns to the Ranger's 8 or the Archer's 6. Priest only lost 46-49 per battle while Knight soaked 67 and 181.",
+    "surprise": 1,
+    "lesson": "Quakes evens out turns. The solo Fae Ranger still dealt 186 to an armor tank thanks to Giant Slayers (141 extra before armor), far closer than expected."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "troll/elementalist",
+   "options": [
+    "dwarf/elementalist",
+    "dwarf/priest",
+    "troll/elementalist"
+   ],
+   "claim": "Troll Elementalist (about 104 health, 16 damage, regen 6) pairs legally with my Dwarf Soldier and turns his narrow 1v1 loss to the Orc Soldier into a win; its own 13-16 damage hits should matter more than the Elemental, which needs 3 slow turns.",
+   "confidence": 72,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "The 1v1 loss became a win. He dealt only 26 in 2 turns and no Elemental ever came, but absorbed 94 of 152 damage.",
+    "surprise": 2,
+    "lesson": "Slow Elementalist under Haze is a health bag, not a summoner or damage dealer. Its target share is what won it."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "aleHearty",
+   "options": [
+    "aleHearty",
+    "martyrsZeal",
+    "menagerie"
+   ],
+   "claim": "1.5 x 0.75 = about 12% more real turns for Dwarves, and more than that under Haze where the flat -4 rate hits a bigger base. My Soldier should out-turn the Orc Soldier (roughly 9 rate x 0.75 vs 7) or come close, instead of 8 turns to 11.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Soldier took 10 turns in 96 beats vs Orc Soldier's 7; last cycle under the same Haze 8 turns in 152 beats vs 11. Only 2 stumbles or fewer noted.",
+    "surprise": 1,
+    "lesson": "Rate +50% is worth far more under a flat rate penalty."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "dwarf/soldier + troll/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Holder is the lone Orc Soldier (143 health, 3 armor). We deal about 1.3 per beat, he deals about 1; he dies near beat 110 with both of us standing.",
+   "confidence": 88,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Won at beat 96 (predicted ~110) with both alive, but I took 152 damage, not ~105: Frenzy reached +10 damage and Open Wounds stripped 7 armor. Finished at 46% health.",
+    "surprise": 1,
+    "lesson": "Frenzy makes slow killing expensive: every hit I land raises the bill."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "human",
+    "fae",
+    "orc"
+   ],
+   "claim": "Combined Arms gives each Human +24% health, damage and rate in a party of three; a Human Archer at ~25 damage and ~15 rate should be the top damage dealer in every battle it joins, and at Size 2 gives Giant Slayers nothing.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Combined Arms x3 gave +21 health, +5 damage, +3 rate. Archer dealt 238 and 275, 4-5x the next best Unit, and lost 0 health in the second fight.",
+    "surprise": 1,
+    "lesson": "Human Archer in a full trio is my carry."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "dwarf/avenger",
+    "dwarf/elementalist",
+    "human/soldier"
+   ],
+   "claim": "Dwarf Avenger (~228 health) fits the Troll Priest + Human Archer party where armor is void; at Size 6 he should absorb over half of all damage while the Archer kills. If the Archer dies first anyway, I'm wrong.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Rival fight: Avenger lost 190 of 306 party damage (62%), Archer 0. Guardian fight: only 50 of 123 (41%). Vengeance fired once. He dealt 49-68.",
+    "surprise": 1,
+    "lesson": "Size 6 works as a decoy without any Taunt; the Priest (Size 3) died first though."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "barrage",
+   "options": [
+    "rowdyRegrowth",
+    "barrage",
+    "openWounds"
+   ],
+   "claim": "Rival fields Wolves and Recruits, so Barrage should land about 15 on 4-5 bodies per Archer turn (60-75 damage), making the Archer over half of all my damage and killing summons in 3 volleys.",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Barrage hit 16 times for 238 and 19 times for 275: 76-77% of all party damage. Wolves died at beat 20.",
+    "surprise": 2,
+    "lesson": "60% to everyone is ~48-75 damage per turn against 4-5 bodies; the penalty is nominal."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "dwarf/avenger + troll/priest + human/archer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Barrage clears Wolves in 2-3 Archer turns and we beat the Guardians above 60%; then the rival's fresh trio (Orc Soldier plus unknowns) is a roughly even fight that Barrage tips if they bring summons.",
+   "confidence": 58,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Beat Guardians at 84%, rival trio at 36% in 40 beats. Archer dealt 275 of 356 damage, killed Necromancer, Shaman, Wolf and Skeleton between beats 20 and 34.",
+    "surprise": 2,
+    "lesson": "Barrage tipped it much harder than I thought: 19 hits in 6 turns against 5 bodies."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Should fail: Wolves get +12 per hit on Size 6 from Giant Slayers, Open Wounds strips his 9 armor within ~9 hits, Taunt is useless alone. Expect him to kill at most both Wolves and not the Beastmaster.",
+   "confidence": 12,
+   "instead": "Leave him home, or send a proper pair. Solo he gets no Combined Arms.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Lost in 34 beats, 2 turns, 38 damage. Dead before killing even one Wolf. Giant Slayers 93, Focus Fire 45, Open Wounds -9 armor; armor stopped only 45 against 187 lost.",
+    "surprise": 1,
+    "lesson": "A solo Knight versus three bodies is worse than I'd feared; many small attackers beat big armored targets badly here."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "troll/champion",
+    "troll/shaman",
+    "human/wizard"
+   ],
+   "claim": "Troll Champion (~182 health, 25 damage) kills a Wolf in 2 hits and the Beastmaster in 5, so with a Knight beside him he should deal over half the party's damage and take c1r2.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "126 damage (61% of the party), 2 kills, 5 turns; c1r2 taken.",
+    "surprise": 1,
+    "lesson": "His healing (Valor 80 + Regeneration 24) beat my Priest's 24-42 per battle. The executioner out-heals the healer."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "mossblood",
+   "options": [
+    "mossblood",
+    "livingCircuit",
+    "lastStand"
+   ],
+   "claim": "Every party I field has a Troll, so each battle I lose or barely win should show one deadly hit survived at 25 health, worth 1-2 enemy attacks, plus +5 or more damage on a Troll that is being hit.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Damage part: +5 on Champion, +4 on Elementalist, +3 on Priest. Survival: Elementalist lost 141 against 104+12+25 = 141, so the 25-health save fired and still lost c1r1.",
+    "surprise": 0,
+    "lesson": "Save adds about 25 health once; the damage gain is slow because Trolls act only 2-5 times."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "troll/champion + human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Beastmaster plus 2 Wolves have 206 health; we deal ~3.8 per beat and should kill the Wolves by beat ~25 and all by ~50. Knight soaks most hits by Taunt. Risk: Giant Slayers on Size 5 and 6.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 56 with 63% left (predicted ~50). Champion 126 of 206 damage. Wolves died at 34 and 56, later than my beat 25. Valor healed 80, Mend-less party healed 104 in all.",
+    "surprise": 1,
+    "lesson": "Valor on cheap Wolf kills is a big heal: 20 to each ally per summon killed."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "human/wizard",
+    "troll/shaman",
+    "dwarf/priest"
+   ],
+   "claim": "Human Wizard's Blast (6 to everyone, ignoring armor) hits 6 bodies at c5r1: ~36 plus a ~18 bolt per turn. He should out-damage the Dwarf Knight and the Troll Elementalist combined there.",
+   "confidence": 72,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Wizard 430 vs Knight 87 + Elementalist 70 against Guardians; 164 vs 35 against the rival. Blast 47 hits for 277.",
+    "surprise": 2,
+    "lesson": "Against 4+ bodies Blast dwarfs single-target Units."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "shieldAndSpear",
+   "options": [
+    "rowdyRegrowth",
+    "crackExploits",
+    "shieldAndSpear"
+   ],
+   "claim": "Casters and Archer take 30% less while a melee Unit stands: in c3r1 and c5r1 the report should show at least 25 damage prevented per battle. Weak if the melee Unit dies first, as my Avenger did at beat 25.",
+   "confidence": 62,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "76 prevented against Guardians, 35 against the rival trio before the Knight fell at beat 37. In c1r2 with two melee it did nothing.",
+    "surprise": 1,
+    "lesson": "Good for 10-25% of a caster party's health, only while a melee lives."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "dwarf/knight + troll/elementalist + human/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Against Guardians the 11 armor Knight reduces Militia, Recruit and Wolves to 1-2 per hit and Taunts, so we outlast them; expect a win by beat ~90. A rival trio with Giant Slayers and Open Wounds then probably beats us more often than not.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Guardians: won with 50% but at beat 131, not 90; Knight armor stopped 275 and he lost only 63. Rival trio: lost in 50 beats, Knight dead at beat 37 after ONE turn, losing 204 with armor stopping 63.",
+    "surprise": 2,
+    "lesson": "The same Knight stopped 81% of incoming damage from Guardians and 24% from Giant Slayers + Open Wounds + Focus Fire. Outlasting works on Guardians, not on this rival."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "dwarf/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Should fail: he deals ~13 per hit but faces Orc Soldier and Necromancer (207 health together). Expect him dead by beat ~100 with the Orc Soldier badly hurt but standing.",
+   "confidence": 10,
+   "instead": "Keep him home or attack with a pair; there is no legal free partner left.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 30 with 30 damage dealt; Orc Soldier lost only 13. Rival's new Odd Couple gave +52 health, +9 damage, +6 rate.",
+    "surprise": 2,
+    "lesson": "Right to fear it, but far worse than my beat 100: Odd Couple rate matters doubly under Haze, like my Ale and Hearty."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "dwarf/necromancer",
+   "options": [
+    "dwarf/necromancer",
+    "dwarf/elementalist",
+    "troll/avenger"
+   ],
+   "claim": "Dwarf Necromancer turns the rival's own Wolves into Skeletons once Blast kills them: expect 2+ Skeletons per battle against c5r1, soaking hits that would each be 15-30 on a real Unit.",
+   "confidence": 60,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "2 Skeletons raised and they absorbed 80 damage, but both from my own dead (no Wolf died), late at beats 26-55, and dealt 11 in total.",
+    "surprise": 1,
+    "lesson": "Necromancer is a consolation prize when losing, not an engine, unless enemies die first."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "stallWarts",
+    "sevenfold",
+    "mixedCompany"
+   ],
+   "claim": "Avenger+Archer+Priest is exactly melee+ranged+caster, so +20% to all there on top of Combined Arms. c3r1's next defense should end above 40% instead of 17-36%, with the Archer above 300 damage.",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "c3r1 defended at 82%, but against a lone Elf Champion. Mixed Company gave +85 health, +10 damage, +5 rate. Archer dealt 135 (one target, no Barrage spread), not 300.",
+    "surprise": 1,
+    "lesson": "+85 health across the party is close to a free extra caster body."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "troll/champion + human/wizard + dwarf/necromancer",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Holders have 6 bodies, 419 health. Blast should kill the 3 Wolves by about beat 45, feeding Valor and Raise Dead. Replays with similar parties lost with 55-61% left for the rival, so I expect to lose, but closer (rival under 45%).",
+   "confidence": 25,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Lost with rival at 58%, not under 45%, and not one of the 3 Wolves died. Wizard got ONE turn (52 damage) before dying at beat 26 because Goblin kills and Haze kept him from acting.",
+    "surprise": 2,
+    "lesson": "Blast needs turns. Without a big armored body in front, my Wizard (Size 2, 103 health) dies before his second one."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "dwarf/soldier + troll/elementalist + human/knight",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Roughly even: they have 259 health with Odd Couple, we have ~516 but deal only ~2.6 per beat under Haze. Endurance test: if we win it takes past beat 85; Necromancer hitting the Size 6 Knight for ~30 is how we lose.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Fight did go past beat 85 (106), but we lost to 50% left: we dealt 155 in 14 turns, they dealt 517+ in 21 turns. Dwarf Soldier stumbled a lot: 65 damage in 9 turns, about 7 per turn. Human Knight dead at beat 60.",
+    "surprise": 2,
+    "lesson": "Outlasting failed 3 vs 2: 'armor stopped' only 72 in total against 529 lost. Open Wounds removed 19 armor."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "orc",
+    "fae",
+    "goblin"
+   ],
+   "claim": "Haze covers c1r1, c5r1 and c7r1, and Goblins keep 10-12 rate after it. Small Size also starves Giant Slayers. A Goblin melee with Horde should take the most turns of my party and be among the top two damage dealers at c7r1.",
+   "confidence": 78,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Goblin Soldier at c7r1: 6 turns (3rd of 4, killed at beat 62) and 95 damage, third behind Wizard 413 and Champion 129. At c1r1 Militia led with 7 turns/117 damage. Overwhelm Hex dealt 97, 24 and 24.",
+    "surprise": 1,
+    "lesson": "Rate claim held for Militia, not the Soldier. Overwhelm Hex alone equalled a Unit's damage in the long fight."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "human/elementalist",
+   "options": [
+    "goblin/necromancer",
+    "human/elementalist",
+    "dwarf/priest"
+   ],
+   "claim": "Human Elementalist gets Combined Arms on a base rate of 10, so unlike my Troll one (2 turns per Haze fight) he should reach at least 2 Elementals and out-damage the Necromancer beside him.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "4 turns, 1 Elemental (0 turns, absorbed 55), 56 damage vs Necromancer's 44. Not 2 Elementals.",
+    "surprise": 1,
+    "lesson": "Conjure every third turn is too slow for 60 beat fights; the Elemental is a 55-health shield."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "vulnerability",
+   "options": [
+    "diggyHole",
+    "vulnerability",
+    "contagiousZeal"
+   ],
+   "claim": "Over 5+ Blasts most enemies should carry a Hex or more, lifting average Blast from 6 to about 8-9 plus 3 per Hex at their turn ends. In fights where the Wizard gets under 4 turns it does almost nothing.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "8 turns at c7r1: Blast 40 hits for 295 = 7.4 avg, 8 Hex added, Overwhelm Hex line grew to 97. At c5r1 4 turns: 16 hits for 117 = 7.3, 2 Hex. ",
+    "surprise": 1,
+    "lesson": "Average is lower than my 8-9; the per-turn Hex drain is worth as much as the +50%."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/knight + troll/champion + human/wizard + goblin/soldier",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Against Guardians (about 680 health, 6 bodies) Knight armor plus Taunt buys the Wizard 6+ turns; Wizard deals over 40% of our damage and we win around beat 75-90. The rival has at most 3 fresh Units here and probably fails the Guardians.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 100 (I said 75-90) with 42%. Wizard dealt 413 of ~796 (52%) in 8 turns losing only 25. Knight's armor stopped 198. Rival failed the Guardians at 52%.",
+    "surprise": 1,
+    "lesson": "Against Guardians the tank + healer-by-kills + Blast plan works. Valor healed 154, making the Champion my best healer by far."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/soldier + troll/elementalist + human/knight + goblin/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "A fourth body and two melee in front should give the Goblin Wizard 4+ Blast turns against 6 bodies. The replay with Soldier left the rival at 23% against three of mine; here the Human Knight takes the Giant Slayers hits.",
+   "confidence": 45,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won in 67 beats with 24% left. Goblin Wizard got exactly 4 turns, dealt 181 and 3 kills losing 28. Human Knight lost 254, i.e. over half of all 447 damage taken, and died on the last beat.",
+    "surprise": 1,
+    "lesson": "Being the punching bag was enough: Knight with Taunt x4 let the Size 1 Wizard live. Party of 4 beats a party of 3 that had beaten three versions of my trios."
+   }
+  },
+  {
+   "id": "B7.6",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "dwarf/necromancer + human/elementalist + goblin/militia",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "All small bodies: Giant Slayers should add under 40 damage in total instead of 126. Goblin Militia with Horde deals the most. Even fight, over by beat ~65.",
+   "confidence": 48,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 59. Giant Slayers added only 15 (4 triggers) versus 126 last cycle. Militia 117 of 235, Horde 72 of it.",
+    "surprise": 2,
+    "lesson": "Three small Units with 321 health beat what 545 health of big ones could not. Size is the real defensive stat against this rival."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "goblin/shaman",
+    "troll/shaman",
+    "human/priest"
+   ],
+   "claim": "A second healer adds little: in 5 battles my Troll Priest healed only 24-42 against 250-400 incoming. I expect this one to heal under 30 in his first battle and change no outcome.",
+   "confidence": 75,
+   "instead": "Goblin Shaman: with Horde, rate 12 and Overwhelm Hex he would do much more as a spare or solo attacker.",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Healed 0 in his only battle, dead at beat 10.",
+    "surprise": 0,
+    "lesson": "Healers cannot stand alone, as the character suggests."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "gallowsworn",
+    "dreamwork",
+    "noLossTooSmall"
+   ],
+   "claim": "Dreamwork gives the Goblin Soldier (c7r1) and Dwarf Soldier (c5r1) up to one extra attack per own turn; Soldiers' damage should rise by at least 50% over the 93-95 they dealt last cycle in similar length fights.",
+   "confidence": 72,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Dreamwork: 67 damage in 3 triggers for Goblin Soldier (158 total in 4 turns = 40 per turn vs 16 per turn last cycle); 45 in 3 for Dwarf Soldier (84 in 4 turns = 21 vs 13). At least +50% per turn; totals +66% and -10% in shorter fights.",
+    "surprise": 1,
+    "lesson": "Dreamwork is worth about 70% of an extra turn for each Soldier turn, and ignores Haze."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Solo healer versus Ranger, Militia, Wolf and Recruit: should be dead in under 20 beats with at most 2 turns. Side test: whether Mercy saves the Priest himself (I believe not).",
+   "confidence": 2,
+   "instead": "Keep him home; no legal partner is free.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 10 with 0 turns, 88 lost, no Mercy trigger although the Priest himself faced a deadly blow.",
+    "surprise": 1,
+    "lesson": "Mercy never saves the Priest: 'each allied Unit' and 'while a Priest stands' reads as if it might. Solo unknown."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "goblin/shaman",
+    "goblin/elementalist",
+    "human/soldier"
+   ],
+   "claim": "Human Soldier (+36% in a party of 4: ~195 health, 24 damage) with Drilled and Dreamwork should be my top damage dealer at c7r1 with 150+ damage, about 40 per turn, and outlive the Champion.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "217 damage in 5 turns (43 per turn), 98 of it from Dreamwork: over half the party's damage. But he died at beat 42, before the Champion at 48.",
+    "surprise": 1,
+    "lesson": "Human Soldier + Dreamwork is my best single melee; he does the Champion's job better than the Champion (68)."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "gargantuanZeal",
+   "options": [
+    "gargantuanZeal",
+    "anointed",
+    "contagiousZeal"
+   ],
+   "claim": "One ally gets about +Size damage per hit (3-5): I expect under 40 extra damage per battle, changing no outcome. It is the least bad of three weak options.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "c3r1: 40 extra damage over 21 hits via Barrage; c7r1: 10; c5r1: 0. No outcome changed.",
+    "surprise": 0,
+    "lesson": "Works for the whole aura but Size 2-4 users gain 1-4 per hit. The multi-hit Archer made it count."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/soldier + troll/champion + dwarf/necromancer + goblin/militia",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Holders grow +65% against four of us (~590 health, ~13 damage per beat). Replay with Wizard and Goblin Soldier left them at 47%; swapping in the Human Soldier's 195 health and Dreamwork should make it near even.",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Not near even: rival ended at 100% Unit health. We dealt 366 plus 48 Hex; they healed 200 from Valor (10 triggers) and Champion killed 5 bodies including Recruit and Skeletons.",
+    "surprise": 3,
+    "lesson": "My summons fed their Valor: each 40-health Skeleton or Recruit they kill pays them 40 healing across two Units. Skeleton soak was negative value."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "goblin/soldier + human/wizard + troll/elementalist + dwarf/knight",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The Elf Archer (~119 health boosted) is the engine: if Blast, Hex and Dreamwork kill it by beat 30 we win, otherwise it cuts us down with ~40 per shot. The Knight is there only to absorb.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Conditional held: the Archer survived past beat 30 (lost 104 of ~119) and we lost, he dealt 306 with 4 kills. Troll Elementalist 0 turns, Knight 1 turn and 0 damage. Silvershot drained 71 readiness.",
+    "surprise": 1,
+    "lesson": "Rate 7 or below under Haze plus readiness drain means a Unit never acts at all."
+   }
+  },
+  {
+   "id": "B9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "dwarf/soldier + goblin/wizard + human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Three against two boosts them +45%. No Haze here, so Dwarf Soldier with Ale and Dreamwork gets 6+ attacks. The rival Wizard at Size 1 will live too long and Giant Slayers will punish the Knight.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Soldier did act 6 turns + 4 Dreamwork (129 damage), but the Goblin Wizard was wrong: he died FIRST, at beat 18. The Orc Champion alone then killed all three: 288 damage, 60 Valor healing.",
+    "surprise": 2,
+    "lesson": "The Champion was the threat, not the Wizard; Against the Odds scaling makes one survivor enough."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/avenger",
+   "options": [
+    "troll/avenger",
+    "troll/shaman",
+    "troll/beastmaster"
+   ],
+   "claim": "Troll Avenger (~247 health, Size 7) next to a Human Soldier should absorb over 60% of the hits at c7r1; at rate 8 minus Haze he himself gets 3 turns or fewer.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Absorbed 278 of 438 (63%) but took ONE turn and dealt 20 in 46 beats before dying.",
+    "surprise": 2,
+    "lesson": "Giant Slayers + Focus Fire + Open Wounds deleted 278 health in 46 beats. Troll rate 8 under Haze (4) makes him a pure bag of health."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "diggyHole",
+   "options": [
+    "diggyHole",
+    "witness",
+    "contagiousZeal"
+   ],
+   "claim": "Dwarf bursts out at beat 10 ready to act, and enemies lose 1 rate, which is worth ~10% of their turns under Haze. Cost: for 10 beats every hit goes to his partners, so partners should lose more than in earlier battles.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "c5r1: his partners Recruit and Militia died at beats 7 and 20 while the Soldier hid, and the Soldier lived longest (beat 58, 113 damage). c3r1: Avenger lost 126 vs 180-185 before; Priest lost 137 vs 20-112. Solo Knight: 10 beats of nothing, then stumbled on the free turn.",
+    "surprise": 1,
+    "lesson": "It shifts damage onto partners as expected. Bad if the partners are the fragile ones, and Ale and Hearty can waste the burst turn."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/soldier + troll/avenger",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Two against two switches Against the Odds off: holders drop from ~590 to ~420 health and lose a quarter of their damage. Test: we should leave them lower than the 64-100% my parties of four did.",
+   "confidence": 25,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Rival finished at 89% Unit health although Against the Odds did nothing. Parties of four left 64, 64, 100 and in replays 47%.",
+    "surprise": 2,
+    "lesson": "Going down to two does not beat the +65% pair: your own damage falls faster than their bonus."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/soldier + human/wizard + goblin/militia",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Three small, quick Units: +45% instead of +65% for the holders. Militia with Horde plus Dreamwork Soldier should kill the Archer before beat 30, but the Orc Soldier then likely still wins narrowly.",
+   "confidence": 38,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Archer died at beat 30 exactly at the limit, then the Orc Soldier won with 19% left at beat 58. That beats the 45-50% left by my parties of four there. Militia was poor though: 2 turns, 31 damage.",
+    "surprise": 1,
+    "lesson": "Three small Units did better than four including a Knight against an Against the Odds pair."
+   }
+  },
+  {
+   "id": "B10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "goblin/soldier + troll/champion + human/elementalist",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Quakes shares readiness, so my slow Champion gets 4+ turns; he and the Goblin Soldier should chew through 4 bodies with Valor healing 60+ in total.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost with 9% rival left. Champion died at beat 22 after 2 turns, 60 damage and NO Valor heal. Fae Ranger did 280 of 487 damage and survived with 9 turns, up to +8 rate from Quicken.",
+    "surprise": 2,
+    "lesson": "Quakes did not save the slow Champion. A Size 1 Ranger is practically never targeted: he lost 86 while the Champion lost 219."
+   }
+  },
+  {
+   "id": "B10.6",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "dwarf/knight",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Should fail: underground 10 beats does nothing when nobody else is there to act, then two buffed Units and two Wolves (no Against the Odds for them, Odd Couple still on) kill him in ~30 more beats with at most 2 Knight turns.",
+   "confidence": 4,
+   "instead": "Add Human Priest and a third body, or stay home: a solo Knight lost to every rival party so far.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 27, 1 turn, 0 damage (stumbled). Armor stopped 60 of 264; rival lost nothing.",
+    "surprise": 1,
+    "lesson": "Faster than predicted. Knights need others and also a rival without Giant Slayers and Open Wounds."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 3,
+   "battle": "c1r3-2-0-1",
+   "change": "without mercy",
+   "expect": "Same loss, only a beat or two earlier: Mercy saved the Knight once at 1 health and he was swarmed right after.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 100%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without mercy",
+   "expect": "No change: Mercy never triggered here, even though the Priest died, which suggests it does not save the Priest itself.",
+   "before": "won (36% against 0%)",
+   "after": "won (36% against 0%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without barrage",
+   "expect": "We lose: with Volley the Archer deals about 170 to single targets and the casters live past beat 27.",
+   "before": "won (36% against 0%)",
+   "after": "lost (0% against 26%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c3r1-4-0-1",
+   "change": "without mercy",
+   "expect": "Mercy triggered once, on the Avenger or Archer. We won with 17% left, so without it the Archer may die and we could lose; I say 50/50, showing a one-hit save matters in a close carry fight.",
+   "before": "won (17% against 0%)",
+   "after": "won (13% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "dwarf/knight replaced by dwarf/soldier",
+   "expect": "Still lost, but closer: Size 4 feeds Giant Slayers 6 less per hit and he acts about twice as often as the Knight's single turn.",
+   "before": "lost (0% against 55%)",
+   "after": "lost (0% against 56%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "troll/elementalist replaced by troll/champion",
+   "expect": "Closer or a win: 78 more health and 25 damage, and Valor heals 20 to all on each Wolf that Blast softened.",
+   "before": "lost (0% against 55%)",
+   "after": "lost (0% against 61%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r1-6-1-0",
+   "change": "human/knight replaced by human/wizard",
+   "expect": "Better than the Knight: Size 2 is hit less and takes 12 less per hit from Giant Slayers, Shield and Spear cuts 30%; but only 2-3 enemies to Blast, so still a loss around 35% rival left.",
+   "before": "lost (0% against 50%)",
+   "after": "lost (0% against 14%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c5r1-6-1-0",
+   "change": "dwarf/necromancer replaced by dwarf/soldier",
+   "expect": "Two melee in front should let the Wizard act 2-3 times instead of once; still lost, rival about 45%.",
+   "before": "lost (0% against 58%)",
+   "after": "lost (0% against 23%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "without mossblood",
+   "expect": "No change: the Elementalist took only 36 damage, so the +3 damage and save never mattered.",
+   "before": "won (24% against 0%)",
+   "after": "won (24% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "without overwhelmHex",
+   "expect": "Closer, likely still a win: 24 damage direct but it also triples Blast on the hexed target.",
+   "before": "won (24% against 0%)",
+   "after": "won (7% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c7r1-8-0-1",
+   "change": "dwarf/knight replaced by dwarf/necromancer",
+   "expect": "Slightly worse: the Knight only got one turn but absorbed 204 plus 51 stopped; the Necromancer should absorb about half of that and deal similar damage.",
+   "before": "lost (0% against 64%)",
+   "after": "lost (0% against 47%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "human/knight replaced by human/wizard",
+   "expect": "Better: Knight had one turn. Wizard and Goblin Wizard both blast the fragile Elf Archer, who should die before beat 35; near even result.",
+   "before": "lost (0% against 50%)",
+   "after": "lost (0% against 31%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-9-1-0",
+   "change": "dwarf/necromancer replaced by dwarf/soldier",
+   "expect": "Not legal with the Human Soldier (same class), so this probably errors.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 64%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-1-0",
+   "change": "with oddCouple",
+   "expect": "If the Odd Couple is the real culprit, giving it to my pair as well should make it close to even instead of 89% rival left.",
+   "before": "lost (0% against 89%)",
+   "after": "won (17% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Odd Couple + Against the Odds decided the match. Two Units attacked by four start at +65% health, damage and rate each. From cycle 8 on, rival pairs beat my parties of three or four in 7 of 7 fights on Rifts they attacked or held, except at c3r1. Adding only Odd Couple to my own pair in the last c7r1 battle turned a loss with 89% rival left into a win with 17% left (one replay).",
+   "Knights fail against stacked small bonuses. Dwarf Knight's armor stopped 275 against 63 lost versus cycle 5 Guardians, but only 63 against 204 lost versus the rival in the same cycle. Giant Slayers (+3 per Size), Open Wounds (-1 armor per hit) and Focus Fire (+5) stack against exactly the Unit meant to counter many hits. He usually got 1 turn before dying.",
+   "Barrage Human Archer: 238, 275, 288, 135, 266, 363, 192 damage per battle and one Rift held for 8 cycles against 6 attacks. Dropping Barrage from the cycle 3 defense flipped the win into a loss. The 60% penalty hardly matters versus 4-6 bodies.",
+   "Champion's Valor heals more than any healer: 154 in one battle for mine, 200 for the rival's, 80 in a 56 beat fight. Priest's Mend: 6-60 per battle including overheal limits. The executioner is the best healer because it triggers on Recruits, Wolves and Skeletons too.",
+   "My own summons fed that: at c7r1 in cycle 9 the rival Champion killed 5 bodies, healed 200 and the pair ended at 100% Unit health after taking 414 damage.",
+   "Haze (-4 rate flat) quietly removes Trolls and Knights: Troll Elementalist had 0-2 turns in 6 of 7 Haze fights, once dying with 0 turns twice in a row. Ale and Hearty, Odd Couple and Goblins gain hugely from the same rule.",
+   "Size is the real defensive stat. Three small Units with ~320 health beat the Orc Soldier + Necromancer pair (Giant Slayers added 15) that had beaten ~545 health of large ones (Giant Slayers added 126) one cycle earlier.",
+   "Dreamwork on the Human Soldier: 98 of his 217 damage, and it ignores rate penalties. Best single melee I had, ahead of the Champion (68 in the same fight)."
+  ],
+  "questions": [
+   "Is outlasting ever a way to win against a player? Against Guardians yes. Against the rival my endurance picks (Knights, Priest, Mercy, Regeneration) never once decided a fight: Regeneration gave 6-24 health per battle and dropping Mercy changed neither of two wins.",
+   "Does Mercy protect the Priest himself? The text says 'each allied Unit' and 'while a Priest stands'. The Priest was never saved, in a trio or alone. The text misled me.",
+   "Is Against the Odds meant to reward sending fewer Units even when they already have Odd Couple and Forsaken? It also makes extra bodies a downside for the opponent, and there was no answer in my offers.",
+   "Would dwarven armor hold if Open Wounds were absent? I never fought this rival without it, so I can't separate it from Giant Slayers.",
+   "Rift ownership locks your winners in place, so a leader has only fresh drafts to react with while the loser gets all his Units back. I went from holding 10 points a cycle to 2 in one cycle. Is that swing intended?",
+   "Does Stall Warts stall itself? Losing 1 rate per hit at rate 6 looks unusable and I passed on it twice.",
+   "Lab tool: the swap in 'whatif' accepted a party with two Soldiers, which the rules forbid."
+  ],
+  "strongest": [
+   "Odd Couple with Against the Odds",
+   "Barrage",
+   "Human Archer",
+   "Combined Arms",
+   "Valor (Champion)",
+   "Giant Slayers",
+   "Dreamwork",
+   "Overwhelm Hex (24-114 damage per battle for one Goblin)",
+   "Fae Ranger (Size 1, almost never targeted)"
+  ],
+  "weakest": [
+   "Knight (both races) against a player",
+   "Troll Elementalist under Haze",
+   "Mercy Before Dawn",
+   "Regeneration",
+   "Dwarf Necromancer",
+   "Gargantuan Zeal",
+   "Conjure (1 Elemental per fight at most, 0-1 turns each)"
+  ],
+  "feel": "The first seven cycles were a real contest with good reasons for each choice. The cycle 7 sweep, three wins with three different party ideas, was the high point. Then the +65% pairs made every plan irrelevant. Character mismatches: the tank dies first and acts once, the healer heals less than the executioner, the regenerating giant is killed before he regenerates, and the ambusher Necromancer mostly raises his own dead. Good matches: Avenger as a decoy for the Archer, Goblins as quick swarmers in slow air."
+ }
+}

@@ -1,0 +1,1021 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "orc",
+    "human",
+    "troll",
+    "fae"
+   ],
+   "claim": "The Orc Champion (154 health, 23 damage, 12 rate) is the best single starter: alone it should beat the Troll Archer in Heavy Air in about 5-6 attacks while keeping over half its health.",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "untested",
+    "evidence": "The Champion never fought the Troll Archer; it went to c1r1 and won the mirror there at 27%. As a starter it dealt 25 per turn all match.",
+    "surprise": 0,
+    "lesson": "Good starter, but my claimed test never happened."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "orc",
+    "human",
+    "troll",
+    "fae"
+   ],
+   "claim": "Human Priest with the Orc Champion: Mend of 6 per Priest turn should restore at least 25 health to the Champion per battle, but the Priest's own 12 damage at 10 rate will matter more to the result than the healing.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Cycle 2 whatif with exactly this pair in Haze: Priest healed 18 (under 25), dealt 36, soaked 106, pair won with 14%. So damage did matter more than healing, but the healing fell short. In c3r1 the Champion and Priest together got 48 health from 8 Mends.",
+    "surprise": 1,
+    "lesson": "A Priest's soak and attack are worth more than Mend in a small party."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "human/knight",
+   "options": [
+    "human/knight",
+    "orc/beastmaster",
+    "orc/avenger"
+   ],
+   "claim": "Knight has 9 armor, so the Fae Avenger (14) should hit it for 5 and the Wolf for 1; the Knight alone should clear Haze with more than 60% health left.",
+   "confidence": 85,
+   "review": {
+    "cycle": 2,
+    "verdict": "refuted",
+    "evidence": "Knight ended at 2%, not above 60%. Per-hit damage was as predicted at first (armor stopped 315), but the Avenger got 22 turns to the Knight's 11, and Vengeance raised it to 19 damage and +3 rate after the Wolf died.",
+    "surprise": 3,
+    "lesson": "I ignored turn count. Knight with 18 damage at 4 rate has almost no offence."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "firstBlood",
+   "options": [
+    "firstBlood",
+    "bolstering",
+    "noLossTooSmall"
+   ],
+   "claim": "First Blood gives the Orc Champion a free 23 damage hit, about one sixth of a mirror opponent's health. That should tip the Champion mirror against the c1r1 Guardians: I expect to win with 1 attack or less to spare, so without it the same fight would be lost or a coin flip.",
+   "confidence": 65,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Free hit dealt 23 of 154. Champion won with 22 health before the Valor heal; the enemy needed one more turn.",
+    "surprise": 0,
+    "lesson": "First Blood is worth about one extra turn, which is what a mirror comes down to."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Mirror match decided by First Blood; Champion finishes below 40% health.",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Won the mirror with 42 health (27%), 20 of which came from Valor after the kill, so really 22 left. One more hit would have killed the Champion.",
+    "surprise": 0,
+    "lesson": "A free opening hit is the whole margin in a mirror."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/priest",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "A Priest alone can out-heal the Troll Archer in Heavy Air: archer hits for 10, priest heals 6 per turn at higher rate, deals 12 against 6 regen. Priest wins in about 16 turns with 30-50% health left. It would lose to nearly any rival party showing up.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Beat the Troll Archer in exactly 16 turns but with 20% left, not 30-50% (lost 154, healed 84). Then lost to a lone Dwarven Soldier: only 50 damage in 10 turns against 7 armor, 5 per hit.",
+    "surprise": 1,
+    "lesson": "A lone Priest can beat a guard its own tier in a mutator that favours it, but armor shuts it down completely."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Knight solo beats Avenger and Wolf thanks to armor and would also beat most single melee rivals.",
+   "confidence": 72,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "refuted",
+    "evidence": "Beat the Guardians with 2% health after 273 beats and Exhaustion, then lost to the Orc Champion, who kept 55%. Haze cut the Knight from 8 to 4 rate (half) while the Champion only went from 12 to 8.",
+    "surprise": 3,
+    "lesson": "A flat rate penalty halves a slow tank. 5 turns against 12 loses even with 9 armor."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/beastmaster",
+    "orc/soldier",
+    "human/soldier"
+   ],
+   "claim": "Beastmaster with 2 Wolves plus Priest should kill the lone Orc Champion in Haze within about 60 beats: about 3 damage per beat from four bodies, with the Champion wasting 2-3 of its 5 or so attacks on Wolves.",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Took 124 beats and lost. Champion wasted 2 attacks on Wolves as predicted, but each Wolf kill gave it 40 health, almost what the Wolf had dealt in its life.",
+    "surprise": 3,
+    "lesson": "Wolves are negative value into on-kill healing."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "sunder",
+   "options": [
+    "berserk",
+    "sunder",
+    "inStep"
+   ],
+   "claim": "Sunder turns the Knight's hits on the Dwarven Soldier (7 armor) from 11 into about 11, 21, 31, 41, 51, so 156 health is gone in 5-6 Knight turns. Without it, 15 turns would be needed.",
+   "confidence": 85,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "156 damage in 6 Knight turns, 108 of it from armor pushed below 0. The gain comes from negative armor, not from cancelling armor.",
+    "surprise": 1,
+    "lesson": "Sunder is a stacking damage ramp of +10 per hit on any target, not just anti-armor. It should work against 0 armor too."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Knight alone with Sunder kills the Dwarven Soldier in at most 6 turns and keeps over half its health, since 16 damage against 9 armor is only 7.",
+   "confidence": 93,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Killed the Dwarven Soldier in 6 turns, 5 Sunder triggers, kept 74%. Lost exactly 49 to 7 attacks of 7.",
+    "surprise": 0,
+    "lesson": "Sunder answers a single armored Unit completely."
+   }
+  },
+  {
+   "id": "B2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/beastmaster + human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Bodies beat one big hitter: we win and at least one Wolf dies. The Priest's group heal over 4 allies should restore 40+ health in total, more than its damage dealt.",
+   "confidence": 85,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Lost with the Champion at 72%. Anointed doubled Valor: 160 healing from 4 kills, against 203 damage dealt. Priest healed only 24 in total and dealt 60.",
+    "surprise": 3,
+    "lesson": "Summons and a Priest are food for a Champion with Anointed Executioner. Mend of 6 is nothing against one-shot kills."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "elf",
+    "goblin",
+    "dwarf"
+   ],
+   "claim": "Goblin Soldier (104 health, 3 armor, 14 rate, 40 starting readiness) is a better third body than its stats suggest: next to a Champion it should deal at least 70% of the Champion's damage. Goblin also opens the Shaman.",
+   "confidence": 55,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Goblin Soldier dealt 173 in 14 turns, Champion 344 in 14 turns: 50%, not 70%. In the Guardian fight 59 against 87 (68%).",
+    "surprise": 1,
+    "lesson": "Its 3 armor and turn count are fine but 14 damage loses badly to armor 7."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "orc/avenger",
+    "goblin/militia",
+    "orc/militia"
+   ],
+   "claim": "Orc Avenger's 209 health makes it the last one standing in most fights, but at 15 damage it deals less than a Champion with a quarter less health. I expect it to deal under 70% of a Champion's damage per turn unless allies die.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "In 6 turns at c1r3 the Avenger dealt 126 (21 per turn with Frenzy and First Blood). My Champion in the c3r1 fight dealt 344 in 14 turns (24.6 per turn). That is 85%, not under 70%.",
+    "surprise": 1,
+    "lesson": "Frenzy scales with hits taken, so high health closes the damage gap to a Champion."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "holyConstructs",
+   "options": [
+    "holdStandard",
+    "holyConstructs",
+    "oddCouple"
+   ],
+   "claim": "Holy Constructs: after the first Priest turn or two, every hurt ally spawns a 55 health Elemental, so a party of 3 should get 2-3 free Elementals. They should absorb more damage than all Mend healing restores.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Got 3 Elementals. They absorbed 183 health of damage against 48 from Mend, as predicted, plus 49 healing on death. But they acted twice in total for 16 damage and fed 3 kills worth 40 health each to the enemy Champion.",
+    "surprise": 2,
+    "lesson": "Good soak in general, a net loss against on-kill healing."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion + human/priest + goblin/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Holy Constructs plus the Champion clears the Guardians easily and beats a rival party of 2-3 Units. If the Priest dies before its first turn, we lose.",
+   "confidence": 65,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Guardians fell at 100% health. The rival party (Dwarven Soldier + Troll Champion, 2 Units to my 3) won with 60%. The Priest got 6 turns, so that was not the reason. Troll Champion got 6 kills, 339 Valor healing and +54 damage from doubled Mossblood; it lost 472 health from a 182 pool.",
+    "surprise": 3,
+    "lesson": "Summons feed the Anointed Champion. My own power supplied half of its healing."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/beastmaster + goblin/necromancer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "With no on-kill healing here, Wolves are good: about 5 damage per beat against their 2.7. At least 1 Wolf corpse becomes a Skeleton and we kill the Dwarven Elementalist before its second Elemental.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Won with 36% in 113 beats. Wolves dealt 172, more than Beastmaster (58) or Necromancer (123). 4 Skeletons raised. But the Elementalist did get its second Elemental at about beat 96.",
+    "surprise": 1,
+    "lesson": "Wolves are the damage of a Beastmaster and Size keeps the Necromancer (Size 1) untouched: 0 damage taken."
+   }
+  },
+  {
+   "id": "B3.6",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/avenger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Avenger alone has more health than the Champion but Vengeance has no ally to trigger on, and Frenzy is doubled for their Champion. It should lose with the Champion above 30%.",
+   "confidence": 15,
+   "instead": "Send Avenger together with the Necromancer, or leave c1r3 alone.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Lost, Champion at 44% (about 4% before the Valor heal doubled to 40 on the kill). It was closer than the number says: 126 dealt of 154.",
+    "surprise": 1,
+    "lesson": "End health of a Champion flatters: the last kill heals it. The gap was about 28 health."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "goblin/shaman",
+   "options": [
+    "goblin/shaman",
+    "human/soldier",
+    "human/archer"
+   ],
+   "claim": "Goblin Shaman next to the Orc Avenger: each Enhance adds 2 damage and 1 rate, so after 5 Shaman turns the Avenger should hit about 10 harder. Its own 12 damage plus the boosts should together beat what a Goblin Soldier would add (about 12 per turn).",
+   "confidence": 50,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "c5r1 whatif, Shaman for Wizard: 3 turns, 33 + 24 damage, +6 damage and +3 rate handed out, died at beat 16. At c1r3 it also got 3 turns. It never reached 5 turns, so the +10 never came. Its value was its attack and Gallowsworn (57-60 damage), like a Goblin Soldier over the same time.",
+    "surprise": 2,
+    "lesson": "A 64 health Shaman dies before Enhance stacks. Enhance per turn is +2 damage and +1 rate, too slow for 40 beat fights."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "hemomancy",
+   "options": [
+    "tubthumping",
+    "hemomancy",
+    "malediction"
+   ],
+   "claim": "Hemomancy lets the Necromancer make a Skeleton nearly every turn. In a long defence it should have 4+ Skeletons by its sixth turn and their healing should repay the 10 health per summon.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Necromancer had 8 turns, 4 Hemomancy Skeletons + 1 raised, 265 health restored for 40 paid. Beastmaster pair beat three Units at 87%.",
+    "surprise": 2,
+    "lesson": "Hemomancy out-heals a Priest by far: 265 against the enemy Troll Priest's 54 in the same battle."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight + goblin/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Taunt drags the Troll Champion's attacks onto 9 armor, and Sunder removes the Dwarven Soldier's 7 armor in one hit. No summons for them to heal from. We win with 2+ standing.",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Won in 62 beats at 81% with all three standing. Troll Champion got 0 kills (6 last cycle) and 0 Valor. 4 Taunts, 4 Sunders, armor below 0 let in 92.",
+    "surprise": 0,
+    "lesson": "Taunt cleanly beats Anointed Executioner. Swapping one Unit (Priest to Knight) turned 0% v 60% into 81% v 0%."
+   }
+  },
+  {
+   "id": "B4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/avenger + human/priest + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Three bodies against one: the lone Champion kills Shaman and Priest first (lowest health), each kill healing 40, but each death gives the Avenger +5 damage and +3 rate. Avenger finishes it. Shaman and Priest together deal less than the Avenger alone.",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Won at 82%. Only the Shaman died; it soaked 76 damage while Avenger was untouched. Priest + Shaman dealt 60 plus 24 Gallowsworn = 84 against the Avenger's 70, so the supports outdamaged the Avenger, against my claim.",
+    "surprise": 2,
+    "lesson": "Over a short fight two supports deal as much damage as an Avenger. Their attack stats are close to a damage dealer's, so the support effect is extra."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "orc/militia",
+    "orc/archer",
+    "human/archer"
+   ],
+   "claim": "Human Archer (20 damage, 12 rate, Size 2) is my only free Unit. As a third body it should deal more damage per turn than the Goblin Necromancer and rarely be hit at Size 2.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "c1r2: 96 in 6 turns = 16 per turn, even halved by Heavy Air. Necromancer in c1r1: 89 in 7 turns = 12.7. But it was hit for all 99 health as others fell.",
+    "surprise": 0,
+    "lesson": "Archer damage is solid even in the Rift made to counter it."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "berserk",
+    "dineInHell",
+    "focusFire"
+   ],
+   "claim": "Focus Fire adds 5 damage when repeating a target. With many small attackers (Wolves, Skeletons) it should trigger on at least a third of attacks in the c1r1 party.",
+   "confidence": 65,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "c1r1 party has not fought with it yet. In c3r1 it triggered 15 times out of 25 attacks (60%), 75 damage. Whatif without it: from a 44% win to a 31% loss.",
+    "surprise": 2,
+    "lesson": "Flat +5 on repeat targets hits far more often than 1 in 3; Taunt and low numbers of enemies help."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "human/archer",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "One Archer against three Guardians plus Wolf and Recruit must fail: it should get about 6-8 turns and kill at most one of them, with Volley adding 2 hits.",
+   "confidence": 3,
+   "instead": "Send a full party of three to the tier 3 Rift. All my others are locked holding Rifts, so the real alternative was to keep the Archer home.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 10 after a single attack for 20. I expected 6-8 turns. Momentum adds 8 readiness per beat to all, so five enemies act twice in 10 beats.",
+    "surprise": 1,
+    "lesson": "Undersized parties are not just weaker, they barely act. In Momentum numbers matter more."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "orc/militia",
+   "options": [
+    "human/soldier",
+    "human/wizard",
+    "orc/militia"
+   ],
+   "claim": "Orc Militia pairs with the Archer (no shared race) and brings a Recruit. Together with First Blood it should deal more than the Archer in Heavy Air, where the Archer is halved.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "Militia 54 + Recruit 23 = 77, against 96 from the halved Archer. Both bodies died by beat 33.",
+    "surprise": 2,
+    "lesson": "Militia is too frail in small fights; at Size 4 it takes the hits."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "combinedArms",
+   "options": [
+    "combinedArms",
+    "cripplingShots",
+    "menagerie"
+   ],
+   "claim": "Combined Arms gives one Human in each party +24% health, damage and rate at party size 3. On the defending Knight that is about 232 health and 22 damage at 10 rate; Knight should get 1-2 more turns per battle than the 6 it had.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Knight got +45 health, +4 damage, +2 rate, but only 5 turns (6 the cycle before) since the enemy brought four. It dealt 112 and lost 232. On the Archer at c5r1 it gave +7 damage and +4 rate for 272 damage.",
+    "surprise": 1,
+    "lesson": "Combined Arms is much better on a damage dealer than on a Knight."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/militia + human/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "About 5 damage per beat each way. Archer is halved by Heavy Air, their Elementalist is not since it is a caster. A coin flip decided by whether the Troll Elementalist gets its second Elemental.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Lost with the rival at 37% (42% was my chance). Archer still dealt 96 in 6 turns against Militia plus Recruit 77. Their Elementalist got only one Elemental, so that was not what decided it; the Orc Soldier did, with 189 damage and +150 readiness from Seeing Red.",
+    "surprise": 1,
+    "lesson": "Kill-snowballs (Seeing Red) punish cheap bodies such as Recruits."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "fae",
+    "troll",
+    "dwarf"
+   ],
+   "claim": "Troll Champion with Rowdy Regrowth and Mossblood snowballs: each of its turns gives +12 readiness and +1 damage or more. In a battle over 40 beats it should end with +8 damage or more and be my top damage dealer.",
+   "confidence": 72,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Troll Champion gained +9 damage and +60 readiness (Rowdy x10, Mossblood +4), as predicted. But it was second in damage: 193 against the Archer's 272.",
+    "surprise": 1,
+    "lesson": "Snowball is real but 9 rate means 7 turns; +36% Archer beats it."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "goblin/wizard",
+   "options": [
+    "goblin/wizard",
+    "troll/avenger",
+    "human/wizard"
+   ],
+   "claim": "Goblin Wizard: Blast for 6 on every enemy plus a 13 damage hit. Against 3 enemies that is about 30 damage a turn, the best in my party per turn, though it dies early to the least-health targeting of their Champion.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "3 turns, 65 damage: 22 per turn, below the Archer (30), Militia (25) and Champion (28). Blast hit 7 times for 42 (2.3 enemies per turn). Two of its attacks landed for just 23 in total.",
+    "surprise": 2,
+    "lesson": "Blast needs 4+ enemies to beat a plain hit. It also fed Mossblood and Frenzy."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "dogpile",
+   "options": [
+    "berserk",
+    "dogpile",
+    "fervor"
+   ],
+   "claim": "Dogpile makes Militia and Recruit strike twice nearly every turn, because four other allies have hit the target first. Militia plus Recruit should deal at least as much as the Troll Champion at c5r1.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Militia + Recruit 182 against Troll Champion 193. Dogpile added 63 in 4 triggers over 7 Militia turns; the Recruit died at beat 6 after one turn.",
+    "surprise": 1,
+    "lesson": "Dogpile turned the weakest Unit into an average one, on about 57% of turns."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/champion + human/archer + orc/militia + goblin/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Four against three in Momentum: about 22 damage per beat against their 9. Archer has +36% from Combined Arms. We win in about 30 beats, losing the Wizard and perhaps the Recruit to the Anointed Champion.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won in 39 beats at 54%, losing exactly the Wizard (beat 20) and the Recruit (beat 6). Archer dealt 272, the most by far.",
+    "surprise": 1,
+    "lesson": "Outnumbering in Momentum works; Combined Arms on an Archer in a party of four is the best damage I have (30 per turn)."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/shaman",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "A Shaman alone has nobody to Enhance, so it is a 16 damage caster with 104 health. Rowdy Regrowth and Regeneration should give it some extra turns, but it loses with the rival above 75%.",
+   "confidence": 4,
+   "instead": "Keep it home, or hold it for a party with other races next cycle.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 75%, dealt 74 in 3 turns (25 per turn), which is 16 base plus Mossblood, Rowdy and Focus Fire. Enhance never listed.",
+    "surprise": 1,
+    "lesson": "A Troll Shaman alone hits for 25 a turn from racial powers. The class gives it nothing alone."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "orc/soldier",
+    "troll/priest",
+    "human/soldier"
+   ],
+   "claim": "Troll Priest with Rowdy Regrowth: each of its turns heals it twice (Mend and Regeneration) for +24 readiness and +2 damage, and Hemomancy Skeletons heal it too. Once hurt, it should act at least as often as the Beastmaster despite 7 rate against 9.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "c1r2 defence: Priest took 6 turns against the Beastmaster's 4, with Rowdy x34, +204 readiness and +17 damage. It dealt 121 (20 per turn), the Beastmaster 54.",
+    "surprise": 2,
+    "lesson": "With Rowdy Regrowth a Troll Priest is a better damage dealer than a Beastmaster and also heals 149."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "berserk",
+    "spellEcho",
+    "malediction"
+   ],
+   "claim": "Spell Echo: with 4 enemies Blast hits three times for 18 on each. The Goblin Wizard defending c5r1 should deal over 60 per turn, so 3 turns do more than any other Unit there.",
+   "confidence": 65,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Wizard: 2 turns, 325 damage, of which Blast 66 and Spell Echo 210. That is 162 per turn. But we lost 0% v 100%, since the four Holy Constructs Elementals became more Blast targets while the 13 Frenzy triggers (doubled) and Mossblood gave the rival +35 damage.",
+    "surprise": 2,
+    "lesson": "Spell Echo is enormous per turn and grows with the enemy's body count, twice over. The rival's own summons multiply it."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/beastmaster + goblin/necromancer + troll/priest",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Three plus summons against two with no Champion. The healing loop (Mend, Skeletons, Holy Constructs, Rowdy) should fill our side to 8 fighters and we end above 70%.",
+   "confidence": 93,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won in 51 beats at 85%, no Unit lost, 9 bodies fielded. Wolves dealt 171 of 381, the Priest 46 plus 73 health restored through Mend and its Elementals' presence.",
+    "surprise": 0,
+    "lesson": "Against a party without an on-kill healer, summons plus group healing is excellent."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight + goblin/soldier + troll/shaman",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Four against four this time. Shaman's 104 health and Rowdy turns add what we lacked: last cycle three of us took 512 of about 940 health. Their Knight taunts, our Sunder strips it. Roughly even, slightly against us.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival 63%, slightly worse than last cycle's 54% with one Unit fewer. Shaman dealt 99 in 4 turns and handed out +8 damage, +4 rate. Troll Champion got 3 kills for 180 healing; Pass the Torch gave +168 health.",
+    "surprise": 2,
+    "lesson": "Adding the Shaman did not improve the result: 66 beats of life gave 8 damage per hit spread over allies, too late."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "troll/avenger",
+   "options": [
+    "orc/archer",
+    "troll/avenger",
+    "troll/elementalist"
+   ],
+   "claim": "Troll Avenger (247 health, Rowdy, Mossblood) is the Troll I can pair with the Orc Champion, since two Champions are not allowed. As a tank next to the Knight it should absorb 250+ damage and outlast the Champion, keeping the Wizard alive.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Absorbed 326 and outlasted the Champion (beat 41 v 16), but did not keep the Wizard alive. Instead it dealt 440 in 9 turns (49 per turn) from +54 damage: Mossblood 20, Vengeance 15, Rowdy 9.",
+    "surprise": 3,
+    "lesson": "The tank was the best damage dealer. Troll damage-on-hurt plus 247 health beats the 154 health Champion (97 damage)."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "seeingRed",
+   "options": [
+    "seeingRed",
+    "martyrsZeal",
+    "againstOdds"
+   ],
+   "claim": "Seeing Red with Spell Echo: Blast softens all enemies at once, the Orc Champion finishes them and acts again. At c5r1 it should trigger at least twice, each kill also healing everyone 20 through Valor.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "0 kills by the Champion at c5r1. Seeing Red only fired twice as its penalty: -2 armor, no readiness. At c1r2: -6 armor and no +readiness either. (The rival's version shows +75 per kill.)",
+    "surprise": 2,
+    "lesson": "My report lists only the armor loss, on what look like Wolf kills or on readiness already full. Worth checking."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight + goblin/wizard + troll/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The replay with a Knight let the Wizard live 6 turns and deal 740, losing only 0 v 50. Champion and Troll Avenger instead of Militia and Troll Champion add over 100 health and Seeing Red chains. The Wizard should top the damage with over 400.",
+   "confidence": 47,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost 0 v 70. The Wizard got one turn (72 damage) and died at beat 10, before any Taunt mattered: Orc Champion with Anointed goes straight for the 60 health Goblin. Top damage was the Troll Avenger, 440 in 9 turns.",
+    "surprise": 2,
+    "lesson": "Whether the Goblin Wizard survives the first 10 beats decides Spell Echo battles (6 turns and 740 damage in the replay, 1 turn and 72 here)."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/militia + human/archer + goblin/soldier + troll/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Second party against a strong four: about 550 health against 740 plus Wolves. Their Human Soldier with Dreamwork and Combined Arms was the killer last time (205 damage). We need our Archer to survive; probably slightly losing.",
+   "confidence": 37,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival at 64%. Human Soldier again top: 316 damage in 8 turns, 161 of it Dreamwork. My Archer survived longest and dealt 231.",
+    "surprise": 0,
+    "lesson": "Dreamwork gives a Soldier the output of two Units in a party of four."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "human/wizard",
+    "orc/archer",
+    "goblin/militia"
+   ],
+   "claim": "Human Wizard with Combined Arms in a party of four has about 113 health, 20 damage and 12 rate, so unlike the 60 health Goblin Wizard it should survive at least 3 turns against an Anointed Champion and deal over 300 with Spell Echo.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "6 turns and 1007 damage: 115 attacks, 892 by Blast and Spell Echo, 3 kills. Lost 170 health in total. The Goblin Wizard got 1 and 2 turns against the same party.",
+    "surprise": 2,
+    "lesson": "Wizard + Spell Echo is by far the highest damage I have seen; 23 more health and rank in the kill order make it work."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "lastStand",
+   "options": [
+    "tubthumping",
+    "explosion",
+    "lastStand"
+   ],
+   "claim": "Last Stand restores 120 health to a Troll Avenger or 90 to a Troll Priest left alone, plus 40% damage and rate. It should trigger in at least one of my battles and only matter if the enemy is under about 30%.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Triggered in both lost battles: on the Wizard for 57 health, +8 damage, +4 rate (rival still at 45%) and on the Shaman for 14 health because it died in the same volley. Neither turned the fight. Idle in the two wins.",
+    "surprise": 0,
+    "lesson": "Last Stand is too late when the rest is dead."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/champion + human/knight + goblin/wizard + troll/priest",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "The tier 4 Guardians bring 4 Wolves/Recruit bodies, 8 fighters, so each Blast is 5 x 6 = 30 on everyone, about 240 per Wizard turn against about 885 total health. No Anointed Champion to hunt the Wizard. Won within 20-25 beats, with the Wizard top on damage by far.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "21 beats, 81% left, nobody lost. Wizard 522 damage in 4 turns with 5 kills and 0 damage taken; the three other Units dealt 293 together. The Guardians had stood unbeaten for three cycles at about 885 health.",
+    "surprise": 1,
+    "lesson": "I should have done this at cycle 8 or 9: at 4 VP per cycle it was the best Rift on the map and one powerup solved it."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/militia + human/wizard + goblin/soldier + troll/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Third try at their Anointed party. Goblin Soldier (104) and Militia (105) are now the lowest health, not the Wizard, so it should get more turns. Still likely a loss without Knight or Champion.",
+   "confidence": 28,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost 0 v 45, the closest of three attempts in the match. Goblin Soldier and Militia died at beats 12 and 14, the Wizard lived to 32. Rival gained Frenzy +28, Mossblood +26, Vengeance +25 damage, Holy Constructs healed 351.",
+    "surprise": 1,
+    "lesson": "1007 damage from one Unit is still not enough against Holy Constructs + Valor + Pass the Torch healing."
+   }
+  },
+  {
+   "id": "B10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/beastmaster + goblin/necromancer + human/archer + troll/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Shaman in place of the Troll Champion should be worse: it hands out about 4 Enhances (+8 damage in total) while the Champion would bring 78 more health, 25 damage and Valor. Shaman should deal under 100 and we lose.",
+   "confidence": 33,
+   "instead": "Troll Champion in the Shaman's place.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost, rival 71%. Shaman: 3 turns, 66 damage, 3 Enhances for +6 damage and +3 rate. In cycle 9 my party with the Troll Champion lost to the same four at 64%, the Champion dealing 125 in 4 turns.",
+    "surprise": 0,
+    "lesson": "3 Enhances in 48 beats is about one extra hit of value in total."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r1-1-1-wild",
+   "change": "without firstBlood",
+   "expect": "Without First Blood the Champion mirror should be a loss or a win by a hair.",
+   "before": "won (27% against 0%)",
+   "after": "lost (0% against 31%)"
+  },
+  {
+   "cycle": 3,
+   "battle": "c1r3-2-1-0",
+   "change": "orc/beastmaster replaced by orc/champion",
+   "expect": "Champion plus Priest instead of Beastmaster plus Priest should beat the lone Champion, since there are no Wolves to feed it.",
+   "before": "lost (0% against 72%)",
+   "after": "won (14% against 0%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without holyConstructs",
+   "expect": "Without Holy Constructs the Troll Champion gets 3 fewer kills and heals about 120 less. I expect a closer fight, rival under 45%.",
+   "before": "lost (0% against 60%)",
+   "after": "lost (0% against 64%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "human/priest replaced by human/knight",
+   "expect": "Knight instead of Priest wins: Taunt overrides the Champion's lowest-health targeting and Sunder opens the Soldier.",
+   "before": "lost (0% against 60%)",
+   "after": "won (72% against 0%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r1-4-0-1",
+   "change": "without hemomancy",
+   "expect": "Without Hemomancy the two of us lose to three Units, or win under 30%.",
+   "before": "won (87% against 0%)",
+   "after": "lost (0% against 50%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r3-4-1-0",
+   "change": "goblin/shaman replaced by goblin/soldier",
+   "expect": "Goblin Soldier instead of Shaman wins too, with about the same time (41 beats) and a similar share of health.",
+   "before": "won (82% against 0%)",
+   "after": "won (80% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-5-0-1",
+   "change": "human/knight replaced by human/priest",
+   "expect": "With a Priest in place of the Knight we lose badly: no Taunt against the Troll Champion, no Sunder. Rival should keep over 40%.",
+   "before": "won (44% against 0%)",
+   "after": "lost (0% against 34%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c3r1-5-0-1",
+   "change": "without focusFire",
+   "expect": "Without 75 damage from Focus Fire (about 11% of their losses) we still win, but with under 35%.",
+   "before": "won (44% against 0%)",
+   "after": "lost (0% against 31%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r1-6-0-1",
+   "change": "without focusFire",
+   "expect": "110 of our 412 damage is Focus Fire; without it we probably still win thanks to the Skeleton healing but near 30%.",
+   "before": "won (46% against 0%)",
+   "after": "won (83% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "goblin/wizard replaced by goblin/shaman",
+   "expect": "Shaman instead of Wizard: about even. It prefers non-casters, so all three allies benefit. Should win at 50-60%.",
+   "before": "won (54% against 0%)",
+   "after": "won (8% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "human/archer replaced by human/knight",
+   "expect": "Knight's Taunt protects the Wizard and denies kills to the Champion. I expect a win or close loss instead of 0 v 100.",
+   "before": "lost (0% against 100%)",
+   "after": "lost (0% against 50%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-1-0",
+   "change": "goblin/soldier replaced by goblin/wizard",
+   "expect": "Wizard with Spell Echo (3 Blasts, 18 on each of 4) should bring us from a 63% loss to about even.",
+   "before": "lost (0% against 63%)",
+   "after": "lost (0% against 54%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-1-0",
+   "change": "goblin/wizard replaced by goblin/soldier",
+   "expect": "Without a fragile Wizard as a snack we should do better than 0 v 70, near 0 v 50.",
+   "before": "lost (0% against 70%)",
+   "after": "lost (0% against 86%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-1-0",
+   "change": "troll/avenger replaced by troll/priest",
+   "expect": "A Priest in the Avenger's place loses by more: rival above 85%, because the Avenger dealt 440.",
+   "before": "lost (0% against 70%)",
+   "after": "lost (0% against 42%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Spell Echo is far above any other powerup I saw. It scales with enemy bodies twice (repeats and targets). Goblin Wizard: 522 damage in 4 turns (c7r1), 325 in 2 turns (c5r1 cycle 8), 740 in 6 turns in a replay. Human Wizard: 1007 in 6 turns. Next best Unit all match was the Troll Avenger at 440 in 9 turns. The only counter was killing the 60 health Goblin Wizard by beat 10.",
+   "Enemy summons were a liability against two powers. Anointed Executioner + Valor turned my Holy Constructs and Wolves into healing: 160 health from 4 kills (cycle 2), 339 from 6 kills (cycle 3), 447 (cycle 8).",
+   "Tank beats damage dealer: Troll Avenger (247 health) dealt 440 at c5r1 while the Orc Champion next to it dealt 97. Mossblood +20, Vengeance +15, Rowdy +9 damage. Being hit is a better damage source than a high damage stat.",
+   "A support beat the damage tank in its own fight: replacing that Avenger with a Troll Priest moved the loss from rival 70% to 42%. The Priest dealt 364 in 10 turns (Rowdy x38, +228 readiness, +19 damage), healed 228 and brought 4 Elementals. One replay, so only a hint.",
+   "Troll Priest at c1r2: 121 damage in 6 turns against the Beastmaster's 54 in 4. Mend feeds Rowdy Regrowth, so a healer became a fast attacker.",
+   "Shamans did little. 3 to 4 turns per battle, +6 to +8 damage in total spread over allies. Adding a Troll Shaman as fourth Unit at c3r1 gave a loss at 63%, against 54% without it the cycle before (their party was identical).",
+   "Knight's Taunt is a complete counter to Anointed Executioner: the same enemy party went from winning with 60% to losing 0 v 81% after I swapped Priest for Knight. Troll Champion kills went from 6 to 0.",
+   "Haze halved the Knight (8 to 4 rate). It beat the Guardians with 2% health in 273 beats, helped by Exhaustion, while an unarmored Champion had no trouble.",
+   "Hemomancy healed 265 for 40 health paid in one defence. In the same battle a Troll Priest healed 54 with Mend. The replay without it turned an 87% win into a loss at 50%."
+  ],
+  "questions": [
+   "Is the Priest good because of Mend, or because of Rowdy Regrowth and Holy Constructs? Mine had both powers almost all match. A Priest without either healed 12-18 and dealt 36-60 before dying.",
+   "Is Enhance too slow by design? Would a Shaman be worth a slot in long fights only? Mine never got more than 4 turns, so I never saw it stack.",
+   "Seeing Red report: once both players owned it, the armor loss seems credited to the wrong side. My line said -6 armor when I had no kills and the rival's Orc Soldier had 6; their line said +450 readiness with no armor loss. Is only the report wrong, or do the wrong Units lose armor?",
+   "Does Against the Odds count summons? Combined Arms counted only real Units (+36% with three allies and a Recruit), but the text of both says Unit.",
+   "Can I ever withdraw a party from a Rift I hold? The rules say no, and I was locked out of the tier 3 Rift at cycle 5 because I had won everything the cycle before.",
+   "Do Sunder's stacks (-50 to -90 armor) make other armor upgrades pointless for the enemy? One Knight removes a Dwarf's entire racial identity in one hit."
+  ],
+  "strongest": [
+   "spellEcho",
+   "anointed",
+   "troll/avenger",
+   "human/knight with sunder",
+   "human/archer with combinedArms",
+   "hemomancy"
+  ],
+  "weakest": [
+   "goblin/shaman",
+   "troll/shaman",
+   "orc/militia",
+   "lastStand",
+   "human/knight in Haze"
+  ],
+  "feel": "The early game was tense and readable: single swaps decided battles and I could explain why. From cycle 7 battles were stacks of on-hurt and on-kill triggers where I could no longer predict within 30%. Winning small Rifts early felt like a trap, because it locked all my Units before the tier 3 Rift opened. The Guardians of the tier 4 Rift scared both of us off for three cycles, although one party with Spell Echo beat them in 21 beats."
+ }
+}

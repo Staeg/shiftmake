@@ -1,0 +1,963 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "human",
+    "goblin",
+    "fae",
+    "elf"
+   ],
+   "claim": "Elf Beastmaster is three bodies in one Unit, so it should clear a tier 1 Guardian alone; the race also opens Forsaken for solo parties. Wrong if Beastmaster alone loses to any single Guardian.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beastmaster alone dealt 239 and beat Troll Knight with 40% left.",
+    "surprise": 0,
+    "lesson": "Beastmaster is a fine solo unit."
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "human",
+    "goblin",
+    "fae",
+    "elf"
+   ],
+   "claim": "Human Archer's ~2.4 damage per beat with +1 armor should be our top single damage dealer in early battles (over the Beastmaster itself without its wolves).",
+   "confidence": 70,
+   "review": {
+    "cycle": 2,
+    "verdict": "refuted",
+    "evidence": "Archer dealt 43 and 85, behind Ranger's 63 and 127 both times.",
+    "surprise": 0,
+    "lesson": "Human's flat 10% does not make Archer a match for elf Ranger."
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "human/wizard",
+    "elf/ranger",
+    "elf/archer"
+   ],
+   "claim": "Elf Ranger has the highest single-target output offered (21 damage at 13 rate, growing 1 per turn). In fights over ~40 beats it should out-damage Human Archer.",
+   "confidence": 78,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "50-beat fight vs Dwarven Avenger: Ranger 127 damage in 8 turns, Archer 85 in 5 turns. 25-beat fight: 63 vs 43.",
+    "surprise": 1,
+    "lesson": "Quicken shows up already in short fights."
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "throwingAxes",
+   "options": [
+    "felineGrace",
+    "throwingAxes",
+    "passTheTorch"
+   ],
+   "claim": "Throwing Axes adds ~20 damage to the first Beastmaster hits on a 200+ health Guardian, so Beastmaster damage per hit should roughly double early and it should deal more than both wolves together against the Troll Knight.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "refuted",
+    "evidence": "Throwing Axes gave 55 extra over 6 hits (9 per hit). Beastmaster 125 vs wolves 114 combined: just barely more, but damage per hit less than doubled (14+~11).",
+    "surprise": 1,
+    "lesson": "Axes are worth ~11 a hit vs a 220-health target; decays quickly as target drops."
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Beastmaster alone (3 bodies) beats the armorless Troll Knight in under 45 beats, as Corrosion strips 8 armor and the knight only deals ~1.1 damage per beat. Only a rival party of 2 beats it.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Won alone with 40% health left, no rival came. 50 beats, not under 45. Knight dealt 57 in 3 turns, all of it into the Beastmaster: each Taunt/random hit landed on him, wolves lost 0.",
+    "surprise": 1,
+    "lesson": "Wolves are free damage; the Beastmaster itself takes the hits as the biggest body."
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/ranger + human/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Two ranged Units deliver ~5 damage per beat and kill the 104-health Shaman before its third turn. Risk: rival party with a melee front.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Shaman died at beat 25 after 1 turn. Then beat a lone Dwarven Avenger by beat 50 with 39% left (228 damage).",
+    "surprise": 0,
+    "lesson": "Two ranged glass cannons outrace a single 228-health tank."
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "elf/druid",
+    "human/priest",
+    "human/soldier"
+   ],
+   "claim": "Human Soldier (143 health, 5 armor, Size 4) gives my glass ranged Units a front: in mixed parties it should take the most damage and still survive as often as they do.",
+   "confidence": 65,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "In trio he lost 44 of 152 lost and 38 of 98: only just the most or not the most, but he dealt the most damage both times (105, 132).",
+    "surprise": 2,
+    "lesson": "With Dreamwork the Soldier is my damage dealer, not my wall."
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "combinedArms",
+    "cripplingShots",
+    "openWounds"
+   ],
+   "claim": "Open Wounds should beat Dwarf armor: with ~4 attacks per 10 beats from a wolf party, Dwarven Knight's 11 armor should hit 0 before he has taken 11 hits, and armor-stopped totals against him should stay under 60 per fight.",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Only -5 armor from a Soldier alone (45 dmg stopped by Knight armor in 5 hits); -8 on the Avenger with 3 armor mattered: Archer 102 in 4 turns.",
+    "surprise": 0,
+    "lesson": "Needs several attackers; already pushed a 3-armor tank negative."
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "human/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Soldier alone against Dwarven Knight (204 health, 11 armor) plus Goblin Wizard should lose: I expect him to die around beat 60 with the Knight above half health. Sent because he is my only free Unit and losing is free.",
+   "confidence": 7,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Lost as expected, but at beat 45 not 60, and Knight+Wizard kept 83%. Blast ignored his armor: 48 of 143 health lost to effects, and an extra Elemental joined.",
+    "surprise": 1,
+    "lesson": "Goblin Wizard's Blast is the counter to armored solos."
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "dwarf",
+    "goblin",
+    "troll"
+   ],
+   "claim": "Troll Champion (182 health, 25 damage, regeneration) plus Mossblood's saved death should be the last of my Units standing in most parties, soaking 200+ damage. Two Units and a power for one choice.",
+   "confidence": 70,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "At c3r1 the Troll Champion was the last to die, beat 46 vs 27 and 30, losing 287 health.",
+    "surprise": 0,
+    "lesson": "Trolls last; Mossblood adds a slice of health and +16 damage."
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "elf/champion",
+    "elf/archer",
+    "human/wizard"
+   ],
+   "claim": "Elf Champion (3.0 damage per beat from one body) should beat Human Archer in damage whenever they fight in the same party, and lets me field two parties of three different races.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Champion 120 vs Archer 127 in the same party, 5 turns each; one Volley added 22.",
+    "surprise": 1,
+    "lesson": "Archer's Volley makes up for the paper gap against 2+ enemies."
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "felineGrace",
+    "dreamwork",
+    "shieldAndSpear"
+   ],
+   "claim": "Dreamwork should give the Soldier about one extra attack per own turn whenever two allies are with him, roughly doubling his damage; he should reach at least 80% of the Ranger's damage.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "3 extra attacks for 4 own turns, 53 of his 105 damage: exactly doubled. 140% of Ranger's 75.",
+    "surprise": 1,
+    "lesson": "Dreamwork makes the Soldier a top damage dealer in a trio."
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/ranger + human/soldier + troll/champion",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "My best trio against the tier 2 Guardians and probably the rival's three new Units. Soldier plus Champion soak, Ranger survives and deals the most.",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Held with 80% left in 33 beats. But the Soldier dealt the most (105, 53 of it from Dreamwork), not the Ranger (75); Ranger also lost 54, more than the Soldier's 44.",
+    "surprise": 1,
+    "lesson": "Size-2 Ranger still takes a lot; the front does not protect much."
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/champion + human/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Two against Dwarven Avenger plus Goblin Shaman: 5.4 damage per beat into 292 health takes ~50 beats, while Enhance snowballs. Leaving the Elementalist out should make this close to a coin flip where three would win clearly.",
+   "confidence": 52,
+   "instead": "Send Troll Elementalist along as the third body, which I rate about 80%.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Lost with the Avenger on 2% (7 health of 228). Decay ticks and Horde (15 dmg) plus Enhance +15 dmg/+10 rate decided it. One more body would have won clearly.",
+    "surprise": 1,
+    "lesson": "A coin flip really was a coin flip; an empty third slot costs the Rift."
+   }
+  },
+  {
+   "id": "A3.6",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/elementalist",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Elementalist alone gets out maybe 2-3 Elementals and dies to Blast plus Knight. Should fail by beat 60, Knight alive.",
+   "confidence": 5,
+   "instead": "Send him to c1r2 with the other two.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 27 after 1 turn and zero Elementals; Horde with summons put 69 attack damage into 3 Wizard turns.",
+    "surprise": 1,
+    "lesson": "Elementalist needs ~28 beats per Elemental turn pair; alone he never conjures."
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "human/priest",
+    "human/wizard",
+    "troll/priest"
+   ],
+   "claim": "Human Wizard's Blast (6 to all, ignoring armor) should add at least 30 effect damage per fight against the rival's pair-plus-summons parties, and he fills the human slot beside the Beastmaster.",
+   "confidence": 68,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "41 effect damage plus 75 normal: top damage in the party with 116.",
+    "surprise": 0,
+    "lesson": "Blast scales with enemy summons."
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "combinedArms",
+   "options": [
+    "combinedArms",
+    "barrage",
+    "chainReaction"
+   ],
+   "claim": "Combined Arms gives +24% to health, damage and rate for a Human in a trio, about 1.9x his fighting value. If summons count as allied Units, the Wizard beside Beastmaster and 2 wolves gets +36%. Human Soldier at c3r1 should show ~177 health.",
+   "confidence": 75,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Soldier +34 health, +4 dmg, +3 rate = +24% in trio, he dealt 132. But Wizard beside Beastmaster got only +12% (+10 health): starting wolves do not count.",
+    "surprise": 1,
+    "lesson": "'Each other allied Unit' excludes summons; big parties only."
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/beastmaster + human/wizard",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Beastmaster alone left Orc Champion plus Goblin Necromancer at 15%, so adding a Wizard should flip it to a win with 40%+ health left. Blast should finish the 64-health Necromancer early.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Won with 61%; Necromancer died last (beat 40), not early, because Size 1 dodged most hits; Blast 41 total cleared Skeletons too.",
+    "surprise": 1,
+    "lesson": "One Wizard turns 15% enemy left into 61% ours left."
+   }
+  },
+  {
+   "id": "A4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/champion + human/archer + troll/elementalist",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Same attackers that lost by 7 health, now with a third body and a stronger Archer. Should win with over 40% left within 45 beats: party size 3 beats 2.",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "77% left, 34 beats. Archer 150 damage with +24%. Two did it to 2%; three to 0% with 77% left.",
+    "surprise": 1,
+    "lesson": "Going from 2 to 3 bodies swung this fight by ~79 points of health, partly Combined Arms."
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "troll/knight",
+   "options": [
+    "troll/avenger",
+    "elf/archer",
+    "troll/knight"
+   ],
+   "claim": "Troll Knight (221 health, 8 armor, Taunt, Mossblood) should absorb more damage than any other Unit I own, armor stopping 60+ in a fight against several attackers.",
+   "confidence": 75,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Lost 291 health and armor stopped 136 in one fight, biggest soak I have seen.",
+    "surprise": 0,
+    "lesson": "Good soak, only 66 damage dealt."
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "againstOdds",
+   "options": [
+    "holdStandard",
+    "stormRods",
+    "againstOdds"
+   ],
+   "claim": "Against the Odds should do too little: my pair at c1r1 gets +12% against a trio, and that will not save it. Storm Rods would give the Wizard a fourth body and 2-4 more per Blast. Wrong if an outnumbered party of mine wins a fight.",
+   "confidence": 65,
+   "instead": "Storm Rods for my Wizard.",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Pair got +12% (wolves too: +21 health across 6 triggers) and still lost to a trio that kept 42%. Troll Knight alone +12%, lost with rival at 75%.",
+    "surprise": 0,
+    "lesson": "+12% per missing Unit does not come close to paying for the missing Unit."
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/knight",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "One against two, +12% each stat from Against the Odds. Blast and Horde should still grind him down around beat 80 with the Dwarven Knight standing; Mossblood growth is his only way to win.",
+   "confidence": 14,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Died at beat 54, not 80, with rival at 75%. Blast effects did 129 (Storm Rods 44, 2 hexes) and passed his armor; armor stopped 136. Mossblood +25 damage over 26 hits, but only 3 turns to use it.",
+    "surprise": 2,
+    "lesson": "Slow Units can't cash Mossblood in; Blast makes armor irrelevant."
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "troll/avenger",
+   "options": [
+    "troll/avenger",
+    "elf/archer",
+    "human/knight"
+   ],
+   "claim": "Troll Avenger (247 health) gains a Mossblood point per hit and acts faster than the Troll Knight, so alone against several enemies he should deal at least twice the Knight's 66 damage.",
+   "confidence": 72,
+   "review": {
+    "cycle": 7,
+    "verdict": "refuted",
+    "evidence": "93 damage vs the Knight's 66, 1.4x not 2x; both got only 3 turns.",
+    "surprise": 1,
+    "lesson": "Troll rate penalty means Mossblood stacks (21) are wasted: about one 30-damage hit."
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "stormRods",
+   "options": [
+    "silvershot",
+    "stormRods",
+    "focusFire"
+   ],
+   "claim": "Storm Rods gives the Wizard an Elemental and lifts Blast to 8+ each on three enemies; effects from him alone should exceed 100 damage in the fight at c5r1.",
+   "confidence": 78,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Effects 95 (just under 100), but total Wizard 201 damage in 30 beats, best of the match, plus Elemental 28.",
+    "surprise": 1,
+    "lesson": "Wizard + Storm Rods is the strongest slot I have."
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "elf/beastmaster + human/wizard + troll/knight",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Even party size, but I also bring 2 wolves and an Elemental. Knight soaks, Blast kills the 64-health Shaman first and stops Enhance; win around beat 40 against Avenger, Shaman and Orc Champion.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 30 with 64% left. Shaman died first at beat 18 after 2 turns, Enhance gave just +6 damage. Knight only acted once, soaked 78+24.",
+    "surprise": 1,
+    "lesson": "3 Units plus 3 starting summons beat 3 Units with 0 summons easily."
+   }
+  },
+  {
+   "id": "A6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "troll/avenger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "One against three with +24% from Against the Odds. Rival deals ~8 per beat, so ~330 effective health lasts ~40 beats and 4-5 turns: he kills one Unit at most and loses.",
+   "confidence": 12,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 40 as predicted but killed nobody; rival kept 82%. 3 turns only, dealt 93.",
+    "surprise": 1,
+    "lesson": "+24% on one Unit is nothing vs 3 Units plus 3 summons."
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "fae",
+    "goblin",
+    "dwarf"
+   ],
+   "claim": "Fae Wizard with Storm Rods arrives as three bodies (himself, wolf, Elemental) and Blast ignores armor; in his first battle he should deal over 120 damage with effects. Changeling should cost the enemy one Unit's 2 turns after beat 20.",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "288 effect damage, far over 120. The Elemental died at beat 17 with 0 turns. Changeling triggered in 2 of 3 fights; fights that end before beat 20 skip it, and the report never says what it achieved.",
+    "surprise": 1,
+    "lesson": "Fae Wizard is great; solo Fae are not."
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "human/knight",
+   "options": [
+    "human/knight",
+    "elf/archer",
+    "troll/ranger"
+   ],
+   "claim": "Human Knight fills the human slot: with +24% from Combined Arms he should soak over 150 damage and outlive the Troll Avenger in the same party.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Lost 249 health, armor stopped 117, 162 damage; both he and the Avenger (lost 175) survived.",
+    "surprise": 1,
+    "lesson": "Human Knight in a trio is a wall that also hits."
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "holdStandard",
+    "spellEcho",
+    "noLossTooSmall"
+   ],
+   "claim": "Spell Echo doubles Blast while 2+ enemies stand; with Storm Rods a Wizard turn against 4 enemies becomes ~64 armor-ignoring damage. Fae Wizard should deal 200+ effect damage against the tier 4 Guardians.",
+   "confidence": 78,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Fae Wizard 288 effect damage in 4 turns, 142 from Echo. Human Wizard 160 in just 2 turns at c5r1; the rival's did 390 in 4 turns with Vulnerability on top.",
+    "surprise": 2,
+    "lesson": "Spell Echo exactly doubles the game's best damage source."
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/avenger + human/knight + fae/wizard",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Three against four boosted Guardians (679 health, ~13 damage per beat). Double Blast should do half the work; two big tanks hide the Size 1 Wizard. Fails if the Wizard dies before beat 35.",
+   "confidence": 42,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won at beat 60 with 36% left, 3 vs 4 boosted 38%. Fae Wizard 288 effect damage of ~880 total, plus tanks 160+162 which I had underrated. Wizard lost only 36.",
+    "surprise": 2,
+    "lesson": "Outnumbered by one with +12% and a Storm Rods/Spell Echo Wizard behind two Size 6-7 tanks beats tier 4 Guardians."
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "fae/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Druid plus wolf, outnumbered by 2 (+24%), needs three turns (~27 beats) for Bear Form. Dies before or just after becoming a Bear.",
+   "confidence": 5,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 16 after 1 turn, 3% damage done, never a Bear.",
+    "surprise": 0,
+    "lesson": "Druids cannot be alone."
+   }
+  },
+  {
+   "id": "A7.6",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "fae/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Ranger plus wolf against Wizard and Knight under Heavy Air: halved shots of ~10 into 11 armor. Only the Goblin Wizard could die.",
+   "confidence": 7,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "Lost by beat 22 with rival at 94%. All shots went to the taunting Knight (17 damage, 30 stopped); the Wizard was never touched.",
+    "surprise": 1,
+    "lesson": "Taunt plus armor shields the Wizard completely from solos."
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "fae/shaman",
+   "options": [
+    "troll/ranger",
+    "fae/shaman",
+    "fae/elementalist"
+   ],
+   "claim": "Fae Shaman acts every ~9 beats and gives a non-caster +3 damage and +2 rate each time; over a 30-beat fight the Enhances should add at least 9 damage to the Ranger or Knight. She will likely die to Blast before beat 30.",
+   "confidence": 62,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "4 triggers in 2 turns: +6 damage, +4 rate, died at beat 20.",
+    "surprise": 0,
+    "lesson": "Too short a fight for Enhance."
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "sentinelRunes",
+   "options": [
+    "felineGrace",
+    "sentinelRunes",
+    "lastStand"
+   ],
+   "claim": "Sentinel Runes gives Knight parties 2 Elementals, and each one adds 2 to every Storm Rods Blast. With Echo, Blast should go from 16 to about 24 per enemy per turn at c5r1. The powers combine better than either alone.",
+   "confidence": 72,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Blast did rise to 24 per enemy (120 on 5), but both Elementals died with 0 turns at beat 14 and seeded Spreading Curse; dropping Runes left the rival at 44% rather than 51%.",
+    "surprise": 2,
+    "lesson": "Two free bodies can make you worse off against a curse/hex Wizard."
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/wizard + elf/ranger + troll/knight + fae/shaman",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Wizard against Wizard, both with Storm Rods and Echo. Mine gets Runes Elementals, theirs has Vulnerability and Menagerie. The side whose Wizard gets his third (triple) turn first wins, before beat 35.",
+   "confidence": 60,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost in 20 beats. The rival's Wizard did get the third turn (3 turns to my 1) and 520 effect damage to my 120. But the reason was Spreading Curse: 28 triggers, 358 Hex, each summon that died raised every Blast on the rest. In Step made him faster too.",
+    "surprise": 3,
+    "lesson": "Vulnerability + Spreading Curse + Echo wipes 8 bodies in 20 beats; summons are fuel for it."
+   }
+  },
+  {
+   "id": "A8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/soldier + elf/beastmaster + troll/champion + fae/druid",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The trio here left the rival at 25%, so four should win. But Fae Druid needs ~30 beats to become a Bear and with 64 health will likely die or barely act as a Bear; he should deal the least damage of my four.",
+   "confidence": 74,
+   "instead": "Fae Ranger in the Druid's place, who shoots for 19 from the first turn.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost with rival at 11%, but the Druid was NOT the weakest: 146 damage over 7 turns, 154 health soaked, last to die; Beastmaster did 41. Whatif with Fae Ranger won with 14% left (Ranger 126 damage).",
+    "surprise": 2,
+    "lesson": "Bear Form pays from beat ~30 in long fights; still the slot choice was worth about the coin flip. Healer-less human Ranger got 150 healing from Hold the Standard off dying Skeletons' allies."
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "troll/ranger",
+    "troll/shaman",
+    "elf/archer"
+   ],
+   "claim": "Elf Archer exists here to carry Barrage: 20 damage at 60% on 6+ enemies is ~70 per turn at 13 rate, more total damage than my Wizard's normal attacks; she should top 150 damage at c3r1.",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "201 damage in 3 turns vs the Wizard's 113 from normal attacks.",
+    "surprise": 1,
+    "lesson": "67 per turn from a base 20-damage Unit."
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "barrage",
+   "options": [
+    "holdStandard",
+    "barrage",
+    "spreadingCurse"
+   ],
+   "claim": "Barrage plus Open Wounds strips 1 armor from everybody each volley. With 3 or more enemies an Archer does 1.8x or more of a single shot, so Human Archer at c1r2 or Elf Archer at c3r1 should average over 40 damage per turn.",
+   "confidence": 76,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Elf Archer 67 per turn (16 hits), Human Archer 203 in 3 turns = 68 per turn at c1r2 even in the loss, 24 and 20 armor removed.",
+    "surprise": 1,
+    "lesson": "Barrage roughly doubled the Archer (157 in 6 turns the cycle before at the same Rift)."
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/wizard + elf/archer + troll/knight + fae/shaman",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Double area damage (Echo Blast 24 each with Runes, Barrage ~12 each) against 6 bodies of mostly 56-126 health, and no enemy Wizard here to use Hex. Win before beat 40 with 40%+ left.",
+   "confidence": 82,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 25 with 55% left. Wizard 344, Archer 201 with Barrage: 545 of ~690. Same rival party had beaten my Soldier party at 11%.",
+    "surprise": 1,
+    "lesson": "Area damage on 6+ bodies is twice as fast as my best single-target party."
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/soldier + elf/beastmaster + troll/champion + fae/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Four plus 3 wolves against three plus a Recruit, no enemy Blast. Soldier with Dreamwork should lead with 150+ damage; win with half our health left.",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 25 with 90% left; Soldier 174 damage, 74 from Dreamwork, lost 0 health.",
+    "surprise": 1,
+    "lesson": "4 vs 3 is a rout; Champion took 134 of the damage."
+   }
+  },
+  {
+   "id": "A9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/ranger + fae/druid",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "A leftover pair against Goblin Wizard plus Dwarven Knight with Echo, Vulnerability and Runes: dead before the Bear at beat 30.",
+   "confidence": 7,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Dead at beat 17, rival 98%.",
+    "surprise": 0,
+    "lesson": "A pair without a wall gives a Wizard two turns at most."
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "troll/ranger",
+   "options": [
+    "troll/ranger",
+    "human/priest",
+    "elf/druid"
+   ],
+   "claim": "Troll Ranger (110 health, 23 damage, ranged) should deal more than Troll Elementalist would beside the same Archer and Champion: over 60 damage before beat 25.",
+   "confidence": 66,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "61 damage in 2 turns before dying at beat 20. The Elementalist did 32 in 2 turns by beat 36 at c1r2 the cycle before.",
+    "surprise": 0,
+    "lesson": "Damage now beats summons later in 20-beat fights."
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "vulnerability",
+   "options": [
+    "tubthumping",
+    "vulnerability",
+    "passTheTorch"
+   ],
+   "claim": "Both my Rift-holding Wizards already strike each enemy twice or more per turn, so a 25% Hex chance per hit should add 5+ Hex per fight and push the Fae Wizard past 300 effect damage while defending c7r1.",
+   "confidence": 74,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "10 Hex and 532 effect damage in 3 turns at c7r1 (288 without it in 4 turns at cycle 7). Defended with 90% left against four Units.",
+    "surprise": 2,
+    "lesson": "Wizard with Storm Rods + Echo + Vulnerability kills four Units by beat 25 on his own."
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/archer + elf/champion + troll/ranger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Three without summons on purpose: the rival's Hex and Spreading Curse feed on dying small bodies, so I leave Druid and wolf home and take +12% from being outnumbered. Barrage must kill Wizard and Shaman by beat 22. If we lose, total Hex should still be far below last time's 358.",
+   "confidence": 30,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost in 20 beats with rival at 53%. Spreading Curse gave 8 Hex instead of 358 and their Wizard's effects 222 instead of 520, yet the result was as bad as the four-Unit, 8-body party (51%).",
+    "surprise": 1,
+    "lesson": "Three Units without fodder did exactly as well as four plus four summons against that Wizard, but neither wins."
+   }
+  },
+  {
+   "id": "A10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/ranger + troll/elementalist + fae/druid",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Leftovers against Knight, Goblin Soldier, Orc Militia plus Runes: no front line, so they should lose by beat 40, but a longer fight gives the Druid a Bear turn.",
+   "confidence": 17,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 33 with rival at 87%. Druid became a Bear at his third turn and died the same moment: +90 health bought nothing, 25 damage.",
+    "surprise": 1,
+    "lesson": "Without a front the Bear arrives too late."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 6,
+   "battle": "c1r1-5-1-0",
+   "change": "with stormRods",
+   "expect": "With Storm Rods instead of nothing extra, my pair would come much closer, perhaps winning narrowly: extra body plus ~3x blasts.",
+   "before": "lost (0% against 42%)",
+   "after": "won (63% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c1r1-5-1-0",
+   "change": "with oddCouple",
+   "expect": "Odd Couple (+25% all three) on my pair flips the fight against the trio to a narrow win.",
+   "before": "lost (0% against 42%)",
+   "after": "won (86% against 0%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "with mixedCompany",
+   "expect": "A 4th party member lacking, Odd Couple does nothing for 3, so test Mixed Company: my trio lacks a melee/ranged/caster mix? With Throwing Axes the Beastmaster counts as ranged, so +20% applies; still a loss to the 390-damage Wizard, but rival under 40%.",
+   "before": "lost (0% against 55%)",
+   "after": "lost (0% against 41%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "without sentinelRunes",
+   "expect": "Without Sentinel Runes I have 2 fewer Elementals to die and spread Hex, so Spreading Curse plus Vulnerability snowballs less; but my Blast drops from 12 to 8. I guess it is still a loss, lasting longer.",
+   "before": "lost (0% against 51%)",
+   "after": "lost (0% against 44%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c3r1-8-0-1",
+   "change": "fae/druid replaced by fae/ranger",
+   "expect": "Fae Ranger instead of the Druid turns an 11% loss into a win.",
+   "before": "lost (0% against 11%)",
+   "after": "won (14% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-1-0",
+   "change": "with shieldAndSpear",
+   "expect": "With Odd Couple nothing; test Shield and Spear: 30% less attack damage on Archer and Elementalist while the Champion stands. Still a loss since the Champion fell at beat 26.",
+   "before": "lost (0% against 52%)",
+   "after": "lost (0% against 39%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-1-0",
+   "change": "without vulnerability",
+   "expect": "Without Vulnerability my trio still holds c7r1, but with 40-60% left instead of 90%.",
+   "before": "won (90% against 0%)",
+   "after": "won (67% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "The Wizard line (Storm Rods, Spell Echo, Vulnerability) decides matches. Human Wizard went from 41 effect damage in 4 turns with no powers to 231 in 3 turns; Fae Wizard did 532 in 3 turns; the rival's did 520 in 3 turns and wiped my 4 Units and 4 summons in 20 beats. He ignores armor and hits everybody.",
+   "Party size: at c1r2 Archer plus Elf Champion lost to Avenger plus Shaman with the Avenger on 7 health; the same two plus Troll Elementalist (and Combined Arms) won with 77% left. A third body is worth far more than its own damage.",
+   "But a trio beat four: Troll Avenger, Fae Wizard, Human Knight beat the +38% tier 4 Guardians with 36% left and later four rival Units with 90% left. The Wizard's powers did it, not Against the Odds, which gives only +12% per Unit.",
+   "Against the Odds never turned a solo: Troll Avenger at +24% left a trio with 82%, Troll Knight at +12% left a pair with 75%, Fae Druid at +24% left 97%.",
+   "Spreading Curse plus Vulnerability handed out 358 Hex in 20 beats when I brought 8 bodies, and 8 Hex when I brought three without summons. The result was about the same (rival at 51% and 53%).",
+   "Dreamwork makes the Soldier the best single-target dealer: 105 to 308 damage a fight, about half from Dreamwork.",
+   "Barrage took the Archers to about 67 damage per turn; Human Archer went from 157 in 6 turns to 203 in 3 at the same Rift.",
+   "Hold the Standard healed one Human Ranger for 150 in a single fight, three times, more than his own 94 health."
+  ],
+  "questions": [
+   "Is there any real answer to a Storm Rods, Echo, Vulnerability Wizard? Blast ignores armor, and Size 1-2 behind Size 6-7 Units keeps him from being hit: mine lost 0, 12 and 36 health in his three wins.",
+   "What did Changeling do? The report only says 'triggered', with no damage or target.",
+   "Combined Arms says 'each other allied Unit' and Against the Odds says 'each Unit you are outnumbered by'. Starting wolves did not count for either, but wolves did receive the Against the Odds bonus. The texts should say so.",
+   "Mixed Company triggered for Beastmaster (Throwing Axes), Wizard and Knight, so Throwing Axes seems to turn him into a ranged Unit for it. Intended? The Unit line still says melee.",
+   "Would Odd Couple beat a trio in play? It was never offered to me. One whatif turned a 0%-42% loss into an 86% win, which looks too good for one power.",
+   "Is Spreading Curse meant to be exponential? Each death passes on everything the dead Unit had, plus one."
+  ],
+  "strongest": [
+   "Wizard with Storm Rods + Spell Echo + Vulnerability Hex",
+   "Dreamwork on a Soldier",
+   "Barrage",
+   "Spreading Curse with Vulnerability",
+   "Open Wounds (stripped 14-25 armor per fight, made Dwarves soft)"
+  ],
+  "weakest": [
+   "Against the Odds",
+   "Fae Druid in short fights",
+   "Fae Shaman (+6 damage before dying)",
+   "Troll Knight and Troll Avenger alone",
+   "Whimsy (no visible effect in any report)"
+  ],
+  "feel": "The first six cycles were good: small parties, close fights, and each new body mattered. From cycle 7 most fights between full parties ended by beat 20-25 and hinged on whose Wizard got a third turn. Character mismatches: the Soldier is an attacker rather than a wall; the frail Wizard is the safest Unit on the field; Troll Avenger's and Mossblood's growth is wasted because he acts 3 times a fight; Sentinel Runes can hurt its owner against a curse Wizard. Holding Units being locked in made cycle 5 dull for me, since I had one free Unit and nothing it could win."
+ }
+}

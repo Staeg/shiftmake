@@ -354,7 +354,15 @@ export function blocker(match: Match, who: number): string | null {
   const player = match.players[who]!;
   if (player.raceOffer) return 'Choose a race first.';
   if (player.draft) return 'Finish your draft first.';
+  if (canDraft(match, who)) return 'Draft first.';
   return null;
+}
+
+/** Can this player open a draft now? */
+export function canDraft(match: Match, who: number): boolean {
+  const player = match.players[who]!;
+  if (match.finished || player.raceOffer || player.draft || player.essence < DRAFT_COST) return false;
+  return draftableUnits(match, player).length > 0 || (['race', 'class', 'synergy'] as const).some((kind) => draftablePowers(player, kind, []).length > 0);
 }
 
 // ---- Resolution --------------------------------------------------------------

@@ -1,0 +1,855 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "goblin",
+    "dwarf",
+    "orc",
+    "troll"
+   ],
+   "claim": "Goblin brings a Wizard and offers 3 caster classes (shaman, necromancer, wizard); its 11 rate should give the Wizard about 11 Blasts per 100 beats and it should out-damage our Dwarf Knight in shared battles despite 60 health",
+   "confidence": 65,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "9 turns in 81 beats, 149 damage vs the Knight's 60",
+    "surprise": 0,
+    "lesson": "Goblin Wizard is the damage in the pair; Knight only protects"
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "goblin",
+    "dwarf",
+    "orc",
+    "troll"
+   ],
+   "claim": "Dwarf Knight with 11 armor should reduce 12-19 damage hits to 1-8 and Taunt should keep the goblin Wizard alive to the end of most Guardian fights",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Armor stopped 88 of 120; Wizard lost 0",
+    "surprise": 0,
+    "lesson": "Dwarf Knight nullifies low-damage single attackers"
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "dwarf/necromancer",
+    "dwarf/avenger",
+    "goblin/soldier"
+   ],
+   "claim": "Dwarf Avenger (~228 health, 3 armor) can hold a tier 1 Rift alone: it should beat the Troll Shaman in about 90 beats losing under half its health, which the Dwarf Necromancer (96 health) could barely do",
+   "confidence": 80,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Won solo at beat 100, 58% left, lost 95",
+    "surprise": 0,
+    "lesson": "Solo Avenger clears tier 1 but does not hold against pairs"
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "sentinelRunes",
+   "options": [
+    "stallWarts",
+    "sentinelRunes",
+    "arcaneChoir"
+   ],
+   "claim": "With Knight+Wizard, the first enemy hit aimed at the Wizard should be ambushed by 2 Elementals (55 health, 4 armor each) in nearly every fight, adding 10%+ of our damage and soaking hits off the 60-health Wizard",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Did nothing in 2 fights (single melee attackers were taunted), then vs Troll Elementalist triggered at once: 24 damage, 2 Elementals",
+    "surprise": 1,
+    "lesson": "Triggers only when an enemy acts before the Knight's first Taunt or outnumbers us; not nearly every fight. It and Taunt fight each other"
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/knight + goblin/wizard",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Human Avenger has 209 health and our pair plus runes deals about 3 a beat, so it dies by beat 80 while its 15 damage does only 4 to the Knight. The Wizard should survive. Risk is only the rival's pair",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Avenger died at beat 81; Knight lost 32 (4 per hit), Wizard lost 0. Every attack was taunted, so Runes were not needed",
+    "surprise": 0,
+    "lesson": "Against a single attacker Knight taunt is total protection"
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/avenger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Avenger beats Troll Shaman alone with more than half health left; loses only if the rival also comes with a pair",
+   "confidence": 60,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat the Shaman at beat 100 with 58% left, then lost at beat 50 to Archer+Ranger who dealt 212",
+    "surprise": 1,
+    "lesson": "Two ranged Units out-damage a solo 228 health Avenger more than twofold"
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "goblin/shaman",
+   "options": [
+    "dwarf/elementalist",
+    "dwarf/necromancer",
+    "goblin/shaman"
+   ],
+   "claim": "Goblin Shaman (~12 rate) Enhances about 5 times in 50 beats, so the Avenger should finish near 29 damage and 19 rate and deal over 120 by beat 50, versus 52 when it fought alone on c1r2",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "4 turns, 8 Enhance events counted (+12 damage, +8 rate); Avenger dealt 99 by beat 40 vs 52 by beat 50 alone. On pace for the 120 by 50",
+    "surprise": 0,
+    "lesson": "Shaman roughly doubles its partner by beat 40 and adds 34 of its own"
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "stormRods",
+   "options": [
+    "horde",
+    "stormRods",
+    "noLossTooSmall"
+   ],
+   "claim": "Storm Rods gives our Wizard a 55 health body, 8 damage Blasts while it lives, and 2 extra strikes every third turn: Wizard party damage per beat should rise by at least 60% over the 149 in 81 beats of last cycle",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Wizard 100 + Elemental 21 in 45 beats = 2.7 per beat, vs 149 in 81 = 1.8 before: +46% per beat for wizard side even against a 5 armor Soldier rather than 1",
+    "surprise": 1,
+    "lesson": "Slightly below the 60% claimed but armor was higher; Elemental is a real body"
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "dwarf/avenger + goblin/shaman",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Archer+Ranger have 165 health and lose 4 a turn to Decay. A snowballing Avenger should kill the first by beat 35 and win by beat 55 with the Avenger low; if the Shaman dies in the first 25 beats we lose",
+   "confidence": 64,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Ranger dead at beat 33, Archer at 40; Avenger survived with ~70 health, Shaman with 4",
+    "surprise": 1,
+    "lesson": "Faster than expected; adding a 64 health Shaman flipped a 39% loss into a win"
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "orc",
+    "elf",
+    "human"
+   ],
+   "claim": "Orc Champion (154 health, 23 damage, 12 rate) and Soldier are the fighters my casters lack; a Champion with a Goblin caster partner should deal over 100 damage in its first battle and Frenzy should add 5+ damage by its end",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Champion dealt 132, 2 kills, Frenzy +8, Seeing Red +150 readiness",
+    "surprise": 0,
+    "lesson": "Seeing Red also fires on summons, worth 2 of the Champion's 6 turns"
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "goblin/necromancer",
+   "options": [
+    "dwarf/soldier",
+    "orc/beastmaster",
+    "goblin/necromancer"
+   ],
+   "claim": "Goblin Necromancer should raise at least 2 Skeletons per fight where the enemy has wolves or partners, and those plus itself should deal 60+ damage in the Beastmaster fight. The Dwarf Soldier would be safer but adds less",
+   "confidence": 60,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "2 Skeletons raised, but they took 0 turns; Necromancer dealt 53 itself",
+    "surprise": 1,
+    "lesson": "Corpses arrive late: Skeletons at 8 rate from 0 readiness need 13 beats and the fight is over"
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "horde",
+   "options": [
+    "horde",
+    "dreamwork",
+    "lastStand"
+   ],
+   "claim": "Horde: every party I own has a Goblin. Wizard with Knight+Elemental gets +6 per normal hit (13 to 19), Shaman and Necromancer +3 or more each. Expect 30+ extra damage per battle, most with Skeletons or Elementals out",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "+15, +15 and +30 extra damage in three defenses (60 total)",
+    "surprise": 0,
+    "lesson": "Horde pays most with Wizard+Elementals"
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/necromancer",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Beastmaster plus two Wolves have 185 health and no armor; we deal about 4.5 a beat and should win by beat 45 with the Champion alive. Losing would mean Throwing Axes and Pack focus killed the Champion before two enemies fell",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Won at beat 44 with Champion alive, but Champion on ~24 of 154 health (after 20 Valor); 194 damage taken, much closer than 76% suggested. Open Wounds x12 pushed armor negative and let in 34",
+    "surprise": 1,
+    "lesson": "Open Wounds is worth 1 extra damage per previous hit on a zero-armor target, and Corrosion does not stop negative armor"
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "A bad matchup: a lone Orc Soldier (143 health, 3 armor) faces Soldier+Ranger with 270 health dealing about 4 a beat. It should die before beat 50 having dealt under 130 damage and killed nobody, even with Frenzy",
+   "confidence": 3,
+   "instead": "Hold it back until it has a partner, or give it the Necromancer; a lone Unit into a tier 2 Rift is a wasted trip",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 33 dealing 84, killed nobody, Frenzy +10",
+    "surprise": 0,
+    "lesson": "Solo into tier 2 is just scouting; Guardians still lost 35% health"
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "dwarf/elementalist",
+   "options": [
+    "dwarf/elementalist",
+    "orc/militia",
+    "goblin/militia"
+   ],
+   "claim": "Dwarf Elementalist (96 health, 3 armor, ~8 rate) summons its first Elemental around beat 25 and a second at 50; paired with our Orc Soldier it should add 50+ damage plus a body per fight, and later feed Storm Rods. In fights under 30 beats it should look useless",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "2 turns, 21 damage, Elemental arrived at beat ~25 and took 0 turns. The useless-under-30-beats part held",
+    "surprise": 1,
+    "lesson": "Conjure at 8 rate is too slow for tier 2 fights that end by beat 33"
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "vulnerability",
+   "options": [
+    "aleHearty",
+    "vulnerability",
+    "arcaneChoir"
+   ],
+   "claim": "Against 2-3 enemies the Wizard blasts 5+ times, so each enemy should average about 1 Hex and Blast should do about 35% more: 25+ extra damage in the next defense of c1r3 against several enemies. Ale and Hearty looked like a net loss on an Enhanced Avenger",
+   "confidence": 60,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Only tested on one enemy (Against the Odds Troll Knight): 2 Hex from 10 blasts, Blast averaged 12.9 instead of 8-10, about +37. Not yet seen against 2-3 enemies",
+    "surprise": 1,
+    "lesson": "Blast ignores armor, so Hex on a tank is worth a lot: 129 Blast damage while armor ate 136 of normal hits"
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/soldier + dwarf/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Probing: 402 health trio with Mossblood and Dreamwork beats a pair with 239 health. We should kill the Ranger at best and lose by beat 45. It costs nothing as both are free",
+   "confidence": 8,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 33 as expected but killed nobody and only removed 14% of their health; Soldier died at beat 15 before its third turn",
+    "surprise": 1,
+    "lesson": "Dreamwork Soldier (132 dealt in 33 beats) is the top damage in that trio"
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "goblin/militia",
+   "options": [
+    "goblin/militia",
+    "orc/militia",
+    "dwarf/soldier"
+   ],
+   "claim": "Goblin Militia attacks at ~16 rate and Horde counts its Recruit, so in a trio it hits for ~20 and should be the top damage dealer of its party (100+ in a 35 beat fight) despite 76 health",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "117 damage in 6 turns, top of party (Soldier 104), Recruit another 50; Horde +57",
+    "surprise": 0,
+    "lesson": "Horde turns the 11 damage Militia into a 20 damage hitter at the best rate in the game"
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "menagerie",
+   "options": [
+    "overwhelmHex",
+    "martyrsZeal",
+    "menagerie"
+   ],
+   "claim": "Menagerie fixes what I saw 4 times: Skeletons and conjured Elementals dying or ending with 0 turns. With 50 readiness and +25% stats, each summon should average at least 1 turn, and summons should deal 40+ per battle",
+   "confidence": 75,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "c1r1: Recruit 5 turns 50 damage, conjured Elemental 1 turn 13 damage (0 turns last time) = 63; c1r3 Elemental 4 turns 28 vs 3 turns 21 before",
+    "surprise": 0,
+    "lesson": "Mostly pays on summons present from the start; conjured ones now get their one turn"
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/champion + dwarf/avenger + goblin/shaman",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Guardians have ~420 health with Wolves and deal ~8 a beat; we have 446 health and an Enhanced Champion. We should win around beat 45 with the Avenger or Champion under half. The rival has only one new Unit free, so nobody contests. We lose if the Champion dies before beat 25",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Won, but at beat 60 not 45, with 15% health left. Avenger died at 42; Champion dealt 277 in 9 turns and was carried by Enhance (+21 damage shared), Frenzy +16, Seeing Red +150 readiness",
+    "surprise": 1,
+    "lesson": "Champion+Shaman+Seeing Red is a true engine; the Avenger is just a wall"
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/soldier + goblin/militia + dwarf/elementalist",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Beastmaster+Wizard with Wolves is 268 health; we deal ~7.5 a beat and should win by beat 40. Main risk is Blast plus Pack killing the 76 health Militia and Recruit before beat 20",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Won at beat 42 with 42% left. The feared loss of Militia did not happen (lost 24); the Elementalist died instead to 96 Blast damage and hits",
+    "surprise": 1,
+    "lesson": "Militia bodies were largely ignored; Blast did 96 across the board"
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "dwarf/beastmaster",
+   "options": [
+    "dwarf/beastmaster",
+    "orc/avenger",
+    "dwarf/soldier"
+   ],
+   "claim": "Dwarf Beastmaster brings 2 Wolves boosted by Menagerie (~56 health, 10 damage, 50 readiness) that each add 3 to Goblin hits and leave corpses for the Necromancer. Wolves should out-damage the Beastmaster at least 2 to 1, and the Necromancer should raise 2+ Skeletons that act",
+   "confidence": 68,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Wolves 87 damage vs Beastmaster 26 (3.3 to 1); 2 Skeletons raised, each took 1 turn for 24 total",
+    "surprise": 0,
+    "lesson": "The Beastmaster itself is dead weight; the Wolves are the Unit"
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "inStep",
+   "options": [
+    "gallowsworn",
+    "crackExploits",
+    "inStep"
+   ],
+   "claim": "In Step: Knight 6 to ~8.5 beside the Wizard, Elementalist 8 to 12 and Soldier 11 to 13 beside the Militia, Avenger 9 to 10. The slow Units should take about 25% more turns per beat than in the same Rift before",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "c1r1 defense: Elementalist took 4 turns in 40 beats vs 2 in 27 before, Soldier 6 in 40 vs 5 in 42 (+7 rate total); c5r1 Avenger only +2",
+    "surprise": 0,
+    "lesson": "Strong only beside the 16 rate Militia"
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "goblin/necromancer + dwarf/beastmaster",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Underdog: Archer+Elementalist+Champion have 318 health plus Mossblood's save and deal ~8 a beat against our ~300 with Wolves. Wolves should soak enough that we take one or two of them down, but we likely lose around beat 45",
+   "confidence": 28,
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 43 as called, but no enemy went down; they kept 52% thanks to Valor (60 healing). Archer alone dealt 199",
+    "surprise": 1,
+    "lesson": "Valor healing 20 to all on each kill punishes fragile parties twice"
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "troll",
+    "fae",
+    "human"
+   ],
+   "claim": "Human Wizard turns on Storm Rods and Vulnerability Hex in a second party, and Combined Arms gives it +36% in a party of 4. It should be the top damage dealer (180+ counting Blast) in its first battle against 3+ enemies",
+   "confidence": 76,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Human Wizard 83+390 = 473 damage in 4 turns, 5 kills; the Orc Champion next at 54",
+    "surprise": 2,
+    "lesson": "I set the bar at 180 and it did 2.6 times that. One Wizard with 4 support powerups is a party by itself"
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "orc/avenger",
+   "options": [
+    "goblin/soldier",
+    "orc/avenger",
+    "dwarf/necromancer"
+   ],
+   "claim": "Orc Avenger (209 health, 11 rate) gives my second party its Orc. In a party of 4 it should soak 100+ damage, gain 10+ from Frenzy, and deal 80+ in a 40 beat fight",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Soaked 209, Frenzy +11, dealt 108 by death at beat 40",
+    "surprise": 0,
+    "lesson": "Size 7 orc without armor is an effective damage sponge that hits back"
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "overwhelmHex",
+    "spellEcho",
+    "passTheTorch"
+   ],
+   "claim": "Spell Echo doubles Blast while 2 enemies stand. On the Wolves+Elemental party at c5r1 (6 targets) each Wizard attack should do 80+ Blast damage in total; expect Blast to be over a third of that party's damage",
+   "confidence": 85,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "390 Blast damage in 4 turns = 97 per turn, 55% of party damage; Echo alone 175",
+    "surprise": 1,
+    "lesson": "Echo doubles Hex chances too: 11 Hex in 4 turns"
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/wizard + orc/champion + goblin/shaman + dwarf/avenger",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "They have ~590 health with Wolves and Elemental but Blast with Echo hits all 6 bodies twice; Wolves and Wizard should be dead by beat 25 and we win by beat 35. The Avenger is a wall their Blast barely dents. We lose only if the Wizard dies before its third attack",
+   "confidence": 74,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won at beat 27 with 55% left; Wolves dead 17-20, Wizard at 20. But their Blast hit us for 160 in 2 turns (they had Spell Echo too), denting everyone evenly",
+    "surprise": 1,
+    "lesson": "Our Wizard did 473 of ~700 damage; the other three Units are escorts"
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/ranger + orc/avenger + dwarf/beastmaster + goblin/necromancer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "~640 health with Wolves against ~480 (with Against the Odds); we deal ~13 a beat and win by beat 42. Orc Avenger's Size 7 and Wolves should keep the Ranger alive past beat 30, and the Ranger or Necromancer should top our damage",
+   "confidence": 74,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 46 (called 42), 25% left; Ranger alive throughout and top with 231, Orc Avenger 209 absorbed",
+    "surprise": 0,
+    "lesson": "Ranger+Combined Arms+Hold the Standard is an excellent carry; the Beastmaster did 20"
+   }
+  },
+  {
+   "id": "B7.6",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Bad matchup: a lone Knight with 9 armor against Open Wounds, which strips 1 armor per hit. It should die before beat 45, kill nobody, and armor should have stopped under 70 damage",
+   "confidence": 4,
+   "instead": "Put the Knight in a party with casters it can Taunt for, or keep it home; a tank with nobody to protect is wasted",
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 31, dealt 35, armor stopped 45, killed nobody. Combined Arms, Hold the Standard and In Step did nothing alone",
+    "surprise": 1,
+    "lesson": "Sentinel Runes on death gave more damage (78) than the Knight did alive (35)"
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "goblin/soldier",
+   "options": [
+    "goblin/soldier",
+    "orc/militia",
+    "human/soldier"
+   ],
+   "claim": "Goblin Soldier (~104 health, 3 armor, 40 starting readiness) partners the idle Human Knight. With 2 Rune Elementals up Horde gives it +9, so it should hit for 20+ and deal 80+ in a 40 beat fight",
+   "confidence": 62,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "143 damage in 10 turns by beat 71, about 80 by beat 40; Horde +39",
+    "surprise": 0,
+    "lesson": "Goblin Soldier is the best body-for-damage goblin; survives long"
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "spreadingCurse",
+   "options": [
+    "stallWarts",
+    "mitosis",
+    "spreadingCurse"
+   ],
+   "claim": "Spreading Curse with Vulnerability: once Blast kills a Wolf or Elemental, every survivor gains 1+ Hex and Blast grows 50% per Hex. In the next Wizard fight against 5+ bodies, total Hex should exceed 20 (11 last time) and late Blasts should do 25+ each",
+   "confidence": 80,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "c5r1: +358 Hex, Blast 520 in 3 turns (20 blasts +16 echoes), 8 enemy bodies dead by beat 20. c3r1: +120 Hex but no payoff there as no Wizard",
+    "surprise": 3,
+    "lesson": "Each death copies all Hex to everyone, so chained deaths double it. Enemy summons feed it. This is an infinite-combo card"
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "human/knight + goblin/soldier",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "318 health trio dealing ~8 a beat vs our ~315 plus 2 Rune Elementals (138). Runes must trigger in the first 15 beats and the Archer must die before beat 30 for us to win; about even, a bit worse because Valor heals them",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 85 with them at 22%: Archer and Champion died at 42 and 40, but the Troll Elementalist and 2 Elementals ground down my Soldier. Runes did trigger",
+    "surprise": 1,
+    "lesson": "In an 85 beat fight Conjure finally matters: Elemental bodies with armor stopped 28 and soaked 102"
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/militia",
+   "options": [
+    "human/soldier",
+    "dwarf/soldier",
+    "orc/militia"
+   ],
+   "claim": "Orc Militia plus Recruit (~155 health together) completes a trio at c1r2 and each body adds 3 to the Goblin Soldier's hits. Militia+Recruit should deal 90+ in a 40 beat fight",
+   "confidence": 68,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Militia 93 + Recruit 18 = 111 by beat 40",
+    "surprise": 0,
+    "lesson": "Orc Militia keeps up with the Goblin one without any powerup"
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "gallowsworn",
+   "options": [
+    "gallowsworn",
+    "thrillHunt",
+    "overflow"
+   ],
+   "claim": "Gallowsworn: a Goblin is in every party and usually dies first in close fights. Each death should give a final hit of 40+ damage (Necromancer or Militia with Horde, doubled), about one per contested fight",
+   "confidence": 66,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Fired twice in two losses: 22 (Militia) and 24 (Necromancer) damage, not 40+; one kill drained 10 readiness",
+    "surprise": 1,
+    "lesson": "By the time the Goblin dies its allies are dead, so Horde adds little to the final hit"
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "human/knight + goblin/soldier + orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "The pair took them to 22% last cycle; an extra Militia and Recruit add ~2.5 damage a beat and 155 health. We should kill the Archer before beat 30 and win by beat 50 before a second Elemental matters",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 40 with 52% left; Archer dead at 22, Champion 26. Barrage did 203 in 3 turns, so it was not free",
+    "surprise": 0,
+    "lesson": "Knight+Runes+Horde goblin is a solid cheap core: Rune Elementals 75 damage + Horde 75"
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/archer",
+   "options": [
+    "human/priest",
+    "orc/beastmaster",
+    "human/archer"
+   ],
+   "claim": "Human Archer gives my second free party a Human and a ranged Unit, switching on Mixed Company; at +36% and +20% it should have ~137 health and hit for ~31, dealing 120+ in a 30 beat fight and topping that party. The Priest would heal but dies to focus and deals nothing",
+   "confidence": 68,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "290 damage in 9 turns, 4 kills, top of party ahead of the Necromancer's 183; lost 89, healed 24, survived. The report does not show the claimed ~137 starting health",
+    "surprise": 1,
+    "lesson": "Ranged Human in a party of 4 is the best non-Wizard carry: Ranger did 231, 297 and 181 in the other fights"
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "stallWarts",
+    "saintbane",
+    "mixedCompany"
+   ],
+   "claim": "Mixed Company: both attacking parties have melee, ranged and caster, so 8 Units gain 20% health, damage and rate, the biggest single power I could add for the last cycle. Reports should show about +120 health per party",
+   "confidence": 80,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "+85 health, +14 damage, +8 rate at c1r1 (won) and +95, +12, +11 at c7r1 (lost); health was below the 120 claimed. Did nothing for 2 defending parties",
+    "surprise": 1,
+    "lesson": "Good but conditional: only parties with all three attack types"
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/ranger + orc/avenger + goblin/militia + dwarf/elementalist",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "I need this tier 4 to win the match. ~650 health and ~18 a beat vs ~760 health with Against the Odds. It comes down to the Fae Wizard: its Echo Blast is worth ~13 a beat, so we win only if it dies before beat 25",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 25 with them at 90%. Fae Wizard took 0 damage and did 603 (268 Blast, 264 Echo) in 3 turns",
+    "surprise": 2,
+    "lesson": "Right about what decides it, badly overconfident at 42%. Size 1 plus Taunt means nothing can reach the Wizard"
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/archer + goblin/necromancer + orc/soldier + dwarf/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "No Wizard here, so my Wolves survive longer. They dealt 17 a beat last cycle and we match that with ~650 health vs ~680. Coin flip decided by whether the Dreamwork Soldier falls before beat 25",
+   "confidence": 44,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Won at beat 47 with 37% left. The Soldier did NOT fall before 25 (died 42) and dealt 263, yet we won: Necromancer lost 0 health and did 183, summons 285",
+    "surprise": 2,
+    "lesson": "Necromancer+Wolves+Menagerie+Horde finally came together in a longer fight without enemy Blast"
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 5,
+   "battle": "c1r1-4-0-1",
+   "change": "with explosion",
+   "expect": "With Explosion Corpse the two Skeletons act at once and weaken enemies, but we still lose since the Champion dies near beat 30; rival health left should fall from 61% to about 45%",
+   "before": "lost (0% against 61%)",
+   "after": "lost (0% against 53%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-1-0",
+   "change": "without spellEcho",
+   "expect": "Without Spell Echo we still win, but around beat 35 with about 30% health, since Blast drops from 390 to about 200",
+   "before": "won (55% against 0%)",
+   "after": "won (11% against 0%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-0-1",
+   "change": "without spreadingCurse",
+   "expect": "Without Spreading Curse we should still win but around beat 30 with under 25% health; Blast about 250-300 instead of 520",
+   "before": "won (51% against 0%)",
+   "after": "won (53% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-10-1-0",
+   "change": "human/ranger replaced by human/wizard",
+   "expect": "With our own Human Wizard instead of the Ranger it becomes a race of Echo Blasts; I expect about even, with whoever's Wizard gets its second turn first winning",
+   "before": "lost (0% against 90%)",
+   "after": "won (77% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r1-10-1-0",
+   "change": "without menagerie",
+   "expect": "Without Menagerie the Skeletons and Wolves do about 100 less damage and we lose narrowly",
+   "before": "won (37% against 0%)",
+   "after": "won (44% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "One supported Wizard is a whole party. Human Wizard did 473 of ~612 party damage in 4 turns (cycle 7), 570 of ~684 in 3 turns (cycle 8), 301 of ~437 in 3 turns (cycle 10). The rival's Fae Wizard did 603 of ~813 in 3 turns, took 0 damage, and decided the tier 4 Rift and the match. Storm Rods + Spell Echo + Vulnerability Hex multiply each other and Blast ignores armor.",
+   "Swapping one Unit, Human Ranger for Human Wizard, in the lost cycle 10 fight at c7r1 turned 0% vs 90% into 77% vs 0% (single replay). No other Unit choice came near that.",
+   "Spreading Curse grows exponentially: each death copies the dead Unit's Hex to everyone, so 6 Hex from Vulnerability became +358 in one fight. But dropping it in a replay still won with the same health (51% vs 53%), 20 beats later. It looks broken and was mostly win-more there; without a Wizard its +120 Hex did literally nothing.",
+   "Summons feed the enemy Wizard: every Wolf, Skeleton and Elemental is another Blast target and another Hex carrier. My summoner party lost to a Blast+Barrage party in 25 beats (Blast 135 + Echo 96 + Barrage 201) but beat a Wizard-less party that had just won with 90% left.",
+   "Necromancer and Elementalist are too slow without help: before Menagerie, all 5 Skeletons/conjured Elementals I raised in fights took 0 turns. After it they usually got 1-2. Yet dropping Menagerie in the final c1r1 fight still won (44% vs 37%), so I overrated it.",
+   "Goblin + Horde makes an 11 damage Militia a 20 damage hitter at 16 rate (117 and 125 damage, top of its party twice).",
+   "Goblin Wizard + Dwarf Knight held a tier 1 Rift for all 10 cycles and never dropped below 75% health."
+  ],
+  "questions": [
+   "Can a high-Size or Taunt screen ever be bypassed to reach a Size 1 Wizard? The Fae Wizard lost 0 health in 25 beats against 4 attackers. I found no counter except my own Wizard.",
+   "Is Hex on enemies without a payoff powerup meant to be entirely dead? Spreading Curse logged 120 Hex twice in a Wizard-less party with no effect.",
+   "Did dropping Menagerie really not matter, or was that one lucky replay? The breakdown showed 100+ less summon damage but the Archer and Soldier did more.",
+   "Report counts are hard to read: 'Sentinel Runes x4: 2 summons', 'Seeing Red x2: +75 readiness', 'Mixed Company x12' count events rather than triggers, so I could not tell how often something fired.",
+   "Does Against the Odds count only Units or summons too? It seems to be Units only, but the text does not say.",
+   "How does Changeling treat a stolen Unit's kills and damage in the report? It fired in many fights and I could never see what it did."
+  ],
+  "strongest": [
+   "human/wizard with stormRods, spellEcho, vulnerability",
+   "spellEcho",
+   "horde",
+   "combinedArms",
+   "human/ranger",
+   "human/archer"
+  ],
+  "weakest": [
+   "dwarf/beastmaster itself (18-32 damage per fight; the Wolves are the Unit)",
+   "dwarf/elementalist in fights under 30 beats",
+   "gallowsworn (22-24 damage per death)",
+   "human/knight alone (35 damage; its death Runes did 78)",
+   "seeingRed on parties that lose"
+  ],
+  "feel": "Close to the end (39-41). Early cycles were about pairs, tanks and matchups and were the most interesting. From cycle 7 on the question was only who has a Wizard and whether it gets its second turn. Character mismatches: the Wizard is fragile on paper but among the safest Units in play; armor on big tanks is irrelevant to Blast (Knights lost 250+ health while armor stopped under 100); the Beastmaster is a delivery van for Wolves; the Shaman is a proper support, dealing modest damage but doubling a Champion or Avenger. Holding Units being locked in made overcommitting a real decision, which I liked."
+ }
+}

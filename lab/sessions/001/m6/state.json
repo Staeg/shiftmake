@@ -1,0 +1,3319 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 606,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2584417706,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 47,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     37,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3203454503,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn",
+       "mixedCompany"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 33,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     87
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3761800838,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn",
+       "mixedCompany"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 20,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     53
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2060459744,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 25,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     90
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 459742986,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     90,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3743060367,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 40,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     52,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1114052772,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 17,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     98
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1986020252,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "knight"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes",
+       "barrage"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse",
+       "gallowsworn"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     55,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 974274234,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 85,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     22
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3998775229,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 65,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     11
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2850712011,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "knight"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho",
+       "sentinelRunes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 20,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     51
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 868149880,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 16,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     97
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-7-1-0",
+   "cycle": 7,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3506406465,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 47,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     89
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-7-0-1",
+   "cycle": 7,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 956170718,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 22,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     94
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2920032726,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 46,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     25,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3884312628,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep",
+       "holdStandard",
+       "combinedArms",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 27,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     55,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-0-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 2441914347,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods",
+       "whimsy",
+       "changeling",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 60,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     36,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-6-0-1",
+   "cycle": 6,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2547181645,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 40,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     82
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1574458140,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 43,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     52
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-6-0-1",
+   "cycle": 6,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1396252481,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie",
+       "inStep"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 30,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     64,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-5-1-0",
+   "cycle": 5,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 4156872470,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 42,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     42,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 2353566816,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms",
+       "againstOdds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 54,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     75
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 758153166,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability",
+       "menagerie"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "ranger"
+       },
+       {
+        "race": "elf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 60,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     15,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2571845875,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 40,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     61,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3500435718,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 34,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     77,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-4-1-0",
+   "cycle": 4,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3672283913,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork",
+       "combinedArms"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 33,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     86
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3922274652,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 44,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     15,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 558454157,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     2
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4182114266,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 27,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     93
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1938417219,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds",
+       "mossblood",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 33,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     80,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 670259622,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods",
+       "seeingRed",
+       "horde"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 33,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     65
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2337826968,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 40,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     25,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 136108451,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "throwingAxes",
+       "openWounds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes",
+       "stormRods"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     83
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3986086915,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "throwingAxes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     40,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2304419712,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     81,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3861484125,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 100,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     58,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 374716975,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "throwingAxes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "sentinelRunes"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     39,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1598506296,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "sentinelRunes"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 81,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     88,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 41,
+   "essence": 0,
+   "races": [
+    "elf",
+    "human",
+    "troll",
+    "fae"
+   ],
+   "roster": [
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "0-human/archer",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "0-elf/ranger",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "0-human/soldier",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "0-troll/champion",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "0-troll/elementalist",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "0-elf/champion",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "0-human/wizard",
+     "rift": "c3r1"
+    },
+    {
+     "race": "troll",
+     "cls": "knight",
+     "id": "0-troll/knight",
+     "rift": "c3r1"
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "0-troll/avenger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "fae",
+     "cls": "wizard",
+     "id": "0-fae/wizard",
+     "rift": "c7r1"
+    },
+    {
+     "race": "fae",
+     "cls": "druid",
+     "id": "0-fae/druid",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "0-fae/ranger",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "0-human/knight",
+     "rift": "c7r1"
+    },
+    {
+     "race": "fae",
+     "cls": "shaman",
+     "id": "0-fae/shaman",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "0-elf/archer",
+     "rift": "c3r1"
+    },
+    {
+     "race": "troll",
+     "cls": "ranger",
+     "id": "0-troll/ranger",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "throwingAxes",
+    "openWounds",
+    "mossblood",
+    "dreamwork",
+    "combinedArms",
+    "againstOdds",
+    "stormRods",
+    "whimsy",
+    "changeling",
+    "spellEcho",
+    "sentinelRunes",
+    "barrage",
+    "vulnerability"
+   ],
+   "discovered": [
+    {
+     "race": "troll",
+     "cls": "knight"
+    },
+    {
+     "race": "troll",
+     "cls": "ranger"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 13
+  },
+  {
+   "name": "B",
+   "vp": 39,
+   "essence": 0,
+   "races": [
+    "goblin",
+    "dwarf",
+    "orc",
+    "human"
+   ],
+   "roster": [
+    {
+     "race": "goblin",
+     "cls": "wizard",
+     "id": "1-goblin/wizard",
+     "rift": "c1r3"
+    },
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "1-dwarf/knight",
+     "rift": "c1r3"
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "1-dwarf/avenger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "shaman",
+     "id": "1-goblin/shaman",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "1-orc/champion",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "1-orc/soldier",
+     "rift": "c1r1"
+    },
+    {
+     "race": "goblin",
+     "cls": "necromancer",
+     "id": "1-goblin/necromancer",
+     "rift": "c1r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "elementalist",
+     "id": "1-dwarf/elementalist",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "militia",
+     "id": "1-goblin/militia",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "beastmaster",
+     "id": "1-dwarf/beastmaster",
+     "rift": "c1r1"
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "1-human/knight",
+     "rift": "c1r2"
+    },
+    {
+     "race": "human",
+     "cls": "ranger",
+     "id": "1-human/ranger",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "1-orc/avenger",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "soldier",
+     "id": "1-goblin/soldier",
+     "rift": "c1r2"
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "1-orc/militia",
+     "rift": "c1r2"
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c1r1"
+    }
+   ],
+   "powers": [
+    "sentinelRunes",
+    "stormRods",
+    "seeingRed",
+    "horde",
+    "vulnerability",
+    "menagerie",
+    "inStep",
+    "holdStandard",
+    "combinedArms",
+    "spellEcho",
+    "spreadingCurse",
+    "gallowsworn",
+    "mixedCompany"
+   ],
+   "discovered": [
+    {
+     "race": "human",
+     "cls": "avenger"
+    },
+    {
+     "race": "human",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "elementalist"
+    },
+    {
+     "race": "dwarf",
+     "cls": "beastmaster"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 13
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "troll",
+     "cls": "knight"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "troll",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "avenger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "soldier"
+    },
+    {
+     "race": "troll",
+     "cls": "ranger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "elementalist"
+    },
+    {
+     "race": "dwarf",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "quakes",
+   "guardians": [
+    {
+     "race": "elf",
+     "cls": "champion"
+    },
+    {
+     "race": "human",
+     "cls": "wizard"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "dwarf",
+     "cls": "necromancer"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  }
+ ]
+}

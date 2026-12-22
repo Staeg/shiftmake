@@ -1,0 +1,2899 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 222,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2067362160,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     34
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 2327201774,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty",
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho",
+       "stormRods"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 138,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     15
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 4291063782,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "elf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 38,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1001953092,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 59,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     88,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 950296188,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 51,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     8,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3495932466,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 78,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     74,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1925936698,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "elf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 50,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     64
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2552589064,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch",
+       "aleHearty"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 65,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     52,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3340037099,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "elf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 54,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     79,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 590507279,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods",
+       "passTheTorch"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 60,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     81,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-7-1-0",
+   "cycle": 7,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 293205931,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 37,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     18
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1217005306,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds",
+       "combinedArms",
+       "tubthumping",
+       "mixedCompany"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 68,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     76
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-0-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 323864901,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell",
+       "combinedArms",
+       "holdStandard",
+       "stormRods"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "goblin",
+        "cls": "champion"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 155,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     8,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-6-0-1",
+   "cycle": 6,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 248437177,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal",
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth",
+       "openWounds"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 94,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     69
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-5-1-0",
+   "cycle": 5,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 513085248,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt",
+       "martyrsZeal"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     33,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1834706760,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire",
+       "rowdyRegrowth"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 56,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     86,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2055971476,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 13,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     95,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 2330881863,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor",
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 54,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     59,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3568892559,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 47,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     42
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2138552765,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "militia"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 36,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     81,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 581488352,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "elf",
+        "cls": "militia"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 42,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1350578324,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood",
+       "silvershot",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed",
+       "mossblood",
+       "forestFriends"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 163,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2599428783,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 17,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4050379154,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 80,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     44,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 590362789,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "malediction",
+       "anointed"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts",
+       "firstBlood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 259,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     37,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2661698045,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 33,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2593206048,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 48,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2265637460,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 63,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     4
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2832614238,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 160,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     86,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4090326075,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     51,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 877533421,
+    "mutator": "momentum",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 97,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     17,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3551557195,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 157,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     67,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 975023470,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 54,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     66,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1611327674,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "malediction"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 245,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     58,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 30,
+   "essence": 0,
+   "races": [
+    "orc",
+    "dwarf",
+    "elf",
+    "human"
+   ],
+   "roster": [
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "0-orc/champion",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "0-dwarf/knight",
+     "rift": "c1r2"
+    },
+    {
+     "race": "dwarf",
+     "cls": "soldier",
+     "id": "0-dwarf/soldier",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "0-dwarf/avenger",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "0-elf/ranger",
+     "rift": "c1r2"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "0-orc/soldier",
+     "rift": "c1r2"
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "0-orc/avenger",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "0-orc/beastmaster",
+     "rift": "c1r1"
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "0-elf/druid",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "0-human/soldier",
+     "rift": "c1r1"
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "0-human/knight",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "0-human/wizard",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "necromancer",
+     "id": "0-dwarf/necromancer",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "elementalist",
+     "id": "0-elf/elementalist",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "0-orc/militia",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "0-human/archer",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "stallWarts",
+    "firstBlood",
+    "silvershot",
+    "fervor",
+    "onTheHunt",
+    "martyrsZeal",
+    "dineInHell",
+    "combinedArms",
+    "holdStandard",
+    "stormRods",
+    "passTheTorch",
+    "aleHearty",
+    "diggyHole"
+   ],
+   "discovered": [
+    {
+     "race": "dwarf",
+     "cls": "shaman"
+    },
+    {
+     "race": "dwarf",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "militia"
+    },
+    {
+     "race": "elf",
+     "cls": "elementalist"
+    },
+    {
+     "race": "goblin",
+     "cls": "champion"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 11
+  },
+  {
+   "name": "B",
+   "vp": 50,
+   "essence": 0,
+   "races": [
+    "elf",
+    "orc",
+    "troll",
+    "human"
+   ],
+   "roster": [
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "1-elf/druid",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "1-orc/militia",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "1-orc/champion",
+     "rift": "c5r1"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "1-elf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "1-troll/avenger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "1-troll/priest",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "1-orc/soldier",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "1-orc/beastmaster",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "1-elf/ranger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "troll",
+     "cls": "shaman",
+     "id": "1-troll/shaman",
+     "rift": "c7r1"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": "c3r1"
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c7r1"
+    },
+    {
+     "race": "orc",
+     "cls": "knight",
+     "id": "1-orc/knight",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "1-elf/champion",
+     "rift": "c7r1"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "1-troll/champion",
+     "rift": "c3r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "1-elf/archer",
+     "rift": "c3r1"
+    }
+   ],
+   "powers": [
+    "malediction",
+    "anointed",
+    "mossblood",
+    "forestFriends",
+    "focusFire",
+    "rowdyRegrowth",
+    "openWounds",
+    "combinedArms",
+    "tubthumping",
+    "mixedCompany",
+    "shieldAndSpear",
+    "spellEcho",
+    "stormRods"
+   ],
+   "discovered": [
+    {
+     "race": "dwarf",
+     "cls": "shaman"
+    },
+    {
+     "race": "dwarf",
+     "cls": "ranger"
+    },
+    {
+     "race": "elf",
+     "cls": "militia"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 14
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "momentum",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "avenger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "ranger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "wizard"
+    },
+    {
+     "race": "elf",
+     "cls": "militia"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "quakes",
+   "guardians": [
+    {
+     "race": "human",
+     "cls": "wizard"
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "orc",
+     "cls": "knight"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "elf",
+     "cls": "elementalist"
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger"
+    },
+    {
+     "race": "orc",
+     "cls": "militia"
+    },
+    {
+     "race": "goblin",
+     "cls": "champion"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  }
+ ]
+}

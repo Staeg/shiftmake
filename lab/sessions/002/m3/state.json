@@ -1,0 +1,3661 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 333,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2190979703,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand",
+       "stallWarts"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 69,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     13
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-10-0-1",
+   "cycle": 10,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 690132522,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand",
+       "stallWarts"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 37,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     57
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1622986509,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "archer"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand",
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 48,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     52
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 861980717,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand",
+       "stallWarts"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork",
+       "spellEcho"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 79,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     54
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2913863563,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork",
+       "spellEcho"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand",
+       "stallWarts"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 59,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     24
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2082650169,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 45,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     55
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-9-0-1",
+   "cycle": 9,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1281745440,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "avenger"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 53,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     67
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1805919499,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "archer"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 65,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     9
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1120770003,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 68,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     11,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 574006565,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork",
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 50,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     34
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2523377516,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     73,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-8-0-1",
+   "cycle": 8,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 1837142557,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 39,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     62
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2289463698,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 59,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     38
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-8-1-0",
+   "cycle": 8,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3103557752,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold",
+       "masterwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     20,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-7-1-0",
+   "cycle": 7,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2604240078,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 46,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     49,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2344589745,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 55,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     67
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1582995127,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk",
+       "gargantuanZeal",
+       "mossblood",
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 61,
+    "survivors": [
+     4,
+     0
+    ],
+    "healthLeft": [
+     26,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-1-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 1894131307,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       },
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork",
+       "seeingRed",
+       "firstBlood",
+       "sevenfold"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "avenger"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 84,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     33
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 33138766,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     52
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-6-0-1",
+   "cycle": 6,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2629007179,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 70,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     24,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1541782370,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy",
+       "berserk"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 58,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     38,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2706235084,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 31,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     76
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 4048446282,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "wizard"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "goblin",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     65,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3822911751,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "wizard"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       },
+       {
+        "race": "goblin",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 40,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     18,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-1",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1384460153,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds",
+       "whimsy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole",
+       "onTheHunt"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 49,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     21,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1978590422,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     79,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-4-0-1",
+   "cycle": 4,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2080329022,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "fae",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand",
+       "openWounds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 53,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     16
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2803562426,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 25,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     72
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1759584797,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 24,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     90,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3722975742,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "druid"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 44,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     42,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 685720283,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "druid"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 30,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     94,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2052945421,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand",
+       "firstBlood",
+       "lastStand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "dwarf",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring",
+       "combinedArms",
+       "giantSlayers"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 87,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     31
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-0-wild",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 4132354667,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 76,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     94,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-1-wild",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3937964686,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 3
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 62,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     48,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3041242,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       },
+       {
+        "race": "fae",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 37,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     99,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 4038168924,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "dineInHell",
+       "unerring"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "diggyHole",
+       "upperHand"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 39,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     13
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2397448322,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "knight"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 75,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     56
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 741864257,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 82,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     61,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 3857604036,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 31,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     91,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2986320936,
+    "mutator": "decay",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "dineInHell"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     79
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 489998828,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 95,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     62,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3659952073,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "dineInHell"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 39,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     69,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 1856026715,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "dineInHell"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     6,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 26,
+   "essence": 0,
+   "races": [
+    "dwarf",
+    "fae",
+    "orc",
+    "troll"
+   ],
+   "roster": [
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "0-dwarf/avenger",
+     "rift": "c3r1"
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "0-fae/ranger",
+     "rift": "c1r3"
+    },
+    {
+     "race": "dwarf",
+     "cls": "soldier",
+     "id": "0-dwarf/soldier",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "druid",
+     "id": "0-fae/druid",
+     "rift": "c3r1"
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "0-orc/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "0-orc/champion",
+     "rift": "c1r3"
+    },
+    {
+     "race": "dwarf",
+     "cls": "elementalist",
+     "id": "0-dwarf/elementalist",
+     "rift": "c1r3"
+    },
+    {
+     "race": "fae",
+     "cls": "wizard",
+     "id": "0-fae/wizard",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "0-orc/avenger",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "knight",
+     "id": "0-fae/knight",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "0-troll/elementalist",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "shaman",
+     "id": "0-troll/shaman",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "0-troll/avenger",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "knight",
+     "id": "0-orc/knight",
+     "rift": "c3r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "0-dwarf/knight",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "0-troll/champion",
+     "rift": "c3r1"
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "0-troll/priest",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "diggyHole",
+    "upperHand",
+    "firstBlood",
+    "lastStand",
+    "openWounds",
+    "whimsy",
+    "berserk",
+    "gargantuanZeal",
+    "mossblood",
+    "giantSlayers",
+    "fervor",
+    "dreamwork",
+    "spellEcho"
+   ],
+   "discovered": [
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "fae",
+     "cls": "knight"
+    },
+    {
+     "race": "goblin",
+     "cls": "druid"
+    },
+    {
+     "race": "elf",
+     "cls": "wizard"
+    },
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 12
+  },
+  {
+   "name": "B",
+   "vp": 37,
+   "essence": 0,
+   "races": [
+    "dwarf",
+    "elf",
+    "human",
+    "orc"
+   ],
+   "roster": [
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "1-dwarf/knight",
+     "rift": "c1r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "1-elf/archer",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "ranger",
+     "id": "1-elf/ranger",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "1-elf/champion",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "1-human/knight",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c1r2"
+    },
+    {
+     "race": "dwarf",
+     "cls": "elementalist",
+     "id": "1-dwarf/elementalist",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "soldier",
+     "id": "1-dwarf/soldier",
+     "rift": "c1r2"
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "1-human/soldier",
+     "rift": "c5r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "1-dwarf/avenger",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "1-orc/militia",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "1-orc/avenger",
+     "rift": "c1r2"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "1-orc/soldier",
+     "rift": "c1r1"
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": "c1r1"
+    },
+    {
+     "race": "orc",
+     "cls": "knight",
+     "id": "1-orc/knight",
+     "rift": "c5r1"
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "necromancer",
+     "id": "1-dwarf/necromancer",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "dineInHell",
+    "unerring",
+    "combinedArms",
+    "giantSlayers",
+    "diggyHole",
+    "onTheHunt",
+    "dreamwork",
+    "seeingRed",
+    "firstBlood",
+    "sevenfold",
+    "masterwork",
+    "lastStand",
+    "stallWarts"
+   ],
+   "discovered": [
+    {
+     "race": "orc",
+     "cls": "knight"
+    },
+    {
+     "race": "fae",
+     "cls": "knight"
+    },
+    {
+     "race": "goblin",
+     "cls": "druid"
+    },
+    {
+     "race": "elf",
+     "cls": "wizard"
+    },
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 13
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "knight"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "necromancer"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "troll",
+     "cls": "shaman"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "decay",
+   "guardians": [
+    {
+     "race": "fae",
+     "cls": "knight"
+    },
+    {
+     "race": "goblin",
+     "cls": "druid"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "elf",
+     "cls": "wizard"
+    },
+    {
+     "race": "fae",
+     "cls": "druid"
+    },
+    {
+     "race": "goblin",
+     "cls": "ranger"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "elf",
+     "cls": "champion"
+    },
+    {
+     "race": "human",
+     "cls": "avenger"
+    },
+    {
+     "race": "goblin",
+     "cls": "militia"
+    },
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": null
+  }
+ ]
+}

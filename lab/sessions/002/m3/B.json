@@ -1,0 +1,888 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "dwarf",
+   "options": [
+    "dwarf",
+    "fae",
+    "goblin",
+    "elf"
+   ],
+   "claim": "Dwarf Knight's 11 armor should make it a solo Rift holder: in Decay the 15-damage Necromancer should deal only 4 per hit, so the Knight should win alone with over half its health left.",
+   "confidence": 80,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "The Dwarf Knight never held alone, but at c1r2 it and the Archer beat a lone Avenger, an Orc Champion and an Orc Avenger with 79%, 72% and 76% left. The Archer dealt more each time (123 vs 81, 96 vs 46, 133 vs 64).",
+    "surprise": 1,
+    "lesson": "Two Units placed in cycle 1 have paid every cycle; Dwarf Knight is a holder, not a killer."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "dwarf",
+    "fae",
+    "goblin",
+    "elf"
+   ],
+   "claim": "Elf Archer should solo weak single targets: 20 damage at 13 rate should kill the 104-health Troll Shaman within about 7 attacks while taking at most 5 hits.",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "The Archer was never alone, but the Ranger did precisely this: 6 attacks, 24 damage taken. The Archer dealt 123 behind the Knight.",
+    "surprise": 0,
+    "lesson": "Elves kill weak Guardians alone but lose to any sturdy melee."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "elf/ranger",
+    "elf/druid",
+    "dwarf/soldier"
+   ],
+   "claim": "Elf Ranger scales its rate every turn, so together with the Archer it should out-damage any early duo: it should deal at least 45% of our damage in its first battle and take 4+ turns.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Two Elves cannot share a party, so it never fought with the Archer. Alone it dealt 116, 147 and 135 in three fights and died in both rival fights.",
+    "surprise": 1,
+    "lesson": "Two starting Units of one race cannot pair. I should have drafted for pairs."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "dineInHell",
+   "options": [
+    "stallWarts",
+    "dineInHell",
+    "noLossTooSmall"
+   ],
+   "claim": "Dine in Hell should add at least 40% to the Dwarf Knight's damage, because Taunt pulls hits onto it and each returns about 10 before armor.",
+   "confidence": 75,
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "42 of the Knight's 81 damage against the Avenger was Dine in Hell, and 14 of 27 against the Necromancer: over half in both.",
+    "surprise": 1,
+    "lesson": "Dine in Hell doubles a slow Knight's output; it also answers casters."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "dwarf/knight + elf/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Knight taunts and the Archer shoots safely behind: the pair should beat a rival duo here, with the Knight taking over 60% of attacks. Refuted if the Archer dies before the Knight drops below half.",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Beat the Dwarven Avenger with 79% health left. Knight took all 6 of its attacks (18 damage dealt by it after 51 stopped); the Archer lost 28, only to Decay. Archer dealt 123, Knight 81.",
+    "surprise": 1,
+    "lesson": "Knight plus one shooter makes one attacker's damage vanish: 14 damage into 11 armor does 3."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Ranger alone should kill the Troll Shaman in 6 attacks (21 damage, 6 regen per slow enemy turn) and keep 40+ health. It holds unless the rival commits two Units or a sturdy melee here.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Shaman died in 6 Ranger attacks for 24 damage. Then a sturdy melee, the Dwarven Soldier, beat the Ranger, but only just: Soldier at 6% health.",
+    "surprise": 1,
+    "lesson": "Diggy Hole's first 10 untouchable beats and free turn were the whole margin against a lone Ranger."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "elf/champion",
+    "dwarf/avenger",
+    "dwarf/soldier"
+   ],
+   "claim": "The Elven Champion should be able to solo the Orcish Knight Guardian with Unerring: 16,19,22... per hit kills 193 health in about 8 attacks (62 beats), taking only 4-5 hits of about 20 against 126 health.",
+   "confidence": 72,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "8 attacks, 62 beats, 4 hits taken for 86, 60 health left after Valor.",
+    "surprise": 0,
+    "lesson": "Predictable by arithmetic."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "unerring",
+   "options": [
+    "unerring",
+    "sunder",
+    "passTheTorch"
+   ],
+   "claim": "Unerring should make lone Elves beat single tanky enemies: the Ranger needs 6 attacks instead of 8 to kill the 156-health Soldier, flipping last cycle's narrow loss into a win.",
+   "confidence": 78,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Against the Guardian it added 84 of the Champion's damage. Against the Soldier it added 30 but did not flip the fight; the rival had gained Upper Hand. Versus three bodies it added 9.",
+    "surprise": 1,
+    "lesson": "Superb against one tank, nearly blank against groups."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "One melee Elf is the least I can commit: ramping damage gets through 7 armor, so it should beat the Guardian with 20-50 health left. It then falls only if the rival brings a duo that also beats the Guardian.",
+   "confidence": 58,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Beat the Guardian in exactly 8 attacks at beat 62 taking 4 hits, ending at 48% health. Then lost to an Avenger + Druid duo, dying at beat 37 with only 94 dealt.",
+    "surprise": 0,
+    "lesson": "One Unit takes a tier 1 Rift from Guardians but cannot hold it when the rival commits two: 3 enemy bodies split its Unerring ramp (only 9 bonus damage vs 84)."
+   }
+  },
+  {
+   "id": "B2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "elf/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Rematch with the lone Dwarven Soldier: Unerring kills it on the 6th attack at about beat 44, before its 5th hit at about beat 50. Refuted if the Ranger dies first.",
+   "confidence": 70,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "The Ranger dealt 135 of 156 in 5 attacks and died at beat 39, one attack short. Upper Hand gave the Soldier 5 extra per hit, so 4 hits killed instead of 5.",
+    "surprise": 1,
+    "lesson": "Upper Hand's melee-beats-ranged bonus cancelled Unerring by crossing the 77 health breakpoint."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "troll",
+    "fae",
+    "human"
+   ],
+   "claim": "The Human Knight inherits Dine in Hell and Combined Arms, and gives my two spare Elves a partner. In a duo or trio the Human Knight should deal over 35% of party damage, with Dine in Hell giving at least 40% of its own share.",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Human Knight dealt 117 of 238 vs Guardians (49%) and about 330 of 536 vs the rival trio (62%). Dine in Hell was 71 of 117 and 204 of 330, both about 61%.",
+    "surprise": 2,
+    "lesson": "A taunting tank is the best damage dealer in the party with Dine in Hell."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "dwarf/elementalist",
+   "options": [
+    "dwarf/elementalist",
+    "human/priest",
+    "elf/druid"
+   ],
+   "claim": "A Dwarven Elementalist behind a taunting Knight should live long enough to conjure 2+ Elementals per long fight; each also feeds Combined Arms only if present at start, so it adds bodies rather than stats. Expect 2 summons and over 20% of party damage counting them.",
+   "confidence": 62,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Three Elementals conjured in 87 beats; Elementalist 72 + Elementals 53 = 125 of 536 damage, 23%.",
+    "surprise": 0,
+    "lesson": "Fine third body; summons matter as spare targets when the Ranger dies."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "giantSlayers",
+   "options": [
+    "tubthumping",
+    "onTheHunt",
+    "giantSlayers"
+   ],
+   "claim": "Giant Slayers should add 12 per hit for Size 2 Archer/Ranger against Size 6 Avengers and 6 against the Size 4 Soldier, so it should add more damage than Unerring in fights against dwarves.",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Giant Slayers added 42 vs trio, 36 vs Guardians, 27 vs Orc Champion, 18 vs Soldier; Unerring added 3, 3, 9, 9. It did beat Unerring everywhere, but no Avenger was fought so the +12 case came from the Fae Knight.",
+    "surprise": 1,
+    "lesson": "Giant Slayers pays on the first hit, Unerring only in long single-target fights."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "human/knight + elf/ranger + dwarf/elementalist",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Knight fronts, Ranger and Elementalist shoot. With Combined Arms the Knight starts at about 230 health and 22 damage. Beats the Guardians with over 60% health; loses only if the rival fields a full trio with better synergy.",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Beat Guardians at 94% health and then the rival trio at 31%. But it was not three Units sharing the work: the Human Knight dealt 330 damage and 5 kills, 204 of it from Dine in Hell, while the Ranger died at beat 29.",
+    "surprise": 2,
+    "lesson": "Dine in Hell scales with the number of enemy attacks, so wide summon teams feed it: 20 triggers in one battle."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/champion + human/archer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Overcommitting: the Champion alone should beat this Soldier (the what-if left it at 65%). The Archer will just be trapped here, dealing under 40% of damage in a fight that was already won, and I will miss it at the tier 3 Rift in cycle 5.",
+   "confidence": 88,
+   "instead": "Champion alone, keeping the Human Archer free for cycle 5",
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Won at 90% health in 24 beats, Archer and Champion dealing 78 each: the Archer did 50%, not under 40%. The Champion alone would still have won per the what-if. Cost of trapping the Archer is yet to be seen.",
+    "surprise": 1,
+    "lesson": "Overcommitting halved the fight's length; Combined Arms plus Giant Slayers made the Archer equal to the Champion."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "dwarf/soldier",
+   "options": [
+    "human/wizard",
+    "dwarf/avenger",
+    "dwarf/soldier"
+   ],
+   "claim": "The Dwarven Soldier (156 health, 7 armor, Size 4) is a better anchor than the Avenger for a tier 3 duo: against wolves and Elementals it takes 1-6 per hit. In its first contested battle armor should stop more damage than it loses.",
+   "confidence": 68,
+   "review": {
+    "cycle": 6,
+    "verdict": "refuted",
+    "evidence": "First two battles were in Corrosion: it lost 133 and 156 health, armor stopped nothing, and it dealt only 45 and 68.",
+    "surprise": 1,
+    "lesson": "I picked an armored Unit, then sent it where armor does not exist. Check the Rift mutator first."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "diggyHole",
+   "options": [
+    "diggyHole",
+    "triumphantZeal",
+    "noLossTooSmall"
+   ],
+   "claim": "Diggy Hole helps all three of my dwarves: enemy rates drop by about 1 (some 10%), the Dwarf Knight acts at beat 10 instead of 17 so Taunt starts sooner, and Dwarves get a free first turn. Risk: the 10 beats where the partner stands alone. Refuted if the Archer at c1r2 dies before beat 15 when attacked.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "At c3r1 it gave the Elementalist an early turn and took 6 rate in all (about 2 per enemy). The what-if without it still won, 10% left instead of 16%, but the Ranger died. c1r2 was not attacked, so the exposed Archer risk is untested.",
+    "surprise": 1,
+    "lesson": "Small but real with one Dwarf in the party; not the reason we held."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "dwarf/avenger",
+    "human/soldier",
+    "human/priest"
+   ],
+   "claim": "Human Soldier with Combined Arms should be the best body for the 4-Unit party at cycle 7: with 3 allies it starts near 195 health, 24 damage, 15 rate. Expect it to be first or second in damage there.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Never got a 4-Unit fight yet, but with two allies it was first in damage twice: 274 and 250.",
+    "surprise": 1,
+    "lesson": "Dreamwork plus Combined Arms, not the Soldier itself."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "onTheHunt",
+   "options": [
+    "stallWarts",
+    "onTheHunt",
+    "overflow"
+   ],
+   "claim": "On the Hunt should cost the main target of my Ranger about a third of its turns (30 readiness per hit at 13+ rate), making the c3r1 defence safer: it held with 16% last cycle, and should hold with more if the same trio returns.",
+   "confidence": 68,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "At c3r1 it drained 201 readiness in 8 hits: the Troll Shaman took 2 turns in 55 beats. We held with 67% left, though against a weaker duo than before.",
+    "surprise": 1,
+    "lesson": "Two full enemy turns removed, more when there are few enemies."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/champion + human/archer + dwarf/soldier",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The two Units freed by losing c1r3 come back for tier 3, while the rival's Champion and Ranger sit in a tier 1 Rift. Beats the soft Guardians with 50%+ left. Against Soldier + Beastmaster + Wizard it is about even; we win if the Beastmaster dies before our Archer.",
+   "confidence": 50,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Beat the Guardians with only 18% left, not 50%: the 72-health Druid turned into a Bear and soaked 162, the Goblin Ranger dealt 133. Versus the trio we lost with the rival at 21%; our Archer did outlive the Beastmaster (42 vs 28) and dealt 233, yet we still lost.",
+    "surprise": 2,
+    "lesson": "The three Wolves dealt 166 of about 390 rival damage. Killing the Beastmaster does not remove its Wolves. Corrosion made my Dwarf Soldier take 156 with nothing stopped."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "dwarf/avenger",
+   "options": [
+    "elf/druid",
+    "dwarf/avenger",
+    "human/priest"
+   ],
+   "claim": "The Dwarven Avenger gives me a second party: next to the Human Soldier it should absorb over half of the enemy attacks at c1r1 (Size 6 vs 4), and gain Vengeance if the Soldier falls. Its own damage should stay under 35% of the pair's.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Went to c5r1 instead. It lost 227 (49% of party losses) and dealt only 57 of 482 (12%). Vengeance never fired as nobody died.",
+    "surprise": 0,
+    "lesson": "A pure sponge; kill healing kept it at 1+ health."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "dreamwork",
+   "options": [
+    "holdStandard",
+    "dreamwork",
+    "lastStand"
+   ],
+   "claim": "Dreamwork should nearly double a Soldier's number of attacks, since allies hit something between almost all its turns. In a duo or trio, Soldier attacks per turn should be 1.7+ and the Soldier should lead or tie damage.",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Human Soldier: 8 turns plus 6 Dreamwork attacks (1.75 per turn), 274 damage, most of the party. Dwarf Soldier: 5 turns plus 4 (1.8 per turn), 163 of 279.",
+    "surprise": 1,
+    "lesson": "Dreamwork turns the plain Soldier into the best damage dealer I own."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "elf/champion + dwarf/avenger + human/soldier",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Three melee bodies with about 530 health (last trio had 380) and no armor to lose in Corrosion. Upper Hand no longer hits us, and the Human Soldier with Dreamwork and Combined Arms should be top damage at 150+. Refuted if the wolves still grind us down.",
+   "confidence": 68,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won with 38% left. Human Soldier dealt 274 of 482 (57%), 138 of it from Dreamwork. Upper Hand fell to 12 damage from 22. The Avenger took 227 of our 461 lost.",
+    "surprise": 1,
+    "lesson": "Against a fixed holder, reshuffling my free Units to counter it is worth more than a new Unit: three melee dodge Upper Hand and Corrosion both."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "human/archer + dwarf/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Bad matchup on purpose: Heavy Air halves the Archer, so it should deal under 90 damage, and Druid plus Avenger outlast us once the Bear arrives at about beat 30. Expect a loss with the rival above 30% health.",
+   "confidence": 30,
+   "instead": "Send Avenger + Human Soldier here, both unaffected by Heavy Air, or keep this pair home",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Lost as expected with the rival at 52%. But the Archer dealt 116, not under 90, thanks to Giant Slayers (+69 for the pair) even at half damage. The Druid dealt 127 of 255.",
+    "surprise": 1,
+    "lesson": "Heavy Air is not decisive once an archer has flat bonus damage."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "orc",
+    "fae",
+    "troll"
+   ],
+   "claim": "Orcs bring a third Soldier for Dreamwork, a big Avenger, and First Blood, whose free hit matters most in Haze where turns are scarce. Expect an Orc to be top or second in damage in the first 4-Unit battle.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "At c7r1 the Orc Soldier dealt 107, last of four, dying at beat 35 after 2 turns. First Blood gave 20 of it. At c1r2 the Orc Avenger dealt 95 of 435, third.",
+    "surprise": 2,
+    "lesson": "Haze took a third of the Soldier's rate and Dreamwork is capped by its own turns (2 procs), so the combo collapsed there."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "human/wizard",
+   "options": [
+    "elf/druid",
+    "human/priest",
+    "human/wizard"
+   ],
+   "claim": "In 4-Unit fights with summons a Human Wizard should pay off: 5-8 enemies x 7 Blast is 35-56 per turn, ignoring armor. Expect Blast alone to exceed the Archer's damage at c7r1.",
+   "confidence": 62,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "Blast dealt 189 in 6 turns (27 hits); the Archer dealt 245 in 7. The Wizard's total with attacks was 279, more than the Archer, but Blast alone was not.",
+    "surprise": 1,
+    "lesson": "Against 5 bodies the Wizard is top of my party, narrowly; it does what the theme promises."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "sevenfold",
+   "options": [
+    "holdStandard",
+    "sevenfold",
+    "noLossTooSmall"
+   ],
+   "claim": "Sevenfold should give each of my two Avengers 2+ Skeletons in a long fight, since corpses of both sides count: extra bodies worth 50 health each. Expect 100+ damage dealt and absorbed by Skeletons in an Avenger battle.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "At c5r1 it made 4 Skeletons that dealt 106 and absorbed 200. At c1r2, 2 Skeletons dealt 15.",
+    "surprise": 1,
+    "lesson": "Best in fights I am losing: my own dead feed it."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/archer + human/wizard + dwarf/knight + orc/soldier",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "The boosted Guardians have about 745 health and hit hard, so just beating them is even. Haze crushes the Knight's rate to 1-2, so he is only a wall that reflects. We win if Wizard and Archer survive past beat 40.",
+   "confidence": 38,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Lost to the Guardians at 33% left. Wizard and Archer did survive past beat 40 (died at 84 and 82) and we still lost. The Knight took only 2 turns but dealt 196, 171 of it from 18 Dine in Hell hits. Guardians healed 192 by Mend and 120 by Valor.",
+    "surprise": 2,
+    "lesson": "The tier 4 Guardians out-heal and out-turn a mixed party. Haze does nothing to Dine in Hell, so it is the Knight's best Rift."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "human/archer + dwarf/soldier + orc/avenger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Three against the rival's two (Orc Avenger 209, Fae Knight 136, Wolf). Giant Slayers gives the Archer +15 per hit on the Size 7 Avenger and Dreamwork doubles the Soldier. Win with 35%+ left.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Won with 49% left. Giant Slayers added 135, Archer 191 damage in 6 turns, Dreamwork 56 for the Dwarf Soldier's 134.",
+    "surprise": 0,
+    "lesson": "Bringing three against a trapped two is reliable: they cannot reinforce."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "orc/knight",
+   "options": [
+    "elf/druid",
+    "dwarf/necromancer",
+    "orc/knight"
+   ],
+   "claim": "The Orc Knight gives my main party a taunting Dine in Hell body where the rival has 7 attackers. Even with armor off in Corrosion, he should reflect 100+ damage at c5r1 and keep the Human Soldier alive longer than beat 42.",
+   "confidence": 72,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Dine in Hell reflected 79 in 5 hits, not 100+; Orc Knight dealt 180 in all and soaked 221 before dying at beat 39. The Human Soldier survived the battle.",
+    "surprise": 1,
+    "lesson": "Without armor the taunting Knight dies in 5 hits, which caps the counter damage."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "masterwork",
+   "options": [
+    "stallWarts",
+    "sunder",
+    "masterwork"
+   ],
+   "claim": "Masterwork gives +12% to health, damage and rate on Human Soldier, Avengers and Knights and +18% on Orc Soldier/Knight, for free. It should show as over 100 extra party health and shift close fights by some 15-20 points of health left.",
+   "confidence": 78,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "+86 health, +8 damage, +4 rate over four Units at c5r1; +62 health at c1r2. The what-if adding it to the 3 vs 4 loss did not help: 26% became 31% for the rival.",
+    "surprise": 1,
+    "lesson": "Broad and useful, worth about 12% stats, but invisible against luck in a single fight."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "elf/champion + human/soldier + dwarf/avenger + orc/knight",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Same trio that lost 26% to 0 plus a fourth body with Taunt and Dine in Hell, plus Masterwork. The Human Soldier leads damage again (250+), the Orc Knight is second. We should win with 25%+ left.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won with 20% left (I said 25%+). Human Soldier 327 damage and 5 kills, Orc Knight second with 180. The Champion died at beat 23. Sevenfold raised 5 Skeletons.",
+    "surprise": 0,
+    "lesson": "Against a fixed holder an added Unit counts for about 45 points of health swing."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "dwarf/knight + human/wizard + orc/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Smaller than it could be: three Units for a Rift held by two, leaving the Archer home because Heavy Air halves it. Riskier than four. If I am wrong the Druid's Bear outlasts our Wizard; if I am right the Knight takes most hits at 3-4 each and we win with 35%+.",
+   "confidence": 70,
+   "instead": "Add the Elf Archer for an 80%+ chance; I have little other use for it this cycle",
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Won with 73% left, far easier than feared. The Druid died at beat 17 before becoming a Bear; the Wizard lost 0 health. But the Knight's hits taken were about 22 each, not 3-4. Orc Soldier dealt 230 with 4 Dreamwork attacks and two Seeing Red refunds.",
+    "surprise": 2,
+    "lesson": "Sending three instead of four was right. Seeing Red's 75 readiness per kill snowballs against soft targets."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "human/priest",
+   "options": [
+    "orc/beastmaster",
+    "elf/beastmaster",
+    "human/priest"
+   ],
+   "claim": "The Human Priest is the only pick that makes a legal third with my idle Archer and Militia. Mend should restore 60+ health in one battle and he should deal the least damage of the three; I doubt healing beats killing here.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Mend restored 99 over 11 heals and the Priest dealt least (34). It lost 142 health, so about broke even as a body plus its healing.",
+    "surprise": 1,
+    "lesson": "99 healing in 4 turns is respectable: a Priest is worth roughly a 180-health body, not a loss."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "lastStand",
+   "options": [
+    "felineGrace",
+    "cripplingHex",
+    "lastStand"
+   ],
+   "claim": "Last Stand helps four defending parties at once: the last Unit gets half its health and 40% damage and rate. It should trigger in at least one battle this cycle and be worth 70+ healing on a Knight or Avenger, perhaps turning one loss into a win.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Fired on the Elementalist (51 healing, dealt 175 in all) at c3r1 and the Archer (38) at c1r3. Both still lost, narrowly, at 11% and 9%. Did nothing in the other three.",
+    "surprise": 1,
+    "lesson": "Small when the last Unit standing is a squishy; wants a tank left last."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/archer + orc/militia + human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "My three leftovers against Fae Ranger, Orc Champion, Dwarf Elementalist and a Wolf. Losing is free. We lose if the Champion (First Blood, 23 damage) kills the Archer before beat 25; we win if the Archer gets 5+ turns.",
+   "confidence": 32,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost, but the rival had only 9% left. The Archer got 9 turns and dealt 301 with 2 kills, surviving to beat 65, so my 'we win if the Archer gets 5+ turns' was wrong.",
+    "surprise": 2,
+    "lesson": "A 72-health Archer dealt 60% of damage; the Priest died first at beat 30."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "dwarf/necromancer",
+   "options": [
+    "elf/wizard",
+    "dwarf/necromancer",
+    "elf/beastmaster"
+   ],
+   "claim": "The Dwarven Necromancer completes a four-race party at c1r3 without the Militia. With both sides dying there he should raise 2+ Skeletons and outlast the Archer; expect him under 20% of damage himself.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Raised exactly 2 Skeletons (20 damage, 109 absorbed) and outlived the Archer (beat 48 vs 10), but dealt 60 of 194 damage (31%), not under 20%, only because the Archer died at once.",
+    "surprise": 1,
+    "lesson": "Skeletons at 50 health are one-hit spare targets, not a second front."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "stallWarts",
+   "options": [
+    "stallWarts",
+    "stormRods",
+    "upperHand"
+   ],
+   "claim": "Stall Warts should do nothing or harm: at c5r1 Corrosion voids the armor while the Avenger still loses up to 5 of 9 rate, and the slow Dwarf Knight drops to about 1 rate, so he taunts less. Expect my dwarves to take fewer turns than last cycle with no visible gain, except the Dwarf Soldier at c1r2.",
+   "confidence": 70,
+   "instead": "Upper Hand, which adds 30% to a third of my attacks at every Rift",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "What-ifs without it: c1r1 went from 13% left to 35%; c5r1 24% to 22%, but the Avenger took 8 turns instead of 4, dealt 123 instead of 62 and raised 6 Skeletons instead of 3. At c1r2 it did nothing. Upside: the c1r1 Knight's armor stopped 167 instead of 74 and Dine in Hell rose from 78 to 103.",
+    "surprise": 1,
+    "lesson": "On slow Dwarves -1 rate costs 11-17% of turns each hit. It cancels Sevenfold and Taunt, and is a pure penalty in Corrosion."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/ranger + human/knight + dwarf/elementalist + orc/militia",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "The trio lost here with the rival at 11%. Adding the Militia and Recruit gives two more bodies and First Blood, and Combined Arms rises to about +48% on the Knight. Win if the Ranger lives past beat 45 again.",
+   "confidence": 63,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "Lost with the rival at 54%, worse than the trio's 11%. The Ranger lived to beat 57 as hoped but dealt only 132, against 254 before, much of it into a taunting Orc Knight (armor stopped 140). The Militia gave its killer a Valor heal: Valor healed 180 in all.",
+    "surprise": 3,
+    "lesson": "Adding two weak bodies fed Valor kills to the Troll Champion. More Units is not always better."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/archer + human/priest + dwarf/necromancer",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Lost by 9% with the Militia; the Necromancer replaces it. He has less damage and no Recruit but 3 more armor is void in Corrosion. Skeletons must make up 165 damage the Militia pair dealt. About a coin flip.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with the rival at 52%. The Archer died at beat 10 after 1 turn, dealing 30 instead of last cycle's 301: with the Dwarf underground and no Militia, First Blood, Ranger and Wolf had two targets.",
+    "surprise": 2,
+    "lesson": "Diggy Hole exposes the others: hiding one of three makes the squishy pair take everything for 10 beats."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 3,
+   "battle": "c1r3-2-1-0",
+   "change": "elf/ranger replaced by elf/champion",
+   "expect": "Champion instead of Ranger: 126 health survives 5+ hits, melee avoids Upper Hand, Unerring kills in 6. Champion wins with 40+ health.",
+   "before": "lost (0% against 13%)",
+   "after": "won (65% against 0%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without dineInHell",
+   "expect": "Without Dine in Hell the Knight loses 204 of 330 damage and the trio loses to seven bodies.",
+   "before": "won (31% against 0%)",
+   "after": "lost (0% against 11%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c3r1-4-0-1",
+   "change": "without diggyHole",
+   "expect": "We won with 16% left. Without Diggy Hole enemies gain back 2 rate and the Elementalist is exposed, so we lose narrowly.",
+   "before": "won (16% against 0%)",
+   "after": "won (10% against 0%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "with dreamwork",
+   "expect": "Dreamwork adds about 4 Dwarf Soldier attacks (about 70 damage), turning a loss by about 21% into a narrow win.",
+   "before": "lost (0% against 21%)",
+   "after": "lost (0% against 11%)"
+  },
+  {
+   "cycle": 7,
+   "battle": "c1r2-6-0-1",
+   "change": "without diggyHole",
+   "expect": "Without Diggy Hole the Knight taunts later but is a target from the start, so the Archer survives longer than beat 28 and we do no worse.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 28%)"
+  },
+  {
+   "cycle": 8,
+   "battle": "c5r1-7-0-1",
+   "change": "with masterwork",
+   "expect": "The rival won with 26% left. Masterwork alone turns three against four into a coin flip, ending within 10% either way.",
+   "before": "lost (0% against 26%)",
+   "after": "lost (0% against 31%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "without dreamwork",
+   "expect": "Won with 20% left. The Human Soldier's 157 Dreamwork damage is over a fifth of ours, so without it we lose.",
+   "before": "won (20% against 0%)",
+   "after": "lost (0% against 14%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r1-10-0-1",
+   "change": "without stallWarts",
+   "expect": "The Knight gained 10 armor but lost 4 rate. Without Stall Warts he takes more damage but taunts more often; result within 10 points of 13% left.",
+   "before": "won (13% against 0%)",
+   "after": "won (35% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-0-1",
+   "change": "without stallWarts",
+   "expect": "In Corrosion Stall Warts only slows the Avenger, so dropping it leaves us better off than 24%.",
+   "before": "won (24% against 0%)",
+   "after": "won (22% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Dine in Hell is damage-dealer output on a tank. In the c3r1 defence the Human Knight dealt 330 of 536 damage, 204 from 20 counters; dropping it flipped the win to a loss. It punishes wide summon teams most and ignores Haze (171 damage from a Knight who took 2 turns).",
+   "Dreamwork + Combined Arms made a plain Human Soldier the best Unit of the match: 274, 250, 327, 324 and 333 damage in five fights at c5r1, about 40% of it from Dreamwork. Dropping Dreamwork turned a 20% win into a 14% loss.",
+   "Giant Slayers rewards tiny ranged Units hugely: +195 damage in one fight at c1r2 where the Human Archer dealt 268 while losing 28 health. Both of us took it; it makes Size 6-7 (Orc, Troll, Knight, Avenger) a double penalty, since they are also hit more often.",
+   "Adding a fourth Unit made c3r1 worse: the trio lost with the rival at 11%, the same trio plus Militia lost with the rival at 54%. Weak bodies fed Valor (180 healing).",
+   "Losing a Rift was good for me: losing c1r3 in cycle 4 freed two Units for tier 3 and trapped the rival's Champion, Ranger and Elementalist in a 1 VP Rift for the rest of the match. In cycle 6 the rival had one free Unit against my four, and I took back c5r1.",
+   "Nobody ever held the tier 4 Rift. Its Guardians were boosted 38% at opening and beat a full 4-Unit party with 33% left; they grew 3% a cycle and nobody tried again.",
+   "On the Hunt drained 201-285 readiness per fight, two or three whole enemy turns."
+  ],
+  "questions": [
+   "Is tier 4 meant to be this hard? At +38-47% it paid nobody anything, so cycle 7 offered no new prize.",
+   "Diggy Hole hides the tank while squishies take the opening hits. At c1r3 in cycle 10 the Archer died at beat 10. Is a taunting Dwarf hiding from the first 10 beats intended? What-ifs never showed it swinging more than 6 points.",
+   "Should Stall Warts lose rate? It doubled armor stopped on a Knight but halved an Avenger's turns (8 to 4) and Skeletons (6 to 3).",
+   "Defender party size is locked while attackers scale with the race cap. My trio at c3r1 faced four in cycle 9. Is holding an early Rift meant to become a liability like that?",
+   "Dreamwork text says 'once between their turns': is the cap meant to make Haze gut it (2 procs at c7r1)?",
+   "Two starting Units of one race can never share a party. Nothing at the race pick warned me; my Archer and Ranger spent cycle 1 apart."
+  ],
+  "strongest": [
+   "dineInHell on any Knight",
+   "dreamwork + combinedArms on human/soldier",
+   "giantSlayers on Size 2 archers and rangers",
+   "orc/soldier with seeingRed + dreamwork (230, 301, 322 damage at c1r1)",
+   "elf/ranger with onTheHunt behind a Knight"
+  ],
+  "weakest": [
+   "stallWarts",
+   "unerring in group fights (3-9 damage in most battles)",
+   "lastStand on a squishy party",
+   "dwarf/avenger as a damage dealer (57-124 damage)",
+   "human/priest and dwarf/necromancer as late fillers"
+  ],
+  "feel": "Trapping made decisions interesting: free Units, not total Units, were the real resource, and hitting a holder who cannot reinforce felt clever. Three against a locked two won every time. Late cycles were less tense: with 12 powerups each the outcome came from stacked stats. Character mismatches: the tank Knight is a top damage dealer, the Avenger (whose fantasy is revenge) is mostly a sponge, and the Champion never led damage at c5r1 and its Valor mattered more than its sword. The Wizard matched its theme: 2nd or 3rd against few, 229 against four bodies."
+ }
+}

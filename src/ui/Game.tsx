@@ -1,84 +1,117 @@
 import { useState } from 'preact/hooks';
 import { RACES, specKey, unitName } from '../engine/content.ts';
 import {
-  DRAFT_COST, FINAL_CYCLE, assignProblem, blocker, defenderSide, guardianBoost, isContest, isGarrison, partyOf,
+  FINAL_CYCLE, assignProblem, blocker, canDraft, defenderSide, guardianBoost, isContest, isGarrison, partyOf,
   type BattleRecord, type Match, type Player, type Rift, type Unit,
 } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
 import { hashString } from '../engine/rng.ts';
 import { inviteLink } from '../net/online.ts';
 import { sideName } from './Battle.tsx';
+import { DragGhost, useDrag, type Drag } from './drag.tsx';
 import { Help } from './Help.tsx';
-import { Modal, Mutator, PowerCard, Puppet, RiftScene, UnitDetails } from './parts.tsx';
-import { doAction, endCycle, markSeen, set, toMenu, toast, watch, type AppState } from './store.ts';
+import { MiniBattle } from './MiniBattle.tsx';
+import { Modal, Mutator, PowerCard, Puppet, RiftScene, StatText, UnitDetails } from './parts.tsx';
+import { dismissResults, doAction, endCycle, markSeen, toMenu, toast, watch, type AppState } from './store.ts';
 
 export function Game({ app }: { app: AppState }) {
-  const { match, me, online } = app;
+  const { me, online, results } = app;
+  // While battles play, the board stays as it was when the cycle ended.
+  const match = results?.before ?? app.match;
   const [selected, setSelected] = useState<string | null>(null);
   const [panel, setPanel] = useState<'archive' | 'rival' | 'help' | null>(null);
   const [inspect, setInspect] = useState<Rift | null>(null);
   const [confirming, setConfirming] = useState(false);
+  /** Which half of planning to show. Only counts for the cycle it was chosen in. */
+  const [view, setView] = useState<{ cycle: number; name: 'rifts' | 'draft' } | null>(null);
+
+  const waiting = !!online?.session.submitted;
+  const locked = waiting || !!results || app.busy;
+  const { drag, start, wasDrag } = useDrag((unit, rift) => {
+    if (!match || locked || rift === unit.rift) return;
+    if (!rift) {
+      doAction({ a: 'assign', unit: unit.id, rift: null });
+      return;
+    }
+    const problem = assignProblem(match, me, unit, rift);
+    if (problem) toast(problem);
+    else doAction({ a: 'assign', unit: unit.id, rift });
+  });
 
   if (!match) return <Lobby app={app} />;
   const player = match.players[me]!;
   const rival = match.players[1 - me];
-  const waiting = !!online?.session.submitted;
   const unit = player.roster.find((u) => u.id === selected) ?? null;
   const idleUnits = player.roster.filter((u) => !u.rift).length;
   const contest = isContest(match);
+  const allSeen = !!results && results.records.every((r) => app.seen.has(r.id));
+  // Scores catch up once every battle has been seen.
+  const scores = (allSeen ? app.match! : match).players;
 
-  // Results first, then anything the player must choose, then the board.
-  if (app.results?.length) return <Results app={app} match={match} />;
+  const stop = match.finished ? null : blocker(match, me);
+  const choosing = !!player.raceOffer || !!player.draft;
+  const draftOpen = !match.finished && !locked && (choosing || canDraft(match, me));
+  const wanted = view?.cycle === match.cycle ? view.name : player.raceOffer ? 'draft' : 'rifts';
+  const showDraft = draftOpen && choosing && wanted === 'draft';
 
-  const place = (rift: Rift, id = selected) => {
-    const mover = player.roster.find((u) => u.id === id);
-    if (!mover || waiting) return;
-    const problem = assignProblem(match, me, mover, rift.id);
-    if (problem) toast(problem);
-    else if (doAction({ a: 'assign', unit: mover.id, rift: rift.id })) setSelected(null);
+  const openDraft = () => {
+    if (choosing || doAction({ a: 'draft' })) setView({ cycle: match.cycle, name: 'draft' });
   };
+  const inspectUnit = (id: string) => { if (!wasDrag()) setSelected(selected === id ? null : id); };
 
   const finish = () => {
-    const stop = blocker(match, me);
-    if (stop) return toast(stop);
-    if (!confirming && (player.essence >= DRAFT_COST || idleUnits > 0) && !waiting) return setConfirming(true);
+    if (stop) return;
+    if (!confirming && idleUnits > 0) return setConfirming(true);
     setConfirming(false);
     setSelected(null);
     endCycle();
   };
 
   return (
-    <main class="game">
+    <main class={drag ? 'game dragging' : 'game'}>
       <header class="topbar">
         <button type="button" class="ghost" onClick={toMenu}>Menu</button>
         <p class="cycle"><strong>Cycle {match.cycle}</strong> of {FINAL_CYCLE}</p>
-        <p class="score"><strong>{player.vp}</strong> VP{rival && <span class="rival-score"> against {rival.name}'s <strong>{rival.vp}</strong></span>}</p>
-        <p class="essence"><strong>{player.essence}</strong> Essence</p>
+        <p class="score"><strong>{scores[me]!.vp}</strong> VP{rival && <span class="rival-score"> against {rival.name}'s <strong>{scores[1 - me]!.vp}</strong></span>}</p>
+        {draftOpen && (
+          <div class="views" role="group" aria-label="View">
+            <button type="button" aria-pressed={!showDraft} onClick={() => setView({ cycle: match.cycle, name: 'rifts' })}>Rifts</button>
+            <button type="button" aria-pressed={showDraft} onClick={openDraft}>{player.raceOffer ? 'Choose race' : 'Draft'}</button>
+          </div>
+        )}
         <span class="spacer" />
         {rival && <button type="button" class="ghost" onClick={() => setPanel('rival')}>Rival</button>}
         <button type="button" class="ghost" onClick={() => setPanel('archive')} disabled={!match.archive.length}>Past battles</button>
         <button type="button" class="ghost" onClick={() => setPanel('help')}>Help</button>
-        {!match.finished && (
-          <button type="button" class="primary" onClick={finish} disabled={app.busy || waiting}>
-            {app.busy ? 'Fighting...' : waiting ? `Waiting for ${rival?.name ?? 'your rival'}` : 'End cycle'}
+        {results ? (
+          <button type="button" class={allSeen ? 'primary' : ''} onClick={() => { setSelected(null); dismissResults(); }}>
+            {!allSeen ? 'Skip battles' : app.match!.finished ? 'See final score' : 'Next cycle'}
           </button>
+        ) : !match.finished && (
+          <span data-tip={stop}>
+            <button type="button" class="primary" onClick={finish} disabled={app.busy || waiting || !!stop} aria-description={stop ?? undefined}>
+              {app.busy ? 'Fighting...' : waiting ? `Waiting for ${rival?.name ?? 'your rival'}` : 'End cycle'}
+            </button>
+          </span>
         )}
       </header>
       {online && <LinkStatus app={app} />}
 
-      {match.finished ? <Finale match={match} me={me} /> : player.raceOffer ? <RaceChoice match={match} player={player} locked={waiting} /> : (
+      {match.finished ? <Finale match={match} me={me} /> : (
         <div class="board">
-          <section class="rifts" aria-label="Rifts">
-            {match.rifts.map((rift) => (
-              <RiftCard
-                key={rift.id} rift={rift} match={match} me={me} unit={unit} locked={waiting}
-                onPlace={(id) => place(rift, id)} onInspect={() => setInspect(rift)}
-                onRemove={(id) => { if (!waiting) doAction({ a: 'assign', unit: id, rift: null }); }}
-              />
-            ))}
-          </section>
+          {showDraft ? (player.raceOffer ? <RaceChoice match={match} player={player} /> : <DraftView player={player} />) : (
+            <section class={results ? 'rifts battling' : 'rifts'} aria-label="Rifts">
+              {match.rifts.map((rift) => (
+                <RiftCard
+                  key={rift.id} rift={rift} match={match} me={me} drag={drag} locked={locked}
+                  battles={results?.records.filter((r) => r.riftId === rift.id) ?? null} seen={app.seen}
+                  onInspect={() => setInspect(rift)} onGrab={start} onUnit={inspectUnit}
+                />
+              ))}
+            </section>
+          )}
 
-          <aside class="side">
+          {!(showDraft && player.raceOffer) && <aside class="side">
             {unit && (
               <section class="panel unit-panel" aria-label="Selected Unit">
                 <UnitDetails unit={unit} powers={player.powers} />
@@ -86,28 +119,27 @@ export function Game({ app }: { app: AppState }) {
             )}
             <section class="panel draft-panel">
               <h2>Powerups</h2>
-              {player.powers.length === 0 && <p class="quiet">Draft to gain your first powerup.</p>}
+              {player.powers.length === 0 && <p class="quiet">None yet. You gain one each time you draft.</p>}
               <ul class="owned">
                 {player.powers.map((id) => POWERS[id]).map((p) => p && (
-                  <li key={p.id} class={`owned-${p.kind}`}><details><summary>{p.name}</summary><p>{p.text}</p></details></li>
+                  <li key={p.id} class={`owned-${p.kind}`}><details><summary>{p.name}</summary><p><StatText text={p.text} /></p></details></li>
                 ))}
               </ul>
-              <button type="button" class="primary" disabled={player.essence < DRAFT_COST || waiting} onClick={() => doAction({ a: 'draft' })}>Draft for {DRAFT_COST} Essence</button>
             </section>
-          </aside>
+          </aside>}
 
-          <section class="roster" aria-label="Your Units">
+          {player.roster.length > 0 && <section class={drag?.unit.rift && !drag.over ? 'roster receiving' : 'roster'} aria-label="Your Units">
             <ul>
               {player.roster.map((u) => {
                 const garrison = isGarrison(match, me, u);
                 const where = u.rift ? match.rifts.findIndex((r) => r.id === u.rift) + 1 : 0;
+                const movable = !garrison && !locked;
                 return (
                   <li key={u.id}>
                     <button
-                      type="button" class={`unit-card${u.rift ? ' away' : ''}`} aria-pressed={selected === u.id}
-                      draggable={!garrison && !waiting}
-                      onDragStart={(e) => { e.dataTransfer?.setData('text/plain', u.id); setSelected(u.id); }}
-                      onClick={() => setSelected(selected === u.id ? null : u.id)}
+                      type="button" class={`unit-card${u.rift ? ' away' : ''}${movable ? ' movable' : ''}`} aria-pressed={selected === u.id}
+                      onPointerDown={(e) => { if (movable) start(e, u); }}
+                      onClick={() => inspectUnit(u.id)}
                     >
                       <Puppet unit={u} size={78} />
                       <span>{unitName(u)}</span>
@@ -117,25 +149,22 @@ export function Game({ app }: { app: AppState }) {
                 );
               })}
             </ul>
-          </section>
+          </section>}
         </div>
       )}
 
-      {player.draft && !match.finished && <DraftModal player={player} />}
+      {drag && <DragGhost drag={drag} />}
       {inspect && <RiftModal rift={inspect} match={match} me={me} onClose={() => setInspect(null)} />}
       {panel === 'help' && <Help onClose={() => setPanel(null)} />}
       {panel === 'archive' && (
         <Modal title="Past battles" onClose={() => setPanel(null)} wide>
-          <BattleList records={match.archive.filter((r) => !contest || r.players[1] === null || r.players.includes(me))} match={match} me={me} seen={new Set(match.archive.map((r) => r.id))} />
+          <BattleList records={match.archive.filter((r) => !contest || r.players[1] === null || r.players.includes(me))} match={match} me={me} />
         </Modal>
       )}
       {panel === 'rival' && rival && <RivalModal rival={rival} onClose={() => setPanel(null)} />}
       {confirming && (
         <Modal title="End the cycle now?" onClose={() => setConfirming(false)}>
-          <ul class="reminders">
-            {player.essence >= DRAFT_COST && <li>You can still draft with {player.essence} Essence. Unspent Essence carries over.</li>}
-            {idleUnits > 0 && <li>{idleUnits === 1 ? '1 Unit is' : `${idleUnits} Units are`} staying home.</li>}
-          </ul>
+          <p>{idleUnits === 1 ? '1 Unit is' : `${idleUnits} Units are`} staying home.</p>
           <div class="row">
             <button type="button" class="primary" onClick={finish}>End cycle</button>
             <button type="button" onClick={() => setConfirming(false)}>Keep planning</button>
@@ -148,45 +177,49 @@ export function Game({ app }: { app: AppState }) {
 
 // ---- Rifts ------------------------------------------------------------------------
 
-function RiftCard({ rift, match, me, unit, locked, onPlace, onInspect, onRemove }: {
-  rift: Rift; match: Match; me: number; unit: Unit | null; locked: boolean;
-  onPlace: (id?: string) => void; onInspect: () => void; onRemove: (id: string) => void;
+function RiftCard({ rift, match, me, drag, locked, battles, seen, onInspect, onGrab, onUnit }: {
+  rift: Rift; match: Match; me: 0 | 1; drag: Drag | null; locked: boolean;
+  /** This Rift's battles from the cycle that just ended, or null while planning. */
+  battles: BattleRecord[] | null; seen: Set<string>;
+  onInspect: () => void; onGrab: (e: PointerEvent, unit: Unit) => void; onUnit: (id: string) => void;
 }) {
-  const [over, setOver] = useState(false);
-  const player = match.players[me]!;
-  const party = partyOf(player, rift.id);
+  const party = partyOf(match.players[me]!, rift.id);
   const mine = rift.holder === me;
   const theirs = rift.holder !== null && !mine;
   const defenders = defenderSide(match, rift);
-  const problem = unit ? assignProblem(match, me, unit, rift.id) : null;
-  const state = !unit || locked ? '' : unit.rift === rift.id ? '' : problem ? ' blocked' : ' open';
+  const moving = drag && drag.unit.rift !== rift.id ? drag.unit : null;
+  const problem = moving ? assignProblem(match, me, moving, rift.id) : null;
+  const state = !moving ? '' : problem ? ' blocked' : drag!.over === rift.id ? ' open over' : ' open';
   const number = match.rifts.indexOf(rift) + 1;
-  const boost = guardianBoost(match, rift);
+  const boost = rift.holder === null ? guardianBoost(match, rift) : 0;
+  // Battles in the same Rift play one after another; the last one stays up.
+  const record = battles?.find((r) => !seen.has(r.id)) ?? battles?.[battles.length - 1];
   return (
-    <article
-      class={`rift tier-${rift.tier}${state}${over && !problem ? ' over' : ''}${mine ? ' mine' : theirs ? ' theirs' : ''}`}
-      onDragOver={(e) => { if (!problem) { e.preventDefault(); setOver(true); } }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(e) => { e.preventDefault(); setOver(false); onPlace(e.dataTransfer?.getData('text/plain')); }}
-    >
-      <button type="button" class="rift-view" onClick={onInspect} aria-label={`Inspect Rift ${number}`}>
-        <RiftScene units={defenders.units} mutator={rift.mutator} seed={hashString(rift.id + match.seed)} />
+    <article data-rift={rift.id} class={`rift tier-${rift.tier}${state}${mine ? ' mine' : theirs ? ' theirs' : ''}${battles && !record ? ' idle' : ''}`}>
+      <button type="button" class="rift-view" onClick={() => (record ? watch(record) : onInspect())} aria-label={record ? `Open the battle in Rift ${number}` : `Inspect Rift ${number}`} data-tip={record ? 'Open the full battle' : undefined}>
+        {record ? (
+          <MiniBattle key={record.id} record={record} me={me} finished={seen.has(record.id)} more={record !== battles![battles!.length - 1]} onDone={() => markSeen([record.id])} />
+        ) : <RiftScene units={defenders.units} mutator={rift.mutator} seed={hashString(rift.id + match.seed)} />}
         <span class="rift-tier">{rift.tier} VP{isContest(match) ? ' per cycle' : ''}</span>
+        {problem && <span class="rift-problem">{problem}</span>}
       </button>
       <div class="rift-info">
         <h2>Rift {number}{mine ? ', held by you' : theirs ? `, held by ${match.players[rift.holder!]!.name}` : rift.origin === 'veteran' ? ', held by your veterans' : ''}</h2>
-        <p class="guardians">{defenders.units.map(unitName).join(', ')}{rift.holder === null && boost > 0 ? ` (+${boost}% stats)` : ''}</p>
+        {record ? <p class="guardians">{([0, 1] as const).map((side) => sideName(match, record, side, me)).join(' against ')}</p>
+          : <p class="guardians">{defenders.units.map(unitName).join(', ')}{boost > 0 && <span class="boost"> (<StatText text={`+${boost}% health damage rate`} />)</span>}</p>}
         <Mutator id={rift.mutator} />
       </div>
       <div class="party">
         {!mine && party.map((u) => (
-          <button key={u.id} type="button" class="party-unit" disabled={locked} onClick={() => onRemove(u.id)} title={`Take ${unitName(u)} out of this party`}>
-            <Puppet unit={u} size={52} /><span class="sr">Remove {unitName(u)}</span>
+          <button
+            key={u.id} type="button" class={`party-unit${locked ? '' : ' movable'}${drag?.unit.id === u.id ? ' lifted' : ''}`} aria-label={unitName(u)} data-tip={unitName(u)}
+            onPointerDown={(e) => { if (!locked) onGrab(e, u); }} onClick={() => onUnit(u.id)}
+          >
+            <Puppet unit={u} size={52} />
           </button>
         ))}
         {mine ? <p class="quiet">Your party earns {rift.tier} VP each cycle.</p>
-          : unit && unit.rift !== rift.id ? <button type="button" class="send" disabled={!!problem || locked} onClick={() => onPlace()}>{problem ?? `Send ${unitName(unit)}`}</button>
-          : !party.length && <p class="quiet">Select a Unit, then send it here.</p>}
+          : !party.length && <p class="quiet">{battles ? 'You sent nobody here.' : 'Drag a Unit here.'}</p>}
       </div>
     </article>
   );
@@ -198,7 +231,7 @@ function RiftModal({ rift, match, me, onClose }: { rift: Rift; match: Match; me:
   return (
     <Modal title={`${rift.holder === null ? 'Guardians' : rift.holder === me ? 'Your party' : `${match.players[rift.holder]!.name}'s party`}, tier ${rift.tier}`} onClose={onClose} wide>
       <Mutator id={rift.mutator} />
-      {boost > 0 && <p>These Guardians have +{boost}% health, damage and rate on top of the numbers below.</p>}
+      {boost > 0 && <p><StatText text={`These Guardians have +${boost}% health, damage and rate on top of the numbers below.`} /></p>}
       <div class="detail-grid">{defenders.units.map((u) => <UnitDetails key={specKey(u)} unit={u} powers={defenders.powers} />)}</div>
       {defenders.powers.some((id) => POWERS[id]?.kind === 'synergy') && (
         <>
@@ -212,7 +245,7 @@ function RiftModal({ rift, match, me, onClose }: { rift: Rift; match: Match; me:
 
 // ---- Choices ------------------------------------------------------------------------
 
-function RaceChoice({ match, player, locked }: { match: Match; player: Player; locked: boolean }) {
+function RaceChoice({ match, player }: { match: Match; player: Player }) {
   const opening = match.cycle === 1;
   return (
     <section class="choice">
@@ -232,12 +265,12 @@ function RaceChoice({ match, player, locked }: { match: Match; player: Player; l
             <article key={option.race} class={taken ? 'panel race taken' : 'panel race'}>
               <h3>{race.name}</h3>
               <div class="race-units">{option.units.map((u) => <figure key={u.cls}><Puppet unit={u} size={option.units.length > 1 ? 92 : 128} /><figcaption>{unitName(u)}</figcaption></figure>)}</div>
-              <p class="mods">{mods.join(', ')}</p>
-              {race.trait && <p><strong>{race.trait.name}</strong> {race.trait.text}</p>}
+              <p class="mods"><StatText text={mods.join(', ')} /></p>
+              {race.trait && <p><strong>{race.trait.name}</strong> <StatText text={race.trait.text} /></p>}
               {option.powers.map((id) => <PowerCard key={id} id={id} />)}
               <p class="quiet">Can draft later:</p>
               <div class="later">{later.map((u) => <span key={u.cls} title={unitName(u)}><Puppet unit={u} size={46} /></span>)}</div>
-              <button type="button" class="primary" disabled={taken || locked} onClick={() => doAction({ a: 'race', race: option.race })}>{taken ? 'Chosen' : `Choose ${race.name}`}</button>
+              <button type="button" class="primary" disabled={taken} onClick={() => doAction({ a: 'race', race: option.race })}>{taken ? 'Chosen' : `Choose ${race.name}`}</button>
             </article>
           );
         })}
@@ -246,10 +279,11 @@ function RaceChoice({ match, player, locked }: { match: Match; player: Player; l
   );
 }
 
-function DraftModal({ player }: { player: Player }) {
+function DraftView({ player }: { player: Player }) {
   const draft = player.draft!;
   return (
-    <Modal title={draft.unitTaken ? 'Choose a powerup' : draft.powerTaken ? 'Choose a Unit' : 'Choose a Unit and a powerup'} wide>
+    <section class="panel draft" aria-label="Draft">
+      <h2>{draft.unitTaken ? 'Choose a powerup' : draft.powerTaken ? 'Choose a Unit' : 'Choose a Unit and a powerup'}</h2>
       {!draft.unitTaken && (
         <section>
           <div class="section-head">
@@ -275,8 +309,8 @@ function DraftModal({ player }: { player: Player }) {
           <div class="power-grid">{draft.powers.map((id, index) => <PowerCard key={id} id={id} onPick={() => doAction({ a: 'takePower', index })} />)}</div>
         </section>
       )}
-      <p class="quiet">{draft.rerolled ? 'You have used this draft\'s reroll.' : 'You can reroll one side, once.'} Your Units: {player.roster.map(unitName).join(', ')}.</p>
-    </Modal>
+      <p class="quiet">{draft.rerolled ? 'You have used this draft\'s reroll.' : 'You can reroll one side, once.'}</p>
+    </section>
   );
 }
 
@@ -290,47 +324,25 @@ function outcomeText(record: BattleRecord, match: Match, me: number): { won: boo
   return { won: record.players[winner] === me, text: `${name} ${name === 'You' || name === 'Guardians' ? 'win' : 'wins'} with ${survivors[winner]} of ${total} standing` };
 }
 
-function BattleList({ records, match, me, seen }: { records: BattleRecord[]; match: Match; me: number; seen: Set<string> }) {
+function BattleList({ records, match, me }: { records: BattleRecord[]; match: Match; me: number }) {
   return (
     <ul class="battle-list">
       {records.map((r) => {
-        const known = seen.has(r.id);
         const outcome = outcomeText(r, match, me);
         return (
-          <li key={r.id} class={known ? (outcome.won ? 'won' : 'lost') : 'sealed'}>
+          <li key={r.id} class={outcome.won ? 'won' : 'lost'}>
             {([0, 1] as const).map((side) => (
               <div key={side} class={`lineup lineup-${side}`}>
                 <span>{sideName(match, r, side, me)}</span>
                 <div>{r.input.sides[side].units.map((u) => <Puppet key={specKey(u)} unit={u} size={68} />)}</div>
               </div>
             ))}
-            <p><strong>Cycle {r.cycle}, tier {r.tier}</strong><br />{known ? outcome.text : 'Not watched yet'}</p>
-            <button type="button" class={known ? '' : 'primary'} onClick={() => watch(r)}>{known ? 'Watch again' : 'Watch'}</button>
+            <p><strong>Cycle {r.cycle}, tier {r.tier}</strong><br />{outcome.text}</p>
+            <button type="button" onClick={() => watch(r)}>Watch again</button>
           </li>
         );
       })}
     </ul>
-  );
-}
-
-function Results({ app, match }: { app: AppState; match: Match }) {
-  const { me, seen } = app;
-  // A rival's fight with the Guardians is worth seeing, but only yours are hidden until watched.
-  const records = app.results!;
-  const sealed = records.filter((r) => !seen.has(r.id));
-  const earned = records.filter((r) => r.players[0] === me).reduce((sum, r) => sum + r.vp, 0);
-  return (
-    <main class="results">
-      <section class="panel">
-        <h1>Cycle {records[0]!.cycle} battles</h1>
-        <BattleList records={records} match={match} me={me} seen={seen} />
-        <div class="row">
-          {sealed.length > 0 && <button type="button" onClick={() => markSeen(sealed.map((r) => r.id))}>Reveal all outcomes</button>}
-          <button type="button" class="primary" onClick={() => { markSeen(records.map((r) => r.id)); set({ results: null }); }}>Continue</button>
-          {!sealed.length && !isContest(match) && <p><strong>{earned}</strong> VP earned</p>}
-        </div>
-      </section>
-    </main>
   );
 }
 

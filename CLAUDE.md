@@ -41,13 +41,18 @@ The user's own copy of the old project lives elsewhere on this computer and is o
 - Party size starts at 2 and grows to 4, through the number of races.
 - Battles resolve on their own. No range. Size is directly proportional to the chance of being hit.
 - The battle screen has a collapsible log, rewind to any point, health and readiness bars under each Unit, and no overview.
+- No bonuses for being few. Small parties win through hard counters and upgrades stacked on their Units.
+- Holding a Rift traps its Units, on purpose: it rewards committing little and winning as the underdog.
+- Blast is an area attack: poor against one enemy, better with each one added.
+- Summons count as allies and kills. Champions punish them, Avengers profit from their own. If that is too strong, weaken something else.
 - Storybook cutout art.
 - Solo play on GitHub Pages, and 1v1 without a dedicated server. The Ladder is local only.
-- Balance comes later.
+- Balance is found through the lab: agents play each other with stated hypotheses, never mass win-rate simulations. Balancing passes fix results that contradict a Unit's or powerup's character.
 
 ## Working on it
 
 - `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run report -- units|powers|campaign`. `/gallery.html` on the dev server shows every character (`?attack` for attack frames).
+- `lab/` is the balancing lab. To run a session, follow `lab/README.md` from start to report; the user checks in only occasionally. `node lab/cli.ts` lists its commands.
 - `src/engine/` is the game: deterministic, integers only, no DOM. All changes to a match go through `act` and `resolveCycle` in `match.ts`. Powerups live in `powers.ts`.
 - `src/art/` draws characters and battles. `src/net/` is online play. `src/ui/` is the screens.
 - Online play needs both browsers to compute identical results. Never use `Math.random`, dates or fractions in the engine.

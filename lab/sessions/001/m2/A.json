@@ -1,0 +1,903 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "A1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "troll",
+    "dwarf",
+    "elf",
+    "orc"
+   ],
+   "claim": "Elf champion at 23 damage/13 rate is the highest raw single-body damage on offer; it should two-shot 45hp wolves and win c1 rift with one partner, dealing over half my party's damage",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Champion solo dealt 185, 241, 154 damage; two-shot wolves; won 2 of 3 fights and carries me.",
+    "surprise": 0,
+    "lesson": "Elf champion is the best early body"
+   }
+  },
+  {
+   "id": "A1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "troll",
+    "dwarf",
+    "elf",
+    "orc"
+   ],
+   "claim": "Orc militia brings two bodies of melee pressure for one Unit; the Recruit should soak at least 40 damage aimed elsewhere, and Militia with Frenzy should outdamage its size-4 fragility",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Militia's Recruit took 28-40 before R-selected; militia itself beat the lone Guardian with 14% left but lost to every rival party it met alone. The real orc value was champion (107-193 per fight, Frenzy +3 to +14) and beastmaster wolves.",
+    "surprise": 1,
+    "lesson": "Orc race good, orc militia its weakest member"
+   }
+  },
+  {
+   "id": "A1.3",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "forsaken",
+   "options": [
+    "forsaken",
+    "duel",
+    "oddCouple"
+   ],
+   "claim": "Forsaken makes a lone elf worth about 4x (1.6^3), i.e. as good as a two-Unit party. With 3 rifts open and 3 Units, solo elves should each beat a lone Guardian losing under 60% health, and beat ordinary 2-Unit rival parties about half the time",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Solo elves beat Guardians twice (100% and 4% left) and a lone champion (100%), but lost all fights vs pairs: 50% and 56% rival left. Ranger lost to one Shield Drill soldier. After cycle 3 it did nothing in every battle.",
+    "surprise": 1,
+    "lesson": "Good for 2 cycles, then dead. Any party growth turns it off; worth less than an Odd Couple"
+   }
+  },
+  {
+   "id": "A1.4",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "orc/beastmaster",
+    "orc/soldier",
+    "elf/ranger"
+   ],
+   "claim": "Forsaken ranger (~122hp, 33 dmg, 21 rate and rising) should kill wolves in 2 hits each and hold a tier 1 rift alone",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Held once with 4% left, then lost c1r3 to a lone orc soldier with Shield Drill: 403 damage prevented, ranger dealt 39 in 13 turns. The soldier kept 73%.",
+    "surprise": 3,
+    "lesson": "Shield Drill turns any ranged/caster solo into 3 damage per hit: near total immunity for one powerup"
+   }
+  },
+  {
+   "id": "A1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Forsaken champion (202hp, 37dmg, 21 rate) clears BM + 2 wolves within ~45 beats losing under 100 health",
+   "confidence": 70,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "The Guardian claim held easily (31 beats, 53 lost, 100% at the end after 53 Valor healing), but lost the follow-up to dwarf soldier + orc beastmaster with Odd Couple: 50% of rival health left. Champion spread 241 damage over soldier, BM and wolves with only 0 kills, so no Valor healing.",
+    "surprise": 1,
+    "lesson": "Valor sustains against wolves/small bodies and does nothing against bulky ones when targeting is random"
+   }
+  },
+  {
+   "id": "A1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/ranger",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Ranger clears 3 wolves + fae beastmaster before losing 122hp; wolf Pack damage fades as they drop",
+   "confidence": 60,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Cleared all 4 bodies in 37 beats but with only 4% health (lost 120 of 122). 9 turns, 219 damage. Wolves got 9 turns for 94 of the 120 damage.",
+    "surprise": 1,
+    "lesson": "Fae beastmaster with 3 wolves is a brutal tier 1 guardian; 3 wolves dealt 3.6x the beastmaster's own damage"
+   }
+  },
+  {
+   "id": "A1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Militia+Recruit vs lone soldier: 3 armor cuts the Recruit to 5 a hit, so it is close to a coin flip; Frenzy growth should decide it",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Beat Guardian soldier with 14% left; Recruit did 25 damage over 5 turns, armor stopped 36. Then lost to orc champion (53% left). Frenzy gave +6 and +3, less than rival champion's +10.",
+    "surprise": 0,
+    "lesson": "Militia+Recruit is weaker than one Champion of the same race; two bodies did not compensate"
+   }
+  },
+  {
+   "id": "A2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "orc/champion",
+    "orc/beastmaster",
+    "elf/archer"
+   ],
+   "claim": "Orc beastmaster is 3 bodies for one Unit; with Menagerie its wolves should deal more damage in total than the beastmaster itself",
+   "confidence": 75,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "c1r1 cycle 2: wolves dealt 50+32=82 vs beastmaster 64.",
+    "surprise": 0,
+    "lesson": "Wolves are over half the Unit"
+   }
+  },
+  {
+   "id": "A2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "menagerie",
+   "options": [
+    "seeingRed",
+    "cripplingHex",
+    "menagerie"
+   ],
+   "claim": "Menagerie: wolves at 56hp/10dmg/50 readiness should act by beat ~5 instead of 9 and survive one more hit from 23-damage attackers (3 hits instead of 2)",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "+22 health, +4 damage, +100 readiness over 2 wolves. Wolves got 5 and 3 turns vs 4 for the BM, but overall small; wolves still died at beats 30 and 42.",
+    "surprise": 1,
+    "lesson": "With only two summons Menagerie is roughly +25% on half a Unit; wants many summons"
+   }
+  },
+  {
+   "id": "A2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "elf/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Forsaken champion under Haze (17 rate, 37 dmg) kills lone orc champion (154hp, rate 8) in 5 hits, ~30 beats, taking 2-3 hits under 90 damage",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Champion killed the orc champion in 5 turns/30 beats, lost 50 (healed 20 back), ended 100%.",
+    "surprise": 0,
+    "lesson": "Forsaken solo beats a lone Unit crushingly"
+   }
+  },
+  {
+   "id": "A2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Should fail: a lone beastmaster with stronger wolves into Odd Couple soldier (armor ~8) + beastmaster. Wolves at 10+2 damage lose most of it to armor. I expect 30-50% rival health left",
+   "confidence": 12,
+   "instead": "Keep it home or pair it with the champion for a real shot",
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival at 97% (Unit health). Even worse than the 30-50% I expected since wolves soaked. Dwarf soldier armor stopped ~20.",
+    "surprise": 1,
+    "lesson": "One unit into an Odd Couple pair is hopeless; enemy summon wolves absorb much of the damage"
+   }
+  },
+  {
+   "id": "A3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "fae",
+    "goblin",
+    "troll"
+   ],
+   "claim": "Horde goblins with an orc beastmaster and an elf get +12 or so per attack: goblin soldier at 14 damage/14 rate should become my highest damage dealer in a 3-Unit party",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Goblin soldier 98 then 143 damage, 2x+ any other Unit. Horde +12 per hit on 5 hits.",
+    "surprise": 0,
+    "lesson": "Goblins with summoners is a real archetype"
+   }
+  },
+  {
+   "id": "A3.2",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "giantSlayers",
+   "options": [
+    "silvershot",
+    "triumphantZeal",
+    "giantSlayers"
+   ],
+   "claim": "Rival fields orcs (Size 5) and dwarf soldier (Size 4). My wolves and goblins are Size 1-3, so each wolf hit goes from ~10 to ~19 on an orc: wolves should out-damage the beastmaster 2:1",
+   "confidence": 80,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Giant Slayers added 72 raw damage in one fight, 60 and 48 in others. Wolves did 39+69=108 vs BM 43, i.e. 2.5:1.",
+    "surprise": 0,
+    "lesson": "Giant Slayers is large with Size 1-3 bodies against orcs/dwarves"
+   }
+  },
+  {
+   "id": "A3.3",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "orc/champion",
+   "options": [
+    "orc/champion",
+    "elf/druid",
+    "orc/soldier"
+   ],
+   "claim": "Second champion gives my second party a real frontline; should out-trade a lone rival soldier",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Orc champion dealt 107 of the soldier's 143 and healed 40 with Valor; lost 69.",
+    "surprise": 0,
+    "lesson": "Champion is a reliable frontliner"
+   }
+  },
+  {
+   "id": "A3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/ranger + orc/beastmaster + goblin/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "5 bodies with Horde (+12 per goblin attack) and Giant Slayers crush the Guardians within 40 beats and beat a rival 2-3 Unit party. Goblin soldier is my top damage dealer",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Guardians in 26 beats at 68% left; then beat orc champion + human wizard (Odd Couple + Combined Arms) in 33 beats with 49% left. Goblin soldier dealt 98 and 143, top both times; Horde added 48 and 57.",
+    "surprise": 0,
+    "lesson": "Horde + wolves makes a goblin soldier the best unit I have"
+   }
+  },
+  {
+   "id": "A3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/wizard",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Corrosion removes soldier armor; champion plus wizard beats the lone Shield Drill soldier even though the wizard is capped at 3 per hit",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Won with 76% left in 41 beats. Shield Drill prevented 100 of the wizard's damage: wizard did 12 by attack and 24 by Blast, so Blast bypasses the cap.",
+    "surprise": 1,
+    "lesson": "Blast ignores Shield Drill; a wizard still functions against soldiers"
+   }
+  },
+  {
+   "id": "A4.1",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "rSelected",
+   "options": [
+    "berserk",
+    "rSelected",
+    "passTheTorch"
+   ],
+   "claim": "R-selected gives each Militia party 3 Recruits (50hp/10dmg with Menagerie) that act about 25-40% more often; Recruits together should out-damage the Militia that brought them and raise Horde to +12 or more",
+   "confidence": 80,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "c1r1: Recruits 21+95+94=210 vs militia 100; c1r2: 48+37+37=122 vs 57. +376 and +312 readiness, i.e. about 3-4 extra turns per fight. ",
+    "surprise": 1,
+    "lesson": "R-selected is worth more than a whole Unit when Recruits carry Giant Slayers and Menagerie"
+   }
+  },
+  {
+   "id": "A4.2",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "goblin/militia",
+   "options": [
+    "goblin/shaman",
+    "orc/soldier",
+    "goblin/militia"
+   ],
+   "claim": "Goblin militia with Horde +12, Giant Slayers +6..9 hits for ~30 at 16+ rate: should be top damage dealer in its party",
+   "confidence": 78,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "100 damage in 5 turns, second to champion's 120; 76hp and -1 armor meant death at beat 33, though Horde averaged +11.",
+    "surprise": 1,
+    "lesson": "Goblin militia itself is the fragile part"
+   }
+  },
+  {
+   "id": "A4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "elf/champion + goblin/militia",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "5 bodies with Giant Slayers beat dwarf soldier + orc beastmaster + 2 wolves (Odd Couple). Goblin militia deals over 120",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Won in 51 beats but with only 9% left, and goblin militia did 100, not over 120, dying at beat 33. The two surviving Recruits dealt 95 and 94, each close to the militia itself. Giant Slayers +117, Horde +54.",
+    "surprise": 2,
+    "lesson": "Free Recruits out-dealt their own Militia: random targeting left one untouched for all 7 turns"
+   }
+  },
+  {
+   "id": "A4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "orc/militia",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Should fail: 4 weak bodies into soldier + knight with armor 6-11. Recruits hit for ~10-20 before armor and get walled; rival keeps over 40% health. Haze also blunts the many-bodies plan",
+   "confidence": 10,
+   "instead": "Hold the militia back, or send it to c1r1 instead of the goblin one",
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Lost at rival 80%. Knight's Dine in Hell struck back 8 times for 91 and killed 3; armor stopped 88 on the knight. Militia party still dealt 179 before armor losses.",
+    "surprise": 2,
+    "lesson": "Dine in Hell counters swarms harder than armor: my own hits killed my Recruits. Knight took 1 turn yet dealt 111"
+   }
+  },
+  {
+   "id": "A5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "elf/beastmaster",
+   "options": [
+    "goblin/necromancer",
+    "elf/beastmaster",
+    "elf/archer"
+   ],
+   "claim": "Elf beastmaster fills my party to the 8-fighter cap with militia; its wolves with 7 allies get +7 Pack damage and should each out-damage the beastmaster",
+   "confidence": 78,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Wolves dealt 57 and 50, the beastmaster 14 in a single turn.",
+    "surprise": 0,
+    "lesson": "The beastmaster is a carrier for wolves, not a fighter"
+   }
+  },
+  {
+   "id": "A5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "noLossTooSmall",
+   "options": [
+    "berserk",
+    "vulnerability",
+    "noLossTooSmall"
+   ],
+   "claim": "With 5 summons in the main party, No Loss Too Small should trigger 3+ times a fight, giving the wizard and militia +6 damage each and ~15 healing each: about 40-80 extra damage",
+   "confidence": 65,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "Best case ever: 26 triggers, +26 damage and 65 healing, in a lost fight. The whatif without it lost by less (rival 45% vs 60%). Zero effect in the wins that mattered.",
+    "surprise": 2,
+    "lesson": "It pays you for losing; +2 damage per dead summon is too small and too late"
+   }
+  },
+  {
+   "id": "A5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "orc/militia + elf/beastmaster + goblin/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "8 bodies: Horde +21 makes the goblin wizard hit for 34+ and Pack wolves for 17. Beats the Guardians under 40 beats and a rival 2-3 party. Goblin wizard is top damage dealer. Danger: area damage from their wizard's Blast",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Beat the boosted Guardians in 21 beats with 90% left; rival did not attack. Goblin wizard dealt 77 + 48 Blast = 125 in just 2 turns, top. Pack added 42, Horde 42.",
+    "surprise": 1,
+    "lesson": "A full 8-body board with Horde and Blast wipes a tier 3 guard in 21 beats"
+   }
+  },
+  {
+   "id": "A6.1",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "firstBlood",
+    "vulnerability",
+    "focusFire"
+   ],
+   "claim": "Focus Fire should trigger on 30-45% of my hits given random targeting; about +60 damage per fight for an 8-body party, most of it through armor",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "c3r1: 11 triggers for +55 raw over 31 attacks (35%). c1r1: 90 triggers, +450 raw but swallowed by Stall Warts armor (stopped ~9800).",
+    "surprise": 1,
+    "lesson": "Steady ~35% trigger rate, but useless against stacked armor"
+   }
+  },
+  {
+   "id": "A6.2",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "goblin/shaman",
+   "options": [
+    "orc/soldier",
+    "orc/avenger",
+    "goblin/shaman"
+   ],
+   "claim": "Goblin shaman adds +2 damage/+1 rate per turn to a champion: about 4 enhances a fight, so under 40 extra damage. Its own Horde-boosted attack should out-do the Enhance",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "2 Enhances for +2 damage +1 rate in total while the shaman itself dealt 51, nearly equal to the champion's 59.",
+    "surprise": 1,
+    "lesson": "Goblin shaman is a better attacker than supporter, as Horde+Giant Slayers buff it"
+   }
+  },
+  {
+   "id": "A6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Should fail: into Odd Couple orc champion + human knight (Dine in Hell, Sunder) my champion kills itself on knight strikes; the shaman is a 64hp body. Rival keeps over 40%",
+   "confidence": 12,
+   "instead": "Keep both home for the tier 4 party in cycle 7",
+   "outcome": "lost",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Wiped in 20 beats, rival at 100%. Sunder removed 30 armor and let in 62 extra damage. My 218 health vanished in 5 enemy turns.",
+    "surprise": 1,
+    "lesson": "Sunder is as good against armorless bodies as against armored ones, because negative armor adds damage: Sunder is +10 damage for everyone"
+   }
+  },
+  {
+   "id": "A7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "fae",
+    "human",
+    "troll"
+   ],
+   "claim": "Combined Arms at 4 Units gives humans +36% health, damage and rate (2.5x value); the wizard's Blast also bypasses Stall Warts armor. Human wizard should be a top 2 damage dealer in the tier 4 party",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "T4 party: wizard dealt 131 (59 attack + 72 Blast), 3rd behind goblin soldier 171 and roughly level with a wolf 129 and militia 126. Human soldier was 2nd in c3r1 with 185.",
+    "surprise": 1,
+    "lesson": "Combined Arms (+51 health,+6 dmg,+4 rate on the soldier) matters more on a body with big base stats"
+   }
+  },
+  {
+   "id": "A7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "elf/militia",
+   "options": [
+    "elf/druid",
+    "elf/militia",
+    "orc/soldier"
+   ],
+   "claim": "With R-selected this one draft is 4 bodies; its Recruits should together deal over 1.5x the militia's own damage in the tier 4 party",
+   "confidence": 75,
+   "review": {
+    "cycle": 8,
+    "verdict": "refuted",
+    "evidence": "Cap of 8 let only 2 of 3 Recruits in (1 R-selected summon). They dealt 100+20=120 vs the militia's own 126.",
+    "surprise": 2,
+    "lesson": "The 8-fighter cap silently eats part of a summoner stack; two summoners plus R-selected is already over it"
+   }
+  },
+  {
+   "id": "A7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "throwingAxes",
+   "options": [
+    "seeingRed",
+    "throwingAxes",
+    "arcaneChoir"
+   ],
+   "claim": "Throwing Axes: vs a 341hp avenger each beastmaster hit gains +34; expect +15 per hit on average, but beastmasters only get 1-4 turns so it totals about 40 damage per fight. Risk: ranged attacks are capped at 3 by Shield Drill and halved in Heavy Air",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "c7r1: 4 hits, +40. c5r1: 9 hits, +48. So +5 to +10 per hit, less than the +15 I guessed, total about 40 as predicted.",
+    "surprise": 0,
+    "lesson": "Beastmasters act too rarely (8-10 rate) for an attack powerup to matter; targets are mostly wounded"
+   }
+  },
+  {
+   "id": "A7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/militia + orc/beastmaster + goblin/soldier + human/wizard",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "8-body party deals ~29 damage a beat vs Guardians' ~900 health: done within 45 beats with over 40% left. Horde goblin soldier (+21) is top damage. Then has to beat a rival 4-party built around soldier/necro/priest",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Guardians dead in 37 beats with 58% left; goblin soldier 171 damage was top, wolves 129+56, wizard 131 incl. 72 Blast, militia 126. The rival did not contest.",
+    "surprise": 0,
+    "lesson": "Giant Slayers (+186) and Horde (+84) scale very well into a Size 7 avenger (359 damage taken)"
+   }
+  },
+  {
+   "id": "A7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "elf/ranger + orc/champion + goblin/shaman + human/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "4 Units against 3: my human soldier with +36% stats (195hp, 24dmg) out-damages everyone. Stall Warts dwarf soldier will be the last one standing",
+   "confidence": 58,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Won at 66% in 60 beats; Stall Warts soldier was indeed last (beat 60). But orc champion (193) edged out human soldier (185); 14 Enhances and 156 Valor healing carried the champion.",
+    "surprise": 1,
+    "lesson": "Champion + Shaman long fights snowball: Valor healed 3x per kill because every ally heals"
+   }
+  },
+  {
+   "id": "A8.1",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "oddCouple",
+   "options": [
+    "firstBlood",
+    "finalHex",
+    "oddCouple"
+   ],
+   "claim": "Odd Couple adds +25% x3 to my c1r1 pair (champion + goblin militia) but nothing to its Recruits or to my 3 and 4 Unit parties; c1r1 should hold with 60%+ left",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "c1r1 held at 100% in 26 beats against THREE Units, with +51 health, +9 dmg, +7 rate; militia went from 98-154 to 160 in 26 beats.",
+    "surprise": 2,
+    "lesson": "Odd Couple made a pair beat a triple at 100%"
+   }
+  },
+  {
+   "id": "A8.2",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "goblin/necromancer",
+   "options": [
+    "elf/archer",
+    "goblin/necromancer",
+    "human/knight"
+   ],
+   "claim": "Goblin necromancer: raises at most 2 Skeletons a fight because it acts slowly and corpses come late; its Horde attack will matter more than the Skeletons",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "0 Skeletons; the necromancer died at beat 14 before anything fell. It did deal 82 in 2 turns, but mostly from Giant Slayers (+54), Horde only +6 in a 2-Unit party.",
+    "surprise": 1,
+    "lesson": "Necromancers do nothing with their signature skill in short or losing fights"
+   }
+  },
+  {
+   "id": "A8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "goblin/necromancer + human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Should fail: two squishy casters with no front line against orc champion + human knight. Mend heals ~6 a turn versus ~5 damage a beat. But casters hitting knights eat Dine in Hell too. I expect rival over 50% left, no Skeleton raised before one of mine is dead",
+   "confidence": 18,
+   "instead": "Draft the human knight and wait a cycle for an orc or elf partner",
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost in 20 beats, rival 97%. Dine in Hell 4 strikes for 90 plus Sunder -50 armor letting in ~99 extra. Zero Skeletons raised.",
+    "surprise": 1,
+    "lesson": "Mend healed 18 in total: no use against 250 burst in 20 beats. The knight dealt 172, more than their champion's 79"
+   }
+  },
+  {
+   "id": "A9.1",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "seeingRed",
+    "explosion",
+    "openWounds"
+   ],
+   "claim": "Open Wounds strips 1 armor per hit, halving Stall Warts growth (+2 per hit). The dwarf soldier at c5r1 should stop under 100 damage instead of ~250",
+   "confidence": 78,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "c5r1: 31 stacks removed but the dwarf soldier still stopped ~266 and Stall Warts still gained +36. It still took to beat 57, last to die. In c7r1 the dwarf necromancer stopped ~207 too.",
+    "surprise": 2,
+    "lesson": "Open Wounds (-1) loses the race to Stall Warts (+2). A dedicated armor shred is no counter to it"
+   }
+  },
+  {
+   "id": "A9.2",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "elf/archer",
+    "orc/soldier",
+    "human/archer"
+   ],
+   "claim": "Orc soldier is a better frontline against Dine in Hell than a militia swarm: fewer, bigger hits, so fewer strikes back",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "c1r3 c9: 5 bodies' worth of hits drew 8 strikes for 143, against 15 for 290 (militia+necro) and 26 for 566 in c1r2; but the orc soldier's own output was 83 and 75 damage and it died at beat 34 and 27.",
+    "surprise": 1,
+    "lesson": "Fewer hits do mean fewer strikes, yet the soldier itself was ordinary"
+   }
+  },
+  {
+   "id": "A9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/champion + goblin/wizard + elf/beastmaster + human/soldier",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The whatif showed champion beats militia here, because a summon swarm feeds Spreading Curse, Blast and their Valor. Adding a +36% human soldier should retake it with 40%+ left",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Retook tier 3 with 90% left in 57 beats. Human soldier 154, wolves 118+64, champion 120. Valor healed 231 across all bodies. Spreading Curse only reached +5 Hex as just 1 body of mine died, vs +247 with the Recruit swarm.",
+    "surprise": 1,
+    "lesson": "Champion + sturdy human in place of a militia swarm: 0%/60% loss turned into 90% win against the same party"
+   }
+  },
+  {
+   "id": "A9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/soldier + elf/ranger + goblin/shaman + human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "4 Units against an Odd Couple pair that has wiped two of my pairs in 20 beats. They deal ~14 a beat into my 404 health and I need ~32 beats, so slightly under even",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at rival 36%. They dealt 572 with two Units; Sunder -90 armor let in ~226 extra damage. I killed the knight at beat 30, then Pass the Torch gave the champion +66 health and it cleaned up with 315 damage.",
+    "surprise": 1,
+    "lesson": "Two Units with Odd Couple + Sunder + Dine in Hell out-fight four plain ones"
+   }
+  },
+  {
+   "id": "A9.5",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "orc/militia + goblin/necromancer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Should fail: Recruits are killed by Dine in Hell strikes and the necromancer is capped at 3 a hit on the Shield Drill soldier. Tests if a necromancer finally raises Skeletons when its own Recruits die: I expect 1-3 Skeletons and still a loss",
+   "confidence": 20,
+   "instead": "Leave both home",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost, but at only 22% left instead of the wipe I expected; 3 Skeletons raised (one per friendly Recruit death), 47 damage from them, and the necromancer dealt 136 mostly through armor. Dine in Hell struck 15 times for 290 of the knight's 310.",
+    "surprise": 2,
+    "lesson": "Militia feeding Necromancer works: own summons are the most reliable corpses. The knight barely needs turns: 1 turn, 310 damage"
+   }
+  },
+  {
+   "id": "A10.1",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "silvershot",
+    "stormRods",
+    "mixedCompany"
+   ],
+   "claim": "Mixed Company should turn on in my c5r1 and c7r1 parties because Throwing Axes makes beastmasters ranged; +20% x3 on every Unit there and in my c1r2 party. Unclear if the summons get it: I expect not",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "c5r1 with champion (melee), wizard (caster) and Throwing Axes beastmaster: Mixed Company did nothing. In c1r2 with a real ranger it gave +86 health, +14 damage, +10 rate over 4 Units, not to summons.",
+    "surprise": 3,
+    "lesson": "Throwing Axes 'attack from range' does not make a beastmaster a ranged Unit for Mixed Company; text misleads"
+   }
+  },
+  {
+   "id": "A10.2",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/knight",
+   "options": [
+    "orc/avenger",
+    "human/knight",
+    "elf/archer"
+   ],
+   "claim": "Human knight with Combined Arms and Mixed Company (~300hp, armor 9) taunts attacks off my necromancer and ranger and should survive its fight",
+   "confidence": 70,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Knight survived, lost 222, healed 160 (145 of it Hold the Standard), taunted 6 times. But ranger still died at beat 36, partly from its own attacks on the Dine in Hell knight.",
+    "surprise": 1,
+    "lesson": "Taunt protects against turns, not against strike-back damage"
+   }
+  },
+  {
+   "id": "A10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/militia + elf/ranger + goblin/necromancer + human/knight",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Militia + necromancer alone left them at 22%, so adding a knight and ranger wins with 40%+ left. Recruit deaths feed 2-4 Skeletons",
+   "confidence": 78,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won with 58% left in 66 beats; 4 Skeletons raised. Enemy knight took 0 turns and dealt 566 through 26 Dine in Hell strikes, removing 210 armor through Sunder.",
+    "surprise": 3,
+    "lesson": "Dine in Hell strikes seem to carry Sunder (21 Sunders at 0 turns), so a stunned-slow knight is still their best damage dealer"
+   }
+  },
+  {
+   "id": "A10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "orc/soldier + goblin/shaman + human/priest",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "The same party minus the ranger lost at 36%, so this fails with rival above 45%",
+   "confidence": 15,
+   "instead": "Put the priest or soldier into a second try at c3r1, or keep them home",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost with rival 69%. Shaman dealt 131, more than soldier's 75 and priest's 53, with Giant Slayers and Horde. Mend healed 24.",
+    "surprise": 1,
+    "lesson": "A goblin shaman outfights the soldier it is meant to support"
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "without noLossTooSmall",
+   "expect": "Without No Loss Too Small (+26 dmg, 65 healing) I still lose but the rival keeps ~70% instead of 60%",
+   "before": "lost (0% against 60%)",
+   "after": "lost (0% against 45%)"
+  },
+  {
+   "cycle": 9,
+   "battle": "c5r1-8-1-0",
+   "change": "orc/militia replaced by orc/champion",
+   "expect": "Swapping orc militia for orc champion loses the 3 Recruits and does worse: rival above 65%",
+   "before": "lost (0% against 60%)",
+   "after": "won (40% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r1-6-1-0",
+   "change": "with openWounds",
+   "expect": "With Open Wounds the 172-beat grind against the Stall Warts necromancer ends before beat 90: net armor +1 instead of +2 per hit",
+   "before": "won (68% against 0%)",
+   "after": "won (74% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c1r2-9-0-1",
+   "change": "without rSelected",
+   "expect": "Without R-selected: 1 Recruit fewer deaths, fewer Dine in Hell strikes, fewer Skeletons; I lose with rival ~45% left, worse than 22%",
+   "before": "lost (0% against 22%)",
+   "after": "lost (0% against 69%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Knight + Dine in Hell + Sunder: at c1r2 in cycle 10 the dwarf knight took ZERO turns and dealt 566 damage from 26 strike-backs, each apparently also applying Sunder (21x, -210 armor). In cycle 9: 1 turn, 310 damage. The tank is the best damage dealer in the game and gets better the more bodies you attack with.",
+   "Stall Warts turns a dwarf necromancer (a caster) into a wall: +194 armor, ~9800 damage stopped over 172 beats at c1r1. Whatif with Open Wounds cut the fight to 59 beats, but in live fights the dwarf soldier still stopped ~266 with 31 Open Wounds triggers.",
+   "Shield Drill cut a Forsaken ranger to 39 damage in 13 turns (403 prevented) by a lone orc soldier: one draft, near immunity to ranged Units.",
+   "Swarm backfires late: same tier 3 fight lost at 0%/60% with orc militia + Recruits, won 40% in the whatif with orc champion instead. Spreading Curse reached +247 Hex off dying Recruits; with the champion only +18. ",
+   "R-selected Recruits (free) out-damaged their Militia: 210 vs 100, 122 vs 57.",
+   "No Loss Too Small did nothing in winning fights; at its peak (+26 damage, 65 healing) the party still lost, and the whatif without it lost by less."
+  ],
+  "questions": [
+   "Does Dine in Hell really apply Sunder and Stall Warts/Open Wounds interactions on every strike-back? The knight with 0 turns had 21 Sunders. Text of both says attacks/strikes, unclear.",
+   "Throwing Axes says beastmasters attack from range, yet Mixed Company did not count a Throwing Axes beastmaster as ranged. Is that intended?",
+   "The 8-fighter cap silently drops summons: which ones, and does Horde/Pack count the missing ones? The third Recruit never showed up and nothing on screen said so.",
+   "Is Forsaken meant to be useless after party size grows? It triggered in no battle of mine after cycle 3.",
+   "How should a melee-heavy party answer Dine in Hell? Ranged Units and casters took strikes too (my ranger and necromancer)."
+  ],
+  "strongest": [
+   "Dine in Hell with Sunder",
+   "Horde with summoners",
+   "Giant Slayers on small Units",
+   "Stall Warts",
+   "Champion + Valor",
+   "R-selected"
+  ],
+  "weakest": [
+   "No Loss Too Small",
+   "Forsaken after cycle 3",
+   "Throwing Axes",
+   "orc/militia alone",
+   "human/priest Mend (18-24 healing a fight in short fights)"
+  ],
+  "feel": "The early drafting of summons into Horde and Giant Slayers felt great and won the tier 3 and 4 Rifts. Losing Units stay available, so attacks are free and the deliberate bad fights cost nothing. The tier 1 Rifts guarded by knights became immovable walls nobody could profitably attack. Character mismatches: the knight (tank) out-damages champions without acting; the goblin shaman (support) out-damages the soldier it buffs; the dwarf caster is the hardest thing to kill; the necromancer rarely raises anything unless its own Recruits die."
+ }
+}

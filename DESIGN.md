@@ -4,9 +4,9 @@
 
 A match lasts 10 cycles. Each cycle:
 
-1. **Draft.** 2 Essence buys 1 of 3 Units and 1 of 3 powerups (one race, one class, one synergy). One side can be rerolled once.
-2. **Send.** Assign Units to Rifts. A party may not repeat a race or a class. There is no minimum and no injury or rest: the only cost of sending a Unit is that it can't be elsewhere this cycle.
-3. **Fight.** Battles resolve on their own. The player predicts, then watches.
+1. **Draft.** Once per cycle, take 1 of 3 Units and 1 of 3 powerups (one race, one class, one synergy). One side can be rerolled once. The cycle cannot end until the draft is done, but the player can switch between the draft and the Rifts.
+2. **Send.** Drag Units onto Rifts, and off them to take them back. A party may not repeat a race or a class. There is no minimum and no injury or rest: the only cost of sending a Unit is that it can't be elsewhere this cycle.
+3. **Fight.** Battles resolve on their own. The player predicts, then watches: every battle plays at 4x inside its Rift on the main screen. Clicking one opens the full battle screen with its log and rewind.
 
 The skill is winning each Rift with as few Units as possible. Guardians obey the same no-overlap rule.
 
@@ -31,6 +31,12 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 - **Zeal and Hex** are stacks that do nothing alone. Powerups give them meaning, which makes them the glue for synergies.
 - All maths is on integers from a seed, so the same input always gives the same battle.
 
+## Interface
+
+- Stats appear as icons, never as words, with a short explanation on hover. This covers rules text, the log and the battle canvas. Rules text in the engine keeps the words, and `StatText` swaps them.
+- Clicking a Unit only inspects it. Assignment is by dragging, with mouse or touch.
+- Essence is internal to the engine (2 gained per cycle, 2 spent per draft) and never shown.
+
 ## What changed from the old game
 
 | Old | New |
@@ -47,7 +53,7 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 
 ## Not settled
 
-- **Balance.** Numbers are a first pass. `npm run report -- units`, `powers` or `campaign` measures them.
+- **Balance.** Worked on in the lab: agents play predicted, explained matches against each other. [lab/README.md](lab/README.md) has the method, [lab/EXPECTATIONS.md](lab/EXPECTATIONS.md) the yardstick, [lab/QUESTIONS.md](lab/QUESTIONS.md) what is open. `npm run report` still gives rough win rates.
 - The Contest AI plans its parties but drafts at random.
 
 ## Technology

@@ -16,8 +16,8 @@ export interface AppState {
   me: 0 | 1;
   online: Online | null;
   battle: BattleRecord | null;
-  /** Battles from the cycle that just ended, not yet dismissed. */
-  results: BattleRecord[] | null;
+  /** Battles from the cycle that just ended, playing on the board as it was before them. */
+  results: { records: BattleRecord[]; before: Match } | null;
   /** Battles whose outcome the player has seen. */
   seen: Set<string>;
   busy: boolean;
@@ -118,11 +118,13 @@ export function toMenu(): void {
 function goOnline(data: SessionData): void {
   state.online?.close();
   const online: Online = new Online(data, (records) => {
+    // Read now: the new match is set before the records arrive.
+    const before = state.match;
     // The first callbacks can arrive before the constructor has returned.
     queueMicrotask(() => {
       if (state.online !== online) return;
       const match = online.session.view;
-      set({ match, ...(records ? { results: records } : {}) });
+      set({ match, ...(records?.length && before ? { results: { records, before } } : {}) });
       save();
     });
   });
@@ -179,18 +181,25 @@ export function endCycle(): void {
   set({ busy: true });
   // Let the button repaint before the simulations start.
   setTimeout(() => {
-    const planned = state.match!.mode === 'contest' ? botPlan(state.match!, 1) : state.match!;
+    const before = state.match!;
+    const planned = before.mode === 'contest' ? botPlan(before, 1) : before;
     const ladder = planned.mode === 'ladder';
     const pool = ladder ? veterans() : [];
     const { match, records } = resolveCycle(planned, pool);
     if (ladder) write('veterans', [...veteransFrom(match, records), ...pool].slice(0, MAX_VETERANS));
-    set({ match, results: records, busy: false });
+    set({ match, results: records.length ? { records, before } : null, busy: false });
     save();
   }, 30);
 }
 
 export function markSeen(ids: string[]): void {
   set({ seen: new Set([...state.seen, ...ids]) });
+}
+
+/** Move on from the finished cycle's battles, watched or not. */
+export function dismissResults(): void {
+  markSeen(state.results?.records.map((r) => r.id) ?? []);
+  set({ results: null });
 }
 
 export function watch(record: BattleRecord): void {

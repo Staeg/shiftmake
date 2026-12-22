@@ -1,0 +1,833 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "elf",
+   "options": [
+    "human",
+    "goblin",
+    "elf",
+    "orc"
+   ],
+   "claim": "Elf Druid alone can beat the 228-health Dwarf Avenger: 3 turns at 11 damage then ~23 per Bear turn is about 12 turns under Momentum (~56 beats), in which the Avenger lands ~9-10 hits of 14 = ~135 against 162 total health.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "untested",
+    "evidence": "The Druid never met the Avenger alone; it met a Shaman and an Orc Champion instead.",
+    "surprise": 0,
+    "lesson": "Elf Druid held a 50/50 with Orc Champion only while given time; attacked by two it died before Bear Form."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "orc",
+   "options": [
+    "human",
+    "goblin",
+    "elf",
+    "orc"
+   ],
+   "claim": "Orc Militia with its Recruit gives two bodies for one Unit, which beats a lone 96-102 health Dwarf caster/ranger without the Orc falling; Frenzy adds 1 damage per hit taken.",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Militia beat the Ranger with 66% health left, losing 36; Frenzy +4.",
+    "surprise": 0,
+    "lesson": "Good against squishy Guardians, useless against Dwarf armor."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "orc/champion",
+   "options": [
+    "elf/champion",
+    "orc/champion",
+    "elf/archer"
+   ],
+   "claim": "Orc Champion is the best lone duelist on offer (154 health, 23 damage, 12 rate): it should beat the Dwarf Avenger in about 9 turns with 40%+ health left and win solo fights against rival Units",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "mixed",
+    "evidence": "Beat the Avenger in 10 turns at 51% health but lost to the Knight 1v1 without Anointed, and the rival's copy lost to my Druid.",
+    "surprise": 1,
+    "lesson": "Best duelist among unarmored Units only."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "malediction",
+   "options": [
+    "silvershot",
+    "cripplingHex",
+    "malediction"
+   ],
+   "claim": "In lone-Unit fights the 2 Hex always sit on the only target, cutting its damage by 14%, so ~12-20 health saved per fight; more reliable than Silvershot, which stops when the Druid becomes a Bear",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The logs only say 'aura active', so prevented damage is never shown. By arithmetic 2 Hex took ~26 off the Orc Champion's 159 on my Druid in cycle 1, which won with 4%. In 3v3 and 4v4 it touches one of 4-7 enemies, usually a slow Dwarf Avenger or Knight, so perhaps 20-50 of 600-800 damage.",
+    "surprise": 1,
+    "lesson": "Decisive in duels, fades steadily with party size because it always marks the healthiest, which is seldom the most dangerous."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Champion kills the Avenger in ~9 turns taking under 100, then beats a likely lone rival",
+   "confidence": 70,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Avenger died in 10 turns for 96 damage taken as predicted, but the Dwarf Knight then won with 34 of 204 health left. Stall Warts took it from 11 to 21 armor and stopped ~369 damage over my 19 turns.",
+    "surprise": 1,
+    "lesson": "A solo damage dealer loses to armor plus Stall Warts even on +11 damage Frenzy; bring armor removal."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "elf/druid",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Druid reaches Bear and kills the 96-health Shaman around turn 7-8; a lone Shaman has nobody to Enhance. Bear beats most lone rivals",
+   "confidence": 65,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Shaman died on the 6th turn; then beat Orc Champion with 4% (3-7 health) left, dealing 154 and taking 159.",
+    "surprise": 1,
+    "lesson": "Druid is an even match for a Champion 1v1; Malediction's 14% (about 25 damage) was the margin."
+   }
+  },
+  {
+   "id": "B1.7",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "orc/militia",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Heavy Air halves the Ranger to about 10 per hit; Militia plus Recruit wins without the Militia falling. Rival clash is a coin flip",
+   "confidence": 60,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "mixed",
+    "evidence": "Ranger beaten at 66% health, but the Dwarf Soldier with 7->17 armor stopped ~888 damage; Militia managed 39 damage in 28 turns.",
+    "surprise": 2,
+    "lesson": "Many small hits are useless against Stall Warts; the first five hits lock the fight."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "elf/beastmaster",
+   "options": [
+    "elf/beastmaster",
+    "orc/beastmaster",
+    "orc/avenger"
+   ],
+   "claim": "Elf Beastmaster with 2 Wolves adds three bodies; against a slowed Stall Warts Dwarf the bodies win on minimum-1 chip damage and by soaking hits, even though each hit is nearly fully stopped",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Beastmaster plus Wolves dealt 88 of the 156 damage at ~1 each and soaked 111 of 153 damage.",
+    "surprise": 0,
+    "lesson": "Summoners counter a single slow armored Unit even though their damage is tiny."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "anointed",
+   "options": [
+    "felineGrace",
+    "anointed",
+    "spreadingCurse"
+   ],
+   "claim": "Anointed doubles Frenzy to +2 damage per hit on the Orc Champion, so the same Knight fight (170 of 204 dealt last time) becomes a win with 30%+ health left",
+   "confidence": 80,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "+18 damage from 9 Frenzy triggers and Valor 40 instead of 20; Champion finished at 44% against a Knight it lost to a cycle ago.",
+    "surprise": 0,
+    "lesson": "Excellent single pick; also doubles your heal."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/champion",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "With doubled Frenzy the Champion passes the Knight's 21 armor after a couple of hits and kills it in ~14 turns instead of failing after 19",
+   "confidence": 85,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Knight killed in 16 turns (predicted ~14), champion at 44% after a 40 Valor heal; Frenzy gave +18 over 9 hits versus +10 over 10 before. Same matchup flipped from 170 dealt/loss to 204/win.",
+    "surprise": 0,
+    "lesson": "Anointed on an Orc Champion turns an armor wall into a scaling ramp."
+   }
+  },
+  {
+   "id": "B2.4",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "orc/militia + elf/beastmaster",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Soldier slows to ~4 rate after 5 hits; six bodies with ~344 health chip 156 health for 1-3 each in ~250 beats while it lands ~15 hits. Win with several bodies alive",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 259 (predicted 250), Soldier landed 11 turns for 153. Everyone dealt ~1 per swing; armor stopped ~2469 damage. Beastmaster died at 253.",
+    "surprise": 0,
+    "lesson": "Stall Warts loses to body count through the minimum damage; the fight is decided by beats, not by damage stats."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "troll",
+    "human",
+    "fae"
+   ],
+   "claim": "Troll Avenger (247 health) in front of the Druid gives Bear Form time: the last Druid died in 17 beats because it was the only target. With Size 7 against 2 the Avenger should take ~75% of attacks and the Druid should reach Bear in most fights",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "untested",
+    "evidence": "The Avenger has not fought yet; Troll Priest came with the race and Mossblood gave only +6 to +9 damage.",
+    "surprise": 0,
+    "lesson": "The race's second Unit was the one that mattered so far."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "orc/soldier",
+   "options": [
+    "orc/soldier",
+    "elf/champion",
+    "orc/avenger"
+   ],
+   "claim": "Orc Soldier (143 health, 3 armor, 40 opening readiness) gives my third party slot a body that survives while the Druid ramps; it should take the largest share of hits and act before the enemy does",
+   "confidence": 70,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Soldier dealt the most (231 of ~540), took 128, more than anyone but the Druid (170 incl. Bear), and survived.",
+    "surprise": 1,
+    "lesson": "Orc Soldier is a very good all-rounder: Frenzy +11 with 3 armor."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "forestFriends",
+   "options": [
+    "felineGrace",
+    "forestFriends",
+    "upperHand"
+   ],
+   "claim": "Forest Friends adds 2 Wolves and 10 self-heal per Druid turn: whenever the Druid reaches Bear it should add at least 40 healing and 40 Wolf damage",
+   "confidence": 75,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "171 healing and 83 Wolf damage over 22 Druid turns versus the rival; 61 healing and 22 damage against the Guardians in 5 turns.",
+    "surprise": 1,
+    "lesson": "Forest Friends makes the Druid close to unkillable in long fights; 10 heal at 14 rate outpaces a slowed Knight."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "elf/druid + troll/priest + orc/soldier",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Should do worse than with the Troll Avenger: total health falls by 143 and the Druid gets targeted more, while Mend at 7 rate only fires about every 14 beats (~4-5 Mends in a 60 beat fight, ~27 health each). If the Priest heals more than ~140 effective, or the Druid gets to Bear anyway, I'm wrong",
+   "confidence": 45,
+   "instead": "Send Troll Avenger rather than Troll Priest beside Druid and Soldier",
+   "outcome": "won",
+   "review": {
+    "cycle": 4,
+    "verdict": "refuted",
+    "evidence": "Won twice at 100% health. Priest did 206 Mend (24 triggers, 11 turns) in 163 beats, plus 98 health absorbed itself with 41 Regeneration; Druid reached Bear and healed 171 with Forest Friends. Knight was left alone against 5 bodies healing ~30 per round.",
+    "surprise": 2,
+    "lesson": "Two healers against slow Stall Warts armor win any long fight; the slower the enemy, the better Mend. A Priest is not a downgrade from a big body."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "orc/beastmaster",
+   "options": [
+    "elf/militia",
+    "elf/ranger",
+    "orc/beastmaster"
+   ],
+   "claim": "Orc Beastmaster brings 3 bodies; its Wolves hit for 8+3 with Pack and should together out-damage the Beastmaster itself, and soak a third or more of enemy attacks for my Troll Avenger",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Wolves dealt 75+63 = 138 to the Beastmaster's 79 and soaked 80 of 209 damage taken (38%).",
+    "surprise": 0,
+    "lesson": "Beastmaster is really two Wolves with a large body attached."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "focusFire",
+   "options": [
+    "berserk",
+    "trueForm",
+    "focusFire"
+   ],
+   "claim": "Counter to Stall Warts: +5 on nearly every hit against a lone or focused target. Against a 17-21 armor Dwarf my 13-18 damage Units go from 1 per hit to a few, and vs unarmored lone enemies it is about +25-35% damage",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "70 of 410 damage at c1r1 (14 of 23 attacks qualified, about +20%), 60 of ~508 at c5r1. Not yet tried against an armored Stall Warts Dwarf.",
+    "surprise": 1,
+    "lesson": "Triggers about 60% of attacks with random targeting, so nearer +15-20% than +30%."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "elf/ranger",
+   "options": [
+    "elf/ranger",
+    "troll/elementalist",
+    "orc/avenger"
+   ],
+   "claim": "Elf Ranger gives the highest single-target damage I can field next to an Orc (21 damage at 13+ rate, about 3.3 per beat, twice a Beastmaster body); it should be top or second damage dealer in its party but die if focused",
+   "confidence": 70,
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Ranger dealt 193 of 410 in 8 turns, 2.4x the Beastmaster, and survived with 16 health.",
+    "surprise": 0,
+    "lesson": "Size 2 beside Size 5 and Wolves is adequate protection."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "rowdyRegrowth",
+   "options": [
+    "rowdyRegrowth",
+    "dogpile",
+    "mixedCompany"
+   ],
+   "claim": "Rowdy Regrowth makes the Troll Priest loop: each of its turns heals it by Regeneration and Mend, and Druid/Priest fights should show it taking 30%+ more turns than the 11 it took in the 163 beat fight. On the Troll Avenger it is about +12% turns",
+   "confidence": 75,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Priest took 8 turns in 94 beats (one per 11.8) versus 11 in 163 (one per 14.8): +26% turns. The real gain was +14 damage: it dealt 170 against 39 before. 168 readiness from 28 triggers.",
+    "surprise": 2,
+    "lesson": "Rowdy Regrowth turns the Priest into a damage dealer through the stacking +1 damage; readiness is the smaller half."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/beastmaster + troll/avenger + orc/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "596 total health versus 508 for the Guardians; Champion finishes the Wizard and Wolves first (least health) for doubled Valor heals, and the rival has only one free Unit to contest. Win with 2 of 3 Units alive",
+   "confidence": 80,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "All 3 Units and both Wolves survived at 86% health. Champion took 4 kills; Valor restored 361 in total (20 entries), 188 of enemy Blast+attacks undone. Rival did not contest.",
+    "surprise": 1,
+    "lesson": "Valor with Anointed is party healing worth more than a Priest when there are small enemies to finish."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "elf/ranger + orc/beastmaster",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Corrosion turns off Stall Warts, so my ~8.5 damage per beat chews 382 health in ~50 beats while their ~5 per beat must go through 293 health spread over 4 bodies. Wolves soak enough to win narrowly",
+   "confidence": 52,
+   "outcome": "won",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Predicted ~50 beats, took 50. Stall Warts gave +10 armor that Corrosion ignored and -5 rate, so the Avenger got 2 turns in 42 beats. Everyone survived, 33% health.",
+    "surprise": 1,
+    "lesson": "Stall Warts is a pure penalty on Corrosion; pick the map against the powerup."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "troll/shaman",
+   "options": [
+    "elf/militia",
+    "elf/archer",
+    "troll/shaman"
+   ],
+   "claim": "Troll Shaman beats an Archer in a 50+ beat fight: ~5 Enhances (+3 damage, +2 rate each) on a physical attacker add ~110 damage on top of ~60 of its own, with 104 health and a Mossblood save against the Archer's 72. If fights end before 40 beats it is the worse pick",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "5 Enhances (+15 damage, +10 rate) in 33 beats and 61 own damage, soaked 168. But the attached Archer did 412, so an Archer body is worth far more than the Shaman's direct output; the soak and buffs did make that possible.",
+    "surprise": 2,
+    "lesson": "Shaman is a good partner for one carry, and Mossblood plus 104 health make it a surprisingly good soak."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "openWounds",
+   "options": [
+    "seeingRed",
+    "triumphantZeal",
+    "openWounds"
+   ],
+   "claim": "Counter to Stall Warts: 5-6 bodies strip 1 armor per attack, so the +10 from Stall Warts is gone after ~10 attacks and unarmored enemies take +5 or more per hit by mid-fight. Expect 100+ extra damage in any fight of 50 beats",
+   "confidence": 80,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "30 armor stripped in 94 beats, 30 attacks. Dwarf Avenger with Stall Warts stopped only ~60 over the fight; below-zero armor let in ~54 on the others.",
+    "surprise": 1,
+    "lesson": "It cancelled Stall Warts (~10 attacks) but added ~54 damage directly rather than 100+ on unarmored targets, as attacks are spread out."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "fae",
+    "goblin",
+    "human"
+   ],
+   "claim": "Combined Arms gives a Human in a party of four +36% health, damage and rate, so Human Wizard (about 113 health, 12 rate) with Blast on the 5+ bodies at the tier 4 Rift deals more damage than any other Unit of its party. Heavy Air rules the Archer out there",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The Human Archer, not the Wizard, was the best: 412 damage at c1r2 and 265 at c7r1 even with Heavy Air. The Wizard was top damage (432 with Blast and attacks) at c3r1 with Combined Arms at +24%.",
+    "surprise": 2,
+    "lesson": "Combined Arms plus Mixed Company makes a Human ranged carry; I overrated Heavy Air as a reason to leave it home."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "orc/knight",
+   "options": [
+    "orc/knight",
+    "elf/militia",
+    "troll/elementalist"
+   ],
+   "claim": "Orc Knight (about 187 health, 7 armor, Taunt, Frenzy) is the best front for Humans and casters: when it fights it should absorb more hits than anyone and still deal 60+ thanks to Frenzy",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Took 220 plus ~98 stopped by armor, the most of the party, and dealt 158 in 5 turns (31 per turn).",
+    "surprise": 1,
+    "lesson": "Dine in Hell cost it part of that; still a real tank with teeth."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "mixedCompany",
+   "options": [
+    "seeingRed",
+    "trueForm",
+    "mixedCompany"
+   ],
+   "claim": "Mixed Company with Human Archer, Troll caster and an Orc is +20% health, damage and rate on three Units, worth about 80 extra health and 40% more damage output; bigger than any other single powerup I have for that party",
+   "confidence": 80,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "+60 health, +9 damage, +6 rate on three Units: 60 not 80 health. Output gain ~40% as claimed (1.2 x 1.2).",
+    "surprise": 0,
+    "lesson": "Strong for 3 styles; it forces a ranged Unit which Heavy Air punishes."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "orc/militia + troll/shaman + human/archer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Militia is ~60 health and 8 armor short of the Knight, so the enemy Ranger, Soldier and Knight should reach my Archer and Shaman sooner; expect the Archer (~127 health, ~28 damage) to fall before 30 beats and the attack to fail with their Knight left standing",
+   "confidence": 45,
+   "instead": "Send the new Orc Knight in place of the Militia",
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Lost as expected with Militia first of the Units to die (beat 21, 38 damage), but the Archer lasted to beat 37 and dealt 412 of 514 damage; rival left at 18%, both their Knight and Ranger alive.",
+    "surprise": 3,
+    "lesson": "Human Archer with Mixed Company and Combined Arms is a monster: 10 turns of ~41. The front only has to last ~40 beats."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "elf/champion",
+   "options": [
+    "elf/militia",
+    "elf/archer",
+    "elf/champion"
+   ],
+   "claim": "Elf Champion with Troll Shaman and Anointed: each Enhance on it counts double (+6 damage, +4 rate) and Valor heals the party on each Wolf kill; it should deal the most damage in the party and pass 40 damage per hit",
+   "confidence": 70,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "650 damage in 16 turns = 40.6 per turn, 54% of party damage, 5 kills.",
+    "surprise": 1,
+    "lesson": "Champion + Shaman + Anointed is the strongest combination I have seen this match."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "shieldAndSpear",
+   "options": [
+    "gargantuanZeal",
+    "duel",
+    "shieldAndSpear"
+   ],
+   "claim": "Shield and Spear cuts attacks on Archer and Shaman by 30% while a melee stands; last time they absorbed ~300 between them, so ~60-90 damage saved per fight, enough to keep the Archer alive one or two more turns",
+   "confidence": 75,
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "123 prevented in 18 hits at c7r1 over 60 beats, 55 in 10 hits at c3r1; predicted 60-90.",
+    "surprise": 1,
+    "lesson": "Good with two back-line Units and a sturdy melee; it does nothing against Blast, which cost me c3r1."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "orc/knight + elf/champion + troll/shaman + human/archer",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "Mixed Company, Combined Arms and doubled Enhances against Avenger, Beastmaster, Druid and Human Knight: ~650 health and ~15 damage per beat rising versus their ~860 and ~12. Heavy Air halving the Archer is what could sink it; I expect the Druid and Wolves to fall early to the Champion",
+   "confidence": 52,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won in 60 beats with all four Units alive at 81% health. Champion 650 of ~1200 damage; Valor 371 healing, Shield and Spear 123 prevented. My Heavy Air worry was minor: the Archer still did 265.",
+    "surprise": 2,
+    "lesson": "My damage estimate missed how fast Anointed plus Enhance plus Valor compounds; 52% was too low."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "human/knight",
+    "elf/archer",
+    "troll/champion"
+   ],
+   "claim": "Troll Champion with Anointed doubles Rowdy Regrowth, Mossblood and Regeneration: each heal gives +24 readiness and +2 damage. Expect +15 damage or more from it in a 40 beat fight and top or second damage in the party",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Mossblood +50 and Rowdy Regrowth +14 damage, 26 health-loss triggers, so far more than +15, but only 4 turns and 66 damage: Size 5 at 9 rate and focused for 375 damage. All 3 kills were summons.",
+    "surprise": 2,
+    "lesson": "A slow Champion ramps hugely but doesn't act; +84 readiness is under one turn. It would like allies who heal it."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "spellEcho",
+   "options": [
+    "silvershot",
+    "spellEcho",
+    "chainReaction"
+   ],
+   "claim": "Counter to their summons-heavy c3r1 party (5 bodies at start, up to 7): Spell Echo makes Human Wizard's Blast 14 to everyone, ~75 per turn; expect 200+ Blast damage in the fight, more than any attack-based powerup would add",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "378 Blast damage in 4 Wizard turns, 189 of it from the echo.",
+    "surprise": 1,
+    "lesson": "Good counter to swarms in numbers, but not enough alone; doubles the only thing the Wizard does."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/champion + human/wizard + orc/militia",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Three against four plus summons, without the Druid's 162+ health and Wolves: their Blast (~50 per round) and 7 bodies should kill Militia and Wizard by beat 35, before echoed Blast (~70 per Wizard turn) clears the casters. If Spell Echo is as strong a counter to swarms as I think it wins anyway",
+   "confidence": 42,
+   "instead": "Send the Elf Druid with them as the fourth Unit and concentrate everything on this Rift",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "Lost, but Militia died at beat 17 and Wizard at 46 (predicted by 35). Echoed Blast did 378 over 4 turns (94 per turn, 7 bodies), 3 of their summons died, yet no original Unit fell: 200 of healing and 6 new summons covered it. The Troll Champion spent its 4 turns on 50 health summons.",
+    "surprise": 1,
+    "lesson": "Blast alone needs a partner that finishes wounded casters; Anointed's least-health targeting locks a Champion onto summons."
+   }
+  },
+  {
+   "id": "B9.4",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "elf/druid + troll/priest + orc/soldier",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Same trio that held c3r1 twice, now with Open Wounds and Rowdy Regrowth, against Soldier, Beastmaster and Avenger with no Blast: Mend plus Forest Friends should outheal ~8 damage per beat and win in 60-100 beats",
+   "confidence": 62,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "78 beats, 74% health, all three Units alive. Healing 325 against 399 damage taken; the Priest did 174 damage with +12 from Rowdy Regrowth and +14 from Mossblood.",
+    "surprise": 1,
+    "lesson": "Druid + Troll Priest + Orc Soldier wins any fight without area damage, now 4 wins of 5."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "elf/archer",
+   "options": [
+    "elf/archer",
+    "elf/militia",
+    "orc/avenger"
+   ],
+   "claim": "Elf Archer completes a melee, ranged and caster party for c3r1: Mixed Company's +20% on four Units is worth more (~100 health) than the Archer itself, which Heavy Air halves to under 100 damage",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Archer dealt 78 in 5 turns (under 100); Mixed Company gave +126 health, +19 damage, +11 rate; won at 100% in 38 beats.",
+    "surprise": 0,
+    "lesson": "A ranged body is worth taking just to switch Mixed Company on, even in Heavy Air."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "stormRods",
+   "options": [
+    "unerring",
+    "stormRods",
+    "upperHand"
+   ],
+   "claim": "Storm Rods adds an Elemental to soak and lifts Blast from 7 to 9 per strike, 18 with Spell Echo and +2 strikes every third turn: over ~5 turns against 5+ bodies the Wizard should pass 450 effect damage",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "405 effect damage in 6 turns, not 450+: 162 Blast, 153 echo, 90 Storm Rods. The Elemental soaked 70 and dealt 42. The enemy died by beat 38, which cut it short.",
+    "surprise": 0,
+    "lesson": "Storm Rods was about 22% of the Wizard's effect damage plus a body; Spell Echo about twice that share."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/archer + human/wizard + troll/champion + orc/beastmaster",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Mixed Company plus Storm Rods and Spell Echo clears summons fast, Troll Champion picks up doubled Valors off low-health bodies; the replay with a Druid won at 100% and this party is bigger",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won in 38 beats at 100%, all four Units alive; Champion made 5 kills and Valor healed 454; the rival's Elementalist got only 1 turn.",
+    "surprise": 1,
+    "lesson": "Kills feed Anointed Valor, so the enemy's own Skeletons become my healing."
+   }
+  },
+  {
+   "id": "B10.4",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/ranger + human/priest + troll/avenger + orc/champion",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "The Champion and Avenger lost here with the Beastmaster to 52%; Ranger plus Priest brings Mixed Company, Mends that feed Rowdy Regrowth, and double heals on the Champion. Dine in Hell on ~250 health Human Knight is the danger",
+   "confidence": 55,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "88% health, all alive in 59 beats against a party that beat the Beastmaster trio at 52% health a cycle earlier. Mend 342 healing in 9 Priest turns, Rowdy Regrowth 32 triggers. Dine in Hell did 178 but was outhealed.",
+    "surprise": 2,
+    "lesson": "Priest plus Mixed Company turned a loss to a rout; 55% was too low."
+   }
+  },
+  {
+   "id": "B10.5",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "elf/beastmaster + orc/militia",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Six bodies, 345 health, against ~380 health; Corrosion removes the Soldier's 5 armor and Open Wounds makes small hits count. Close to even, with their First Blood and Soldier healing slightly ahead",
+   "confidence": 45,
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 66 with the Human Soldier left at 34%. It healed 118 (Hold the Standard 90, Martyr's Zeal 28) and got 5 of the kills; that is the 'soldier healing slightly ahead' I expected.",
+    "surprise": 1,
+    "lesson": "Hold the Standard punishes summoners with real Units around it."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 8,
+   "battle": "c1r2-7-1-0",
+   "change": "orc/militia replaced by orc/knight",
+   "expect": "Orc Knight instead of Militia wins with about 40% health left, since the Archer needed only one or two more volleys",
+   "before": "lost (0% against 18%)",
+   "after": "won (46% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-9-1-0",
+   "change": "orc/militia replaced by elf/druid",
+   "expect": "Druid instead of Militia turns this into a near even fight, Druid dies around beat 45, still a loss with rival at about 30%",
+   "before": "lost (0% against 64%)",
+   "after": "won (100% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c7r1-8-1-0",
+   "change": "without anointed",
+   "expect": "Without Anointed the Elf Champion drops from 650 to about 400 damage and Valor heals half as much; still a narrow win or loss",
+   "before": "won (81% against 0%)",
+   "after": "won (53% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-10-1-0",
+   "change": "without mixedCompany",
+   "expect": "Without Mixed Company still a win but near 50% health",
+   "before": "won (88% against 0%)",
+   "after": "won (72% against 0%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c3r1-10-1-0",
+   "change": "without spellEcho",
+   "expect": "Without Spell Echo the fight lasts ~50 beats and is still won at 70%+",
+   "before": "won (100% against 0%)",
+   "after": "won (100% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Troll Priest is no mere support. I sent it over Troll Avenger as a deliberately worse choice: the trio won two fights at 100%, with 206 Mend. With Rowdy Regrowth its own damage went from 39 (11 turns, 163 beats) to 170 (8 turns, 94 beats), 174 and 288. In the last fight it was the only Unit of the three left standing. The stacking +1 damage per heal matters more than the readiness.",
+   "Anointed Executioner is really a team-heal and scaling powerup. Orc Champion v Dwarf Knight with Stall Warts flipped from a loss (170 of 204 dealt) to a win at 44%. Valor then healed 361, 321, 371 and 454 per party fight. Removing it from the tier 4 win cost 28 points of remaining health (81% to 53%) and the Champion's damage fell from 650 to 473.",
+   "Human Archer with Combined Arms and Mixed Company dealt 412 of its party's 514 damage in 37 beats at c1r2, and 265 even under Heavy Air. Two percentage powerups from one race pick made it the best carry I had.",
+   "Enemy Necromancer and Elementalist summons fed my Champion: 5 of its kills at c3r1 in cycle 10, 8 in a replay. Small summons are a liability against Valor.",
+   "Swapping Militia for a Druid at c3r1 in a replay turned 0% v 64% into 100% v 0%. Fights snowball, so margins say little about how close the parties are."
+  ],
+  "questions": [
+   "Is Malediction any good past cycle 3? The report says only 'aura active', never the damage prevented, so I could not judge it in party fights.",
+   "How much of Mixed Company and Combined Arms is doubled on a Champion by Anointed? Mixed Company gave +126 health with Anointed and +101 without it in the same fight, so it seems so, but no text says starting bonuses count as stat gains.",
+   "Does being trapped decide matches more than drafting? The rival had all 8 Units on tier 1 Rifts when tier 3 opened, and I took 3 VP a cycle uncontested for four cycles.",
+   "Did counters earn their pick? Open Wounds did (it offset Stall Warts in about 10 attacks). Spell Echo doubled Blast, but a replay without it still won at 100%, only 22 beats slower.",
+   "Tubthumping says 'whenever a Human would lose damage or rate', and it triggered for +1 in two fights only. What is it meant to answer?"
+  ],
+  "strongest": [
+   "Anointed Executioner",
+   "Troll Priest with Rowdy Regrowth",
+   "Mixed Company with Combined Arms on a Human Archer",
+   "Elf Druid with Forest Friends",
+   "Troll Shaman beside a Champion"
+  ],
+  "weakest": [
+   "Tubthumping",
+   "Orc Militia (first to die in both party fights it joined on attack in cycles 7 and 9)",
+   "Stall Warts on the Corrosion Rift, where only its rate loss applies",
+   "Malediction in 4v4 (unproven)"
+  ],
+  "feel": "Holding two Units back in cycle 4 was the best decision I made and it felt like one. The first cycles were close and readable. From cycle 7 the reports are long and results swing from 0% to 100% on one Unit. Character mismatches: Beastmaster is outdamaged by its own Wolves, Dwarf Knight with Dine in Hell is as much a damage dealer as a tank (Human Knight dealt 507 and 338), and Troll Champion did little in 4 slow turns when nobody healed it."
+ }
+}

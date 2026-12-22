@@ -1,0 +1,3626 @@
+{
+ "version": 1,
+ "mode": "contest",
+ "seed": 303,
+ "cycle": 10,
+ "finished": true,
+ "archive": [
+  {
+   "id": "c1r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2409549090,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal",
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 27,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-10-1-0",
+   "cycle": 10,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 228977844,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal",
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 46,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     9
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-10-0-1",
+   "cycle": 10,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2292921156,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal",
+       "diggyHole"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 29,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     77
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1642466062,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal",
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 58,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     19
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-10-1-0",
+   "cycle": 10,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 1507588280,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal",
+       "diggyHole"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor",
+       "spreadingCurse"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 64,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     89
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-9-1-0",
+   "cycle": 9,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2766512743,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 42,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     49
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-9-0-1",
+   "cycle": 9,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2736092116,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 41,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     59
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3318396830,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 42,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     45
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-9-1-0",
+   "cycle": 9,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 505933512,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork",
+       "gargantuanZeal"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds",
+       "fervor"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 53,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 3793632751,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 53,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     66,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-8-1-0",
+   "cycle": 8,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 2526897381,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "priest"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 10,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2308117301,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "elf",
+        "cls": "druid"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 29,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     84
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 707448675,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "elf",
+        "cls": "archer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 48,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     50,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-8-0-1",
+   "cycle": 8,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 3072577865,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood",
+       "againstOdds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability",
+       "dreamwork"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 61,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     64,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2907447752,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       },
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 59,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     44,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-7-0-1",
+   "cycle": 7,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 3262295630,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 30,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     82
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-7-1-0",
+   "cycle": 7,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2988955964,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 67,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     24,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-0-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 514984099,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "shaman"
+       },
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "orc",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex",
+       "silvershot",
+       "forsaken",
+       "firstBlood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 52,
+    "survivors": [
+     0,
+     4
+    ],
+    "healthLeft": [
+     0,
+     52
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c7r1-7-1-wild",
+   "cycle": 7,
+   "riftId": "c7r1",
+   "tier": 4,
+   "input": {
+    "seed": 3541793798,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany",
+       "horde",
+       "overwhelmHex",
+       "vulnerability"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "elementalist"
+       },
+       {
+        "race": "dwarf",
+        "cls": "archer"
+       },
+       {
+        "race": "elf",
+        "cls": "knight"
+       },
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 38
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 100,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     42,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2037521253,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 106,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     50
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-6-1-0",
+   "cycle": 6,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 612869881,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "champion"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       },
+       {
+        "race": "dwarf",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear",
+       "mixedCompany"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple",
+       "finalHex"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 64,
+    "survivors": [
+     0,
+     3
+    ],
+    "healthLeft": [
+     0,
+     58
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-5-1-0",
+   "cycle": 5,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2251169822,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 30,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     100
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-5-0-1",
+   "cycle": 5,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 2911783323,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "champion"
+       },
+       {
+        "race": "goblin",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 60,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     46,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 3483317539,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "elementalist"
+       },
+       {
+        "race": "troll",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 72,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     37,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-1-wild",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 2215159942,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "militia"
+       },
+       {
+        "race": "human",
+        "cls": "elementalist"
+       },
+       {
+        "race": "troll",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [],
+      "boost": 12
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 131,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     50,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c5r1-5-0-1",
+   "cycle": 5,
+   "riftId": "c5r1",
+   "tier": 3,
+   "input": {
+    "seed": 1263132514,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn",
+       "oddCouple"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       },
+       {
+        "race": "human",
+        "cls": "wizard"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood",
+       "shieldAndSpear"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     55,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-4-0-1",
+   "cycle": 4,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1187917339,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 93,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     39,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-4-1-0",
+   "cycle": 4,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 527303838,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       },
+       {
+        "race": "troll",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 56,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     63,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-4-0-1",
+   "cycle": 4,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 442720769,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       },
+       {
+        "race": "orc",
+        "cls": "champion"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire",
+       "gallowsworn"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage",
+       "mossblood"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 48,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     17
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1402939580,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "goblin",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 66,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     70
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-3-1-0",
+   "cycle": 3,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4041196165,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "human",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 34,
+    "survivors": [
+     0,
+     1
+    ],
+    "healthLeft": [
+     0,
+     67
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 2778398427,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 32,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     76,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-1-wild",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 1520686590,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "elf",
+        "cls": "beastmaster"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 6
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 36,
+    "survivors": [
+     3,
+     0
+    ],
+    "healthLeft": [
+     84,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c3r1-3-0-1",
+   "cycle": 3,
+   "riftId": "c3r1",
+   "tier": 2,
+   "input": {
+    "seed": 620948522,
+    "mutator": "corrosion",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       },
+       {
+        "race": "goblin",
+        "cls": "necromancer"
+       },
+       {
+        "race": "fae",
+        "cls": "shaman"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds",
+       "horde",
+       "focusFire"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "human",
+        "cls": "archer"
+       },
+       {
+        "race": "dwarf",
+        "cls": "avenger"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty",
+       "combinedArms",
+       "barrage"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 40,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     36
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-2-1-0",
+   "cycle": 2,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2773743553,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       },
+       {
+        "race": "troll",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 96,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     46,
+     0
+    ]
+   },
+   "players": [
+    1,
+    0
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-2-0-1",
+   "cycle": 2,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 3341736747,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       },
+       {
+        "race": "orc",
+        "cls": "militia"
+       }
+      ],
+      "powers": [
+       "giantSlayers",
+       "openWounds"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy",
+       "aleHearty"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 49,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 2064229723,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 94,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     83,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 806517886,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "priest"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 231,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     77,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r1-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r1",
+   "tier": 1,
+   "input": {
+    "seed": 1860194218,
+    "mutator": "haze",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "dwarf",
+        "cls": "soldier"
+       }
+      ],
+      "powers": [
+       "mercy"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 152,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     27,
+     0
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r2-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r2",
+   "tier": 1,
+   "input": {
+    "seed": 4194285048,
+    "mutator": "heavyAir",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "beastmaster"
+       }
+      ],
+      "powers": [
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "elementalist"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 25,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 2223846733,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "archer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 24,
+    "survivors": [
+     1,
+     0
+    ],
+    "healthLeft": [
+     100,
+     0
+    ]
+   },
+   "players": [
+    0,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-1-wild",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 666885488,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "orc",
+        "cls": "archer"
+       }
+      ],
+      "powers": [],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 0,
+    "beats": 50,
+    "survivors": [
+     2,
+     0
+    ],
+    "healthLeft": [
+     73,
+     0
+    ]
+   },
+   "players": [
+    1,
+    null
+   ],
+   "vp": 0
+  },
+  {
+   "id": "c1r3-1-0-1",
+   "cycle": 1,
+   "riftId": "c1r3",
+   "tier": 1,
+   "input": {
+    "seed": 154791620,
+    "mutator": "quakes",
+    "sides": [
+     {
+      "units": [
+       {
+        "race": "fae",
+        "cls": "ranger"
+       }
+      ],
+      "powers": [
+       "giantSlayers"
+      ],
+      "boost": 0
+     },
+     {
+      "units": [
+       {
+        "race": "troll",
+        "cls": "priest"
+       },
+       {
+        "race": "dwarf",
+        "cls": "knight"
+       }
+      ],
+      "powers": [
+       "mercy"
+      ],
+      "boost": 0
+     }
+    ]
+   },
+   "result": {
+    "winner": 1,
+    "beats": 62,
+    "survivors": [
+     0,
+     2
+    ],
+    "healthLeft": [
+     0,
+     41
+    ]
+   },
+   "players": [
+    0,
+    1
+   ],
+   "vp": 0
+  }
+ ],
+ "players": [
+  {
+   "name": "A",
+   "vp": 52,
+   "essence": 0,
+   "races": [
+    "orc",
+    "fae",
+    "goblin",
+    "elf"
+   ],
+   "roster": [
+    {
+     "race": "orc",
+     "cls": "beastmaster",
+     "id": "0-orc/beastmaster",
+     "rift": "c1r1"
+    },
+    {
+     "race": "fae",
+     "cls": "ranger",
+     "id": "0-fae/ranger",
+     "rift": "c1r3"
+    },
+    {
+     "race": "orc",
+     "cls": "soldier",
+     "id": "0-orc/soldier",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "militia",
+     "id": "0-orc/militia",
+     "rift": "c1r3"
+    },
+    {
+     "race": "goblin",
+     "cls": "necromancer",
+     "id": "0-goblin/necromancer",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "soldier",
+     "id": "0-goblin/soldier",
+     "rift": "c1r1"
+    },
+    {
+     "race": "fae",
+     "cls": "shaman",
+     "id": "0-fae/shaman",
+     "rift": null
+    },
+    {
+     "race": "orc",
+     "cls": "champion",
+     "id": "0-orc/champion",
+     "rift": "c1r2"
+    },
+    {
+     "race": "goblin",
+     "cls": "wizard",
+     "id": "0-goblin/wizard",
+     "rift": "c1r2"
+    },
+    {
+     "race": "goblin",
+     "cls": "shaman",
+     "id": "0-goblin/shaman",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "druid",
+     "id": "0-elf/druid",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "beastmaster",
+     "id": "0-elf/beastmaster",
+     "rift": null
+    },
+    {
+     "race": "elf",
+     "cls": "champion",
+     "id": "0-elf/champion",
+     "rift": "c7r1"
+    },
+    {
+     "race": "orc",
+     "cls": "avenger",
+     "id": "0-orc/avenger",
+     "rift": "c7r1"
+    },
+    {
+     "race": "elf",
+     "cls": "archer",
+     "id": "0-elf/archer",
+     "rift": "c5r1"
+    },
+    {
+     "race": "orc",
+     "cls": "elementalist",
+     "id": "0-orc/elementalist",
+     "rift": null
+    },
+    {
+     "race": "fae",
+     "cls": "elementalist",
+     "id": "0-fae/elementalist",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "giantSlayers",
+    "openWounds",
+    "horde",
+    "focusFire",
+    "gallowsworn",
+    "oddCouple",
+    "finalHex",
+    "silvershot",
+    "forsaken",
+    "firstBlood",
+    "againstOdds",
+    "fervor",
+    "spreadingCurse"
+   ],
+   "discovered": [
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    },
+    {
+     "race": "orc",
+     "cls": "elementalist"
+    },
+    {
+     "race": "orc",
+     "cls": "archer"
+    },
+    {
+     "race": "human",
+     "cls": "elementalist"
+    },
+    {
+     "race": "troll",
+     "cls": "beastmaster"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 15
+  },
+  {
+   "name": "B",
+   "vp": 28,
+   "essence": 0,
+   "races": [
+    "dwarf",
+    "troll",
+    "human",
+    "goblin"
+   ],
+   "roster": [
+    {
+     "race": "dwarf",
+     "cls": "soldier",
+     "id": "1-dwarf/soldier",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "priest",
+     "id": "1-troll/priest",
+     "rift": "c3r1"
+    },
+    {
+     "race": "dwarf",
+     "cls": "knight",
+     "id": "1-dwarf/knight",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist",
+     "id": "1-troll/elementalist",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "archer",
+     "id": "1-human/archer",
+     "rift": "c3r1"
+    },
+    {
+     "race": "human",
+     "cls": "knight",
+     "id": "1-human/knight",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "avenger",
+     "id": "1-dwarf/avenger",
+     "rift": "c3r1"
+    },
+    {
+     "race": "troll",
+     "cls": "champion",
+     "id": "1-troll/champion",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "wizard",
+     "id": "1-human/wizard",
+     "rift": null
+    },
+    {
+     "race": "dwarf",
+     "cls": "necromancer",
+     "id": "1-dwarf/necromancer",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "militia",
+     "id": "1-goblin/militia",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "soldier",
+     "id": "1-goblin/soldier",
+     "rift": null
+    },
+    {
+     "race": "goblin",
+     "cls": "wizard",
+     "id": "1-goblin/wizard",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "elementalist",
+     "id": "1-human/elementalist",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "priest",
+     "id": "1-human/priest",
+     "rift": null
+    },
+    {
+     "race": "human",
+     "cls": "soldier",
+     "id": "1-human/soldier",
+     "rift": null
+    },
+    {
+     "race": "troll",
+     "cls": "avenger",
+     "id": "1-troll/avenger",
+     "rift": null
+    }
+   ],
+   "powers": [
+    "mercy",
+    "aleHearty",
+    "combinedArms",
+    "barrage",
+    "mossblood",
+    "shieldAndSpear",
+    "mixedCompany",
+    "horde",
+    "overwhelmHex",
+    "vulnerability",
+    "dreamwork",
+    "gargantuanZeal",
+    "diggyHole"
+   ],
+   "discovered": [
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    },
+    {
+     "race": "orc",
+     "cls": "archer"
+    },
+    {
+     "race": "human",
+     "cls": "elementalist"
+    },
+    {
+     "race": "troll",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "goblin",
+     "cls": "elementalist"
+    },
+    {
+     "race": "dwarf",
+     "cls": "archer"
+    },
+    {
+     "race": "elf",
+     "cls": "knight"
+    }
+   ],
+   "raceOffer": null,
+   "racePicks": 0,
+   "draft": null,
+   "rolls": 14
+  }
+ ],
+ "rifts": [
+  {
+   "id": "c1r1",
+   "tier": 1,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "dwarf",
+     "cls": "priest"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r2",
+   "tier": 1,
+   "mutator": "heavyAir",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "elementalist"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c1r3",
+   "tier": 1,
+   "mutator": "quakes",
+   "guardians": [
+    {
+     "race": "orc",
+     "cls": "archer"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c3r1",
+   "tier": 2,
+   "mutator": "corrosion",
+   "guardians": [
+    {
+     "race": "elf",
+     "cls": "beastmaster"
+    },
+    {
+     "race": "troll",
+     "cls": "elementalist"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 1
+  },
+  {
+   "id": "c5r1",
+   "tier": 3,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "goblin",
+     "cls": "militia"
+    },
+    {
+     "race": "human",
+     "cls": "elementalist"
+    },
+    {
+     "race": "troll",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  },
+  {
+   "id": "c7r1",
+   "tier": 4,
+   "mutator": "haze",
+   "guardians": [
+    {
+     "race": "goblin",
+     "cls": "elementalist"
+    },
+    {
+     "race": "dwarf",
+     "cls": "archer"
+    },
+    {
+     "race": "elf",
+     "cls": "knight"
+    },
+    {
+     "race": "orc",
+     "cls": "beastmaster"
+    }
+   ],
+   "guardianPowers": [],
+   "origin": "wild",
+   "holder": 0
+  }
+ ]
+}

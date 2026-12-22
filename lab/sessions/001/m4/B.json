@@ -1,0 +1,931 @@
+{
+ "actions": [],
+ "ended": false,
+ "entries": [
+  {
+   "id": "B1.1",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "troll",
+   "options": [
+    "fae",
+    "troll",
+    "goblin",
+    "elf"
+   ],
+   "claim": "Avenger's 247 health makes it the body that casters stand behind; it should absorb over half of all enemy attacks (Size 7) and still be standing when we win cycle 1-3 fights. Wrong if casters are hit more often than it.",
+   "confidence": 70,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Avenger took 111 of 151 damage, then 270 of 270 against the Druid; the Size 1 Shaman lost 40 and 0. It stood at the end both times.",
+    "surprise": 0,
+    "lesson": "Size 7 next to Size 1 works as a real tank without any taunt."
+   }
+  },
+  {
+   "id": "B1.2",
+   "cycle": 1,
+   "kind": "race",
+   "choice": "goblin",
+   "options": [
+    "fae",
+    "troll",
+    "goblin",
+    "elf"
+   ],
+   "claim": "Goblin's +35% rate suits per-turn effects: the Goblin Shaman (12 rate) should Enhance an 8-rate Troll at least 4 times before a fight ends, worth +8 damage and +4 rate. Wrong if it dies or the fight ends before 3 Enhances.",
+   "confidence": 60,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "Shaman Enhanced 7 times (+14/+7) then 5 times (+10/+5) in two fights, both won.",
+    "surprise": 0,
+    "lesson": "A 12-rate Shaman reaches 5-7 Enhances in 50-60 beats, making a Troll clearly stronger late."
+   }
+  },
+  {
+   "id": "B1.3",
+   "cycle": 1,
+   "kind": "unit",
+   "choice": "troll/champion",
+   "options": [
+    "goblin/soldier",
+    "troll/champion",
+    "troll/shaman"
+   ],
+   "claim": "Troll Champion (~182 health, 25 damage) can hold a tier 1 Rift alone, letting me contest 2 Rifts with 3 Units. It should beat the lone Guardian Champion solo or at least any single rival Unit. Wrong if it loses a 1-on-1.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Champion lost at c1r1 to a pair and at c1r2 died at beat 41 after only 2 turns in Haze (50 damage, 194 lost). It never held anything.",
+    "surprise": 1,
+    "lesson": "A 9-rate Troll Champion in Haze acts every 20 beats; -4 rate nearly halves Trolls but barely slows Elves."
+   }
+  },
+  {
+   "id": "B1.4",
+   "cycle": 1,
+   "kind": "power",
+   "choice": "lastStand",
+   "options": [
+    "horde",
+    "witness",
+    "lastStand"
+   ],
+   "claim": "In a pair, the ally dying hands the Avenger +5 damage/+3 rate and then +40% on top plus ~123 health, so an Avenger left alone should go from ~1.4 to ~4 damage per beat and win fights that looked lost. For a solo party it may trigger at once or never; I expect to learn which.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "c1r3 cycle 3: Shaman died at beat 44, Avenger got 124 healing, +11 damage, +5 rate and +5/+3 Vengeance, then killed the last two and won at 14% health. Without 124 healing it would have been dead (final health is about 42). Never fires for a party that starts solo.",
+    "surprise": 1,
+    "lesson": "Last Stand on an Avenger is a full second life in a pair; on a Necromancer it gave just 32 healing."
+   }
+  },
+  {
+   "id": "B1.5",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "troll/avenger + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Wolves+Beastmaster deal ~3.6 dmg/beat against ~311 health of ours, mostly into the Size 7 Avenger; we need ~60 beats to chew through 206 health. Expect a win with the Shaman alive and the Avenger above 80 health, with at least 5 Enhances.",
+   "confidence": 70,
+   "outcome": "won",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 62 with 63% health left. Shaman alive (lost 40), Avenger lost 111 of 247 (healed 36). 7 Enhance turns = +14 damage/+7 rate. We needed 206 damage in 62 beats, as estimated.",
+    "surprise": 0,
+    "lesson": "Beat x rate x damage arithmetic predicts small fights well. A Shaman adds about as much as its own attacks do (79 dealt)."
+   }
+  },
+  {
+   "id": "B1.6",
+   "cycle": 1,
+   "kind": "battle",
+   "choice": "troll/champion",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Three Champion hits (26 each) kill the 64-health Necromancer before it deals 60. Then it is a coin flip whether the rival sends a pair here; I beat any single Unit but lose to a pair.",
+   "confidence": 55,
+   "outcome": "lost",
+   "review": {
+    "cycle": 2,
+    "verdict": "confirmed",
+    "evidence": "Champion killed the Necromancer in 2 own turns plus Decay, but the rival's Avenger+Ranger beat it at beat 50. The Ranger alone dealt 142 in 8 turns.",
+    "surprise": 0,
+    "lesson": "A solo loses to a pair even with 182 health; Decay cost me 16 but the fast Ranger 32."
+   }
+  },
+  {
+   "id": "B2.1",
+   "cycle": 2,
+   "kind": "unit",
+   "choice": "goblin/necromancer",
+   "options": [
+    "troll/shaman",
+    "troll/priest",
+    "goblin/necromancer"
+   ],
+   "claim": "Goblin Necromancer beside the Troll Champion turns each dead Wolf (45 health, the easiest kills) into a 40-health Skeleton, so against the Beastmaster it raises at least 2 Skeletons that soak 80+ damage. Wrong if it raises 0-1.",
+   "confidence": 65,
+   "review": {
+    "cycle": 10,
+    "verdict": "refuted",
+    "evidence": "In the actual Beastmaster fight (c1r2 cycle 2) it raised 1 Skeleton that never acted. Later 3-4 Skeletons per fight, but Skeleton turns were 0-2 each: in the last c5r1 fight 4 Skeletons got 1 turn between them and soaked 200 with Menagerie. Its own attacks with Horde carried it: 144, 156, 100, 150 damage.",
+    "surprise": 1,
+    "lesson": "Skeletons are damage sponges, not attackers. The Necromancer's value was Horde + Choir, not raising."
+   }
+  },
+  {
+   "id": "B2.2",
+   "cycle": 2,
+   "kind": "power",
+   "choice": "overwhelmHex",
+   "options": [
+    "overwhelmHex",
+    "triumphantZeal",
+    "chainReaction"
+   ],
+   "claim": "Both my pairs contain a Goblin, so every fight gets 6 unblockable damage per turn of one enemy. Expect 24-36 damage per battle when it lands on a real Unit, but under 20 when it lands on a Wolf. Wrong if it averages under 15.",
+   "confidence": 65,
+   "review": {
+    "cycle": 3,
+    "verdict": "confirmed",
+    "evidence": "36 damage in c1r2 and 54 damage in c1r3, where the Druid was the only target. Without the 54 the 205-health Druid would have lasted ~12 more beats.",
+    "surprise": 1,
+    "lesson": "Overwhelm Hex is near-perfect against lone fast Units (Forsaken), because a fast Unit pays 6 per turn more often."
+   }
+  },
+  {
+   "id": "B2.3",
+   "cycle": 2,
+   "kind": "battle",
+   "choice": "troll/champion + goblin/necromancer",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "We need 185 damage at ~2.2/beat in Haze (~75 beats, less with Skeletons and Hex); they deal ~3.3/beat falling as Wolves die against our 246 health. Expect a win with the Champion alive, at least 2 Skeletons raised and one Valor heal.",
+   "confidence": 65,
+   "outcome": "lost",
+   "review": {
+    "cycle": 3,
+    "verdict": "refuted",
+    "evidence": "Lost at beat 58 with 60% of the rival left. Forsaken (drafted that same cycle) gave the Beastmaster +57 health/+8 damage/+6 rate, and Opening dealt 105 damage from 7 Beastmaster turns: ~5.7 dmg/beat instead of my estimated 3.3. Only 1 Skeleton raised, which never acted; no Valor kill.",
+    "surprise": 2,
+    "lesson": "A lone Elf Beastmaster with Forsaken+Opening beats a 2-Unit party: 'alone' ignores its Wolves, so it gets the solo bonus without being outnumbered."
+   }
+  },
+  {
+   "id": "B3.1",
+   "cycle": 3,
+   "kind": "race",
+   "choice": "fae",
+   "options": [
+    "orc",
+    "fae",
+    "elf"
+   ],
+   "claim": "Fae Wizard + Fae Shaman + Whimsy: each brings a Wolf as an extra body, and Whimsy should make a 60-health Wizard outlive a 182-health Champion in a 3-party. Wrong if the Wizard dies among the first two Units.",
+   "confidence": 60,
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Wizard died third of three at beat 28 (Champion beat 16), so it outlived the 182-health Champion, but Whimsy never appears in the report; only 60 health and Size 1 explain it.",
+    "surprise": 1,
+    "lesson": "Size 1 protects casters for ~25 beats even when fragile."
+   }
+  },
+  {
+   "id": "B3.2",
+   "cycle": 3,
+   "kind": "unit",
+   "choice": "fae/ranger",
+   "options": [
+    "fae/ranger",
+    "fae/elementalist",
+    "troll/elementalist"
+   ],
+   "claim": "Trolls and Goblins are already doubled up, so the Fae slot is where a second party is thin. Fae Ranger (19 damage, 12 rate, plus a Wolf) should deal more damage per beat than any of my other Units in its first 3-party fight. Wrong if a Wizard or Champion out-damages it.",
+   "confidence": 60,
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Fae Ranger dealt 52 in 3 turns (1.4/beat), above the Champion's 45 and equal to the Goblin Wizard's direct 44, but the Wizard with Blast did 89.",
+    "surprise": 1,
+    "lesson": "Among my Units the Wizard is the best damage dealer once there are 3 targets, not the Ranger."
+   }
+  },
+  {
+   "id": "B3.3",
+   "cycle": 3,
+   "kind": "power",
+   "choice": "vulnerability",
+   "options": [
+    "gargantuanZeal",
+    "vulnerability",
+    "againstOdds"
+   ],
+   "claim": "With Overwhelm Hex already ticking, Blast on the hexed enemy deals 12 instead of 6 from turn one, and each new Hex also costs 3 health a turn. Against 3+ enemies I expect the Hex package to add 60+ damage per fight with a Wizard. Wrong if it adds under 30.",
+   "confidence": 65,
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Second c3r1 fight: Blast dealt 116 over 16 hits (7.25 average against 6 base... with 3 hexes added) and hex ticks 57 in total. Extra from the power is ~20 blast + ~20 ticks, nearer 40 than 60.",
+    "surprise": 1,
+    "lesson": "Vulnerability needs a longer fight; the Wizard died after 4 turns."
+   }
+  },
+  {
+   "id": "B3.4",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "troll/champion + goblin/necromancer + fae/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Momentum (+8 readiness) doubles my slow Units, and the Wizard's Blast hits 3 Guardians at once. Guardians should fall in ~25 beats. The rival's fight is the real risk: a Forsaken Druid loses to Hex and 5 bodies, a full 3-party is even.",
+   "confidence": 55,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "mixed",
+    "evidence": "Beat the Guardians in 21 beats as predicted (Blast hit for 48). Lost to a PAIR (Orc Beastmaster + Troll Champion) at 81%: Odd Couple gave them +75 health/+10 damage/+4 rate, Valor healed 200 across 10 heals, Opening dealt 90. My Wizard did the most of my side: 55+116.",
+    "surprise": 2,
+    "lesson": "I assumed 3 v 2 was at least even. With summons, a pair with Odd Couple fields 4 bodies and gets +25% everything; it beat a 3-party without a loss of a real Unit."
+   }
+  },
+  {
+   "id": "B3.5",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "fae/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "A lone Fae Shaman (64 health, 13 damage, one Wolf to Enhance) should lose to Avenger+Ranger within 40 beats, having dealt under 80. It shows how little a support does alone.",
+   "confidence": 3,
+   "instead": "Keep it home, or send the Fae Ranger, which hits twice as hard.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 20 having dealt 13+9; rival 100%.",
+    "surprise": 0,
+    "lesson": "A lone Shaman is worthless, as its class suggests."
+   }
+  },
+  {
+   "id": "B3.6",
+   "cycle": 3,
+   "kind": "battle",
+   "choice": "fae/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Ranger (rate 8 in Haze) + Wolf against a Forsaken Beastmaster and 2 Wolves: outnumbered in every stat, but 77-health shapes die fast to Opening. I expect to kill at most one Wolf before losing by beat 40.",
+   "confidence": 5,
+   "outcome": "lost",
+   "review": {
+    "cycle": 4,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 25, dealt 38, killed nothing.",
+    "surprise": 0,
+    "lesson": "Fae Ranger with -2 armor loses 10 extra to small Wolf hits; Fae cannot be alone."
+   }
+  },
+  {
+   "id": "B4.1",
+   "cycle": 4,
+   "kind": "unit",
+   "choice": "goblin/wizard",
+   "options": [
+    "fae/druid",
+    "goblin/wizard",
+    "troll/shaman"
+   ],
+   "claim": "A second Wizard, 11 rate against the Fae's 9. Blast hits every body, and the rival's whole plan is Wolves, so Goblin Wizard should out-damage the Goblin Necromancer in the same slot by 30%+ in a 3-body fight. Wrong if its damage + effects are below the Necromancer's ~70.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Goblin Wizard: 44+45=89 in only 2 turns in Haze. Necromancer in the same slot at c1r2: 68 in 4 turns; at c1r1: 60 in 3 turns.",
+    "surprise": 1,
+    "lesson": "44 per turn from a 60-health caster; Blast on 3 bodies equals its own attack."
+   }
+  },
+  {
+   "id": "B4.2",
+   "cycle": 4,
+   "kind": "power",
+   "choice": "horde",
+   "options": [
+    "horde",
+    "explosion",
+    "overflow"
+   ],
+   "claim": "In a 3-party with a Wolf, a Goblin has 3 other allies = +9 damage, so a 13-damage Goblin caster hits for ~22 at 11-12 rate, the best damage in my roster. Expect 60+ extra damage from Horde per 3-party fight. Wrong if under 40 because the Goblin dies early.",
+   "confidence": 70,
+   "review": {
+    "cycle": 5,
+    "verdict": "refuted",
+    "evidence": "18 (2 Wizard hits), 18 (3 Necromancer hits) and 12 (Shaman, 4 hits) extra damage in three fights; I expected 60+. Goblins only get 2-5 attacks before they die, especially in Haze.",
+    "surprise": 2,
+    "lesson": "+9 per hit is large, but I overestimated attacks: a 60-health Goblin gets 2-4 swings."
+   }
+  },
+  {
+   "id": "B4.3",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "troll/champion + goblin/wizard + fae/ranger",
+   "options": [],
+   "rift": "c1r2",
+   "claim": "Blast (6 to all three bodies) plus Horde gives us ~6 damage/beat against 242 total health, ~40 beats; they need ~60 beats for our 355. Both Wolves should be dead by beat 30, which guts Opening and Pack. Lose only if the Goblin Wizard dies in the first two rounds.",
+   "confidence": 72,
+   "outcome": "won",
+   "review": {
+    "cycle": 5,
+    "verdict": "mixed",
+    "evidence": "Won at beat 38 with 56% left, almost exactly the ~40 beats predicted, and with Wolves dead at 29 and 33. But I said we lose only if the Goblin Wizard dies early; it died at beat 33 and nothing changed. Blast did 45, Opening still 64.",
+    "surprise": 0,
+    "lesson": "A real 3-party with Blast beats a Forsaken Beastmaster where a pair did not (0% v 60% before, 56% v 0% now)."
+   }
+  },
+  {
+   "id": "B4.4",
+   "cycle": 4,
+   "kind": "battle",
+   "choice": "goblin/necromancer + fae/wizard",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Two fragile casters without a tank against Odd Couple Avenger (309 health) + Ranger. They should be shot dead by beat 35, but Horde and Hex might kill the Ranger first. Expect to deal ~150 and lose.",
+   "confidence": 10,
+   "outcome": "lost",
+   "review": {
+    "cycle": 5,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 37, dealt 255 total incl. 68 Decay, rival 52%. The Elf Ranger alone dealt 161 in 7 turns.",
+    "surprise": 1,
+    "lesson": "Two unprotected casters did better than the solo Champion here (rival 62%) and removed nearly half an Odd Couple pair."
+   }
+  },
+  {
+   "id": "B5.1",
+   "cycle": 5,
+   "kind": "unit",
+   "choice": "troll/priest",
+   "options": [
+    "troll/priest",
+    "goblin/militia",
+    "fae/druid"
+   ],
+   "claim": "Troll Priest is a caster for the Troll slot, so an all-caster party becomes possible: with Arcane Choir, 3 casters feed each other 40 readiness per round, about +60% turns. Mend at 6 per ally should give 60+ healing in a 3-party fight. Wrong if it heals under 40 or is replaced by the Avenger every time.",
+   "confidence": 55,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Mend healed 82 over 16 heals and the Priest soaked 115 of 258 damage as the biggest body, still dealing 59.",
+    "surprise": 1,
+    "lesson": "The Troll Priest is effectively the tank of a caster party."
+   }
+  },
+  {
+   "id": "B5.2",
+   "cycle": 5,
+   "kind": "power",
+   "choice": "arcaneChoir",
+   "options": [
+    "gallowsworn",
+    "anointed",
+    "arcaneChoir"
+   ],
+   "claim": "Each caster turn hands 20 readiness to every other caster: 2 casters gain ~25% turns, 3 gain ~65%, 4 gain ~150%. In c5r1 the Wizard and Necromancer should act at 13-ish effective rate. Wrong if the report shows no more turns than rate x beats.",
+   "confidence": 70,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "16 caster turns in 39 beats against ~11 expected from base rates (28/100 x 39), so +45% (including Enhance +5 rate). 600 readiness = 6 extra turns, most of the gain.",
+    "surprise": 0,
+    "lesson": "Choir scales with caster count squared: 40 readiness with 2 casters, 600 with 3."
+   }
+  },
+  {
+   "id": "B5.3",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/avenger + goblin/necromancer + fae/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Guardians: 298 health, ~6 dmg/beat; we do ~10/beat with 416 health, so a win at ~40 beats with the Avenger soaking 60%+. The rival's likely Elf Beastmaster + Orc Militia pair is ~even: 11/beat v 416 health against our 10/beat v 380, and Blast loves its 5 small bodies.",
+   "confidence": 55,
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "mixed",
+    "evidence": "Guardians fell at beat 40 exactly as predicted, but with my Avenger soaking only 89 of ~218 damage. The rival fight was close: lost at beat 39, rival 24%. The surprise was Orc Avenger: 267 damage in 8 turns (Frenzy +17, Seeing Red +150 readiness, Witness 29, Vengeance +5). Blast 120 and Hex 78 were my best sources.",
+    "surprise": 1,
+    "lesson": "Killing a Wolf wakes an Avenger with Vengeance and Witness; summons feed it. Frenzy punishes many small hits like Blast."
+   }
+  },
+  {
+   "id": "B5.4",
+   "cycle": 5,
+   "kind": "battle",
+   "choice": "troll/priest + goblin/shaman",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "Healer + buffer with nobody to heal or buff, into an Odd Couple Druid + Soldier (~270 health, more as a Bear). They should lose before beat 40 with under 120 damage dealt and Mend healing under 50.",
+   "confidence": 4,
+   "instead": "Priest + Shaman beside the Champion; two supports without a fighter is the worst pairing I own.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 6,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 40, rival 96%. Dealt 122+30 Hex, Mend healed 36.",
+    "surprise": 0,
+    "lesson": "Two supports remove 4% of an Odd Couple pair, compared with 48% from Necromancer+Wizard."
+   }
+  },
+  {
+   "id": "B6.1",
+   "cycle": 6,
+   "kind": "unit",
+   "choice": "goblin/soldier",
+   "options": [
+    "troll/elementalist",
+    "goblin/soldier",
+    "troll/archer"
+   ],
+   "claim": "Goblin Soldier (~104 health, 3 armor, 13 rate) is a Goblin that survives to use Horde: against 8-11 damage Wolf bites its armor should stop 25%+. In the c5r1 slot it should outlast the Necromancer (dead at beat 16) by 10+ beats and deal more than 39+. Wrong if it dies before beat 25.",
+   "confidence": 65,
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Survived to the end (beat 48) at c5r1, 135 damage in 7 turns, armor stopped 18, Horde +45. In the replay it also beat the Necromancer (115 v 39).",
+    "surprise": 1,
+    "lesson": "Horde needs a Goblin that lives; the Soldier gets 5-7 swings, the casters 2-3."
+   }
+  },
+  {
+   "id": "B6.2",
+   "cycle": 6,
+   "kind": "power",
+   "choice": "changeling",
+   "options": [
+    "changeling",
+    "mercy",
+    "fervor"
+   ],
+   "claim": "Every party I field has a Fae. Stealing 2 turns of one of the rival's 2 big Units denies ~50 damage and deals ~50 to its friends. It should show 40+ damage in at least half of the fights that go past beat 20; poor if it lands on a Wolf.",
+   "confidence": 60,
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Triggered in all 3 fights past beat 20, but the report only says 'triggered', so I cannot read whom it stole or the damage. At c5r1 the Orc Avenger's damage of 458 exceeds what my side lost to it, so it probably hit its own Beastmaster; in the earlier replay it moved the result from 24% to 18%.",
+    "surprise": 1,
+    "lesson": "Changeling can feed the stolen Unit: an Orc that kills its own ally still gains Seeing Red."
+   }
+  },
+  {
+   "id": "B6.3",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "troll/avenger + goblin/soldier + fae/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Two replays of this fight each came within 18-24%; Soldier (+115 damage, 27 stopped) and Changeling now combine. The Orc Avenger decides it: if Changeling or Hex lands on it we win at ~35-40 beats, if both land on Wolves we lose narrowly.",
+   "confidence": 48,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "mixed",
+    "evidence": "Won at beat 48 with 2% health left (Soldier at 8 of 104). Changeling triggered, Hex did 90, Soldier 135. The Orc Avenger still dealt 458 damage in 12 turns (some to its own side under Changeling): Vengeance +15, Frenzy +20, Seeing Red +225 readiness, Witness 64.",
+    "surprise": 1,
+    "lesson": "Coin flip as predicted. One Orc Avenger with Witness + Seeing Red + Frenzy is worth 2-3 ordinary Units."
+   }
+  },
+  {
+   "id": "B6.4",
+   "cycle": 6,
+   "kind": "battle",
+   "choice": "troll/priest + goblin/necromancer + fae/shaman",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Full caster party, no fighter: Arcane Choir should give ~45 effective rate in total instead of 28, ~9 damage/beat against 405 health, while Mend returns ~3/beat of their ~8. Even fight around beat 40. Refuted if Choir gives fewer than 12 triggers' worth (240+ readiness).",
+   "confidence": 42,
+   "outcome": "won",
+   "review": {
+    "cycle": 7,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 39, all three alive, 56% left. Arcane Choir triggered 30 times = +600 readiness; Necromancer took 6 turns, Shaman 5, Priest 5 (rate alone gives ~4.3, 3.9, 2.7). Mend 82, Horde 60. Rival got no kill on a Unit at all.",
+    "surprise": 2,
+    "lesson": "Three casters with no fighter crushed the pair that two casters alone reduced only to 52%. With Choir a caster party beats fighters."
+   }
+  },
+  {
+   "id": "B7.1",
+   "cycle": 7,
+   "kind": "race",
+   "choice": "human",
+   "options": [
+    "orc",
+    "elf",
+    "human"
+   ],
+   "claim": "Human Priest with Combined Arms (+36% in a 4-party: ~120 health, 16 damage, 13-14 rate) heals 30 a turn across 5 allies, ~250+ in a 60-beat fight, which no other race's caster can match. Wrong if it heals under 120 in its first 4-party fight.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Mend healed 175 in 9 turns over 55 beats (over my 120 line, under the ~250 guess), plus 135 own damage. Combined Arms +32 health/+4 damage/+4 rate.",
+    "surprise": 1,
+    "lesson": "A Combined Arms Priest out-damaged the Troll Champion (135 v 84) in the same fight."
+   }
+  },
+  {
+   "id": "B7.2",
+   "cycle": 7,
+   "kind": "unit",
+   "choice": "fae/druid",
+   "options": [
+    "fae/druid",
+    "human/knight",
+    "human/militia"
+   ],
+   "claim": "Fae Druid is a third caster for the c7r1 party, so Arcane Choir should bring its Bear turn (third turn) before beat 25 instead of ~31, turning a 64-health caster into a ~154-health, 25-damage body for the second half. Wrong if it dies before the change or changes after beat 28.",
+   "confidence": 60,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "The Bear came and the Druid survived with 123 damage in 7 turns, soaking 181. The report does not say at which beat it changed, so I can't check 'before beat 25'.",
+    "surprise": 0,
+    "lesson": "Druid is a fine half-tank for the Fae slot once other casters feed it."
+   }
+  },
+  {
+   "id": "B7.3",
+   "cycle": 7,
+   "kind": "power",
+   "choice": "menagerie",
+   "options": [
+    "gallowsworn",
+    "explosion",
+    "menagerie"
+   ],
+   "claim": "Every party of mine starts with a Fae Wolf that so far is often dead with 0-1 turns by beat 16. At 56 health, 10 damage and half a bar it should get at least 1 more turn, about 20 extra damage and 11 soaked per fight. Small but in every fight. Wrong if the Wolf still dies with 0-1 turns.",
+   "confidence": 65,
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Wolf turns with Menagerie: 7, 5, 2, 1 (damage 87, 63, 26, 14) against 1-5 before. In c3r1 it still died at beat 6. Even so the Wolf usually matches a Troll Avenger's damage (63 v 53 at c5r1).",
+    "surprise": 1,
+    "lesson": "A free Fae Wolf equals a third Unit's damage in most of my fights."
+   }
+  },
+  {
+   "id": "B7.4",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "troll/champion + goblin/wizard + fae/druid + human/priest",
+   "options": [],
+   "rift": "c7r1",
+   "claim": "954 Guardian health at ~20 dmg/beat (Wizard 49 a turn: Horde 25 + Blast 24) is ~48 beats. They deal 12.6/beat falling, we have ~500 health + ~6/beat healing, so the Guardians fall. The rival fight is open: a lone Orc Avenger pair I beat, a full 4-party is a coin flip.",
+   "confidence": 50,
+   "outcome": "won",
+   "review": {
+    "cycle": 8,
+    "verdict": "confirmed",
+    "evidence": "Guardians dead at beat 55 against ~48 predicted, 51% left, nobody lost. Goblin Wizard alone 182+267 = 449 of ~970 damage in 8 turns and took only 20 damage. Choir 29 triggers/+580, Mend 175. The rival never came.",
+    "surprise": 1,
+    "lesson": "Boosted 4-Unit Guardians (954 health) lose to 3 casters + 1 tank without a loss. A 60-health Wizard was hit once in 55 beats behind Size 5+ bodies."
+   }
+  },
+  {
+   "id": "B7.5",
+   "cycle": 7,
+   "kind": "battle",
+   "choice": "goblin/shaman + fae/ranger + human/wizard",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Momentum speeds my Wizard to ~20 per beat; Blast on 4 bodies = 24 a cast. ~20 dmg/beat against 378 health is ~19 beats, they need ~16 for our 290. No front line at all, so it hangs on Whimsy and Changeling at beat 20.",
+   "confidence": 42,
+   "outcome": "lost",
+   "review": {
+    "cycle": 8,
+    "verdict": "mixed",
+    "evidence": "Lost at beat 22, rival 84%. We dealt ~350 but Valor gave back 126 and Chain Reaction +240 readiness. Shaman and Ranger were dead by beat 16; Human Wizard dealt 200 in 4 turns. No tank and no Choir trio (6 triggers).",
+    "surprise": 1,
+    "lesson": "Momentum shortens fights to ~20 beats, so a side needs health up front; Whimsy did not save a Ranger that is hit once and killed."
+   }
+  },
+  {
+   "id": "B8.1",
+   "cycle": 8,
+   "kind": "unit",
+   "choice": "troll/elementalist",
+   "options": [
+    "human/militia",
+    "fae/elementalist",
+    "troll/elementalist"
+   ],
+   "claim": "A third Troll lets me field a third party this cycle. At 7 rate its first Elemental comes around beat 43 (30-35 with Choir), so in a 40-beat fight it should produce at most 1 Elemental and under 60 damage: a slow summoner in a short-fight game. Wrong if it makes 2+.",
+   "confidence": 65,
+   "instead": "Fae Elementalist (10 rate, plus a Wolf) conjures earlier, but I have four Fae already and only two other Trolls free.",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Died at beat 20 after 1 turn: 16 damage, zero Elementals.",
+    "surprise": 0,
+    "lesson": "A 7-rate caster that pays off every third turn does nothing unless it is fed by Choir with 3+ casters."
+   }
+  },
+  {
+   "id": "B8.2",
+   "cycle": 8,
+   "kind": "power",
+   "choice": "shieldAndSpear",
+   "options": [
+    "glamour",
+    "shieldDrill",
+    "shieldAndSpear"
+   ],
+   "claim": "My casters are what the rival must kill, and 30% less attack damage should let a 60-health caster take one more hit, about 5-8 beats of life. It should show 50+ damage prevented in each 4-party fight, unless a Wolf does not count as a melee Unit in the all-caster party.",
+   "confidence": 60,
+   "review": {
+    "cycle": 9,
+    "verdict": "refuted",
+    "evidence": "0 prevented at c5r1 and c7r1, 0 at c1r1, 16 at c3r1. At c7r1 the Troll Champion (a melee Unit) stood the whole time, but the only hits on others were on the Druid; at c5r1 the Wolf evidently does not count.",
+    "surprise": 2,
+    "lesson": "30% off for the backline is worth little when Size 1-2 casters are hit rarely; a Wolf is not a 'melee Unit' for this text."
+   }
+  },
+  {
+   "id": "B8.3",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "troll/priest + goblin/necromancer + fae/shaman + human/wizard",
+   "options": [],
+   "rift": "c5r1",
+   "claim": "Four different casters with Arcane Choir: 60 readiness returned per round should give ~2x turns (50+ triggers, 1000+ readiness). ~26 dmg/beat against ~585 health ends it before beat 32 while Mend gives ~6/beat. Refuted if it lasts past beat 40 or we lose.",
+   "confidence": 74,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 34. Arcane Choir 59 triggers = +1180 readiness; Necromancer 7 turns, Wizard 7, Shaman 6 in 34 beats (base rates alone would give ~3.7, 4.2, 3.4). Human Wizard 315 damage, Necromancer 156 with Horde +84. 41% left, only the Priest died.",
+    "surprise": 1,
+    "lesson": "4 casters + Choir roughly double their turns and beat Orc Avenger + 2 more even through 120 Hold the Standard healing."
+   }
+  },
+  {
+   "id": "B8.4",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "troll/avenger + goblin/soldier + fae/wizard + human/archer",
+   "options": [],
+   "rift": "c3r1",
+   "claim": "Unlike last cycle this party has a 247-health front and 2 melee, ~590 health and ~24 dmg/beat against 463 health. Should win by beat ~25 with the Avenger soaking half of the hits. Risk: Valor + Chain Reaction chain if our Wolf and Wizard die early.",
+   "confidence": 66,
+   "outcome": "won",
+   "review": {
+    "cycle": 9,
+    "verdict": "mixed",
+    "evidence": "Won at beat 24 as predicted, 77% left, nobody lost. But the Avenger did not soak half: 64 of 220. The rival got zero kills, so Valor, Chain Reaction and Seeing Red all did nothing, against 126 healing and 240 readiness last cycle.",
+    "surprise": 1,
+    "lesson": "On-kill powers are all or nothing: denying the first kill switched off three of the rival's powerups. The party had just 2 turns' worth of hits per rival body."
+   }
+  },
+  {
+   "id": "B8.5",
+   "cycle": 8,
+   "kind": "battle",
+   "choice": "troll/elementalist + goblin/shaman + fae/ranger",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Leftovers. 8 dmg/beat against 433 health (~52 beats) while 292 health lasts ~40 beats against theirs, plus Decay on our extra bodies. Should lose with the rival at 20-40%.",
+   "confidence": 25,
+   "outcome": "lost",
+   "review": {
+    "cycle": 9,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 40, rival 29% left. Fae Ranger dealt 143 in 6 turns.",
+    "surprise": 0,
+    "lesson": "A fourth Unit would probably flip it."
+   }
+  },
+  {
+   "id": "B9.1",
+   "cycle": 9,
+   "kind": "unit",
+   "choice": "human/soldier",
+   "options": [
+    "troll/archer",
+    "human/militia",
+    "human/soldier"
+   ],
+   "claim": "Human Soldier with Combined Arms (+36%: ~194 health, 24 damage, 15 rate, 5 armor) gives my leftover party a front line and turns on Shield and Spear, flipping the c1r1 fight I lost at 29%. It should deal 100+ and take more damage than any other ally. Wrong if the party still loses.",
+   "confidence": 72,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Soldier dealt 119 in 5 turns and lost 120, the most of any ally; armor stopped 30; Shield and Spear prevented 36 now that it had a real melee Unit.",
+    "surprise": 0,
+    "lesson": "Combined Arms makes any Human roughly 1.4 Units in a full party."
+   }
+  },
+  {
+   "id": "B9.2",
+   "cycle": 9,
+   "kind": "power",
+   "choice": "chainReaction",
+   "options": [
+    "gargantuanZeal",
+    "cripplingShots",
+    "chainReaction"
+   ],
+   "claim": "My slowest Unit is a Troll in every party. In the all-caster party each kill gives the Priest 60 readiness, so 3-4 kills mean 2 more Mends and 2 more Choir pulses; elsewhere about 200 readiness = 2 more hits of 17-25. Wrong if it gives under 120 readiness in fights I win.",
+   "confidence": 62,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "60, 158 and 240 readiness in three wins. At c5r1 the Priest reached 8 turns (3 in the previous fight there) and Mend healed 150 against 53; in the other two fights it was about 1 extra hit.",
+    "surprise": 1,
+    "lesson": "Best when the slowest Unit is a support whose turn helps everyone."
+   }
+  },
+  {
+   "id": "B9.3",
+   "cycle": 9,
+   "kind": "battle",
+   "choice": "troll/elementalist + goblin/shaman + fae/ranger + human/soldier",
+   "options": [],
+   "rift": "c1r1",
+   "claim": "Last cycle's three leftovers got this to 29%. The Soldier adds ~3.6 dmg/beat and 194 health with 5 armor, so we should win by beat 35-40 and the Ranger should survive.",
+   "confidence": 76,
+   "outcome": "won",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Won at beat 37 (predicted 35-40), 50% left, no Unit lost, Ranger alive with 20 damage taken.",
+    "surprise": 0,
+    "lesson": "Adding one melee body turned a 29% loss into a 50% win."
+   }
+  },
+  {
+   "id": "B10.1",
+   "cycle": 10,
+   "kind": "power",
+   "choice": "mossblood",
+   "options": [
+    "mossblood",
+    "explosion",
+    "overflow"
+   ],
+   "claim": "Every party I hold has exactly one Troll and it is the main target. Mossblood is a second life at 25 health for each of them plus ~9 damage late. It should fire (Troll saved) in at least one defence this cycle. Wrong if no Troll ever takes a deadly hit.",
+   "confidence": 60,
+   "review": {
+    "cycle": 10,
+    "verdict": "mixed",
+    "evidence": "The report has no line for the save, but the numbers show it: Priest lost 159 with 134 available (104 + 30 healed), Champion lost 237 with 212 available, so both got the extra 25. Both still died, at beats 22 and 24. +8 and +12 damage overall. Rival Avenger got +24 damage from it in 11 turns.",
+    "surprise": 1,
+    "lesson": "'Leaves at 25 health' means about one more hit absorbed; it neither saved a Troll nor a Rift."
+   }
+  },
+  {
+   "id": "B10.2",
+   "cycle": 10,
+   "kind": "unit",
+   "choice": "human/beastmaster",
+   "options": [
+    "fae/elementalist",
+    "human/beastmaster",
+    "goblin/militia"
+   ],
+   "claim": "Human Beastmaster is my only Unit left to send, and with 2 Menagerie Wolves (56 health, 10 damage) he is effectively a party of three without spending slots. Alone he should still deal more than the 38 my lone Fae Ranger managed. Wrong if under 60 with his Wolves.",
+   "confidence": 75,
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "85 damage by him and 2 Wolves in 28 beats, against 38 for the lone Fae Ranger.",
+    "surprise": 0,
+    "lesson": "Beastmaster is the best lone body but still nothing against a pair."
+   }
+  },
+  {
+   "id": "B10.3",
+   "cycle": 10,
+   "kind": "battle",
+   "choice": "human/beastmaster",
+   "options": [],
+   "rift": "c1r3",
+   "claim": "One Unit without any on-paper bonus (no Combined Arms, no Fae, no Goblin, so no Hex or Changeling) against ~380 health of Odd Couple Druid + Soldier. It should lose by beat 40 with the rival above 60%.",
+   "confidence": 6,
+   "instead": "Keep him home; if I had other free Units I would send a full 4-party here.",
+   "outcome": "lost",
+   "review": {
+    "cycle": 10,
+    "verdict": "confirmed",
+    "evidence": "Lost at beat 28, rival 100%. The rival's Soldier got 3 kills, so Seeing Red (+225) and Chain Reaction (+180) turned my Wolves into fuel.",
+    "surprise": 0,
+    "lesson": "Sending weak bodies into on-kill powers makes the rival stronger."
+   }
+  }
+ ],
+ "whatIfs": [
+  {
+   "cycle": 2,
+   "battle": "c1r3-1-1-wild",
+   "change": "with graveVigor",
+   "expect": "If 'extra strike' is permanent, the Avenger dealt damage goes from 127 to ~180 and the fight ends before beat 50; if it is one-time, the fight gets slower than 62 beats because later Enhances vanish.",
+   "before": "won (63% against 0%)",
+   "after": "won (60% against 0%)"
+  },
+  {
+   "cycle": 4,
+   "battle": "c3r1-3-0-1",
+   "change": "without whimsy",
+   "expect": "Dropping Whimsy should let the Wizard die earlier than beat 28 and Blast do under 116. If nothing changes, Whimsy is doing nothing.",
+   "before": "lost (0% against 81%)",
+   "after": "lost (0% against 62%)"
+  },
+  {
+   "cycle": 5,
+   "battle": "c1r1-4-1-0",
+   "change": "with arcaneChoir",
+   "expect": "Arcane Choir gives each of my two casters 1-2 extra turns (3 to 4-5), total damage from 171 to ~220, still a loss.",
+   "before": "lost (0% against 52%)",
+   "after": "lost (0% against 31%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "goblin/necromancer replaced by goblin/soldier",
+   "expect": "Soldier for Necromancer: tougher body, but no Choir partner for the Wizard. I expect a near coin flip, rival left at 0-25%.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 23%)"
+  },
+  {
+   "cycle": 6,
+   "battle": "c5r1-5-0-1",
+   "change": "with changeling",
+   "expect": "Changeling after beat 20 should swing ~80 health of this close loss (rival 24% = ~75 health left), so it flips to a narrow win unless it lands on a Wolf.",
+   "before": "lost (0% against 24%)",
+   "after": "lost (0% against 18%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "without arcaneChoir",
+   "expect": "Without Choir's 1240 readiness we lose about 12 turns of ~26, so I expect a clear loss with the rival above 30%.",
+   "before": "won (33% against 0%)",
+   "after": "lost (0% against 60%)"
+  },
+  {
+   "cycle": 10,
+   "battle": "c5r1-9-0-1",
+   "change": "with mossblood",
+   "expect": "The Troll Priest survived that fight without a deadly hit, so Mossblood should only add ~5-8 damage per Priest attack late (50 more in total) and leave the result near 33%.",
+   "before": "won (33% against 0%)",
+   "after": "won (33% against 0%)"
+  }
+ ],
+ "debrief": {
+  "surprises": [
+   "Arcane Choir makes supports the best attackers. An all-caster party (Troll Priest, Goblin Necromancer, Fae Shaman, Human Wizard) without a fighter won 2 of 3 fights against melee 3- and 4-parties, on 59, 62 and 60 triggers (+1180 to +1240 readiness). The replay of the cycle 9 win without it went from won at 33% to lost against 60%. With 2 casters it gave 40 readiness, with 3 about 400-600, with 4 about 1200: it grows with the square of the caster count.",
+   "Goblin Wizard was my best single Unit: 60 health, yet 449 damage at c7r1 (182 attacks + 267 Blast) while losing 20 health in 55 beats. Blast alone did 196-283 per long fight. Against 5-6 bodies, armor-ignoring area damage beats every single-target fighter I had.",
+   "Size as hit chance protects casters better than armor or health protects tanks. Casters at Size 1 routinely outlived the 182-health Troll Champion (dead at beats 16, 24, 36, 41).",
+   "The Troll Champion never felt like a champion: 48-84 damage in most fights at 9 rate, and it was out-damaged by the Human Priest in every shared fight (135 v 84, 73 v 50, 129 v 62). A healer out-damaging a champion is off.",
+   "Odd Couple made two Units better than three in cycles 3-7: +25% to all three stats with two Wolves alongside. My 3-party lost at 0% v 81% to Orc Beastmaster + Troll Champion.",
+   "Forsaken on a Beastmaster is not 'alone': +57 health/+8 damage/+6 rate and two Wolves beat my 2-Unit party at 60%.",
+   "Orc Avenger with Witness, Seeing Red and Frenzy stacks four snowballs: 458 damage in 12 turns at c5r1. Killing its allies, or losing yours, both speed it up.",
+   "On-kill effects are all or nothing. Against the same rival pair at c3r1, Valor + Chain Reaction + Seeing Red gave 126 healing and 315 readiness in one fight and zero in the next, when no ally of mine died.",
+   "Tubthumping did nothing in every one of my fights that had a Human (about 9), for both players."
+  ],
+  "questions": [
+   "Is Arcane Choir too strong at 4 casters, or was it only good because Horde, Combined Arms and Vulnerability Hex sat on the same Units? I removed only the Choir, not the others.",
+   "Which enemy does Changeling steal and what does it do in those 2 turns? The report says only 'triggered', in about 15 fights. When it took an Orc, did that Orc get Seeing Red and Frenzy from killing its own friends?",
+   "Does a Bear still count as a caster for Arcane Choir? 'Attacks in melee' suggests not, and that would make Bear Form a loss in a Choir party.",
+   "Shield and Spear: 'while a melee Unit stands' did not count my Wolf (0 prevented in the all-caster party), and it prevented 0-36 in most fights but 139 at c7r1 in cycle 10. I called it refuted a cycle too early. Is a Wolf meant to count?",
+   "Grave Vigor's 'extra strike' and 'Enhanced only once' read like a permanent second attack. A replay showed one extra strike of 14 damage in total and the loss of 6 later Enhances. Is it meant to be a downgrade in a pair?",
+   "Last Stand never fires for a party that starts with one Unit. The text ('the first time only one of your Units is left standing') does not say so.",
+   "Is there any use for the Elementalist at 7 rate? Third-turn payoffs came at 0 and 1 Elementals in two fights."
+  ],
+  "strongest": [
+   "arcaneChoir",
+   "goblin/wizard",
+   "human/wizard",
+   "oddCouple (rival's)",
+   "orc/avenger (rival's)",
+   "overwhelmHex",
+   "combinedArms"
+  ],
+  "weakest": [
+   "tubthumping",
+   "troll/champion",
+   "troll/elementalist",
+   "graveVigor",
+   "mossblood"
+  ],
+  "feel": "I was behind from cycle 1 to the end: 5-19 after cycle 5, then +4, +9, +10 a cycle once I had 3-4 casters per party, and a chance to win 42-38 if every Rift held in the last cycle. Two of four fell. The comeback felt earned by a plan (casters feeding casters), which was the best part. The early game felt decided by Odd Couple and Forsaken. In the last two cycles all my Units were locked in Rifts, so I had one Unit and one powerup to decide about. Losing 7 points in one round after 9 cycles is dramatic but leaves no answer. Units did have character, but fighters often felt like health bars that keep casters alive."
+ }
+}
