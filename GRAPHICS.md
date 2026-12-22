@@ -1,0 +1,134 @@
+# Graphics overhaul plan
+
+Status: proposed 2026-12-22, not started.
+
+**Goal:** replace the flat cutout art with real-time 3D: lit, detailed, grimdark characters fighting on alien ground, in the direction of Heroes of Might & Magic: Olden Era, Raid: Shadow Legends and Path of Exile 2. It must still load quickly and run well on a phone.
+
+## The look
+
+**A mercenary company that crosses between worlds on gates it built itself, and shouldn't have.**
+
+- **Makeshift gates.** A Rift is held open by scrap pylons, chains, winches, bone and stolen relics. It looks like it could fail at any moment.
+- **The Tether.** Every mercenary wears one: a caged, burning shard that keeps them from coming apart in a foreign world. It brightens as readiness builds and dies with its wearer. This one repeated object ties 98 different characters into one company. The readiness bar stays.
+- **Worn, not shiny.** Dented plate, patched leather, trophies, straps, wax seals, dried blood. Colour is muted, so magic and the Tether are the brightest things on screen.
+- **Eldritch pressure.** The alien lands leak into people: too many eyes, wrong shadows, growths on old armor. Casters show it most.
+- **Readable first.** Each class is recognisable from its silhouette alone, and each race from its body and stance, even at the size of a Rift on the main screen.
+
+| Race | Direction |
+|---|---|
+| Human | Gaunt veterans in salvaged plate held together with straps |
+| Elf | Tall and too thin, porcelain masks, long hands |
+| Goblin | Hunched scavengers buried under stolen gear |
+| Troll | Huge, stooped, stone-crusted hide that visibly knits shut |
+| Dwarf | Walking furnaces: thick riveted plate, soot, ember light |
+| Orc | Scarred, corded muscle, with veins that glow as Frenzy builds |
+| Fae | Insectile and beautiful, moth wings, eyes in the wrong places |
+
+## How it gets made
+
+| Need | Choice | Why |
+|---|---|---|
+| Characters | Sculpted by scripts in Blender, with fine detail baked into textures | Most of the detail at a fraction of the weight. Fully reproducible, so any change can be re-run across all 98 |
+| All 98 combinations | 7 bodies and 14 gear sets, fitted to each other in Blender ahead of time | Gear sits properly on both a troll and a fae, and each finished fit can be inspected |
+| Drawing | three.js on WebGL 2 | Runs on nearly every phone. Real lights, shadows, glow and fog |
+| Animation | One set per weapon type, plus each race's own way of moving | An attack is made once and still looks different on a goblin and a troll |
+| Rewind | Everything, particles and capes included, is calculated from the battle time | Keeps rewind and scrubbing exact, as now |
+| Small Rift battles | One shared 3D renderer for all of them | Browsers limit how many 3D canvases a page may have |
+
+Blender is a tool for making the art. Players never download it, and the game stays a static site on GitHub Pages. The engine, rules and online play are not touched.
+
+### Budgets
+
+These are targets, to be measured from milestone 1 onward.
+
+| | Target |
+|---|---|
+| Menu usable | 2 s on 4G, before any 3D has loaded |
+| First battle | At most 5 MB, downloaded once, in the background during the draft |
+| Later battles | Only characters and lands not seen before. Otherwise nothing: battles are computed on the device |
+| Whole game | At most 25 MB, each part fetched only when needed, then cached |
+| Desktop | 60 fps with 16 fighters |
+| Mid-range phone | 60 fps in a normal battle, never below 30 with 16 fighters |
+| Character detail | About 15,000 triangles up close, 5,000 on phones and in small battles |
+
+Resolution, shadows and glow step down automatically if a device struggles.
+
+## Milestones
+
+The game stays playable after every one. The old art remains the default until milestone 7.
+
+### 1. One fight at final quality
+
+Three characters chosen to be hard: a **Human Knight** (metal), a **Troll Avenger** (the largest body, bare skin) and a **Goblin Necromancer** (the smallest body, cloth and magic), plus a Skeleton. One alien land and one gate. Full attacks, hits and deaths in the real battle screen, with rewind working.
+
+This proves the sculpting, gear fitting, lighting, animation and phone speed before anything is multiplied by 98.
+
+**Done when:** it no longer reads as a flash game next to the reference games, and it meets the budgets. If the characters fall short, the approach changes here, not later.
+
+### 2. The seven peoples
+
+All seven bodies with heads, skin, hair and stance, two or three face variants each, and damage that shows as health drops. Skin effects for Regeneration and Frenzy.
+
+**Done when:** every race is recognisable as a plain black silhouette.
+
+### 3. The fourteen classes
+
+All gear sets and weapons, fitted to all seven bodies. Wolf, Skeleton, Elemental, Recruit and the Druid's Bear, redesigned to match: the Bear becomes a flesh-and-antler horror.
+
+**Done when:** all 98 have been inspected in the gallery from several angles, with no gear cutting through bodies, and classes can be told apart at small-Rift size.
+
+### 4. Crunch
+
+- Weight: long wind-ups, fast strikes, a freeze on impact, follow-through.
+- Hits land where the weapon does, and the victim reacts to direction and force. Armor sparks, flesh bleeds, bone splinters.
+- Several deaths per body type. Killing blows get a brief slow-down and a camera push.
+- Weapon trails, footfall dust, capes and chains that swing.
+- Idles with character, and entrances through the gate.
+
+Camera moves drop out at high speed, and a reduced-motion setting turns off shake and freezes.
+
+**Done when:** you can tell a 5-damage hit from a 40-damage hit with the numbers hidden.
+
+### 5. Magic and powers
+
+Spells for every caster, Blast as a true area attack, arrows that stick. Summons claw their way up out of the ground. Zeal burns on the character and Hex crawls over it. Taunts, veils, charms and healing all become visible. Powerups get effects by family, with unique ones for the most dramatic.
+
+**Done when:** most of a battle can be followed without the log.
+
+### 6. Six alien lands
+
+One for each mutator, showing what it does: Momentum, Haze, Heavy Air, Corrosion, Quakes, Decay. Each has its own sky, ground, light, weather and something vast and wrong on the horizon. The gate stands in every one, patched differently each time. Rifts with no mutator get a neutral land of their own.
+
+**Done when:** the mutator can be named from a screenshot.
+
+### 7. Everything around the battle
+
+- Main screen: Rifts as windows into live 3D lands, with their Guardians waiting inside.
+- Draft: Units as dramatically lit portraits, turning when inspected. Powerups with painted-style emblems.
+- Interface in iron, worn leather and parchment, with new type, stat icons, bars and damage numbers.
+- Title screen: the company standing before its gate.
+
+The new art becomes the default and the old code is removed.
+
+**Done when:** no cutout art is left, and every screen works by touch on a phone.
+
+### 8. Polish and release
+
+Loading order, memory, quality levels and long sessions. Fallback for devices without 3D: still portraits and a simplified battle. A last pass over the weakest characters and animations.
+
+**Done when:** all budgets are met on a real phone and the game is live on GitHub Pages.
+
+## Checks along the way
+
+- Each milestone ends with a gallery page and battle captures, reviewed against the references. The weakest results are redone before moving on.
+- The user is needed twice: a look at milestone 1, on a computer and a phone, and another before release.
+
+## Risks
+
+- **Faces and hands up close.** Scripted sculpting is strong on armor, monsters, bone and cloth, and weakest on human faces. The designs lean on helms, masks, hoods and hard light, and the camera rarely goes closer than a full body.
+- **Matching the references.** Those games had large teams of artists. The aim is their mood, lighting and impact at battle distance, not equal detail in close-ups.
+- **Phone speed can't be judged from a computer.** Hence the phone check at milestone 1.
+
+## Left out
+
+Sound. It would add as much crunch as the animation does, but it is a separate project.
