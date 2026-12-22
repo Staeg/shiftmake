@@ -1,10 +1,10 @@
 /**
- * Contact sheets for checking the art (development only). Added to a ?3d address:
+ * Contact sheets for checking the art (development only). Added to a ?battle address:
  *   &sheet=4:.3,4:.5,7:.6   those moments: scene number, then how far through it
  *   &sheet=attack           the attacks, three moments each. Also death, summon, stat, or a powerup's name
  * &cols=3 sets the columns and &from=2 skips the first matches.
  */
-import type { Staging } from '../art/stage.ts';
+import type { Staging } from '../art/staging.ts';
 import type { Stage3D } from './stage3d.ts';
 
 export function sheet(stage: Stage3D, staging: Staging, asked: string): void {
@@ -38,10 +38,9 @@ export function sheet(stage: Stage3D, staging: Staging, asked: string): void {
   big.style.cssText = 'position:fixed;inset:0;z-index:99;background:#000';
   const g = big.getContext('2d')!;
   moments.forEach(([i, p], k) => {
-    stage.draw(each.getContext('2d')!, w, h, staging.starts[i]! + staging.durations[i]! * p, { seconds: 3 + k * 0.3, selected: null, calm: false });
+    stage.draw(each.getContext('2d')!, w, h, staging.starts[i]! + staging.durations[i]! * p, { seconds: 3 + k * 0.3, selected: null, calm: false }, true);
     const x = (k % cols) * w;
     const y = Math.floor(k / cols) * h;
-    g.drawImage(stage.world.renderer.domElement, x, y, w, h);
     g.drawImage(each, x, y);
     g.fillStyle = '#fff';
     g.font = '12px sans-serif';

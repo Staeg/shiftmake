@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import type { BattleEvent } from '../engine/battle.ts';
 import type { ClassId, SummonId } from '../engine/content.ts';
-import { clamp, span } from '../art/poses.ts';
+import { clamp, span } from '../art/time.ts';
 import { chance, type Effects } from './fx.ts';
 import { LOOSE, HIT } from './moves.ts';
 

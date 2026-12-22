@@ -16,22 +16,23 @@ export interface Figure {
 const wardrobes = new WeakMap<Library, Map<string, Promise<Figure>>>();
 
 /** Loads and dresses a character, given as "race/class" or the name of a creature. Each is only made once per library. */
-export function figure(library: Library, name: string): Promise<Figure> {
+export function figure(library: Library, name: string, close = false): Promise<Figure> {
   let made = wardrobes.get(library);
   if (!made) wardrobes.set(library, (made = new Map()));
-  let f = made.get(name);
+  const key = close ? `${name}+` : name;
+  let f = made.get(key);
   if (!f) {
     const [race, cls] = name.split('/');
     f = cls === undefined
-      ? library.load(name).then((model) => ({ info: model.info, layers: [{ geometry: model.geometry, model }] }))
-      : Promise.all([library.load(`body_${race}`), library.load(`gear_${cls}`)]).then(([body, gear]) => ({
+      ? library.load(name, close).then((model) => ({ info: model.info, layers: [{ geometry: model.geometry, model }] }))
+      : Promise.all([library.load(`body_${race}`, close), library.load(`gear_${cls}`, close)]).then(([body, gear]) => ({
         // The outfit says how its wearer moves; the body says how big everything is.
         info: { ...gear.info, ...body.info, weapon: gear.info.weapon, tall: (body.info.height ?? 2) * ((gear.info.crest as number) ?? 1), gear: body.info.gear },
         gear,
         layers: [{ geometry: undress(body, (gear.info.hides as string[]) ?? []), model: body }, { geometry: dress(gear, body), model: gear }],
       }));
-    f.catch(() => made!.delete(name));
-    made.set(name, f);
+    f.catch(() => made!.delete(key));
+    made.set(key, f);
   }
   return f;
 }

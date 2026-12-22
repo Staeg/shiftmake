@@ -6,7 +6,6 @@ import '@fontsource/alegreya-sans/400.css';
 import '@fontsource/alegreya-sans/700.css';
 import './style.css';
 import { Battle } from './Battle.tsx';
-import { PREVIEW } from '../art3d/cast.ts';
 import { Exhibition } from './Exhibition.tsx';
 import { Game } from './Game.tsx';
 import { Menu } from './Menu.tsx';
@@ -15,7 +14,7 @@ import { installTips } from './tips.ts';
 
 function App() {
   const app = useApp();
-  const [exhibition, setExhibition] = useState(PREVIEW);
+  const [exhibition, setExhibition] = useState(() => new URLSearchParams(location.search).has('battle'));
   if (exhibition) return <Exhibition onExit={() => setExhibition(false)} />;
   return (
     <>

@@ -1,57 +1,75 @@
 /** Small building blocks shared by every screen. */
-import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { CLASSES, MUTATORS, RACES, baseStats, unitName, type MutatorId, type StatKey, type UnitSpec } from '../engine/content.ts';
 import { POWERS, appliesTo, powerScope, type Power, type PowerId } from '../engine/powers.ts';
-import { drawPuppet, puppetHeight } from '../art/puppet.ts';
-import { idle } from '../art/poses.ts';
 import { STAT_ICONS, type StatIconId } from '../art/icons.ts';
-import { drawBackdrop } from '../art/stage.ts';
+import { CREST, stillOf } from '../art3d/cast.ts';
+import { landStill } from './cards.ts';
+import { Live } from './live.tsx';
 
-const dpr = () => Math.min(3, window.devicePixelRatio || 1);
+const nameOf = (unit: UnitSpec) => `${unit.race}/${unit.cls}`;
 
-function prepare(canvas: HTMLCanvasElement, w: number, h: number): CanvasRenderingContext2D {
-  canvas.width = Math.round(w * dpr());
-  canvas.height = Math.round(h * dpr());
-  const ctx = canvas.getContext('2d')!;
-  ctx.setTransform(dpr(), 0, 0, dpr(), 0, 0);
-  return ctx;
+/** A Unit's portrait, edged in its class's color. */
+export function Face({ unit, size = 84 }: { unit: UnitSpec; size?: number }) {
+  return (
+    <span class="face" style={{ '--crest': CREST[unit.cls], width: `${size}px`, height: `${Math.round(size * 1.18)}px` }}>
+      <img src={stillOf(nameOf(unit))} alt="" loading="lazy" decoding="async" draggable={false} />
+    </span>
+  );
 }
 
-export function Puppet({ unit, size = 84, dim = false }: { unit: UnitSpec; size?: number; dim?: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => {
-    const ctx = prepare(ref.current!, size, size);
-    // Trolls have to fit and goblins have to be readable, but size differences should show.
-    const scale = size / (60 + puppetHeight(unit) * 0.95);
-    drawPuppet(ctx, unit, idle(unit, 0, 0), size * 0.46, size * 0.94, { scale });
-  }, [unit.race, unit.cls, size]);
-  return <canvas ref={ref} class={dim ? 'puppet dim' : 'puppet'} style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true" />;
+/** The Unit itself, standing in smoke. It turns when dragged. */
+function Figure({ unit }: { unit: UnitSpec }) {
+  const turn = useRef(0);
+  const name = nameOf(unit);
+  return (
+    <span
+      class="figure"
+      style={{ '--crest': CREST[unit.cls] }}
+      onPointerDown={(e) => {
+        const el = e.currentTarget;
+        let x = e.clientX;
+        el.setPointerCapture(e.pointerId);
+        const move = (m: PointerEvent) => { turn.current += (m.clientX - x) * 0.012; x = m.clientX; };
+        const stop = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', stop); el.removeEventListener('pointercancel', stop); };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerup', stop);
+        el.addEventListener('pointercancel', stop);
+      }}
+    >
+      <Live
+        id={name}
+        make={async (studio) => {
+          const { Portrait } = await import('../art3d/vista.ts');
+          const made = await Portrait.create(studio, name);
+          return { draw: (ctx, w, h, now) => { made.turn = turn.current; made.draw(ctx, w, h, now / 1000); }, dispose: () => made.dispose() };
+        }}
+      >
+        <img src={stillOf(name)} alt="" draggable={false} />
+      </Live>
+    </span>
+  );
 }
 
-/** The Guardians waiting inside a Rift, on its own backdrop. */
-export function RiftScene({ units, mutator, seed }: { units: UnitSpec[]; mutator: MutatorId; seed: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const key = units.map((u) => u.race + u.cls).join();
-  useLayoutEffect(() => {
-    const canvas = ref.current!;
-    const paint = () => {
-      const w = canvas.clientWidth || 280;
-      const h = canvas.clientHeight || 150;
-      const ctx = prepare(canvas, w, h);
-      drawBackdrop(ctx, { w, h }, mutator, seed);
-      const scale = (h / 165) * (units.length > 3 ? 0.8 : 1);
-      units.forEach((u, i) => {
-        const x = w * ((i + 0.5) / units.length) * 0.88 + w * 0.07;
-        drawPuppet(ctx, u, idle(u, 0, i), x, h * (i % 2 ? 0.86 : 0.95), { flip: true, scale });
-      });
-    };
-    paint();
-    const observer = new ResizeObserver(paint);
-    observer.observe(canvas);
-    return () => observer.disconnect();
-  }, [key, mutator, seed]);
-  return <canvas ref={ref} class="rift-scene" aria-hidden="true" />;
+/** The Guardians waiting inside a Rift, in its own land. */
+export function RiftScene({ units, mutator }: { units: UnitSpec[]; mutator: MutatorId }) {
+  const names = units.map(nameOf);
+  return (
+    <span class="rift-scene">
+      <Live
+        id={`${mutator}:${names.join()}`}
+        make={async (studio) => {
+          const { Scene, lineUp } = await import('../art3d/vista.ts');
+          const made = await Scene.create(studio, mutator, lineUp(names));
+          return { draw: (ctx, w, h, now) => made.draw(ctx, w, h, now / 1000), dispose: () => made.dispose() };
+        }}
+      >
+        <img src={landStill(mutator)} alt="" draggable={false} />
+        <span class="waiting">{names.map((n) => <img key={n} src={stillOf(n)} alt="" draggable={false} />)}</span>
+      </Live>
+    </span>
+  );
 }
 
 const STATS: StatKey[] = ['health', 'damage', 'rate', 'armor', 'size'];
@@ -91,6 +109,7 @@ export function PowerCard({ id, onPick, muted }: { id: PowerId; onPick?: () => v
   if (!power) return null;
   const inner = (
     <>
+      <img class="emblem" src={stillOf(`power-${id}`)} alt="" width="56" height="56" loading="lazy" draggable={false} />
       <span class="power-scope">{power.kind === 'synergy' ? 'Synergy' : `${power.kind === 'race' ? 'Race' : 'Class'}: ${powerScope(power)}`}</span>
       <strong>{power.name}</strong>
       <span class="power-text"><StatText text={power.text} /></span>
@@ -108,11 +127,9 @@ export function UnitDetails({ unit, powers }: { unit: UnitSpec; powers: PowerId[
   return (
     <div class="details">
       <header>
-        <Puppet unit={unit} size={104} />
-        <div>
-          <h3>{unitName(unit)}</h3>
-          <p class="quiet">{cls.style === 'melee' ? 'Melee' : cls.style === 'ranged' ? 'Ranged' : 'Caster'}</p>
-        </div>
+        <Figure key={nameOf(unit)} unit={unit} />
+        <h3>{unitName(unit)}</h3>
+        <p>{cls.style === 'melee' ? 'Melee' : cls.style === 'ranged' ? 'Ranged' : 'Caster'}</p>
       </header>
       <Stats values={baseStats(unit)} />
       <ul class="traits">

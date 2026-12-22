@@ -157,22 +157,28 @@ export class Library {
   private unpacker: Unpacker;
   private small: boolean;
 
-  /** `small` picks the versions made for phones. */
+  /** Pictures that will be kept deserve the full models even when they are small. */
+  sharp = false;
+
+  /** With `small`, for phones, nothing ever uses the full models. */
   constructor(renderer: THREE.WebGLRenderer, small: boolean) {
     this.unpacker = new Unpacker(renderer);
     this.small = small;
   }
 
-  load(name: string): Promise<Model> {
-    let model = this.models.get(name);
+  /** `close` asks for the full model, which is only worth its download when it fills the screen. */
+  load(name: string, close = false): Promise<Model> {
+    // Scenery only comes in the small size.
+    const key = this.small || !(close || this.sharp) || name === 'gate' || name.startsWith('land_') ? `${name}.lo` : name;
+    let model = this.models.get(key);
     if (!model) {
-      const stem = `${import.meta.env.BASE_URL}models/${name}${this.small ? '.lo' : ''}`;
+      const stem = `${import.meta.env.BASE_URL}models/${key}`;
       model = Promise.all([inflate(`${stem}.bin`), image(`${stem}.color.webp`), image(`${stem}.data.webp`)]).then(([mesh, color, data]) => ({
         name, ...readMesh(mesh), maps: this.unpacker.run(color, data),
       }));
       // A failed download may be retried.
-      model.catch(() => this.models.delete(name));
-      this.models.set(name, model);
+      model.catch(() => this.models.delete(key));
+      this.models.set(key, model);
     }
     return model;
   }

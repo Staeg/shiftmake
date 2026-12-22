@@ -7,19 +7,17 @@
 import * as THREE from 'three';
 import { CLASS_IDS, RACE_IDS } from '../engine/content.ts';
 import { Actor, figure } from './actor.ts';
-import { Effects } from './fx.ts';
-import { Library } from './model.ts';
+import type { LandId } from './lands.ts';
 import { attack, cheer, fall, flinch, idle, type Style3D } from './moves.ts';
-import { LOOKS, type LandId } from './lands.ts';
+import { Studio } from './studio.ts';
 import { World } from './world.ts';
 
 const query = new URLSearchParams(location.search);
 const list = (k: string, d: string) => (query.get(k) ?? d).split(',');
 const canvas = document.querySelector('canvas')!;
-const world = new World(canvas, query.has('low'));
-world.setLook(LOOKS[(query.get('land') ?? 'decay') as LandId], 7);
-const library = new Library(world.renderer, query.has('low'));
-const fx = new Effects();
+const studio = new Studio(canvas, query.has('low'));
+const world = new World(studio, (query.get('land') ?? 'decay') as LandId, true);
+const { library, fx } = studio;
 world.scene.add(fx.group);
 const act = query.get('do') ?? 'idle';
 
@@ -31,7 +29,7 @@ async function main() {
   const yaws = list('yaw', '35').map(Number);
   const moments = list('p', '0').map(Number);
   const cast = names.flatMap((m) => yaws.flatMap((yaw) => moments.map((p) => ({ m, yaw, p }))));
-  const actors = await Promise.all(cast.map(async ({ m }) => new Actor(await figure(library, m))));
+  const actors = await Promise.all(cast.map(async ({ m }) => new Actor(await figure(library, m, true))));
   const gap = Number(query.get('gap') ?? (crowd ? 2 : 1.6));
   actors.forEach((a, i) => {
     const across = crowd ? Math.max(races.length * yaws.length * moments.length, Number(query.get('across') ?? 0)) : actors.length;
@@ -50,7 +48,7 @@ async function main() {
   if (crowd) world.scene.getObjectByName('ground')!.visible = false;
   const draw = (now: number) => {
     const seconds = query.has('still') ? 1 : now / 1000;
-    world.resize(innerWidth, innerHeight, Math.min(2, devicePixelRatio));
+    world.resize(innerWidth, innerHeight);
     world.camera.position.set(0, y + 0.5 / zoom, 8 / zoom);
     world.camera.lookAt(0, y, 0);
     world.camera.updateProjectionMatrix();
@@ -72,8 +70,8 @@ async function main() {
       for (const a of actors) for (const m of a.materials) { m.color.setScalar(0); m.envMapIntensity = 0; m.metalness = 0; m.fx.glow.value = 0; }
       world.scene.fog = null;
     }
-    world.render(seconds, { jolt: 0, hush: 0 });
-    document.title = `ready ${world.renderer.info.render.calls} calls ${world.renderer.info.render.triangles} triangles`;
+    world.render(seconds, { jolt: 0, hush: 0 }, null, innerWidth, innerHeight);
+    document.title = `ready ${studio.renderer.info.render.calls} calls ${studio.renderer.info.render.triangles} triangles`;
     requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);

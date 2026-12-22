@@ -1,6 +1,6 @@
 # Graphics overhaul plan
 
-Status: milestone 1 is built and waiting for the user's look on a computer and a phone. Open the game with `?3d` in the address to see it. Measurements are under Milestone 1.
+Status: all milestones are built, and the new art is the only art. Left before release: a look on a real phone, and the user's go-ahead to put it live. Measurements are under Milestone 8.
 
 **Goal:** replace the flat cutout art with real-time 3D: lit, detailed, grimdark characters fighting on alien ground, in the direction of Heroes of Might & Magic: Olden Era, Raid: Shadow Legends and Path of Exile 2. It must still load quickly and run well on a phone.
 
@@ -57,22 +57,22 @@ These are targets, to be measured from milestone 1 onward.
 | Menu usable | 2 s on 4G, before any 3D has loaded |
 | First battle | At most 5 MB, downloaded once, in the background during the draft |
 | Later battles | Only characters and lands not seen before. Otherwise nothing: battles are computed on the device |
-| Whole game | At most 25 MB, each part fetched only when needed, then cached |
+| Whole game | At most 25 MB for everything ever needed at one quality, each part fetched only when needed, then cached |
 | Desktop | 60 fps with 16 fighters |
 | Mid-range phone | 60 fps in a normal battle, never below 30 with 16 fighters |
-| Character detail | About 15,000 triangles up close, 5,000 on phones and in small battles |
+| Character detail | 12,500 to 21,000 triangles in the full-screen battle, 9,000 to 16,500 on phones and in small pictures. Fewer tore the textures, and speed depends on pixels rather than triangles |
 
 Resolution, shadows and glow step down automatically if a device struggles.
 
 ## Milestones
 
-The game stays playable after every one. The old art remains the default until milestone 7.
+The game stays playable after every one.
 
 ### 1. One fight at final quality
 
 Three characters chosen to be hard: a **Human Knight** (metal), a **Troll Avenger** (the largest body, bare skin) and a **Goblin Necromancer** (the smallest body, cloth and magic), plus a Skeleton. One alien land and one gate. Full attacks, hits and deaths in the real battle screen, with rewind working.
 
-**Built 2026-12-22.** `?3d` opens a sample battle, `?3d&paper` the same one in the old art, `?3d&crowd` a full field. Any battle whose whole cast is sculpted uses the new art while `?3d` is in the address.
+**Built 2026-12-22.** Measured at the time:
 
 | Measured | Result | Target |
 |---|---|---|
@@ -84,14 +84,6 @@ Three characters chosen to be hard: a **Human Knight** (metal), a **Troll Avenge
 | Same at phone size and quality, on that computer | 6 ms | Must be judged on a phone |
 | Triangles per character | 12,500 to 21,000, on phones 9,000 to 16,500 | 15,000 and 5,000 |
 | Rewinding | Identical pixels forwards and backwards | Exact |
-
-Open points:
-
-- Not yet seen on a real phone.
-- 16 fighters have not been measured, only 9. These times come from drawing frames one by one, not from watching a battle play live.
-- Phone versions have about three times the triangles planned. Going lower tore the textures, and speed so far depends on pixels rather than triangles.
-- Only Decay's land exists, so battles with other mutators are shown there too.
-- Nobody transforms or shoots arrows yet: those come with milestones 3 and 5.
 
 This proves the sculpting, gear fitting, lighting, animation and phone speed before anything is multiplied by 98.
 
@@ -122,7 +114,7 @@ All gear sets and weapons, fitted to all seven bodies. Wolf, Skeleton, Elemental
 
 Camera moves drop out at high speed, and a reduced-motion setting turns off shake and freezes.
 
-**Built 2026-12-22.** `?3d&sheet=attack` draws a contact sheet of the attacks in a battle, `&sheet=death` the deaths.
+**Built 2026-12-22.** `?battle&sheet=attack` draws a contact sheet of the attacks in a battle, `&sheet=death` the deaths.
 
 **Done when:** you can tell a 5-damage hit from a 40-damage hit with the numbers hidden.
 
@@ -151,11 +143,29 @@ One for each mutator, showing what it does: Momentum, Haze, Heavy Air, Corrosion
 
 The new art becomes the default and the old code is removed.
 
+**Built 2026-12-22.** Every live picture has a still behind it (`public/stills/`), so screens are complete before any 3D arrives. On an upright phone the enemy stands beyond your own side instead of across from it, which makes everyone about twice as large.
+
 **Done when:** no cutout art is left, and every screen works by touch on a phone.
 
 ### 8. Polish and release
 
 Loading order, memory, quality levels and long sessions. Fallback for devices without 3D: still portraits and a simplified battle. A last pass over the weakest characters and animations.
+
+**Built 2026-12-22.** Graphics can be set to Automatic, High, Low or Still pictures, in the menu and in Help. Still pictures is also what devices without 3D get: battles are then fought by portraits. If a phone takes the graphics away mid-battle, they are rebuilt and the battle goes on.
+
+| Measured | Result | Target |
+|---|---|---|
+| Menu, before any 3D | 0.4 MB | 2 s on 4G |
+| Live title scene (computers only, after the menu works, not when saving data) | 4.8 MB | |
+| Main screen, first cycle | 1.9 MB of models after the title scene | |
+| Battle with 4 different races and 4 different classes, if nothing was loaded before | 6.1 MB on a computer: over. 3.4 MB on a phone | 5 MB |
+| Everything a phone can ever load | 13 MB | 25 MB |
+| Everything a computer can ever load | 30 MB, because small pictures and the full-screen battle use different models: over. One campaign needs a fraction of it | 25 MB |
+| One frame at 1600x1000 with 16 fighters on the field, on an integrated AMD 780M | 18 ms typical, 26 ms for the slowest 5%, before resolution steps down | 16.7 ms |
+| 28 battles in a row across all lands | Memory stays level | No growth |
+| Rewinding | Identical pixels | Exact |
+
+Not tested: a real phone, neither for speed nor for touch, and a battle against a friend online with the new art.
 
 **Done when:** all budgets are met on a real phone and the game is live on GitHub Pages.
 

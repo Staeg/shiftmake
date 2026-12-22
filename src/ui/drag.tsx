@@ -1,7 +1,7 @@
 /** Dragging Units with a mouse, pen or finger. Built on pointer events, because native drag and drop ignores touch. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Unit } from '../engine/match.ts';
-import { Puppet } from './parts.tsx';
+import { Face } from './parts.tsx';
 
 export interface Drag {
   unit: Unit;
@@ -66,5 +66,5 @@ export function useDrag(onDrop: (unit: Unit, rift: string | null) => void) {
 }
 
 export function DragGhost({ drag }: { drag: Drag }) {
-  return <div class="drag-ghost" style={{ left: `${drag.x}px`, top: `${drag.y}px` }}><Puppet unit={drag.unit} size={84} /></div>;
+  return <div class="drag-ghost" style={{ left: `${drag.x}px`, top: `${drag.y}px` }}><Face unit={drag.unit} size={84} /></div>;
 }

@@ -1,5 +1,20 @@
 import { STAT_ICONS, type StatIconId } from '../art/icons.ts';
+import { graphics, setGraphics, useRound, type Graphics } from './live.tsx';
 import { Modal, StatIcon, StatText } from './parts.tsx';
+
+const CHOICES: Record<Graphics, string> = { auto: 'Automatic', high: 'High', low: 'Low', still: 'Still pictures' };
+
+export function GraphicsSetting() {
+  useRound();
+  return (
+    <label class="setting">
+      Graphics
+      <select value={graphics()} onChange={(e) => setGraphics(e.currentTarget.value as Graphics)}>
+        {(Object.keys(CHOICES) as Graphics[]).map((id) => <option key={id} value={id}>{CHOICES[id]}</option>)}
+      </select>
+    </label>
+  );
+}
 
 export function Help({ onClose }: { onClose: () => void }) {
   return (
@@ -34,6 +49,11 @@ export function Help({ onClose }: { onClose: () => void }) {
         <section>
           <h3>Contests</h3>
           <p>In a Contest, Rifts stay open. Win one and your party stays to hold it, earning its VP every cycle until your rival drives them out. If you both beat the Guardians in the same cycle, your parties fight each other.</p>
+        </section>
+        <section>
+          <h3>Graphics</h3>
+          <p>Choose Low if the game stutters, or Still pictures if battles do not show.</p>
+          <GraphicsSetting />
         </section>
       </div>
     </Modal>

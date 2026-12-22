@@ -1,6 +1,6 @@
 /** The movement library: pure functions from (style, progress, time) to a pose, so battles can be scrubbed freely. */
 import { Quaternion } from 'three';
-import { clamp, ease, lerp, span } from '../art/poses.ts';
+import { clamp, ease, lerp, span } from '../art/time.ts';
 import { aim, type Pose, type V3 } from './rig.ts';
 
 export type Style3D = 'sword' | 'spear' | 'fork' | 'axe' | 'greatsword' | 'hatchet' | 'bow' | 'crossbow' | 'staff' | 'rusty' | 'slam' | 'wolf' | 'bear';

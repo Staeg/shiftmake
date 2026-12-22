@@ -3,9 +3,10 @@ import { replay as runReplay } from '../engine/battle.ts';
 import { CLASSES, MUTATORS, RACES, SUMMONS, type ClassId, type SummonId } from '../engine/content.ts';
 import type { BattleRecord, Match } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
-import { drawFrame, fighterAt, mirror, sceneAt, stageBattle, type View } from '../art/stage.ts';
-import { SCULPTED } from '../art3d/cast.ts';
+import { mirror, sceneAt, stageBattle } from '../art/staging.ts';
 import type { Stage3D } from '../art3d/stage3d.ts';
+import { drawCards } from './cards.ts';
+import { studio, useRound } from './live.tsx';
 import { Modal, PowerCard, StatText, Stats } from './parts.tsx';
 import { buildLog, type LogLine } from './log.ts';
 
@@ -21,17 +22,17 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   // Always show the player on the left, even when they were defending.
   const mirrored = record.players[1] === me;
   const replay = useMemo(() => runReplay(record.input), [record]);
-  const sculpted = SCULPTED;
   const staging = useMemo(() => {
-    const made = stageBattle(replay, sculpted);
+    const made = stageBattle(replay);
     return mirrored ? mirror(made) : made;
-  }, [replay, mirrored, sculpted]);
+  }, [replay, mirrored]);
   const lines = useMemo(() => buildLog(replay), [replay]);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const field = useRef<HTMLCanvasElement>(null);
+  const field = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage3D | null>(null);
-  // 'paper' is the drawn stage: the default, and the fallback when 3D cannot start.
-  const [look, setLook] = useState<'paper' | 'loading' | 'sculpted'>(sculpted ? 'loading' : 'paper');
+  const round = useRound();
+  // 'cards' is the simple battle, for when 3D cannot start.
+  const [look, setLook] = useState<'loading' | 'live' | 'cards'>('loading');
   const time = useRef(0);
   const [shown, setShown] = useState({ time: 0, index: 0 });
   // The log and timeline never give away what has not been watched yet.
@@ -44,7 +45,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   const [showPowers, setShowPowers] = useState(false);
   const live = useRef({ playing, speed, selected, look });
   live.current = { playing, speed, selected, look };
-  const view = useRef<View>({ w: 1000, h: 560 });
+  const boxes = useRef(new Map<number, { x: number; y: number; w: number; h: number }>());
 
   const seek = (to: number) => {
     time.current = Math.max(0, Math.min(staging.total, to));
@@ -61,41 +62,36 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   };
 
   useEffect(() => {
-    if (!sculpted) return;
     let left = false;
-    const canvas3d = field.current!;
-    // Phones may take the graphics context away. Carry on with the drawn stage from the same moment.
-    const lost = () => {
+    setLook('loading');
+    const begin = async () => {
+      const shared = await studio();
       if (left) return;
-      stage.current?.dispose();
-      stage.current = null;
-      setLook('paper');
-    };
-    canvas3d.addEventListener('webglcontextlost', lost);
-    import('../art3d/stage3d.ts')
-      .then((m) => m.Stage3D.create(canvas3d, staging, record.input.seed, record.input.mutator))
-      .then((made) => {
-        if (left) return made.dispose();
-        stage.current = made;
+      if (!shared) return setLook('cards');
+      const { Stage3D } = await import('../art3d/stage3d.ts');
+      const made = await Stage3D.create(shared, staging, record.input.mutator);
+      if (left) return made.dispose();
+      field.current!.append(shared.canvas);
+      stage.current = made;
+      if (import.meta.env.DEV) {
         // For timing frames from the console during development.
-        if (import.meta.env.DEV) {
-          Object.assign(window, { stage: made, staging });
-          const asked = new URLSearchParams(location.search).get('sheet');
-          if (asked) return import('../art3d/sheet.ts').then((m) => m.sheet(made, staging, asked));
-        }
-        setLook('sculpted');
-      })
-      .catch((error: unknown) => {
-        console.warn('Falling back to the drawn stage:', error);
-        if (!left) setLook('paper');
-      });
+        Object.assign(window, { stage: made, staging });
+        const asked = new URLSearchParams(location.search).get('sheet');
+        if (asked) return (await import('../art3d/sheet.ts')).sheet(made, staging, asked);
+      }
+      setLook('live');
+    };
+    begin().catch((error: unknown) => {
+      console.warn('Falling back to the simple battle:', error);
+      if (!left) setLook('cards');
+    });
     return () => {
       left = true;
-      canvas3d.removeEventListener('webglcontextlost', lost);
       stage.current?.dispose();
       stage.current = null;
     };
-  }, [staging, record, sculpted]);
+    // Phones may take the graphics away in the middle of a battle. It carries on from the same moment once they are back.
+  }, [staging, record, round]);
 
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,22 +120,12 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
           el.width = Math.round(cw * ratio);
           el.height = Math.round(ch * ratio);
         }
-        if (stage.current) {
-          const ctx = el.getContext('2d')!;
-          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-          stage.current.pace(now - before);
-          stage.current.draw(ctx, cw, ch, time.current, { seconds: now / 1000, selected: sel, calm: still.matches || (go && rate >= 4) });
-          frame = requestAnimationFrame(loop);
-          return;
-        }
-        // A fixed logical height keeps puppets the same size relative to the stage,
-        // and narrow screens get a taller stage so parties do not overlap.
-        const h = Math.max(560, 760 * (ch / Math.max(1, cw)));
-        view.current = { w: Math.round((h * cw) / Math.max(1, ch)), h: Math.round(h) };
         const ctx = el.getContext('2d')!;
-        const k = el.height / view.current.h;
-        ctx.setTransform(k, 0, 0, k, 0, 0);
-        drawFrame(ctx, view.current, staging, time.current, { mutator: record.input.mutator, seed: record.input.seed, seconds: now / 1000, selected: sel, labels: true });
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        if (stage.current) {
+          stage.current.studio.pace(now - before);
+          stage.current.draw(ctx, cw, ch, time.current, { seconds: now / 1000, selected: sel, calm: still.matches || (go && rate >= 4) });
+        } else if (shownAs === 'cards' && cw && ch) boxes.current = drawCards(ctx, cw, ch, staging, time.current, record.input.mutator, sel, false);
       }
       frame = requestAnimationFrame(loop);
     };
@@ -174,7 +160,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
   const deaths = useMemo(() => replay.scenes.flatMap((s, i) => s.events.flatMap((e) => (e.k === 'death' && !replay.fighters[e.u]!.summoned ? [{ scene: i, at: staging.starts[i]! / staging.total, side: staging.replay.fighters[e.u]!.side }] : []))), [replay, staging]);
 
   return (
-    <main class={`battle${logOpen ? ' with-log' : ''}${look === 'paper' ? '' : ' grim'}`}>
+    <main class={`battle${logOpen ? ' with-log' : ''}`}>
       <header class="battle-head">
         <button type="button" class="ghost" onClick={onExit}>Back</button>
         <h1>
@@ -184,8 +170,8 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
         <button type="button" class="ghost" onClick={() => setShowPowers(true)}>Powerups</button>
       </header>
 
-      <div class={look === 'paper' ? 'stage' : 'stage sculpted'}>
-        {look !== 'paper' && <canvas ref={field} class="field" aria-hidden="true" />}
+      <div class="stage">
+        <div ref={field} aria-hidden="true" />
         {look === 'loading' && <p class="stage-loading" role="status">Opening the gate</p>}
         <canvas
           ref={canvas}
@@ -193,8 +179,8 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
           onClick={(e) => {
             const box = e.currentTarget.getBoundingClientRect();
             if (stage.current) return setSelected(stage.current.pick(e.clientX - box.left, e.clientY - box.top, time.current));
-            const k = view.current.h / box.height;
-            setSelected(fighterAt(staging, view.current, time.current, (e.clientX - box.left) * k, (e.clientY - box.top) * k));
+            const [x, y] = [e.clientX - box.left, e.clientY - box.top];
+            setSelected([...boxes.current].reverse().find(([, b]) => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h)?.[0] ?? null);
           }}
         />
         {done && <p class={replay.winner === mySide ? 'verdict won' : 'verdict'} role="status">{winner}</p>}

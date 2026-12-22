@@ -456,7 +456,10 @@ def forge(name, body, props, bones, out, size=1280, extra=None, lod=0.5, gutter=
         cuts = [0, *(np.flatnonzero(np.diff(t)) + 1).tolist(), len(t)]
         return {**(extra or {}), 'parts': [[parts[t[a]].name, a, b - a] for a, b in zip(cuts[:-1], cuts[1:])]}
     X = simplify(P, U, X, int(len(X) * thin), apart)
-    write_mesh(out / f'{name}.bin', *compact(P, N, U, B, W, X), bones, spans(X))
+    # Scenery is never looked at closely, so only its small version is kept.
+    scenery = name == 'gate' or name.startswith('land_')
+    if not scenery:
+        write_mesh(out / f'{name}.bin', *compact(P, N, U, B, W, X), bones, spans(X))
     li = simplify(P, U, X, int(len(X) * lod), apart)
     write_mesh(out / f'{name}.lo.bin', *compact(P, N, U, B, W, li), bones, spans(li))
     log(f'done: {len(X)} triangles, {len(li)} in the small version')
@@ -794,6 +797,8 @@ def write_textures(stem, maps, size, gutter):
     pack = np.stack([maps['normal'][..., 0] * 0.5 + 0.5, maps['normal'][..., 1] * 0.5 + 0.5, maps['rough'], maps['metal'], maps['ao'], maps['glow'], maps['wound']], -1)
     pack = bleed(pack, mask, gutter + 6)
     for suffix, k in (('', 1), ('.lo', 2)):
+        if k == 1 and Path(stem).name.startswith(('gate', 'land_')):
+            continue
         c = shrink(color, k) if k > 1 else color
         d = shrink(pack, k) if k > 1 else pack
         h = shrink(d, 2)

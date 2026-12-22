@@ -1,7 +1,7 @@
 /** The seven lands: one for each rule a Rift can have, and one for Rifts without. */
 import * as THREE from 'three';
 import type { MutatorId } from '../engine/content.ts';
-import { clamp } from '../art/poses.ts';
+import { clamp } from '../art/time.ts';
 import { chance, type Effects } from './fx.ts';
 
 export type LandId = MutatorId | 'wilds';

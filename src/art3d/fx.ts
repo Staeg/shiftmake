@@ -66,9 +66,9 @@ export class Effects {
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       uniforms: { time: this.time },
       vertexShader: /* glsl */ `
-        attribute vec4 place, tint, kind, axis; varying vec2 at; varying vec4 color; varying vec4 what;
+        attribute vec4 place, tint, kind, axis; varying vec2 at; varying vec4 color; varying vec4 what; varying float high, wide;
         void main() {
-          at = uv * 2. - 1.; color = tint; what = kind;
+          at = uv * 2. - 1.; wide = axis.w < 0. ? 0. : place.w; color = tint; what = kind;
           vec3 world;
           if (axis.w < 0.) { // flat on the ground
             float c = cos(kind.z), s = sin(kind.z); vec2 q = mat2(c, s, -s, c) * position.xy * place.w;
@@ -81,16 +81,17 @@ export class Effects {
             vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
             world = place.xyz + right * q.x + up * q.y;
           }
+          high = world.y;
           gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform float time; varying vec2 at; varying vec4 color; varying vec4 what; ${NOISE}
+        uniform float time; varying vec2 at; varying vec4 color; varying vec4 what; varying float high, wide; ${NOISE}
         void main() {
-          float r = length(at), a = 0.; vec3 c = color.rgb; float seed = what.w;
+          float r = length(at), a = 0.; vec3 c = color.rgb; float seed = what.w; float soften = step(3., wide);
           int k = int(what.x + .5);
           if (k == 0) a = pow(max(0., 1. - r), 2.2);
           else if (k == 1) { a = smoothstep(1., .72, r); vec3 n = vec3(at, sqrt(max(0., 1. - r * r))); c = c * (.35 + .8 * max(0., dot(n, normalize(vec3(-.4, .8, .5))))) + .35 * pow(max(0., dot(n, normalize(vec3(-.3, .7, .6)))), 18.); }
-          else if (k == 2) { float n = fbm3(at * 1.4 + seed * 17. + time * .05); a = smoothstep(1., .1, r + (n - .5) * 1.1) * .9; c *= .55 + n; }
+          else if (k == 2) { float n = fbm3(at * 1.4 + seed * 17. + time * .05); a = smoothstep(1., .1, r + (n - .5) * 1.1) * .9; c *= .55 + n; a *= mix(1., smoothstep(0., .9, high), soften); }
           else if (k == 3) { a = smoothstep(1., 0., abs(at.x)) * smoothstep(1., .2, abs(at.y)); a *= a; }
           else if (k == 4) { a = smoothstep(.16, 0., abs(r - .8)) * (.6 + .6 * fbm3(at * 3. + seed * 9.)); }
           else if (k == 5) { vec2 q = at; q.x += (fbm3(vec2(q.x * 1.5 + seed, q.y * 1.2 - time * 2.6)) - .5) * (.5 + q.y * .7); float w = .55 * sqrt(clamp((q.y + 1.) * .9, 0., 1.)) * (1. - smoothstep(-.3, 1., q.y)); a = smoothstep(w, w * .25, abs(q.x)) * step(-1., q.y); c = mix(c, vec3(1., .93, .75) * max(c.r, max(c.g, c.b)), smoothstep(.5, 0., abs(q.x) + q.y * .4 + .2)); }

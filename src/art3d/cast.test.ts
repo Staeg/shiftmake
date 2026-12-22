@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { replay, type BattleInput } from '../engine/battle.ts';
-import { CLASS_IDS, RACE_IDS, type UnitSpec } from '../engine/content.ts';
-import { stageBattle } from '../art/stage.ts';
+import { CLASS_IDS, MUTATORS, RACE_IDS, type UnitSpec } from '../engine/content.ts';
+import { POWERS } from '../engine/powers.ts';
 import { filesOf, modelName } from './cast.ts';
 
 const fight = (a: UnitSpec[], b: UnitSpec[]) => {
@@ -9,13 +9,14 @@ const fight = (a: UnitSpec[], b: UnitSpec[]) => {
   return replay(input);
 };
 const files = new Set(Object.keys(import.meta.glob('/public/models/*')));
+const stills = new Set(Object.keys(import.meta.glob('/public/stills/*')));
 const knight: UnitSpec = { race: 'human', cls: 'knight' };
-const avenger: UnitSpec = { race: 'troll', cls: 'avenger' };
 
 test('every race, class and creature has its files, in both sizes', () => {
   const names = [...RACE_IDS.flatMap((r) => CLASS_IDS.map((c) => `${r}/${c}`)), 'human/recruit', 'wolf', 'skeleton', 'elemental', 'bear'];
   const missing = [...new Set(names.flatMap(filesOf))].flatMap((n) => ['bin', 'color.webp', 'data.webp', 'lo.bin', 'lo.color.webp', 'lo.data.webp'].map((part) => `/public/models/${n}.${part}`)).filter((f) => !files.has(f));
-  expect(missing).toEqual([]);
+  const scenery = ['gate', ...['wilds', ...Object.keys(MUTATORS)].map((l) => `land_${l}`)].flatMap((n) => ['lo.bin', 'lo.color.webp', 'lo.data.webp'].map((part) => `/public/models/${n}.${part}`)).filter((f) => !files.has(f));
+  expect([...missing, ...scenery]).toEqual([]);
 });
 
 test('recruits look like the militia who brought them', () => {
@@ -24,11 +25,7 @@ test('recruits look like the militia who brought them', () => {
   expect(recruits.map((f) => [f.side, modelName(f, fighters)]).sort()).toEqual([[0, 'orc/recruit'], [1, 'fae/recruit']]);
 });
 
-test('heavier blows change only how long scenes last', () => {
-  const battle = fight([knight], [avenger]);
-  const paper = stageBattle(battle);
-  const heavy = stageBattle(battle, true);
-  expect(heavy.total).toBeGreaterThan(paper.total);
-  expect(heavy.spots).toEqual(paper.spots);
-  expect(heavy.starts.length).toBe(battle.scenes.length);
+test('everyone and every powerup has a still picture', () => {
+  const names = [...RACE_IDS.flatMap((r) => [...CLASS_IDS, 'recruit'].map((c) => `${r}-${c}`)), 'wolf', 'skeleton', 'elemental', 'bear', 'title', 'title-tall', 'land-wilds', ...Object.keys(MUTATORS).map((m) => `land-${m}`), ...Object.keys(POWERS).map((p) => `power-${p}`)];
+  expect(names.filter((n) => !stills.has(`/public/stills/${n}.webp`))).toEqual([]);
 });

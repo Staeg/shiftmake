@@ -1,6 +1,6 @@
 /**
  * Any battle, straight from the address, for looking at the art:
- * ?3d&a=human/knight,fae/druid&b=troll/avenger&mutator=quakes&pa=barrage&pb=...&seed=5
+ * ?battle&a=human/knight,fae/druid&b=troll/avenger&mutator=quakes&pa=barrage&pb=...&seed=5
  */
 import { useMemo } from 'preact/hooks';
 import { simulate, type BattleInput } from '../engine/battle.ts';

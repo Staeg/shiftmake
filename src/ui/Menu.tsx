@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import type { Match, Mode } from '../engine/match.ts';
 import { FINAL_CYCLE } from '../engine/match.ts';
-import { drawPuppet, type PuppetSpec } from '../art/puppet.ts';
-import { attack, idle } from '../art/poses.ts';
-import { drawBackdrop } from '../art/stage.ts';
-import { Help } from './Help.tsx';
+import { COMPANY, stillOf } from '../art3d/cast.ts';
+import { GraphicsSetting, Help } from './Help.tsx';
+import { Live, quality, useRound } from './live.tsx';
 import { Modal } from './parts.tsx';
 import { SLOTS, continueMatch, deleteSlot, forgetOnline, hostOnline, joinOnline, loadSlot, resumeOnline, savedName, savedRoom, startMatch } from './store.ts';
 
@@ -14,52 +13,28 @@ const MODES: Record<Exclude<Mode, 'online'>, { name: string; text: string }> = {
   contest: { name: 'Contest vs AI', text: 'Seize Rifts and hold them against a rival.' },
 };
 
-const CAST: { spec: PuppetSpec; x: number; y: number; flip?: boolean }[] = [
-  { spec: { race: 'troll', cls: 'priest' }, x: 0.13, y: 0.84 },
-  { spec: { race: 'goblin', cls: 'wizard' }, x: 0.24, y: 0.93 },
-  { spec: { race: 'human', cls: 'soldier' }, x: 0.31, y: 0.8 },
-  { spec: { race: 'orc', cls: 'champion' }, x: 0.7, y: 0.8, flip: true },
-  { spec: { race: 'fae', cls: 'necromancer' }, x: 0.78, y: 0.93, flip: true },
-  { spec: { race: 'dwarf', cls: 'knight' }, x: 0.89, y: 0.86, flip: true },
-];
-
-function Tableau() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current!;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let frame = 0;
-    const draw = (now: number) => {
-      const ratio = Math.min(2, devicePixelRatio || 1);
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
-        canvas.width = Math.round(w * ratio);
-        canvas.height = Math.round(h * ratio);
-      }
-      const ctx = canvas.getContext('2d')!;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drawBackdrop(ctx, { w, h }, 'momentum', 12);
-      const seconds = calm ? 0 : now / 1000;
-      const cast = w < 620 ? CAST.filter((_, i) => i !== 1 && i !== 4) : CAST;
-      const scale = Math.min(h / 330, w / 560);
-      cast.forEach(({ spec, x, y, flip }, i) => {
-        // Someone practises a swing every few seconds.
-        const beat = (seconds + i * 2.3) % 13.8;
-        const pose = !calm && beat < 1.2 ? attack(spec, beat / 1.2, seconds, i, 0) : idle(spec, seconds, i);
-        drawPuppet(ctx, spec, pose, x * w, y * h, { flip: !!flip, scale });
-      });
-      if (!calm) frame = requestAnimationFrame(draw);
-    };
-    frame = requestAnimationFrame(draw);
-    const observer = new ResizeObserver(() => { if (calm) draw(0); });
-    observer.observe(canvas);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, []);
-  return <canvas ref={ref} class="tableau" aria-hidden="true" />;
+function TitleScene() {
+  useRound();
+  const still = (
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset={stillOf('title-tall')} />
+      <img src={stillOf('title')} alt="" />
+    </picture>
+  );
+  // It is only worth its download where the big models are wanted anyway, and never before the menu works.
+  if (quality() !== 'high') return <span class="live">{still}</span>;
+  return (
+    <Live
+      id="title" wait={1500}
+      make={async (studio) => {
+        const { Scene } = await import('../art3d/vista.ts');
+        const made = await Scene.create(studio, 'decay', COMPANY, true);
+        return { draw: (ctx, w, h, now) => made.draw(ctx, w, h, now / 1000), dispose: () => made.dispose() };
+      }}
+    >
+      {still}
+    </Live>
+  );
 }
 
 function describe(match: Match): string {
@@ -81,11 +56,9 @@ export function Menu() {
 
   return (
     <main class="menu">
-      <div class="menu-hero">
-        <Tableau />
-        <h1>Shiftmake</h1>
-      </div>
+      <div class="menu-hero"><TitleScene /></div>
       <div class="menu-panels">
+        <h1>Shiftmake</h1>
         <section class="panel" aria-labelledby="solo">
           <h2 id="solo">Play alone</h2>
           <ul class="slots">
@@ -139,6 +112,7 @@ export function Menu() {
           {!invited && <button type="button" class="primary" onClick={() => hostOnline(player)}>Create a room</button>}
           <p class="quiet">You connect directly to each other. Keep this page open while you play.</p>
         </section>
+        <GraphicsSetting />
       </div>
 
       {help && <Help onClose={() => setHelp(false)} />}

@@ -5,13 +5,13 @@ import {
   type BattleRecord, type Match, type Player, type Rift, type Unit,
 } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
-import { hashString } from '../engine/rng.ts';
 import { inviteLink } from '../net/online.ts';
 import { sideName } from './Battle.tsx';
 import { DragGhost, useDrag, type Drag } from './drag.tsx';
 import { Help } from './Help.tsx';
+import { stillOf } from '../art3d/cast.ts';
 import { MiniBattle } from './MiniBattle.tsx';
-import { Modal, Mutator, PowerCard, Puppet, RiftScene, StatText, UnitDetails } from './parts.tsx';
+import { Modal, Mutator, PowerCard, Face, RiftScene, StatText, UnitDetails } from './parts.tsx';
 import { dismissResults, doAction, endCycle, markSeen, toMenu, toast, watch, type AppState } from './store.ts';
 
 export function Game({ app }: { app: AppState }) {
@@ -122,7 +122,7 @@ export function Game({ app }: { app: AppState }) {
               {player.powers.length === 0 && <p class="quiet">None yet. You gain one each time you draft.</p>}
               <ul class="owned">
                 {player.powers.map((id) => POWERS[id]).map((p) => p && (
-                  <li key={p.id} class={`owned-${p.kind}`}><details><summary>{p.name}</summary><p><StatText text={p.text} /></p></details></li>
+                  <li key={p.id} class={`owned-${p.kind}`}><details><summary><img class="emblem" src={stillOf(`power-${p.id}`)} alt="" width="34" height="34" />{p.name}</summary><p><StatText text={p.text} /></p></details></li>
                 ))}
               </ul>
             </section>
@@ -141,7 +141,7 @@ export function Game({ app }: { app: AppState }) {
                       onPointerDown={(e) => { if (movable) start(e, u); }}
                       onClick={() => inspectUnit(u.id)}
                     >
-                      <Puppet unit={u} size={78} />
+                      <Face unit={u} size={92} />
                       <span>{unitName(u)}</span>
                       <small>{garrison ? `Holding Rift ${where}` : where ? `Going to Rift ${where}` : 'Free'}</small>
                     </button>
@@ -199,7 +199,7 @@ function RiftCard({ rift, match, me, drag, locked, battles, seen, onInspect, onG
       <button type="button" class="rift-view" onClick={() => (record ? watch(record) : onInspect())} aria-label={record ? `Open the battle in Rift ${number}` : `Inspect Rift ${number}`} data-tip={record ? 'Open the full battle' : undefined}>
         {record ? (
           <MiniBattle key={record.id} record={record} me={me} finished={seen.has(record.id)} more={record !== battles![battles!.length - 1]} onDone={() => markSeen([record.id])} />
-        ) : <RiftScene units={defenders.units} mutator={rift.mutator} seed={hashString(rift.id + match.seed)} />}
+        ) : <RiftScene units={defenders.units} mutator={rift.mutator} />}
         <span class="rift-tier">{rift.tier} VP{isContest(match) ? ' per cycle' : ''}</span>
         {problem && <span class="rift-problem">{problem}</span>}
       </button>
@@ -215,7 +215,7 @@ function RiftCard({ rift, match, me, drag, locked, battles, seen, onInspect, onG
             key={u.id} type="button" class={`party-unit${locked ? '' : ' movable'}${drag?.unit.id === u.id ? ' lifted' : ''}`} aria-label={unitName(u)} data-tip={unitName(u)}
             onPointerDown={(e) => { if (!locked) onGrab(e, u); }} onClick={() => onUnit(u.id)}
           >
-            <Puppet unit={u} size={52} />
+            <Face unit={u} size={54} />
           </button>
         ))}
         {mine ? <p class="quiet">Your party earns {rift.tier} VP each cycle.</p>
@@ -264,12 +264,12 @@ function RaceChoice({ match, player }: { match: Match; player: Player }) {
           return (
             <article key={option.race} class={taken ? 'panel race taken' : 'panel race'}>
               <h3>{race.name}</h3>
-              <div class="race-units">{option.units.map((u) => <figure key={u.cls}><Puppet unit={u} size={option.units.length > 1 ? 92 : 128} /><figcaption>{unitName(u)}</figcaption></figure>)}</div>
+              <div class="race-units">{option.units.map((u) => <figure key={u.cls}><Face unit={u} size={option.units.length > 1 ? 100 : 176} /><figcaption>{unitName(u)}</figcaption></figure>)}</div>
               <p class="mods"><StatText text={mods.join(', ')} /></p>
               {race.trait && <p><strong>{race.trait.name}</strong> <StatText text={race.trait.text} /></p>}
               {option.powers.map((id) => <PowerCard key={id} id={id} />)}
               <p class="quiet">Can draft later:</p>
-              <div class="later">{later.map((u) => <span key={u.cls} title={unitName(u)}><Puppet unit={u} size={46} /></span>)}</div>
+              <div class="later">{later.map((u) => <span key={u.cls} title={unitName(u)}><Face unit={u} size={46} /></span>)}</div>
               <button type="button" class="primary" disabled={taken} onClick={() => doAction({ a: 'race', race: option.race })}>{taken ? 'Chosen' : `Choose ${race.name}`}</button>
             </article>
           );
@@ -334,7 +334,7 @@ function BattleList({ records, match, me }: { records: BattleRecord[]; match: Ma
             {([0, 1] as const).map((side) => (
               <div key={side} class={`lineup lineup-${side}`}>
                 <span>{sideName(match, r, side, me)}</span>
-                <div>{r.input.sides[side].units.map((u) => <Puppet key={specKey(u)} unit={u} size={68} />)}</div>
+                <div>{r.input.sides[side].units.map((u) => <Face key={specKey(u)} unit={u} size={68} />)}</div>
               </div>
             ))}
             <p><strong>Cycle {r.cycle}, tier {r.tier}</strong><br />{outcome.text}</p>
@@ -354,7 +354,7 @@ function Finale({ match, me }: { match: Match; me: number }) {
     <section class="choice finale">
       <h2>{title}</h2>
       <p class="final-score"><strong>{mine.vp}</strong> VP{rival && <> against <strong>{rival.vp}</strong></>}</p>
-      <div class="curtain">{mine.roster.map((u) => <Puppet key={u.id} unit={u} size={104} />)}</div>
+      <div class="curtain">{mine.roster.map((u) => <Face key={u.id} unit={u} size={104} />)}</div>
       <button type="button" class="primary" onClick={toMenu}>Back to menu</button>
     </section>
   );
@@ -366,7 +366,7 @@ function RivalModal({ rival, onClose }: { rival: Player; onClose: () => void }) 
   return (
     <Modal title={rival.name} onClose={onClose} wide>
       <h3>Units</h3>
-      {rival.roster.length ? <div class="curtain">{rival.roster.map((u) => <figure key={u.id}><Puppet unit={u} size={84} /><figcaption>{unitName(u)}</figcaption></figure>)}</div> : <p class="quiet">None yet.</p>}
+      {rival.roster.length ? <div class="curtain">{rival.roster.map((u) => <figure key={u.id}><Face unit={u} size={84} /><figcaption>{unitName(u)}</figcaption></figure>)}</div> : <p class="quiet">None yet.</p>}
       <h3>Powerups</h3>
       {rival.powers.length ? <div class="power-grid">{rival.powers.map((id) => <PowerCard key={id} id={id} />)}</div> : <p class="quiet">None yet.</p>}
       <p class="quiet">Shown as they were at the start of this cycle.</p>

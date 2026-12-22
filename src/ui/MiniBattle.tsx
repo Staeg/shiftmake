@@ -2,7 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { replay as runReplay } from '../engine/battle.ts';
 import type { BattleRecord } from '../engine/match.ts';
-import { drawFrame, mirror, stageBattle } from '../art/stage.ts';
+import { mirror, stageBattle } from '../art/staging.ts';
+import { drawCards, landStill } from './cards.ts';
+import { Live } from './live.tsx';
 
 const SPEED = 4;
 /** How long a result stays up before the Rift's next battle, in real milliseconds. */
@@ -18,27 +20,25 @@ export function MiniBattle({ record, me, finished, more, onDone }: {
   more: boolean;
   onDone: () => void;
 }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const cards = useRef<HTMLCanvasElement>(null);
+  const [state, setState] = useState<'loading' | 'live' | 'still'>('loading');
   const staging = useMemo(() => {
     const s = stageBattle(runReplay(record.input));
     return record.players[1] === me ? mirror(s) : s;
   }, [record, me]);
   const [over, setOver] = useState(finished);
-  const live = useRef({ finished, more, onDone });
-  live.current = { finished, more, onDone };
+  const live = useRef({ finished, more, onDone, state });
+  live.current = { finished, more, onDone, state };
 
   useEffect(() => {
     let frame = 0;
     let last = performance.now();
-    let time = positions.get(record.id) ?? 0;
     let told = false;
-    let odd = false;
     const loop = (now: number) => {
-      // A last frame can arrive after the canvas has left the page.
-      const el = canvas.current;
-      if (!el) return;
-      const { finished: skip, more: next, onDone: done } = live.current;
-      time = skip ? staging.total : time + Math.min(250, now - last) * SPEED;
+      const { finished: skip, more: next, onDone: done, state: shown } = live.current;
+      // Nothing happens before there is something to see it with.
+      const step = shown === 'loading' ? 0 : Math.min(250, now - last) * SPEED;
+      const time = skip ? staging.total : (positions.get(record.id) ?? 0) + step;
       last = now;
       positions.set(record.id, time);
       if (time >= staging.total) setOver(true);
@@ -47,21 +47,17 @@ export function MiniBattle({ record, me, finished, more, onDone }: {
         positions.delete(record.id);
         done();
       }
-      const ratio = Math.min(2, devicePixelRatio || 1);
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      // Only the winners' cheer is left once it is over, so half the frames will do.
-      odd = !odd;
-      if (w && h && (odd || time < staging.total)) {
+      const el = cards.current;
+      if (el) {
+        const ratio = Math.min(2, devicePixelRatio || 1);
+        const [w, h] = [el.clientWidth, el.clientHeight];
         if (el.width !== Math.round(w * ratio) || el.height !== Math.round(h * ratio)) {
           el.width = Math.round(w * ratio);
           el.height = Math.round(h * ratio);
         }
         const ctx = el.getContext('2d')!;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        drawFrame(ctx, { w, h }, staging, Math.min(time, staging.total), {
-          mutator: record.input.mutator, seed: record.input.seed, seconds: now / 1000, selected: null, labels: false, zoom: 1.7,
-        });
+        if (w && h) drawCards(ctx, w, h, staging, Math.min(time, staging.total), record.input.mutator, null, true);
       }
       frame = requestAnimationFrame(loop);
     };
@@ -73,7 +69,23 @@ export function MiniBattle({ record, me, finished, more, onDone }: {
   const mine = record.players.includes(me);
   return (
     <>
-      <canvas ref={canvas} class="rift-scene fighting" aria-hidden="true" />
+      <span class="rift-scene">
+        {state === 'still' ? <canvas ref={cards} aria-hidden="true" /> : (
+          <Live
+            id={record.id} fast={!over} onState={setState}
+            make={async (studio) => {
+              const { Stage3D } = await import('../art3d/stage3d.ts');
+              const made = await Stage3D.create(studio, staging, record.input.mutator, true);
+              return {
+                draw: (ctx, w, h, now) => made.draw(ctx, w, h, Math.min(positions.get(record.id) ?? staging.total, staging.total), { seconds: now / 1000, selected: null, calm: true }),
+                dispose: () => made.dispose(),
+              };
+            }}
+          >
+            <img src={landStill(record.input.mutator)} alt="" />
+          </Live>
+        )}
+      </span>
       {over && (
         <span class={`mini-verdict${mine ? (winner === 0 ? ' won' : ' lost') : ''}`} role="status">
           {winner === null ? 'Nobody wins' : !mine ? (winner === 0 ? 'Rival wins' : 'Guardians win') : winner === 0 ? (record.vp ? `Won, +${record.vp} VP` : 'Won') : 'Lost'}
