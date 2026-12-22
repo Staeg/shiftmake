@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+## What this project is
+
+A gameplay and UI redesign of **Shiftmake**. Treat it as closer to building a new game from scratch than to refactoring the old one.
+
+| | Old Shiftmake | This project |
+|---|---|---|
+| **What you control** | Troops: groups of units, one race + one class | Individual characters |
+| **Battles** | Many units on a hex-based map | Character-based battles akin to Pokemon or Final Fantasy, with no hex map |
+| **UI** | Built around troops, Rift assignment and battle replays | Redesigned for the new gameplay |
+
+## The old game, for context
+
+Repository: https://github.com/Staeg/shiftmake_codex/
+
+Look there when you need the setting, races, classes, abilities, art or how something used to work.
+
+- Use the `ui-overhaul` branch. It is newer than `main` (as of 2026-12-22).
+- Start with `AGENTS.md` for an overview, then `design documents/` (`Overview.md`, `Unit details.md`, `Battle details.md`, `Overworld.md`, `Rifts.md`). `TECHNICAL.md` covers the implementation, and `assets/` holds the icons and other art.
+- To read it locally, clone it into a temporary directory outside this project.
+
+How to use it:
+
+- It is reference material, not a spec. Its rules, instructions and architecture do not apply here unless the user adopts them.
+- Do not carry over troop quantities, hex positioning or movement, or systems built on them, by default.
+- Reusing lore, names, art or code is fine where it fits the new design. Check that it doesn't bring old assumptions with it.
+- Never push to or otherwise change that repository. This project's remote is https://github.com/Staeg/shiftmake.
+
+## Old copies on this computer
+
+The user's own copy of the old project lives elsewhere on this computer and is off limits. A second copy, `shiftmake - Codex/`, used to sit in this folder. If it reappears, don't edit, commit or delete it.
+
+## Decisions made
+
+`DESIGN.md` has the full rules and the reasoning behind the stack. Keep it current. The user decided:
+
+- Rifts stay. A party may not repeat a race or a class.
+- Drafts offer race, class and synergy powerups. The aim is winning with the fewest Units.
+- The only cost of sending a Unit is that it can't be elsewhere. No rest, injury or forced assignment.
+- Party size starts at 2 and grows to 4, through the number of races.
+- Battles resolve on their own. No range. Size is directly proportional to the chance of being hit.
+- The battle screen has a collapsible log, rewind to any point, health and readiness bars under each Unit, and no overview.
+- Storybook cutout art.
+- Solo play on GitHub Pages, and 1v1 without a dedicated server. The Ladder is local only.
+- Balance comes later.
+
+## Working on it
+
+- `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run report -- units|powers|campaign`. `/gallery.html` on the dev server shows every character (`?attack` for attack frames).
+- `src/engine/` is the game: deterministic, integers only, no DOM. All changes to a match go through `act` and `resolveCycle` in `match.ts`. Powerups live in `powers.ts`.
+- `src/art/` draws characters and battles. `src/net/` is online play. `src/ui/` is the screens.
+- Online play needs both browsers to compute identical results. Never use `Math.random`, dates or fractions in the engine.
+- Node runs the `.ts` files directly, so imports need the `.ts` extension, and enums and parameter properties are not allowed.

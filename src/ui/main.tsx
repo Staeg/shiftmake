@@ -1,0 +1,28 @@
+import { render } from 'preact';
+import '@fontsource/grenze/600.css';
+import '@fontsource/grenze/700.css';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/700.css';
+import './style.css';
+import { Battle } from './Battle.tsx';
+import { Game } from './Game.tsx';
+import { Menu } from './Menu.tsx';
+import { leaveBattle, useApp } from './store.ts';
+
+function App() {
+  const app = useApp();
+  return (
+    <>
+      {app.screen === 'battle' && app.battle && app.match ? (
+        <Battle key={app.battle.id} record={app.battle} match={app.match} me={app.me} onExit={leaveBattle} />
+      ) : app.screen === 'game' ? (
+        <Game app={app} />
+      ) : (
+        <Menu />
+      )}
+      {app.toast && <p class="toast" role="status">{app.toast}</p>}
+    </>
+  );
+}
+
+render(<App />, document.getElementById('app')!);
