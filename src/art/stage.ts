@@ -52,17 +52,19 @@ export function afterScene(replay: BattleReplay, index: number): Snap[] {
   return replay.scenes[index + 1]?.before ?? replay.final;
 }
 
-function duration(scene: Scene): number {
+function duration(scene: Scene, heavy: boolean): number {
   const first = scene.events[0]!;
   if (first.k === 'time') return first.beats === 0 ? 1100 : Math.min(1000, 130 + first.beats * 60) + (scene.events.length > 1 ? 650 : 0);
   const attackEvent = scene.events.find((e) => e.k === 'attack');
   const died = scene.events.some((e) => e.k === 'death');
+  // Sculpted characters have weight, so their blows take longer.
+  if (attackEvent && heavy) return (attackEvent.k === 'attack' && attackEvent.extra ? 1050 : 1500) + (died ? 600 : 0);
   if (attackEvent) return (attackEvent.k === 'attack' && attackEvent.extra ? 780 : 1050) + (died ? 350 : 0);
   // A turn with no attack and no effects needs no screen time.
   return scene.events.length > 1 ? 750 : 1;
 }
 
-export function stageBattle(replay: BattleReplay): Staging {
+export function stageBattle(replay: BattleReplay, heavy = false): Staging {
   const spots: Spot[] = [];
   const cleared: (number | undefined)[] = [];
   for (const side of [0, 1] as const) {
@@ -91,7 +93,7 @@ export function stageBattle(replay: BattleReplay): Staging {
       }
     });
   }
-  const durations = replay.scenes.map(duration);
+  const durations = replay.scenes.map((scene) => duration(scene, heavy));
   const starts: number[] = [];
   let total = 0;
   for (const d of durations) {
@@ -125,7 +127,7 @@ export function sceneAt(staging: Staging, time: number): { index: number; p: num
 }
 
 /** When the effects of a scene land. */
-function impactOf(scene: Scene): number {
+export function impactOf(scene: Scene): number {
   if (scene.events.some((e) => e.k === 'attack')) return IMPACT;
   const first = scene.events[0]!;
   return first.k === 'time' && first.beats > 0 ? 0.45 : 0.15;
@@ -250,7 +252,7 @@ function paintBackdrop(ctx: Ctx, { w, h }: View, b: Backdrop, seed: number): voi
 
 // ---- Battle frame -----------------------------------------------------------------
 
-interface Popup {
+export interface Popup {
   text: string;
   color: string;
   size: number;
@@ -258,7 +260,7 @@ interface Popup {
 }
 
 /** Fold a scene's events into a few short labels per fighter. */
-function popups(events: BattleEvent[]): Map<number, Popup[]> {
+export function popups(events: BattleEvent[]): Map<number, Popup[]> {
   const sums = new Map<number, Map<string, { amt: number; make: (amt: number) => Popup }>>();
   const add = (u: number, key: string, amt: number, make: (amt: number) => Popup) => {
     const own = sums.get(u) ?? new Map();

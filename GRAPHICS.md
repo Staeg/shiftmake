@@ -1,6 +1,6 @@
 # Graphics overhaul plan
 
-Status: proposed 2026-12-22, not started.
+Status: milestone 1 is built and waiting for the user's look on a computer and a phone. Open the game with `?3d` in the address to see it. Measurements are under Milestone 1.
 
 **Goal:** replace the flat cutout art with real-time 3D: lit, detailed, grimdark characters fighting on alien ground, in the direction of Heroes of Might & Magic: Olden Era, Raid: Shadow Legends and Path of Exile 2. It must still load quickly and run well on a phone.
 
@@ -60,6 +60,27 @@ The game stays playable after every one. The old art remains the default until m
 ### 1. One fight at final quality
 
 Three characters chosen to be hard: a **Human Knight** (metal), a **Troll Avenger** (the largest body, bare skin) and a **Goblin Necromancer** (the smallest body, cloth and magic), plus a Skeleton. One alien land and one gate. Full attacks, hits and deaths in the real battle screen, with rewind working.
+
+**Built 2026-12-22.** `?3d` opens a sample battle, `?3d&paper` the same one in the old art, `?3d&crowd` a full field. Any battle whose whole cast is sculpted uses the new art while `?3d` is in the address.
+
+| Measured | Result | Target |
+|---|---|---|
+| First battle, desktop | 5.1 MB, code included: slightly over | 5 MB |
+| First battle, phone | 3.0 MB, code included | 5 MB |
+| Menu | Loads nothing new | No 3D before it is usable |
+| One frame at 1814x1157, 6 fighters, on an integrated AMD 780M | 12 ms typical, 16 ms for the slowest 5% | 16.7 ms |
+| Same with 9 fighters | 13 ms typical, 20 ms for the slowest 5% | 16.7 ms |
+| Same at phone size and quality, on that computer | 6 ms | Must be judged on a phone |
+| Triangles per character | 12,500 to 21,000, on phones 9,000 to 16,500 | 15,000 and 5,000 |
+| Rewinding | Identical pixels forwards and backwards | Exact |
+
+Open points:
+
+- Not yet seen on a real phone.
+- 16 fighters have not been measured, only 9. These times come from drawing frames one by one, not from watching a battle play live.
+- Phone versions have about three times the triangles planned. Going lower tore the textures, and speed so far depends on pixels rather than triangles.
+- Only Decay's land exists, so battles with other mutators are shown there too.
+- Nobody transforms or shoots arrows yet: those come with milestones 3 and 5.
 
 This proves the sculpting, gear fitting, lighting, animation and phone speed before anything is multiplied by 98.
 

@@ -65,4 +65,5 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 | Fairness | Both browsers simulate. Plans are exchanged as a hash, then revealed | Neither side can see the other's plan first |
 | Rewind | The engine records a snapshot per scene, and drawing is a pure function of time | Any moment can be drawn directly |
 | Art | Characters drawn in code on Canvas 2D from race and class parts | All 98 combinations and their animations come from one rig |
+| New art (in progress, `?3d`) | Characters sculpted by scripts in Blender (`forge/`), drawn with three.js (`src/art3d/`) | See `GRAPHICS.md`. Replaces the row above at its milestone 7 |
 | UI | Preact | Small, and familiar component code |

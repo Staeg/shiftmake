@@ -4,3 +4,7 @@ dist/
 .DS_Store
 lab/sessions/scratch/
 lab/sessions/**/.resolved-*
+
+# Quick partial builds from forge/run.sh -p
+public/models/*_bits.*
+__pycache__/

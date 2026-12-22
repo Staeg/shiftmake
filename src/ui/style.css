@@ -228,6 +228,9 @@ button.power:hover { background: color-mix(in srgb, var(--kind) 9%, #fff) !impor
 .battle-head .side-b { color: #f4a597; }
 .stage { grid-area: stage; position: relative; min-height: 0; }
 .stage canvas { width: 100%; height: 100%; }
+.stage.sculpted { background: #0b0a10; overflow: hidden; }
+.stage.sculpted canvas { position: absolute; inset: 0; }
+.stage-loading { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; color: #e8a566; font: 600 1.5rem Grenze, serif; }
 .verdict { position: absolute; inset: 9% 0 auto; margin: auto; width: fit-content; font: 700 clamp(2rem, 5vw, 3.6rem)/1 var(--display); color: var(--paper); background: var(--red); border: 5px solid var(--paper); border-radius: 10px; padding: 0.35em 0.7em; pointer-events: none; }
 .verdict.won { background: var(--green); }
 .inspect { position: absolute; left: 0.8rem; top: 0.8rem; width: min(330px, calc(100% - 1.6rem)); max-height: calc(100% - 1.6rem); overflow: auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 0.7rem 0.9rem; display: grid; gap: 0.5rem; }
@@ -258,6 +261,25 @@ button.power:hover { background: color-mix(in srgb, var(--kind) 9%, #fff) !impor
 .log .side-a { color: var(--blue); }
 .log .side-b { color: var(--red); }
 .log .tone-death button > span:last-child { font-weight: 700; }
+
+/* The sculpted battle: iron, ash and bone instead of paper. */
+.battle.grim {
+  --ink: #0d0b0f; --paper: #ddd0b6; --paper-2: #2c262b; --line: #4a4042; --night: #131015; --quiet: #a3988a;
+  --red: #ff8a70; --blue: #8fc3ee; --gold: #c9772b; --cut: none;
+  color: var(--paper); color-scheme: dark;
+}
+.battle.grim .battle-head { border-bottom: 1px solid #3a3034; background: linear-gradient(#1d181d, #131015); }
+.battle.grim .controls { border-top: 1px solid #3a3034; background: linear-gradient(#1d181d, #100d12); }
+.battle.grim button:not(.ghost, .log button) { background: linear-gradient(#3b3336, #262024); border: 1px solid #5d5050; border-radius: 3px; color: var(--paper); }
+.battle.grim button:not(.ghost, .log button):hover { background: linear-gradient(#4b4043, #30282c); }
+.battle.grim button.primary, .battle.grim .speeds button[aria-pressed='true'] { background: linear-gradient(#a65c20, #6d3511) !important; border-color: #d98a45 !important; color: #fff0da; }
+.battle.grim .speeds button { margin-left: -1px; }
+.battle.grim .log { background: #171318; border-left: 1px solid #3a3034; }
+.battle.grim .log .now { background: #3d2718; }
+.battle.grim .inspect { background: rgb(20 16 21 / 0.94); border: 1px solid #5d5050; border-radius: 4px; }
+.battle.grim .verdict { background: none; border: 0; padding: 0; color: #e2563f; font-size: clamp(2.6rem, 7vw, 5rem); text-shadow: 0 0 28px #000, 0 2px 4px #000, 0 0 60px #000; }
+.battle.grim .verdict.won { color: #ffcf8f; }
+.battle.grim dialog { --ink: #22283a; --paper: #fbf8ec; --paper-2: #ebe6d3; --line: #c9c3ad; --quiet: #5f6478; --red: #b93a28; --blue: #2a659c; --gold: #eab13c; color: var(--ink); color-scheme: light; }
 
 @media (max-width: 900px) {
   .board { grid-template: 'rifts' auto 'side' auto 'roster' auto / minmax(0, 1fr); }

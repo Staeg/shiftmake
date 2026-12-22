@@ -1,10 +1,13 @@
 import { render } from 'preact';
+import { useState } from 'preact/hooks';
 import '@fontsource/grenze/600.css';
 import '@fontsource/grenze/700.css';
 import '@fontsource/alegreya-sans/400.css';
 import '@fontsource/alegreya-sans/700.css';
 import './style.css';
 import { Battle } from './Battle.tsx';
+import { PREVIEW } from '../art3d/cast.ts';
+import { Exhibition } from './Exhibition.tsx';
 import { Game } from './Game.tsx';
 import { Menu } from './Menu.tsx';
 import { leaveBattle, useApp } from './store.ts';
@@ -12,6 +15,8 @@ import { installTips } from './tips.ts';
 
 function App() {
   const app = useApp();
+  const [exhibition, setExhibition] = useState(PREVIEW);
+  if (exhibition) return <Exhibition onExit={() => setExhibition(false)} />;
   return (
     <>
       {app.screen === 'battle' && app.battle && app.match ? (
