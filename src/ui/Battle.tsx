@@ -5,8 +5,8 @@ import type { BattleRecord, Match } from '../engine/match.ts';
 import { POWERS } from '../engine/powers.ts';
 import { mirror, sceneAt, stageBattle } from '../art/staging.ts';
 import type { Stage3D } from '../art3d/stage3d.ts';
-import { drawCards } from './cards.ts';
-import { studio, useRound } from './live.tsx';
+import { drawCards, landStill } from './cards.ts';
+import { Opening, studio, useRound } from './live.tsx';
 import { Modal, PowerCard, StatText, Stats } from './parts.tsx';
 import { buildLog, type LogLine } from './log.ts';
 
@@ -69,17 +69,30 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
       if (left) return;
       if (!shared) return setLook('cards');
       const { Stage3D } = await import('../art3d/stage3d.ts');
-      const made = await Stage3D.create(shared, staging, record.input.mutator);
-      if (left) return made.dispose();
+      const put = (made: Stage3D) => {
+        stage.current?.dispose();
+        stage.current = made;
+        setLook('live');
+      };
+      // The small models are usually here already. The full ones take over in the middle of whatever is happening.
+      const quick = shared.low ? null : await Stage3D.create(shared, staging, record.input.mutator);
+      if (left) return quick?.dispose();
       field.current!.append(shared.canvas);
-      stage.current = made;
+      if (quick) put(quick);
+      const made = await Stage3D.create(shared, staging, record.input.mutator, { close: true }).catch((error: unknown) => {
+        if (!quick) throw error;
+        console.warn('Staying with the small models:', error);
+        return null;
+      });
+      if (!made) return;
+      if (left) return made.dispose();
+      put(made);
       if (import.meta.env.DEV) {
         // For timing frames from the console during development.
         Object.assign(window, { stage: made, staging });
         const asked = new URLSearchParams(location.search).get('sheet');
         if (asked) return (await import('../art3d/sheet.ts')).sheet(made, staging, asked);
       }
-      setLook('live');
     };
     begin().catch((error: unknown) => {
       console.warn('Falling back to the simple battle:', error);
@@ -172,7 +185,7 @@ export function Battle({ record, match, me, onExit }: { record: BattleRecord; ma
 
       <div class="stage">
         <div ref={field} aria-hidden="true" />
-        {look === 'loading' && <p class="stage-loading" role="status">Opening the gate</p>}
+        {look === 'loading' && <><img class="stage-still" src={landStill(record.input.mutator)} alt="" /><Opening>Opening the Rift</Opening></>}
         <canvas
           ref={canvas}
           aria-label="Battle"

@@ -5,16 +5,20 @@ import { CLASSES, MUTATORS, RACES, baseStats, unitName, type MutatorId, type Sta
 import { POWERS, appliesTo, powerScope, type Power, type PowerId } from '../engine/powers.ts';
 import { STAT_ICONS, type StatIconId } from '../art/icons.ts';
 import { CREST, stillOf } from '../art3d/cast.ts';
-import { landStill } from './cards.ts';
 import { Live } from './live.tsx';
 
-const nameOf = (unit: UnitSpec) => `${unit.race}/${unit.cls}`;
+export const nameOf = (unit: UnitSpec) => `${unit.race}/${unit.cls}`;
+
+/** A portrait that glimmers until it has arrived. */
+export function Still({ who }: { who: string }) {
+  return <img class="arriving" onLoad={(e) => e.currentTarget.classList.remove('arriving')} src={stillOf(who)} alt="" decoding="async" draggable={false} />;
+}
 
 /** A Unit's portrait, edged in its class's color. */
-export function Face({ unit, size = 84 }: { unit: UnitSpec; size?: number }) {
+export function Face({ unit, size }: { unit: UnitSpec; size?: number }) {
   return (
-    <span class="face" style={{ '--crest': CREST[unit.cls], width: `${size}px`, height: `${Math.round(size * 1.18)}px` }}>
-      <img src={stillOf(nameOf(unit))} alt="" loading="lazy" decoding="async" draggable={false} />
+    <span class="face" style={{ '--crest': CREST[unit.cls], ...(size ? { width: `${size}px` } : {}) }}>
+      <Still who={nameOf(unit)} />
     </span>
   );
 }
@@ -46,27 +50,7 @@ function Figure({ unit }: { unit: UnitSpec }) {
           return { draw: (ctx, w, h, now) => { made.turn = turn.current; made.draw(ctx, w, h, now / 1000); }, dispose: () => made.dispose() };
         }}
       >
-        <img src={stillOf(name)} alt="" draggable={false} />
-      </Live>
-    </span>
-  );
-}
-
-/** The Guardians waiting inside a Rift, in its own land. */
-export function RiftScene({ units, mutator }: { units: UnitSpec[]; mutator: MutatorId }) {
-  const names = units.map(nameOf);
-  return (
-    <span class="rift-scene">
-      <Live
-        id={`${mutator}:${names.join()}`}
-        make={async (studio) => {
-          const { Scene, lineUp } = await import('../art3d/vista.ts');
-          const made = await Scene.create(studio, mutator, lineUp(names));
-          return { draw: (ctx, w, h, now) => made.draw(ctx, w, h, now / 1000), dispose: () => made.dispose() };
-        }}
-      >
-        <img src={landStill(mutator)} alt="" draggable={false} />
-        <span class="waiting">{names.map((n) => <img key={n} src={stillOf(n)} alt="" draggable={false} />)}</span>
+        <Still who={name} />
       </Live>
     </span>
   );
@@ -120,14 +104,14 @@ export function PowerCard({ id, onPick, muted }: { id: PowerId; onPick?: () => v
 }
 
 /** Full details for one Unit, with the powerups that shape it. */
-export function UnitDetails({ unit, powers }: { unit: UnitSpec; powers: PowerId[] }) {
+export function UnitDetails({ unit, powers, still }: { unit: UnitSpec; powers: PowerId[]; still?: boolean }) {
   const race = RACES[unit.race];
   const cls = CLASSES[unit.cls];
   const relevant = powers.map((id) => POWERS[id]).filter((p): p is Power => !!p && appliesTo(p, unit));
   return (
     <div class="details">
       <header>
-        <Figure key={nameOf(unit)} unit={unit} />
+        {still ? <span class="figure" style={{ '--crest': CREST[unit.cls] }}><Still who={nameOf(unit)} /></span> : <Figure key={nameOf(unit)} unit={unit} />}
         <h3>{unitName(unit)}</h3>
         <p>{cls.style === 'melee' ? 'Melee' : cls.style === 'ranged' ? 'Ranged' : 'Caster'}</p>
       </header>

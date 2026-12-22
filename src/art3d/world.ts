@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { LOOKS, type LandId } from './lands.ts';
 import { NOISE } from './material.ts';
-import type { Shot, Studio } from './studio.ts';
+import type { Loan, Shot, Studio } from './studio.ts';
 
 export type { Shot };
 
@@ -13,6 +13,8 @@ export class World {
   readonly key: THREE.DirectionalLight;
   readonly back: THREE.DirectionalLight;
   readonly riftLight: THREE.PointLight;
+  /** One lamp for all magic. It is always there, because shaders depend on the number of lights. */
+  readonly spell = new THREE.PointLight('#ffffff', 0, 9, 1.8);
   /** How brightly the ground is lit from below. */
   readonly fissures = { value: 0 };
   /** Whatever must be thrown away along with this world. */
@@ -21,11 +23,10 @@ export class World {
   private height = 2;
 
   /** `big` worlds fill the screen; the others are windows on a page. */
-  constructor(studio: Studio, land: LandId, big: boolean) {
+  constructor(studio: Studio, land: LandId, big: boolean, { maps, release }: Loan) {
     this.studio = studio;
     const look = LOOKS[land];
     const c = (s: string) => new THREE.Color(s);
-    const { maps, release } = studio.borrow(land, big && !studio.low);
     this.key = new THREE.DirectionalLight(look.key, look.keyPower);
     this.key.position.set(-3, 8.2, 8.5);
     this.key.castShadow = true;
@@ -39,7 +40,7 @@ export class World {
     this.back.position.set(0.5, 1.9, -8);
     this.riftLight = new THREE.PointLight(look.rift, 30, 24, 1.7);
     this.riftLight.position.set(0, 2.9, -7.2);
-    this.scene.add(this.key, this.key.target, this.back, this.riftLight);
+    this.scene.add(this.key, this.key.target, this.back, this.riftLight, this.spell);
 
     this.scene.fog = new THREE.FogExp2(c(look.fog), look.density);
     const dome = new THREE.Mesh(new THREE.SphereGeometry(150, 48, 24), new THREE.MeshBasicMaterial({ map: maps.sky, side: THREE.BackSide, fog: false, depthWrite: false }));

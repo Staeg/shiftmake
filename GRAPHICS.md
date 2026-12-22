@@ -1,6 +1,6 @@
 # Graphics overhaul plan
 
-Status: all milestones are built, and the new art is the only art. Left before release: a look on a real phone, and the user's go-ahead to put it live. Measurements are under Milestone 8.
+Status: all milestones are built and live, and the new art is the only art. Still to do: a look on a real phone. Measurements are under Milestone 8, and those on loading and freezes under "Smooth loading".
 
 **Goal:** replace the flat cutout art with real-time 3D: lit, detailed, grimdark characters fighting on alien ground, in the direction of Heroes of Might & Magic: Olden Era, Raid: Shadow Legends and Path of Exile 2. It must still load quickly and run well on a phone.
 
@@ -168,6 +168,26 @@ Loading order, memory, quality levels and long sessions. Fallback for devices wi
 Not tested: a real phone, neither for speed nor for touch, and a battle against a friend online with the new art.
 
 **Done when:** all budgets are met on a real phone and the game is live on GitHub Pages.
+
+## Smooth loading
+
+**Built 2026-12-23**, after the first play on a laptop showed freezes and slow Rifts. The rules that keep it smooth:
+
+- **Shaders are asked for once, early and all together** (`warm.ts`), and compile in the background. A new material or kind of light needs an entry there, or the first picture using it freezes the page.
+- **Heavy jobs take turns** (`turns.ts`): one per task, and nothing large is handed to the graphics card while it is still busy (`caughtUp`).
+- **The graphics card is woken in a worker** before the page needs it (`wakeUp` in `live.tsx`).
+- **A Rift keeps its land** from planning to battle (`camp.ts`), and the next cycle's Rifts are prepared while battles play. The full battle opens with the small models and swaps in the full ones.
+
+Measured on the integrated AMD 780M, production build, from a local server, so without download time:
+
+| Measured | Before | Now |
+|---|---|---|
+| Longest freeze when a game is opened right after the page | 0.9 to 1.3 s | about 0.1 s, now and then 0.3 to 0.5 s while the 3D canvas is made |
+| Title scene, nothing cached | 9.3 s | about 4 s, with the still behind it |
+| Rifts live after choosing races | about 5 s, as reported | about 0.7 s |
+| Rifts live on cycle 2 | about 3 s, as reported | 0.1 s |
+| Opening a battle once the Rifts are up | | 0.15 s |
+| Opening a past battle straight after the page, nothing cached | about 5 s, 4 of them blank, as reported | about 3.2 s, with the land and a loading sign from the start |
 
 ## Checks along the way
 

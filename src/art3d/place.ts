@@ -6,7 +6,7 @@ import { LOOKS, WEATHER, type LandId } from './lands.ts';
 import { MAGIC, UP, bowstring } from './magic.ts';
 import { NOISE, skin, type Skin } from './material.ts';
 import type { Model } from './model.ts';
-import type { Studio } from './studio.ts';
+import type { Loan, Studio } from './studio.ts';
 import { World } from './world.ts';
 
 const color = (s: string) => new THREE.Color(s);
@@ -26,14 +26,26 @@ export class Place {
   private rift?: THREE.ShaderMaterial;
   private skins: Skin[] = [];
 
-  constructor(studio: Studio, land: LandId, big: boolean) {
+  private constructor(studio: Studio, land: LandId, big: boolean, loan: Loan) {
     this.studio = studio;
     this.land = land;
     this.big = big;
-    this.world = new World(studio, land, big);
+    this.world = new World(studio, land, big, loan);
   }
 
-  async load(): Promise<void> {
+  /** `big` places fill the screen; the others are windows on a page. */
+  static async create(studio: Studio, land: LandId, big: boolean): Promise<Place> {
+    const made = new Place(studio, land, big, await studio.borrow(land, big));
+    try {
+      await made.load();
+    } catch (error) {
+      made.dispose();
+      throw error;
+    }
+    return made;
+  }
+
+  private async load(): Promise<void> {
     const [gate, plain] = await Promise.all([this.studio.library.load('gate'), this.studio.library.load(`land_${this.land}`)]);
     const material = skin(gate);
     this.skins.push(material);
@@ -112,32 +124,37 @@ export class Place {
   }
 
   private makeRift(center: number[], radius: number): THREE.Mesh {
-    this.rift = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, surge: { value: 0 }, rim: { value: color(LOOKS[this.land].rift) } },
-      vertexShader: 'varying vec2 at; void main() { at = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      fragmentShader: `uniform float time, surge; uniform vec3 rim; varying vec2 at; ${NOISE}
-        void main() {
-          float r = length(at), a = atan(at.y, at.x);
-          // Everything inside is pulled round and down, like water into a drain.
-          float turn = a + 2.4 / (r + .35) - time * .16; vec2 q = vec2(cos(turn), sin(turn)) * (r * 2.2 + time * .05);
-          float n = fbm3(q * 1.5 + 3.), m = fbm(q * 3.4 - time * .11 + n * 2.);
-          float ragged = r + (fbm3(vec2(cos(a), sin(a)) * 2.4 + vec2(9., time * .3)) - .5) * .34;
-          float inside = smoothstep(.99, .93, ragged);
-          vec3 c = mix(vec3(.012, .006, .022), vec3(.20, .055, .26), smoothstep(.42, .8, m));
-          c += rim * vec3(1., .75, .5) * pow(smoothstep(.50, .86, n * .6 + m * .5), 2.) * 1.5 * smoothstep(.15, .9, r);
-          c += mix(rim, vec3(1., .8, .5), .25) * exp(-abs(ragged - .93) * 26.) * (1.3 + surge * 4.);
-          // Far off, something with a great many lights for eyes.
-          vec2 g = at * 9.; vec2 i = floor(g); vec2 o = hash2(i) ; float blink = smoothstep(.2, .5, sin(time * (.3 + o.x * .5) + o.y * 40.));
-          c += vec3(1., .75, .4) * smoothstep(.13, .0, length(fract(g) - .25 - o * .5)) * step(.86, hash1(i + 4.)) * blink * smoothstep(.75, .3, r) * 2.4;
-          gl_FragColor = vec4(c, inside);
-        }`,
-    });
+    this.rift = riftMaterial(this.land);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2.04, radius * 2.04), this.rift);
     this.world.own.push(mesh.geometry);
     mesh.position.set(center[0]!, center[1]!, center[2]!);
     mesh.renderOrder = 1;
     return mesh;
   }
+}
+
+/** The hole in the world, inside its gate. */
+export function riftMaterial(land: LandId): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, surge: { value: 0 }, rim: { value: color(LOOKS[land].rift) } },
+    vertexShader: 'varying vec2 at; void main() { at = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform float time, surge; uniform vec3 rim; varying vec2 at; ${NOISE}
+      void main() {
+        float r = length(at), a = atan(at.y, at.x);
+        // Everything inside is pulled round and down, like water into a drain.
+        float turn = a + 2.4 / (r + .35) - time * .16; vec2 q = vec2(cos(turn), sin(turn)) * (r * 2.2 + time * .05);
+        float n = fbm3(q * 1.5 + 3.), m = fbm(q * 3.4 - time * .11 + n * 2.);
+        float ragged = r + (fbm3(vec2(cos(a), sin(a)) * 2.4 + vec2(9., time * .3)) - .5) * .34;
+        float inside = smoothstep(.99, .93, ragged);
+        vec3 c = mix(vec3(.012, .006, .022), vec3(.20, .055, .26), smoothstep(.42, .8, m));
+        c += rim * vec3(1., .75, .5) * pow(smoothstep(.50, .86, n * .6 + m * .5), 2.) * 1.5 * smoothstep(.15, .9, r);
+        c += mix(rim, vec3(1., .8, .5), .25) * exp(-abs(ragged - .93) * 26.) * (1.3 + surge * 4.);
+        // Far off, something with a great many lights for eyes.
+        vec2 g = at * 9.; vec2 i = floor(g); vec2 o = hash2(i) ; float blink = smoothstep(.2, .5, sin(time * (.3 + o.x * .5) + o.y * 40.));
+        c += vec3(1., .75, .4) * smoothstep(.13, .0, length(fract(g) - .25 - o * .5)) * step(.86, hash1(i + 4.)) * blink * smoothstep(.75, .3, r) * 2.4;
+        gl_FragColor = vec4(c, inside);
+      }`,
+  });
 }
 
 /** Splits scenery into what stays put and what turns or drifts, going by the names it was sculpted with. */

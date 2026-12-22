@@ -61,7 +61,7 @@ async function main() {
     }
     s.dispose();
   }
-  if (!only || only === 'emblems') for (const id of Object.keys(POWERS)) await keep(`power-${id}`, emblem(studio, id, 112), 0.82);
+  if (!only || only === 'emblems') for (const id of Object.keys(POWERS)) await keep(`power-${id}`, await emblem(studio, id, 112), 0.82);
   document.title = `done ${count}`;
 }
 void main();

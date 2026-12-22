@@ -6,7 +6,7 @@ A match lasts 10 cycles. Each cycle:
 
 1. **Draft.** Once per cycle, take 1 of 3 Units and 1 of 3 powerups (one race, one class, one synergy). One side can be rerolled once. The cycle cannot end until the draft is done, but the player can switch between the draft and the Rifts.
 2. **Send.** Drag Units onto Rifts, and off them to take them back. A party may not repeat a race or a class. There is no minimum and no injury or rest: the only cost of sending a Unit is that it can't be elsewhere this cycle.
-3. **Fight.** Battles resolve on their own. The player predicts, then watches: every battle plays at 4x inside its Rift on the main screen. Clicking one opens the full battle screen with its log and rewind.
+3. **Fight.** Battles resolve on their own. The player predicts, then watches: every battle plays at 4x inside its Rift on the main screen, starting from exactly where its Units were placed. Clicking one opens the full battle screen with its log and rewind.
 
 The skill is winning each Rift with as few Units as possible. Guardians obey the same no-overlap rule.
 
@@ -35,6 +35,11 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 
 - Stats appear as icons, never as words, with a short explanation on hover. This covers rules text, the log and the battle canvas. Rules text in the engine keeps the words, and `StatText` swaps them.
 - Clicking a Unit only inspects it. Assignment is by dragging, with mouse or touch.
+- Units sent to a Rift stand inside it, across from the enemy, on the same ground the fight will use. The roster only dims them: where they are is visible in the Rifts.
+- Friend or foe, a clicked Unit is described in the same panel on the right. Never in a popup.
+- Nothing scrolls on a computer from 1280x600 up. On phones the Rifts scroll.
+- The interface doesn't tell the player what to do where the picture already does: no headings over the draft, no enemy names or numbers on Rifts.
+- Whatever is loading says so, over a still picture where there is one. Never an empty screen.
 - Essence is internal to the engine (2 gained per cycle, 2 spent per draft) and never shown.
 
 ## What changed from the old game

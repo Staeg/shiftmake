@@ -7,9 +7,14 @@
     <meta name="description" content="Lead a band of mercenaries through makeshift gates to fight over alien lands." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 22 9 20 16 25 24 16 31 9 23 12 15 7 8Z' fill='%23451a5c' stroke='%23ff9a3c' stroke-width='3'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%23ffd9a0'/%3E%3C/svg%3E" />
     <title>Shiftmake</title>
+    <style>
+      html { background: #100d12; }
+      .boot { position: fixed; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; border: 5px solid #3a2417; border-top-color: #ff9a3c; animation: boot 1s linear infinite; }
+      @keyframes boot { to { transform: rotate(1turn); } }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="boot" role="status" aria-label="Loading"></div></div>
     <script type="module" src="/src/ui/main.tsx"></script>
   </body>
 </html>

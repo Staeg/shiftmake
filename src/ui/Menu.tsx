@@ -25,7 +25,7 @@ function TitleScene() {
   if (quality() !== 'high') return <span class="live">{still}</span>;
   return (
     <Live
-      id="title" wait={1500}
+      id="title" wait={600} silent
       make={async (studio) => {
         const { Scene } = await import('../art3d/vista.ts');
         const made = await Scene.create(studio, 'decay', COMPANY, true);
@@ -98,11 +98,11 @@ export function Menu() {
               <button type="button" class="ghost" onClick={forgetOnline}>Leave room</button>
             </div>
           )}
-          <label>
-            Your name
-            <input value={name} maxLength={18} placeholder="Player" onInput={(e) => setName(e.currentTarget.value)} />
-          </label>
           <form class="join" onSubmit={(e) => { e.preventDefault(); if (code.trim()) { clearInvite(); joinOnline(code, player); } }}>
+            <label>
+              Your name
+              <input value={name} maxLength={18} placeholder="Player" onInput={(e) => setName(e.currentTarget.value)} />
+            </label>
             <label>
               Room code
               <input value={code} maxLength={12} autoCapitalize="characters" spellcheck={false} onInput={(e) => setCode(e.currentTarget.value)} />

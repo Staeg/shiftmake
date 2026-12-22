@@ -1,5 +1,6 @@
 /** Loads characters and scenery made by forge/ (see forge/mesh.py for the format). */
 import * as THREE from 'three';
+import { caughtUp, inTurn } from './turns.ts';
 
 export interface ModelInfo {
   v: number;
@@ -24,10 +25,19 @@ export interface Model {
   maps: { color: THREE.Texture; normal: THREE.Texture; surface: THREE.Texture };
 }
 
+/** Downloads a file, trying again when the connection stumbles. */
+async function download(url: string): Promise<Response> {
+  for (let left = 2; ; left--) {
+    const response = await fetch(url).catch((error: unknown) => { if (!left) throw error; return null; });
+    if (response?.ok) return response;
+    if (!left || (response && response.status < 500)) throw new Error(`Could not load ${url}`);
+    await new Promise((done) => setTimeout(done, 1500 - left * 500));
+  }
+}
+
 async function inflate(url: string): Promise<ArrayBuffer> {
-  const response = await fetch(url);
-  if (!response.ok || !response.body) throw new Error(`Could not load ${url}`);
-  return new Response(response.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+  const response = await download(url);
+  return new Response(response.body!.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
 }
 
 function readMesh(buffer: ArrayBuffer): { info: ModelInfo; geometry: THREE.BufferGeometry } {
@@ -78,8 +88,7 @@ function readMesh(buffer: ArrayBuffer): { info: ModelInfo; geometry: THREE.Buffe
 }
 
 async function image(url: string): Promise<THREE.Texture> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Could not load ${url}`);
+  const response = await download(url);
   const bitmap = await createImageBitmap(await response.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const texture = new THREE.Texture(bitmap);
   texture.flipY = false;
@@ -127,7 +136,18 @@ class Unpacker {
     this.scene.add(this.quad);
   }
 
-  run(color: THREE.Texture, data: THREE.Texture): Model['maps'] {
+  compile(): void {
+    this.renderer.compile(this.scene, this.camera);
+  }
+
+  /** In small steps, since a large upload or a busy graphics card would hold up the page. */
+  async run(color: THREE.Texture, data: THREE.Texture): Promise<Model['maps']> {
+    const gl = this.renderer.getContext() as WebGL2RenderingContext;
+    for (const t of [color, data]) {
+      await caughtUp(gl);
+      this.renderer.initTexture(t);
+    }
+    await caughtUp(gl);
     const size = (color.image as ImageBitmap).width;
     const anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
     const before = this.renderer.getRenderTarget();
@@ -166,6 +186,11 @@ export class Library {
     this.small = small;
   }
 
+  /** Asks for the one shader this needs. */
+  compile(): void {
+    this.unpacker.compile();
+  }
+
   /** `close` asks for the full model, which is only worth its download when it fills the screen. */
   load(name: string, close = false): Promise<Model> {
     // Scenery only comes in the small size.
@@ -173,8 +198,8 @@ export class Library {
     let model = this.models.get(key);
     if (!model) {
       const stem = `${import.meta.env.BASE_URL}models/${key}`;
-      model = Promise.all([inflate(`${stem}.bin`), image(`${stem}.color.webp`), image(`${stem}.data.webp`)]).then(([mesh, color, data]) => ({
-        name, ...readMesh(mesh), maps: this.unpacker.run(color, data),
+      model = Promise.all([inflate(`${stem}.bin`), image(`${stem}.color.webp`), image(`${stem}.data.webp`)]).then(async ([mesh, color, data]) => ({
+        name, ...await inTurn(() => readMesh(mesh)), maps: await inTurn(() => this.unpacker.run(color, data)),
       }));
       // A failed download may be retried.
       model.catch(() => this.models.delete(key));

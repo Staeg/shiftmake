@@ -19,6 +19,11 @@ export class Pass {
     this.scene.add(mesh);
   }
 
+  /** Asks for the shader without waiting for it. */
+  compile(): void {
+    this.renderer.compile(this.scene, this.camera);
+  }
+
   to(target: THREE.WebGLRenderTarget | null): void {
     this.renderer.setRenderTarget(target);
     this.renderer.render(this.scene, this.camera);

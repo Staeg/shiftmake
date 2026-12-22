@@ -4,6 +4,7 @@ import { dress, tailor, undress } from './fit.ts';
 import { skin, type Skin } from './material.ts';
 import type { Library, Model, ModelInfo } from './model.ts';
 import { Rig, type Pose } from './rig.ts';
+import { inTurn } from './turns.ts';
 
 /** A finished character: one or two layers sharing a skeleton. */
 export interface Figure {
@@ -25,11 +26,11 @@ export function figure(library: Library, name: string, close = false): Promise<F
     const [race, cls] = name.split('/');
     f = cls === undefined
       ? library.load(name, close).then((model) => ({ info: model.info, layers: [{ geometry: model.geometry, model }] }))
-      : Promise.all([library.load(`body_${race}`, close), library.load(`gear_${cls}`, close)]).then(([body, gear]) => ({
+      : Promise.all([library.load(`body_${race}`, close), library.load(`gear_${cls}`, close)]).then(async ([body, gear]) => ({
         // The outfit says how its wearer moves; the body says how big everything is.
         info: { ...gear.info, ...body.info, weapon: gear.info.weapon, tall: (body.info.height ?? 2) * ((gear.info.crest as number) ?? 1), gear: body.info.gear },
         gear,
-        layers: [{ geometry: undress(body, (gear.info.hides as string[]) ?? []), model: body }, { geometry: dress(gear, body), model: gear }],
+        layers: [{ geometry: await inTurn(() => undress(body, (gear.info.hides as string[]) ?? [])), model: body }, { geometry: await inTurn(() => dress(gear, body)), model: gear }],
       }));
     f.catch(() => made!.delete(key));
     made.set(key, f);

@@ -8,14 +8,22 @@ import { Effects } from './fx.ts';
 import { LOOKS, type LandId } from './lands.ts';
 import { NOISE } from './material.ts';
 import { Library } from './model.ts';
-import { paintLand, type LandMaps } from './paint.ts';
+import { Painter, type LandMaps } from './paint.ts';
 import { Pass } from './pass.ts';
+import { breathe, caughtUp } from './turns.ts';
+import { warmUp } from './warm.ts';
 
 export interface Shot {
   /** Extra brightness smeared outward from the centre on hard hits, 0 to 1. */
   jolt: number;
   /** Darkens everything but the subject, for killing blows. */
   hush: number;
+}
+
+/** A land's textures. They stay for as long as anyone has not released them. */
+export interface Loan {
+  maps: LandMaps;
+  release: () => void;
 }
 
 const LEVELS = 5;
@@ -36,7 +44,10 @@ export class Studio {
   scale = 1;
   private slow = 0;
   private targets = new Map<string, Targets>();
-  private lands = new Map<string, { maps: LandMaps; users: number }>();
+  private lands = new Map<string, { maps: Promise<LandMaps>; users: number }>();
+  private painter: Painter;
+  /** Lands are painted one at a time. */
+  private easel: Promise<unknown> = Promise.resolve();
   private down: Pass;
   private up: Pass;
   private finish: Pass;
@@ -50,7 +61,12 @@ export class Studio {
     renderer.toneMapping = THREE.NoToneMapping;
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     renderer.info.autoReset = false;
+    // Remembered from now on. Asked later, while the graphics card is busy, it would hold up the page.
+    renderer.capabilities.getMaxAnisotropy();
+    // Asking whether a shader is in order waits for it to compile.
+    renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.library = new Library(renderer, low);
+    this.painter = new Painter(renderer);
 
     this.down = new Pass(renderer, { map: { value: null }, texel: { value: new THREE.Vector2() }, cut: { value: 0 } }, `
       uniform sampler2D map; uniform vec2 texel; uniform float cut; varying vec2 at;
@@ -87,29 +103,50 @@ export class Studio {
   }
 
   /** Sky, ground and reflections for a land. Painted once, then shared by everything showing it. */
-  borrow(land: LandId, big: boolean): { maps: LandMaps; release: () => void } {
-    const key = `${land}${big ? '+' : ''}`;
+  async borrow(land: LandId, big: boolean): Promise<Loan> {
+    const large = big && !this.low;
+    const key = `${land}${large ? '+' : ''}`;
     let entry = this.lands.get(key);
     if (!entry) {
       const spare = [...this.lands].filter(([, e]) => !e.users);
       // Keep a few that nobody is using, since players go back and forth.
-      while (spare.length > (this.low ? 2 : 5)) {
+      while (spare.length > (this.low ? 2 : 6)) {
         const [old, e] = spare.shift()!;
-        e.maps.dispose();
+        void e.maps.then((m) => m.dispose());
         this.lands.delete(old);
       }
-      entry = { maps: paintLand(this.renderer, LOOKS[land], big), users: 0 };
+      const maps = this.easel.then(() => this.ready()).then(() => this.painter.paint(LOOKS[land], large, () => caughtUp(this.renderer.getContext() as WebGL2RenderingContext)));
+      this.easel = maps.catch(() => {});
+      entry = { maps, users: 0 };
     } else this.lands.delete(key);
     this.lands.set(key, entry);
-    entry.users++;
+    const mine = entry;
+    mine.users++;
     let held = true;
-    return { maps: entry.maps, release: () => { if (held) entry.users--; held = false; } };
+    return { maps: await mine.maps, release: () => { if (held) mine.users--; held = false; } };
   }
 
-  /** Compiles everything a picture needs without freezing the page. */
+  private asked?: Promise<void>;
+  /** Every shader there is, all asked for at once, since the browser compiles several at a time. */
+  private ready(): Promise<void> {
+    return (this.asked ??= breathe().then(() => {
+      for (const p of [this.down, this.up, this.finish, this.library]) p.compile();
+      warmUp(this, this.painter.compile());
+      return this.settled();
+    }));
+  }
+
+  /** Resolves once every shader asked for so far can be used without waiting. */
+  async settled(): Promise<void> {
+    const waiting = () => (this.renderer.info.programs as unknown as { isReady(): boolean }[]).some((p) => !p.isReady());
+    while (waiting()) await new Promise((done) => setTimeout(done, 8));
+  }
+
+  /** Compiles anything a picture needs that was not foreseen, without freezing the page. */
   async prepare(world: { scene: THREE.Scene; camera: THREE.Camera }): Promise<void> {
     world.scene.add(this.fx.group);
-    await this.renderer.compileAsync(world.scene, world.camera);
+    this.renderer.compile(world.scene, world.camera);
+    await this.settled();
   }
 
   dispose(): void {

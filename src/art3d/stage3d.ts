@@ -13,6 +13,7 @@ import { chance, type Effects } from './fx.ts';
 import { modelName } from './cast.ts';
 import { HIT, LOOSE, attack, cheer, dodge, fall, flinch, hitstop, idle, isBeast, march, rise, travel, type Style3D } from './moves.ts';
 import type { Pose } from './rig.ts';
+import { arrange, between, phaseOf, view, type Order } from './order.ts';
 import { MAGIC, arrive, hueOf, marks, shoot, show, transform, wave, type Struck } from './magic.ts';
 import { landOf } from './lands.ts';
 import { Place, flames } from './place.ts';
@@ -59,6 +60,13 @@ export interface Frame3D {
   calm: boolean;
 }
 
+export interface StageOptions {
+  mini?: boolean;
+  close?: boolean;
+  /** A land that is already being shown, and stays when the battle is over. Everyone is standing there already. */
+  place?: Place;
+}
+
 export class Stage3D {
   readonly world: World;
   private place: Place;
@@ -70,29 +78,36 @@ export class Stage3D {
   private fx: Effects;
   /** A window on the main screen rather than the whole screen: closer, with bars but no names. */
   private mini: boolean;
+  /** Uses the full models and textures. */
+  private close: boolean;
   private staging: Staging;
-  private spots: THREE.Vector3[] = [];
   private stains: Stain[] = [];
-  private spell = new THREE.PointLight('#ffffff', 0, 9, 1.8);
-  private half = 3;
-  private crowd = 0;
-  /** The screen is taller than wide. */
-  private upright = false;
+  /** Where everyone stands at this moment, when the battle starts, and for the rest of it. */
+  private order!: Order;
+  private first!: Order;
+  private final!: Order;
+  private phases: number[];
+  /** Whether the armies walk on, rather than already standing there. */
+  private entrance: boolean;
+  private ownPlace: boolean;
   private css = { w: 1, h: 1 };
   private feet = new Map<number, { x: number; y: number; top: number; wide: number }>();
 
-  private constructor(studio: Studio, staging: Staging, mutator: MutatorId | null, mini: boolean) {
+  private constructor(studio: Studio, staging: Staging, place: Place, options: StageOptions) {
     this.studio = studio;
-    this.mini = mini;
-    this.place = new Place(studio, landOf(mutator), !mini);
-    this.world = this.place.world;
+    this.mini = !!options.mini;
+    this.close = !!options.close;
+    this.entrance = this.ownPlace = !options.place;
+    this.place = place;
+    this.world = place.world;
     this.fx = studio.fx;
     this.staging = staging;
-    this.world.scene.add(this.spell);
+    const { fighters } = staging.replay;
+    this.phases = fighters.map((f) => phaseOf(modelName(f, fighters), f.side) + (f.race ? 0 : f.id * 1.7));
   }
 
-  static async create(studio: Studio, staging: Staging, mutator: MutatorId | null, mini = false): Promise<Stage3D> {
-    const stage = new Stage3D(studio, staging, mutator, mini);
+  static async create(studio: Studio, staging: Staging, mutator: MutatorId | null, options: StageOptions = {}): Promise<Stage3D> {
+    const stage = new Stage3D(studio, staging, options.place ?? await Place.create(studio, landOf(mutator), !!options.close), options);
     try {
       await stage.load();
     } catch (error) {
@@ -102,14 +117,18 @@ export class Stage3D {
     return stage;
   }
 
+  private get spots(): THREE.Vector3[] {
+    return this.order.spots;
+  }
+
   private async load(): Promise<void> {
     const { replay } = this.staging;
     const cast = this.studio.library;
-    const [models] = await Promise.all([Promise.all(replay.fighters.map((f) => figure(cast, modelName(f, replay.fighters), !this.mini))), this.place.load()]);
+    const models = await Promise.all(replay.fighters.map((f) => figure(cast, modelName(f, replay.fighters), this.close)));
     this.actors = this.people = models.map((m) => new Actor(m));
     const shifters = replay.fighters.filter((f) => replay.scenes.some((s) => s.before[f.id]?.bear) || replay.final[f.id]?.bear);
     if (shifters.length) {
-      const bear = await figure(cast, 'bear', !this.mini);
+      const bear = await figure(cast, 'bear', this.close);
       for (const f of shifters) {
         const made = new Actor(bear);
         // Bigger peoples make bigger bears.
@@ -123,40 +142,17 @@ export class Stage3D {
     await this.studio.prepare(this.world);
   }
 
-  /** Places everyone for this shape of screen, and works out how far back the camera must stand. */
+  /** Places everyone for this shape of screen. */
   private layout(aspect: number): void {
-    this.upright = aspect < 1.1;
-    const sides = [0, 1].map((side) => this.staging.replay.fighters.filter((f) => f.side === side).length);
-    // Big fights are seen from higher up, with more room between the rows.
-    this.crowd = clamp((Math.max(...sides) - 2) / 4);
-    const deep = lerp(7.5, 10.5, this.crowd);
-    this.half = 0;
-    this.spots = this.staging.spots.map((s) => new THREE.Vector3((s.x - 0.5) * lerp(9.6, 12.5, this.crowd), 0, (s.y - 0.74) * deep));
-    // The tall stand behind the short, so a Troll never hides a Goblin.
-    for (const side of [0, 1]) {
-      const members = this.staging.replay.fighters.filter((f) => f.side === side).map((f) => f.id);
-      const depths = members.map((id) => this.spots[id]!.z).sort((a, b) => a - b);
-      [...members].sort((a, b) => this.people[b]!.info.height! - this.people[a]!.info.height! || a - b).forEach((id, i) => { this.spots[id]!.z = depths[i]!; });
-      // And nobody directly behind anyone else.
-      const wide = (id: number) => 0.24 * this.people[id]!.info.height! * (1 - 0.35 * this.crowd);
-      const inner = side === 0 ? -1 : 1;
-      for (let round = 0; round < 12; round++) {
-        for (const a of members) for (const b of members) {
-          if (a >= b) continue;
-          const [p, q] = [this.spots[a]!, this.spots[b]!];
-          const [left, right] = p.x < q.x || (p.x === q.x && p.z < q.z) ? [p, q] : [q, p];
-          const short = wide(a) + wide(b) - (right.x - left.x);
-          if (short <= 0) continue;
-          left.x -= short / 2;
-          right.x += short / 2;
-        }
-        for (const id of members) if (this.spots[id]!.x * inner < 1.15) this.spots[id]!.x = inner * 1.15;
-      }
-    }
-    if (this.upright) this.stack();
-    // How far back the camera must stand for the outermost fighter to stay in frame.
-    const slope = Math.tan((this.world.camera.fov * Math.PI) / 360) * aspect;
-    this.spots.forEach((s, i) => { this.half = Math.max(this.half, (Math.abs(s.x) + (this.upright ? 0.33 : 0.44) * this.people[i]!.info.height! + (this.upright ? 0.15 : 0.3) + (this.bears.has(i) ? 0.5 : 0)) / slope + s.z); });
+    const { fighters } = this.staging.replay;
+    const bodies = fighters.map((f) => ({ side: f.side, ...this.staging.spots[f.id]!, height: this.people[f.id]!.info.height!, bear: this.bears.has(f.id) }));
+    const { fov } = this.world.camera;
+    this.final = arrange(bodies, aspect, fov);
+    // In a Rift that was just planned, everyone starts where they stood and makes room for whoever will be summoned.
+    const units = fighters.filter((f) => f.race);
+    const start = this.entrance ? this.final : arrange(units.map((f) => ({ ...bodies[f.id]!, bear: false })), aspect, fov);
+    this.first = this.entrance ? this.final : { ...start, spots: this.final.spots.map((s, i) => start.spots[units.findIndex((f) => f.id === i)] ?? s) };
+    this.order = this.final;
     const { replay } = this.staging;
     this.stains = [];
     replay.scenes.forEach((scene, index) => {
@@ -175,26 +171,6 @@ export class Stage3D {
     this.stains.sort((a, b) => a.at - b.at);
   }
 
-  /** On an upright phone the enemy stands beyond your own side instead of across from it, so everyone can be bigger. */
-  private stack(): void {
-    let z = 0;
-    for (const side of [1, 0]) {
-      const members = this.staging.replay.fighters.filter((f) => f.side === side).map((f) => f.id);
-      members.sort((a, b) => this.people[b]!.info.height! - this.people[a]!.info.height! || a - b);
-      const cols = members.length > 4 ? 3 : 2;
-      const lean = side === 0 ? -1 : 1;
-      members.forEach((id, i) => {
-        const row = Math.floor(i / cols);
-        const inRow = Math.min(cols, members.length - row * cols);
-        const col = (i % cols) - (inRow - 1) / 2;
-        this.spots[id]!.set(lean * (cols === 3 ? 0.2 : 0.5) + col * 1.45 + (row % 2 ? 0.3 : 0), 0, z + row * 1.7 + (i % cols) * 0.45);
-      });
-      z += (Math.ceil(members.length / cols) - 1) * 1.7 + 0.45 + 3.4;
-    }
-    const deepest = Math.max(...this.spots.map((s) => s.z));
-    for (const s of this.spots) s.z -= deepest / 2;
-  }
-
   /** Draws onto the studio's own canvas, with bars and numbers on `ctx`. With `copy`, the picture goes onto `ctx` too. */
   draw(ctx: CanvasRenderingContext2D, w: number, h: number, time: number, frame: Frame3D, copy = this.mini): void {
     if (!w || !h) return;
@@ -208,6 +184,8 @@ export class Stage3D {
     world.resize(w, h);
     const { seconds, calm } = frame;
     const { index, p: raw } = sceneAt(staging, time);
+    const settling = index === 0 && this.first !== this.final;
+    this.order = settling ? between(this.first, this.final, span(raw, 0, 0.7)) : this.final;
     const scene = replay.scenes[index]!;
     const after = afterScene(replay, index);
     const over = index === replay.scenes.length - 1 && raw >= 1;
@@ -227,7 +205,7 @@ export class Stage3D {
     const dodged = new Set(scene.events.flatMap((e) => (e.k === 'dodge' ? [e.u] : [])));
     const turned = new Set(after.flatMap((s) => (s.bear && !scene.before[s.id]?.bear ? [s.id] : [])));
     // The army walks on together, and nobody swings or dies the same way twice running.
-    const opening = index === 0 && !calm;
+    const opening = index === 0 && !calm && this.entrance;
     const variant = (id: number) => Math.floor(chance(index * 3.1 + id * 7.7) * 97);
     const deathOf = (id: number) => Math.floor(chance(id * 5.3 + replay.fighters.length) * 97);
     const deaths = new Set(scene.events.flatMap((e) => (e.k === 'death' ? [e.u] : [])));
@@ -242,7 +220,7 @@ export class Stage3D {
     const since = (raw - impact) * sceneTime;
 
     fx.begin(seconds);
-    this.spell.intensity = 0;
+    this.world.spell.intensity = 0;
     this.drawStains(time);
     // The ground moves when Quakes shuffles everyone.
     const shaken = scene.events.some((e) => 'via' in e && e.via === 'Quakes');
@@ -257,13 +235,15 @@ export class Stage3D {
       const f = replay.fighters[now.id]!;
       const was = scene.before[now.id];
       const gone = cleared[now.id];
-      const absent = now.hidden || ((!was || was.hidden) && !landed) || (gone !== undefined && index >= gone && !now.alive);
+      // Dwarves who start underground are seen digging in.
+      const digging = index === 0 && now.hidden && !!f.race && raw < 1;
+      const absent = (now.hidden && !digging) || ((!was || was.hidden) && !landed) || (gone !== undefined && index >= gone && !now.alive);
       actor.mesh.visible = !absent;
       if (absent) continue;
-      shown.push(now);
+      if (!digging) shown.push(now);
 
       const style = styleOf(f.id);
-      const phase = f.id * 1.7;
+      const phase = this.phases[f.id]!;
       const spot = this.spots[f.id]!;
       const { look } = actor;
       const side = f.side === 0 ? 1 : -1;
@@ -285,7 +265,12 @@ export class Stage3D {
       if (state.zeal) look.rim.value.add(color('#ff7a1c').multiplyScalar(Math.min(1.4, 0.25 + state.zeal * 0.08)));
       if (state.hex) look.rim.value.add(color('#8a2cff').multiplyScalar(Math.min(1.4, 0.3 + state.hex * 0.08)));
 
-      if (was && !was.alive) {
+      if (digging) {
+        const down = rise(style, 1 - span(raw, 0.25, 0.95), seconds, phase);
+        pose = down.pose;
+        sink = down.sink * height * 1.02;
+        this.dust(spot, span(raw, 0.25, 1), 0.8, f.id);
+      } else if (was && !was.alive) {
         pose = fall(style, 1, 0, 0, deathOf(f.id));
         if (f.summoned) actor.mesh.visible = false;
       } else if (!now.alive && landed) {
@@ -356,6 +341,8 @@ export class Stage3D {
         const here = span(raw, late, 0.7 + late);
         pose = march(style, seconds, phase, 1 - span(raw, 0.5 + late, 0.75 + late));
         actor.mesh.position.x -= side * 1.5 * (1 - here);
+      } else if (settling && f.race && !calm && raw < 0.7 && this.first.spots[f.id]!.distanceTo(this.final.spots[f.id]!) > 0.1) {
+        pose = march(style, seconds, phase, span(raw, 0, 0.12) * (1 - span(raw, 0.5, 0.7)));
       } else {
         pose = idle(style, seconds, phase);
         // Everyone looks to whoever is acting.
@@ -466,11 +453,7 @@ export class Stage3D {
 
   private aim(seconds: number, strike: { u: number; t: number } | undefined, p: number, shake: number, calm: boolean, kill: boolean): void {
     const { camera } = this.world;
-    const lens = Math.tan((camera.fov * Math.PI) / 360);
-    // Wide enough for every fighter, tall enough for a troll and the gate behind.
-    const back = Math.max(this.half, (this.mini ? 1.75 : 2.15) / lens + 0.8);
-    const eye = new THREE.Vector3(0, this.upright ? back * 0.45 : lerp(2.15, 4.4, this.crowd * 0.8), back);
-    const look = new THREE.Vector3(0, this.upright ? 0.75 : 1.78 - 0.45 * this.crowd, 0);
+    const { eye, look } = view(this.order, camera.fov, this.mini);
     if (!calm) {
       eye.x += Math.sin(seconds * 0.23) * 0.22;
       eye.y += Math.sin(seconds * 0.31) * 0.08;
@@ -497,10 +480,10 @@ export class Stage3D {
 
   private shine = (at: THREE.Vector3, tint: THREE.Color, strength: number): void => {
     // One lamp for all magic: the brightest spell of the moment holds it.
-    if (strength <= this.spell.intensity) return;
-    this.spell.color.copy(tint);
-    this.spell.position.copy(at);
-    this.spell.intensity = strength;
+    if (strength <= this.world.spell.intensity) return;
+    this.world.spell.color.copy(tint);
+    this.world.spell.position.copy(at);
+    this.world.spell.intensity = strength;
   };
 
   private struck(id: number, tall: number, q: number, since: number, seconds: number, seed: number): Struck {
@@ -573,7 +556,7 @@ export class Stage3D {
 
   private overlay(ctx: CanvasRenderingContext2D, w: number, h: number, shown: Snap[], scene: Staging['replay']['scenes'][number], index: number, p: number, impact: number): void {
     const { replay } = this.staging;
-    const k = this.mini ? clamp(Math.min(w / 330, h / 190), 0.7, 1.3) : clamp(Math.min(w / 760, h / 480), 0.82, 1.45) * (1 - 0.18 * this.crowd);
+    const k = this.mini ? clamp(Math.min(w / 330, h / 190), 0.7, 1.3) : clamp(Math.min(w / 760, h / 480), 0.82, 1.45) * (1 - 0.18 * this.order.crowd);
     const moment = { p, impact, timePasses: scene.events[0]!.k === 'time' };
     const plates: Plate[] = [];
     for (const now of shown) {
@@ -609,7 +592,7 @@ export class Stage3D {
 
   dispose(): void {
     for (const a of [...this.people, ...this.bears.values()]) a.dispose();
-    this.spell.dispose();
-    this.place.dispose();
+    this.world.spell.intensity = 0;
+    if (this.ownPlace) this.place.dispose();
   }
 }

@@ -1,4 +1,4 @@
-/** Pictures where nobody fights: Guardians waiting in a Rift, a Unit's portrait, and the company at its gate. */
+/** Pictures where nobody fights: a Unit's portrait, and the company at its gate. */
 import * as THREE from 'three';
 import { clamp, lerp, span } from '../art/time.ts';
 import { Actor, figure } from './actor.ts';
@@ -7,7 +7,7 @@ import type { LandId } from './lands.ts';
 import { NOISE } from './material.ts';
 import { cheer, idle, type Style3D } from './moves.ts';
 import { Place, flames } from './place.ts';
-import type { Studio } from './studio.ts';
+import type { Loan, Studio } from './studio.ts';
 import { World } from './world.ts';
 
 export interface Standing {
@@ -66,7 +66,7 @@ function aim(camera: THREE.PerspectiveCamera, eye: THREE.Vector3, look: THREE.Ve
   camera.updateMatrixWorld();
 }
 
-/** Whoever holds a Rift, in front of its gate. Also the title screen, with a company of our own. */
+/** The company on the title screen, in front of its gate. Also takes the stills of empty lands. */
 export class Scene {
   private place: Place;
   private crowd!: Crowd;
@@ -75,17 +75,16 @@ export class Scene {
   private half = 1;
   private top = 2;
 
-  private constructor(studio: Studio, land: LandId, title: boolean) {
+  private constructor(studio: Studio, place: Place, title: boolean) {
     this.studio = studio;
     this.title = title;
-    this.place = new Place(studio, land, title);
+    this.place = place;
   }
 
   static async create(studio: Studio, land: LandId, cast: Standing[], title = false): Promise<Scene> {
-    const made = new Scene(studio, land, title);
+    const made = new Scene(studio, await Place.create(studio, land, title), title);
     try {
-      const [crowd] = await Promise.all([Crowd.load(studio, cast, made.place.world.scene), made.place.load()]);
-      made.crowd = crowd;
+      const crowd = (made.crowd = await Crowd.load(studio, cast, made.place.world.scene));
       made.half = Math.max(...cast.map((c, i) => Math.abs(c.x) + 0.42 * crowd.actors[i]!.info.height!));
       made.top = Math.max(...crowd.actors.map((a) => (a.info.tall as number | undefined) ?? a.info.height!));
       await studio.prepare(made.place.world);
@@ -128,14 +127,6 @@ export class Scene {
   }
 }
 
-/** Where each Guardian stands: the tall behind, the short in front. */
-export function lineUp(names: string[]): Standing[] {
-  const n = names.length;
-  const tall = (who: string) => ['goblin', 'dwarf', 'fae', 'human', 'elf', 'orc', 'troll'].indexOf(who.split('/')[0]!);
-  const back = new Set([...names.keys()].sort((a, b) => tall(names[b]!) - tall(names[a]!)).slice(0, Math.floor(n / 2)));
-  return names.map((who, i) => ({ who, x: (i - (n - 1) / 2) * (n > 3 ? 1.05 : 1.35), z: back.has(i) ? -0.9 : 0, yaw: -0.4 + ((n - 1) / 2 - i) * 0.16 }));
-}
-
 /** One Unit against smoke in its class's color. */
 export class Portrait {
   private world: World;
@@ -146,11 +137,12 @@ export class Portrait {
   /** Turned by hand, in radians. */
   turn = 0;
 
-  private constructor(studio: Studio, who: string) {
+  private constructor(studio: Studio, who: string, loan: Loan) {
     this.studio = studio;
-    this.world = new World(studio, 'decay', false);
+    this.world = new World(studio, 'decay', false, loan);
     for (const name of ['sky', 'ground']) this.world.scene.getObjectByName(name)!.visible = false;
-    this.world.scene.fog = null;
+    // Shaders depend on whether there is fog, so it stays, too thin to see.
+    (this.world.scene.fog as THREE.FogExp2).density = 0;
     const tint = new THREE.Color(CREST[who.split('/').pop()!] ?? '#8a7a6a');
     this.world.back.color.copy(tint).lerp(new THREE.Color('#ffffff'), 0.25);
     this.world.back.position.set(-2.5, 3.2, -4);
@@ -176,7 +168,7 @@ export class Portrait {
   }
 
   static async create(studio: Studio, who: string): Promise<Portrait> {
-    const made = new Portrait(studio, who);
+    const made = new Portrait(studio, who, await studio.borrow('decay', false));
     try {
       made.crowd = await Crowd.load(studio, [{ who, x: 0, z: 0, yaw: 0 }], made.world.scene);
       await studio.prepare(made.world);

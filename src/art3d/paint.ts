@@ -1,4 +1,4 @@
-/** Paints a land's sky, ground and reflections with shaders, once. Costs a few milliseconds and no download. */
+/** Paints a land's sky, ground and reflections with shaders, once. Costs no download. */
 import * as THREE from 'three';
 import type { Look } from './lands.ts';
 import { NOISE } from './material.ts';
@@ -13,62 +13,127 @@ export interface LandMaps {
 }
 
 const c = (s: string) => new THREE.Color(s);
+const dials = (...names: string[]) => Object.fromEntries(names.map((n) => [n, { value: null as unknown }]));
+const SEED = 7.5;
 
-export function paintLand(renderer: THREE.WebGLRenderer, look: Look, big: boolean): LandMaps {
-  const made: THREE.WebGLRenderTarget[] = [];
-  /** Runs a shader once into a texture. */
-  const paint = (w: number, h: number, fragment: string, uniforms: Record<string, THREE.IUniform>, repeat: boolean): THREE.Texture => {
-    const target = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, type: repeat ? THREE.UnsignedByteType : THREE.HalfFloatType, generateMipmaps: repeat, minFilter: repeat ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter, anisotropy: repeat ? (big ? 4 : 2) : 1 });
-    if (repeat) target.texture.wrapS = target.texture.wrapT = THREE.MirroredRepeatWrapping;
-    const pass = new Pass(renderer, uniforms, fragment);
-    pass.to(target);
-    pass.dispose();
-    renderer.setRenderTarget(null);
-    made.push(target);
-    return target.texture;
+const SIDE = 256;
+/**
+ * The same noise as everywhere else, looked up instead of computed. Written out in full, it took some
+ * computers six seconds to compile the first time.
+ */
+const TABLED = `uniform highp sampler2D lattice; ${NOISE.replace(/float vnoise[^}]*}/, `
+  float vnoise(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); vec4 c = texelFetch(lattice, ivec2(i) & ${SIDE - 1}, 0); vec2 m = mix(c.xz, c.yw, f.x); return mix(m.x, m.y, f.y); }`)}`;
+
+/** `hash1` at every whole point, with its neighbours to the right, above, and both. */
+function makeLattice(): THREE.DataTexture {
+  const fract = (x: number) => x - Math.floor(x);
+  const hash = (x: number, y: number) => {
+    const [a, b, c] = [fract(x * 0.1031), fract(y * 0.1031), fract(x * 0.1031)];
+    const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);
+    return fract((a + d + b + d) * (c + d));
   };
+  const values = Float32Array.from({ length: SIDE * SIDE }, (_, i) => hash(i % SIDE, Math.floor(i / SIDE)));
+  const at = (x: number, y: number) => values[(y % SIDE) * SIDE + (x % SIDE)]!;
+  const data = new Float32Array(SIDE * SIDE * 4);
+  for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) data.set([at(x, y), at(x + 1, y), at(x, y + 1), at(x + 1, y + 1)], (y * SIDE + x) * 4);
+  const texture = new THREE.DataTexture(data, SIDE, SIDE, THREE.RGBAFormat, THREE.FloatType);
+  texture.needsUpdate = true;
+  return texture;
+}
 
-  const seed = { value: 7.5 };
-  const sky = paint(big ? 2048 : 1024, big ? 1024 : 512, SKY, {
-    zenith: { value: c(look.zenith) }, horizon: { value: c(look.horizon) }, murk: { value: c(look.murk) }, fog: { value: c(look.fog) }, ember: { value: c(look.rift) }, seed,
-    sun: { value: ['none', 'dead', 'eye', 'twins', 'shards'].indexOf(look.sky.sun) }, cover: { value: look.sky.cloud }, rush: { value: look.sky.rush },
-  }, false);
-  sky.mapping = THREE.EquirectangularReflectionMapping;
-  const size = big ? 2048 : 1024;
-  const relief = paint(size, size, RELIEF, { seed, cracks: { value: look.floor.cracks }, grooves: { value: look.floor.grooves } }, true);
-  const ground = paint(size, size, GROUND, { relief: { value: relief }, texel: { value: 1 / size }, dark: { value: c(look.ground[0]) }, mid: { value: c(look.ground[1]) }, pale: { value: c(look.ground[2]) }, seed }, true);
+export class Painter {
+  private renderer: THREE.WebGLRenderer;
+  private sky: Pass;
+  private relief: Pass;
+  private ground: Pass;
+  /** Reflections come from a simple lit room: enough for metal to look like metal. */
+  private room = new THREE.Scene();
+  private walls: THREE.ShaderMaterial;
+  private panels: { material: THREE.MeshBasicMaterial; power: number; tint: 'key' | 'rift' | null }[] = [];
+  private mirror: THREE.PMREMGenerator;
+  /** While true, the mirror only asks for its shaders. */
+  private rehearsing = false;
 
-  // Reflections come from a simple lit room: enough for metal to look like metal.
-  const room = new THREE.Scene();
-  const panel = (color: THREE.Color, power: number, w: number, h: number, at: [number, number, number]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: color.clone().multiplyScalar(power), side: THREE.DoubleSide }));
-    m.position.set(...at);
-    m.lookAt(0, 0, 0);
-    room.add(m);
-  };
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), new THREE.ShaderMaterial({
-    side: THREE.BackSide, uniforms: { a: { value: c(look.murk).multiplyScalar(1.5) }, b: { value: c(look.horizon).multiplyScalar(0.8) }, g: { value: c(look.ground[0]).multiplyScalar(0.5) } },
-    vertexShader: 'varying vec3 d; void main() { d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: 'uniform vec3 a, b, g; varying vec3 d; void main() { gl_FragColor = vec4(d.y < 0. ? mix(b * .5, g, smoothstep(0., -.25, d.y)) : mix(b, a, smoothstep(0., .55, d.y)), 1.); }',
-  }));
-  room.add(shell);
-  panel(c(look.key), 7, 9, 6, [-13, 15, 13]);
-  panel(c(look.key), 2.5, 5, 12, [17, 8, 10]);
-  panel(c(look.rift), 9, 7, 9, [0, 4, -17]);
-  panel(c('#ffffff'), 1.2, 22, 1.2, [0, 3, 19]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const lit = pmrem.fromScene(room, 0.03);
-  pmrem.dispose();
-  for (const m of room.children as THREE.Mesh<THREE.BufferGeometry, THREE.Material>[]) {
-    m.geometry.dispose();
-    m.material.dispose();
+  constructor(renderer: THREE.WebGLRenderer) {
+    this.renderer = renderer;
+    const lattice = { lattice: { value: makeLattice() } };
+    this.sky = new Pass(renderer, { ...dials('zenith', 'horizon', 'murk', 'fog', 'ember', 'seed', 'sun', 'cover', 'rush'), ...lattice }, SKY);
+    this.relief = new Pass(renderer, { ...dials('seed', 'cracks', 'grooves'), ...lattice }, RELIEF);
+    this.ground = new Pass(renderer, { ...dials('relief', 'texel', 'dark', 'mid', 'pale', 'seed'), ...lattice }, GROUND);
+
+    this.walls = new THREE.ShaderMaterial({
+      side: THREE.BackSide, uniforms: { a: { value: c('#000') }, b: { value: c('#000') }, g: { value: c('#000') } },
+      vertexShader: 'varying vec3 d; void main() { d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: 'uniform vec3 a, b, g; varying vec3 d; void main() { gl_FragColor = vec4(d.y < 0. ? mix(b * .5, g, smoothstep(0., -.25, d.y)) : mix(b, a, smoothstep(0., .55, d.y)), 1.); }',
+    });
+    this.room.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), this.walls));
+    const panel = (tint: 'key' | 'rift' | null, power: number, w: number, h: number, at: [number, number, number]) => {
+      const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+      m.position.set(...at);
+      m.lookAt(0, 0, 0);
+      this.room.add(m);
+      this.panels.push({ material, power, tint });
+    };
+    panel('key', 7, 9, 6, [-13, 15, 13]);
+    panel('key', 2.5, 5, 12, [17, 8, 10]);
+    panel('rift', 9, 7, 9, [0, 4, -17]);
+    panel(null, 1.2, 22, 1.2, [0, 3, 19]);
+    const render = (scene: THREE.Object3D, camera: THREE.Camera) => { if (this.rehearsing) renderer.compile(scene, camera); else renderer.render(scene, camera); };
+    this.mirror = new THREE.PMREMGenerator(Object.create(renderer, { render: { value: render } }) as THREE.WebGLRenderer);
   }
-  made.push(lit);
-  return { sky, relief, ground, light: lit.texture, dispose: () => made.forEach((t) => t.dispose()) };
+
+  /** Asks for every shader used here without waiting for them. Returns an empty reflection. */
+  compile(): THREE.Texture {
+    this.sky.compile();
+    this.relief.compile();
+    this.ground.compile();
+    this.rehearsing = true;
+    const { texture } = this.mirror.fromScene(this.room, 0.03);
+    this.rehearsing = false;
+    this.renderer.setRenderTarget(null);
+    return texture;
+  }
+
+  /** Paints in steps, calling `rest` between them so that nothing else has to wait for all of it. */
+  async paint(look: Look, big: boolean, rest: () => Promise<void>): Promise<LandMaps> {
+    const { renderer } = this;
+    const made: THREE.WebGLRenderTarget[] = [];
+    const paint = (pass: Pass, w: number, h: number, values: Record<string, unknown>, repeat: boolean): THREE.Texture => {
+      const target = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, type: repeat ? THREE.UnsignedByteType : THREE.HalfFloatType, generateMipmaps: repeat, minFilter: repeat ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter, anisotropy: repeat ? (big ? 4 : 2) : 1 });
+      if (repeat) target.texture.wrapS = target.texture.wrapT = THREE.MirroredRepeatWrapping;
+      for (const [k, v] of Object.entries(values)) pass.uniforms[k]!.value = v;
+      pass.to(target);
+      renderer.setRenderTarget(null);
+      made.push(target);
+      return target.texture;
+    };
+    const sky = paint(this.sky, big ? 2048 : 1024, big ? 1024 : 512, {
+      zenith: c(look.zenith), horizon: c(look.horizon), murk: c(look.murk), fog: c(look.fog), ember: c(look.rift), seed: SEED,
+      sun: ['none', 'dead', 'eye', 'twins', 'shards'].indexOf(look.sky.sun), cover: look.sky.cloud, rush: look.sky.rush,
+    }, false);
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    await rest();
+    const size = big ? 2048 : 1024;
+    const relief = paint(this.relief, size, size, { seed: SEED, cracks: look.floor.cracks, grooves: look.floor.grooves }, true);
+    await rest();
+    const ground = paint(this.ground, size, size, { relief, texel: 1 / size, dark: c(look.ground[0]), mid: c(look.ground[1]), pale: c(look.ground[2]), seed: SEED }, true);
+    await rest();
+    const { a, b, g } = this.walls.uniforms;
+    a!.value.copy(c(look.murk)).multiplyScalar(1.5);
+    b!.value.copy(c(look.horizon)).multiplyScalar(0.8);
+    g!.value.copy(c(look.ground[0])).multiplyScalar(0.5);
+    for (const { material, power, tint } of this.panels) material.color.copy(c(tint ? look[tint] : '#ffffff')).multiplyScalar(power);
+    const lit = this.mirror.fromScene(this.room, 0.03);
+    renderer.setRenderTarget(null);
+    made.push(lit);
+    await rest();
+    return { sky, relief, ground, light: lit.texture, dispose: () => made.forEach((t) => t.dispose()) };
+  }
 }
 
 const SKY = /* glsl */ `
-  uniform vec3 zenith, horizon, murk, fog, ember; uniform float seed, cover, rush; uniform int sun; varying vec2 at; ${NOISE}
+  uniform vec3 zenith, horizon, murk, fog, ember; uniform float seed, cover, rush; uniform int sun; varying vec2 at; ${TABLED}
   void main() {
     float el = (at.y - .5) * 3.14159, az = (at.x - .5) * 6.28318;
     vec3 d = vec3(sin(az) * cos(el), sin(el), cos(az) * cos(el));
@@ -118,7 +183,7 @@ const SKY = /* glsl */ `
 
 /** x, y slope and height of a cracked, pebbled surface. */
 const RELIEF = /* glsl */ `
-  uniform float seed, cracks, grooves; varying vec2 at; ${NOISE}
+  uniform float seed, cracks, grooves; varying vec2 at; ${TABLED}
   float height(vec2 p) {
     float h = fbm(p * 5. + seed) * .9;
     // Cracked mud.
@@ -134,7 +199,7 @@ const RELIEF = /* glsl */ `
   void main() { float e = 1. / 1024.; float h = height(at), x = height(at + vec2(e, 0.)), y = height(at + vec2(0., e)); gl_FragColor = vec4(vec2(x - h, y - h) / e * .035 * .4 + .5, h * .6, 1.); }`;
 
 const GROUND = /* glsl */ `
-  uniform sampler2D relief; uniform float seed, texel; uniform vec3 dark, mid, pale; varying vec2 at; ${NOISE}
+  uniform sampler2D relief; uniform float seed, texel; uniform vec3 dark, mid, pale; varying vec2 at; ${TABLED}
   void main() {
     float h = texture2D(relief, at).z / .6;
     float around = 0.; for (int i = 0; i < 8; i++) { float a = float(i) * .785; around += texture2D(relief, at + vec2(cos(a), sin(a)) * texel * 7.).z / 4.8; }

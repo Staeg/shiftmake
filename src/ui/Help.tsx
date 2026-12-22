@@ -22,7 +22,7 @@ export function Help({ onClose }: { onClose: () => void }) {
       <div class="help">
         <section>
           <h3>The goal</h3>
-          <p>Each cycle, Rifts open. Drag Units in to beat the Guardians, and drag them off to take them back. Winning pays victory points (VP) equal to the Rift's tier. You have 10 cycles.</p>
+          <p>Each cycle, Rifts open. Drag Units in to beat the Guardians, and drag them off to take them back. Click anyone, friend or foe, to see what they do. Winning pays victory points (VP) equal to the Rift's tier. You have 10 cycles.</p>
         </section>
         <section>
           <h3>The rule that shapes everything</h3>

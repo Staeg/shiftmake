@@ -89,9 +89,9 @@ function metal(tint: string, metalness: number, roughness: number): THREE.MeshSt
 }
 
 /** Draws one emblem on a square canvas, clear outside its frame. */
-export function emblem(studio: Studio, id: string, size: number): HTMLCanvasElement {
+export async function emblem(studio: Studio, id: string, size: number): Promise<HTMLCanvasElement> {
   const power = POWERS[id]!;
-  const world = new World(studio, 'decay', false);
+  const world = new World(studio, 'decay', false, await studio.borrow('decay', false));
   for (const name of ['sky', 'ground']) world.scene.getObjectByName(name)!.visible = false;
   world.scene.fog = null;
   world.scene.background = new THREE.Color('#000000');

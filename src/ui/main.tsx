@@ -20,15 +20,15 @@ function App() {
     <>
       {app.screen === 'battle' && app.battle && app.match ? (
         <Battle key={app.battle.id} record={app.battle} match={app.match} me={app.me} onExit={leaveBattle} />
-      ) : app.screen === 'game' ? (
-        <Game app={app} />
-      ) : (
-        <Menu />
-      )}
+      ) : app.screen === 'menu' && <Menu />}
+      {/* The board waits behind a battle, so coming back takes no time. */}
+      {app.screen !== 'menu' && <Game app={app} hidden={app.screen === 'battle'} />}
       {app.toast && <p class="toast" role="status">{app.toast}</p>}
     </>
   );
 }
 
 installTips();
-render(<App />, document.getElementById('app')!);
+const root = document.getElementById('app')!;
+root.textContent = '';
+render(<App />, root);

@@ -2,7 +2,7 @@
  * Turns a battle into a schedule: who stands where, and how long each scene takes.
  * A frame depends only on this and the time, so rewinding and scrubbing need no extra work.
  */
-import type { BattleEvent, BattleReplay, FighterInfo, Scene, Snap } from '../engine/battle.ts';
+import type { BattleEvent, BattleReplay, Scene, Snap } from '../engine/battle.ts';
 import type { StatIconId } from './icons.ts';
 import { IMPACT, clamp } from './time.ts';
 
@@ -24,6 +24,15 @@ const SUMMON_SPOTS: Spot[] = [
   { x: 0.37, y: 0.68 }, { x: 0.375, y: 0.93 }, { x: 0.455, y: 0.8 }, { x: 0.45, y: 0.56 },
   { x: 0.365, y: 0.47 }, { x: 0.045, y: 0.76 }, { x: 0.2, y: 0.74 }, { x: 0.455, y: 0.95 }, { x: 0.19, y: 0.47 },
 ];
+
+/** Where a party on the left stands. Melee Units take the forward places. */
+export function unitPlaces(melee: boolean[]): Spot[] {
+  const layout = UNIT_SPOTS[melee.length] ?? UNIT_SPOTS[4]!;
+  const places = [...layout].sort((a, b) => b.x - a.x);
+  const out: Spot[] = [];
+  [...melee.keys()].sort((a, b) => Number(melee[b]) - Number(melee[a])).forEach((i, place) => (out[i] = places[place] ?? layout[0]!));
+  return out;
+}
 
 export interface Staging {
   replay: BattleReplay;
@@ -55,11 +64,8 @@ export function stageBattle(replay: BattleReplay): Staging {
   for (const side of [0, 1] as const) {
     const flip = (s: Spot): Spot => (side === 0 ? s : { x: 1 - s.x, y: s.y });
     const units = replay.fighters.filter((f) => f.side === side && !f.summoned);
-    // Melee Units take the forward places (even slots).
-    const style = (f: FighterInfo) => (replay.scenes[0]!.before[f.id]?.style === 'melee' ? 0 : 1);
-    const layout = UNIT_SPOTS[units.length] ?? UNIT_SPOTS[4]!;
-    const places = [...layout].sort((a, b) => b.x - a.x);
-    [...units].sort((a, b) => style(a) - style(b)).forEach((f, i) => (spots[f.id] = flip(places[i] ?? layout[0]!)));
+    const places = unitPlaces(units.map((f) => replay.scenes[0]!.before[f.id]?.style === 'melee'));
+    units.forEach((f, i) => (spots[f.id] = flip(places[i]!)));
 
     const taken: (number | undefined)[] = [];
     replay.scenes.forEach((_, index) => {
