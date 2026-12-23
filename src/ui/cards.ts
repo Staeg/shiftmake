@@ -1,4 +1,4 @@
-/** The simple battle for devices without 3D: portraits on a table that lunge, shudder and fall. */
+/** The simple battle for devices without 3D: figures that lunge, shudder and fall. */
 import { modelName, stillOf } from '../art3d/cast.ts';
 import { drawPlates, drawPopups, type Plate } from '../art/plates.ts';
 import { afterScene, impactOf, sceneAt, type Staging } from '../art/staging.ts';
@@ -34,7 +34,7 @@ export function drawCards(ctx: CanvasRenderingContext2D, w: number, h: number, s
   const strike = scene.events.find((e) => e.k === 'attack');
   const hurt = new Set(scene.events.flatMap((e) => (e.k === 'attack' && e.dmg ? [e.t] : e.k === 'hurt' ? [e.u] : [])));
   const crowd = Math.max(...[0, 1].map((side) => replay.fighters.filter((f) => f.side === side).length));
-  const tall = clamp(h * (crowd > 5 ? 0.24 : 0.32), 44, 190);
+  const tall = clamp(h * (crowd > 5 ? 0.3 : 0.42), 54, 260);
   const wide = tall * 0.8;
   const place = (id: number) => ({ x: lerp(0.5, spots[id]!.x, 0.92) * w, y: lerp(0.5, spots[id]!.y - 0.12, 0.95) * h });
   const boxes = new Map<number, { x: number; y: number; w: number; h: number }>();
@@ -72,18 +72,19 @@ export function drawCards(ctx: CanvasRenderingContext2D, w: number, h: number, s
     ctx.globalAlpha = alpha;
     ctx.translate(x, y);
     ctx.rotate(tilt);
-    ctx.fillStyle = f.side === 0 ? '#5f8fb8' : '#b8574a';
-    if (selected === f.id) ctx.fillStyle = '#ffcf8f';
-    ctx.fillRect(-wide / 2 - 2, -tall / 2 - 2, wide + 4, tall + 4);
-    ctx.fillStyle = '#141015';
-    ctx.fillRect(-wide / 2, -tall / 2, wide, tall);
+    if (selected === f.id) {
+      ctx.strokeStyle = '#ffcf8f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, tall * 0.42, wide * 0.42, tall * 0.07, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     const face = picture(stillOf((landed ? now : was ?? now).bear ? 'bear' : modelName(f, replay.fighters)));
     // The right side looks left.
     if (f.side === 1) ctx.scale(-1, 1);
-    if (face) ctx.drawImage(face, -wide / 2, -tall / 2, wide, tall);
-    if (hurt.has(f.id) && landed) {
-      ctx.fillStyle = `rgba(190,30,20,${0.55 * (1 - q)})`;
-      ctx.fillRect(-wide / 2, -tall / 2, wide, tall);
+    if (face) {
+      if (hurt.has(f.id) && landed) ctx.filter = `sepia(${(1 - q).toFixed(2)}) hue-rotate(-50deg) saturate(${(1 + 4 * (1 - q)).toFixed(2)})`;
+      ctx.drawImage(face, -wide / 2, -tall / 2, wide, tall);
     }
     ctx.restore();
     boxes.set(f.id, { x: x - wide / 2, y: y - tall / 2, w: wide, h: tall });

@@ -91,6 +91,26 @@ export class Actor {
     return this.rig.place(bone, point, out).applyMatrix4(this.mesh.matrixWorld);
   }
 
+  /** How far it reaches from where it stands in its latest pose, weapon included. Too slow for every frame. */
+  reach(): THREE.Box3 {
+    const box = new THREE.Box3();
+    const { boneMatrices } = this.skeleton;
+    const [bone, v, sum, one] = [new THREE.Matrix4(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    for (const { geometry } of this.figure.layers) {
+      const { position, skinIndex, skinWeight } = geometry.attributes as Record<string, THREE.BufferAttribute>;
+      for (let i = 0; i < position!.count; i += 2) {
+        v.fromBufferAttribute(position!, i);
+        sum.set(0, 0, 0);
+        for (let k = 0; k < 4; k++) {
+          const weight = skinWeight!.getComponent(i, k);
+          if (weight) sum.addScaledVector(one.copy(v).applyMatrix4(bone.fromArray(boneMatrices as Float32Array, skinIndex!.getComponent(i, k) * 16)), weight);
+        }
+        box.expandByPoint(sum);
+      }
+    }
+    return box;
+  }
+
   /** Like `where`, for a point on an outfit as it was sculpted, before it was refitted to this body. */
   wear(bone: string, point: [number, number, number]): THREE.Vector3 {
     const { gear } = this.figure;

@@ -55,12 +55,16 @@ label input, label select { font-weight: 400; }
 .live img, .live > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .live > canvas { opacity: 0; transition: opacity 0.5s; }
 .live > canvas[data-live] { opacity: 1; }
-.face { display: block; position: relative; overflow: hidden; flex: none; width: 84px; aspect-ratio: 1 / 1.18; border: 1px solid #0b080a; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--crest), 0 1px 4px rgb(0 0 0 / 0.7); }
-.face::after { content: ''; position: absolute; inset: 0; border-radius: 2px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--crest) 72%, #1a1216), inset 0 0 12px rgb(0 0 0 / 0.55); }
-.face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.troop { display: block; position: relative; flex: none; width: 84px; aspect-ratio: 0.8; }
+.troop img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; border-radius: 30%; }
+.line { display: block; position: relative; width: 100%; height: 100%; }
+.line-stills { position: absolute; inset: 0; display: flex; justify-content: center; transition: opacity 0.4s; }
+.line-stills .troop { flex: 0 1 auto; width: auto; height: 100%; min-width: 0; }
+/* A cut-out live picture must not show its still through the gaps. */
+.live:has(> canvas[data-live]) .line-stills { opacity: 0; }
 .figure { display: block; position: relative; height: clamp(150px, 32vh, 340px); border-radius: 3px; overflow: hidden; cursor: grab; touch-action: pan-y; background: #0d0a0d; }
 .figure:active { cursor: grabbing; }
-.figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.figure img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .figure::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crest) 55%, #1a1216), inset 0 -90px 60px -50px rgb(10 7 10 / 0.95); }
 .emblem { flex: none; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.7)); }
 
@@ -134,20 +138,25 @@ button .stat-icon { cursor: inherit; }
 /* Board: everything fits the window. Only small windows scroll. */
 .game { height: 100dvh; }
 .game[hidden], [hidden] { display: none !important; }
-.board { flex: 1; min-height: 0; display: grid; grid-template: 'rifts side' minmax(0, 1fr) 'roster side' auto / minmax(0, 1fr) clamp(270px, 21vw, 350px); }
+.board { flex: 1; min-height: 0; display: grid; grid-template: 'rifts side' minmax(0, 1fr) / minmax(0, 1fr) clamp(270px, 21vw, 350px); }
 .board.choosing { grid-template: 'rifts' minmax(0, 1fr) / minmax(0, 1fr); }
-.rifts { grid-area: rifts; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0.6rem; padding: 0.6rem; }
-.rifts:is([data-count='3'], [data-count='5'], [data-count='6']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Rifts on both sides of the fire. */
+.rifts { grid-area: rifts; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0.6rem; background: radial-gradient(ellipse at 50% 55%, #2c1a1c, #120e14 70%); }
+.rifts:is([data-count='5'], [data-count='6']) { grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.rifts:is([data-count='5'], [data-count='6']) .rift { grid-row: span 2; }
+.rifts[data-count='3'] .rift:nth-of-type(2), .rifts[data-count='5'] .rift:is(:nth-of-type(2), :nth-of-type(4)) { grid-row: span 3; }
+.rifts[data-count='3'] .rift:nth-of-type(2) { grid-row: span 2; }
+.rifts .rift:nth-of-type(odd) { grid-column: 1; }
+.rifts .rift:nth-of-type(even) { grid-column: 3; }
+.rifts { grid-auto-flow: column; }
+.campfire { position: relative; grid-column: 2; grid-row: 1 / -1; min-height: 0; margin: -0.6rem -0.3rem; }
+/* The dark takes the edges. */
+.campfire .live { mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.campfire.receiving .live { filter: brightness(1.35); }
 .side { grid-area: side; min-height: 0; background: var(--grain), linear-gradient(90deg, #171217, #1f191e); box-shadow: -1px 0 0 #000, inset 1px 0 0 rgb(255 225 190 / 0.08); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge-2) transparent; padding: 0.6rem; display: grid; align-content: start; }
 .side .panel { padding: 0; background: none; border: 0; box-shadow: none; }
 .unit-panel { position: relative; display: grid; gap: 0.5rem; border-color: var(--copper); }
 .close { position: absolute; right: 0.7rem; top: 0.7rem; z-index: 2; min-height: 0; padding: 0 0.5rem 0.1rem; font-size: 1.5rem; line-height: 1.3; text-decoration: none; background: rgb(12 8 12 / 0.7) !important; }
-.roster {
-  grid-area: roster; position: relative; min-width: 0; padding: 0.45rem 0.6rem;
-  background: var(--grain), linear-gradient(var(--leather-2), var(--leather)); border-top: 1px solid #000; box-shadow: inset 0 1px 0 rgb(255 205 150 / 0.18), 0 -5px 20px rgb(0 0 0 / 0.6);
-}
-/* A row of stitches along the edge. */
-.roster::before { content: ''; position: absolute; inset: 3px 0 auto; border-top: 2px dashed rgb(214 160 105 / 0.32); pointer-events: none; }
 .rift { min-height: 0; background: var(--iron); border-radius: 4px; box-shadow: 0 0 0 1px #000, 0 4px 16px rgb(0 0 0 / 0.6); overflow: hidden; display: flex; flex-direction: column; border: 2px solid var(--edge); transition: border-color 0.12s; }
 .rift.open { border-color: var(--copper); }
 .rift.over { border-color: #ffd9a0; box-shadow: 0 0 0 3px var(--copper), 0 0 40px rgb(255 140 50 / 0.5); }
@@ -160,9 +169,9 @@ button .stat-icon { cursor: inherit; }
 .rift-scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rift-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 30px rgb(0 0 0 / 0.55); }
 .rift-open { position: absolute; inset: 0; width: 100%; z-index: 1; border: 0; border-radius: 0; background: none !important; box-shadow: none; transform: none !important; }
-/* Whoever stands in a Rift can be clicked and dragged. Until the picture is there, their portraits stand in for them. */
+/* Whoever stands in a Rift can be clicked and dragged. Until the picture is there, their stills stand in for them. */
 .standee { position: absolute; z-index: 1; min-height: 0; padding: 0; border: 0; border-radius: 6px; background: none !important; box-shadow: none; transform: none !important; }
-.standee img { position: absolute; inset: 0; margin: auto; height: 100%; max-width: none; aspect-ratio: 0.8; left: 50%; translate: -50%; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px #000, 0 3px 12px #000; }
+.standee img { position: absolute; inset: 0; margin: auto; height: 100%; max-width: none; aspect-ratio: 0.8; left: 50%; translate: -50%; object-fit: contain; border-radius: 30%; }
 .standee.ghost img { opacity: 0.5; }
 .standee:hover::after, .standee[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 -4%; height: 16%; border-radius: 50%; border: 2px solid rgb(255 214 160 / 0.7); }
 .standee[aria-pressed='true']::after { border-color: #ffb45c; box-shadow: 0 0 14px #ff9a3c; }
@@ -175,19 +184,9 @@ button .stat-icon { cursor: inherit; }
 .boost { color: var(--red); font-weight: 700; }
 .mutator { padding: 0.3rem 0.7rem; color: var(--stain); background: var(--grain), var(--blotch), linear-gradient(#d3c098, #b9a274); box-shadow: inset 0 0 22px rgb(70 40 12 / 0.55); font-size: 1rem; line-height: 1.25; }
 .movable { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-/* The roster still scrolls sideways under a finger; pulling a Unit up picks it up. */
-.unit-card.movable { touch-action: pan-x; }
 .standee.movable { touch-action: none; }
 .dragging, .dragging * { cursor: grabbing !important; user-select: none; }
 .drag-ghost { position: fixed; z-index: 40; pointer-events: none; transform: translate(-50%, -60%) rotate(-4deg); filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.7)); }
-.roster.receiving { box-shadow: inset 0 0 0 2px var(--copper), inset 0 0 40px rgb(255 140 50 / 0.3); }
-
-.roster > ul { display: flex; gap: 0.4rem; padding-top: 3px; }
-.roster li { flex: 0 1 clamp(64px, 10.5vh, 104px); min-width: 0; }
-.unit-card { display: block; width: 100%; padding: 3px; min-height: 0; }
-.unit-card .face { width: 100%; }
-.unit-card.away .face { filter: brightness(0.45) saturate(0.6); }
-
 .owned { display: grid; gap: 0.3rem; }
 .owned summary { cursor: pointer; font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 0.5rem; list-style: none; }
 .owned summary::-webkit-details-marker { display: none; }
@@ -219,8 +218,13 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 .power-synergy { --kind: var(--purple); }
 
 /* Race choice, draft, results, finale */
-.draft { grid-area: rifts; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-content: center; gap: 0.6rem; padding: 0.6rem; }
-.draft > .powers:only-child { align-self: center; grid-row: 1; }
+.draft { grid-area: rifts; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; align-content: center; gap: 0.6rem; padding: 0.6rem; }
+/* Whoever is already with you, small. */
+.company { display: flex; justify-content: center; gap: 0.1rem; height: clamp(58px, 11vh, 104px); }
+.company button { padding: 0; min-height: 0; height: 100%; flex: 0 1 auto; min-width: 0; border: 0; background: none !important; box-shadow: none; }
+.company button:hover, .company [aria-pressed='true'] { filter: brightness(1.35) drop-shadow(0 0 5px #ff9a3c); }
+.company .troop { height: 100%; width: auto; max-width: 100%; }
+.draft > .powers:first-child { align-self: center; grid-row: 1; }
 .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 0.6rem; min-height: 0; max-height: 700px; }
 .reroll { writing-mode: vertical-rl; min-height: 0; padding: 0.6rem 0.35rem; font-weight: 700; grid-column: 4; }
 .pick { display: grid; min-height: 0; padding: 0.6rem; font-weight: 400; text-align: left; text-shadow: none; overflow: hidden; }
@@ -228,7 +232,7 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 .pick .details header { grid-template: 'face name' 1fr 'face style' auto / auto minmax(0, 1fr); gap: 0 0.8rem; min-height: 0; }
 .pick .details header :is(h3, p) { position: static; }
 .pick .details header h3 { align-self: end; }
-.pick .figure { grid-row: 1 / 3; height: 100%; min-height: 110px; max-height: 460px; aspect-ratio: 0.8; cursor: inherit; }
+.pick .line { grid-row: 1 / 3; height: 100%; min-height: 110px; max-height: 460px; aspect-ratio: 0.72; width: auto; }
 .pick .stats { align-self: end; }
 .pick:hover, .race:hover:not(:disabled) { border-color: var(--copper); box-shadow: inset 0 0 0 1px var(--copper), 0 0 26px rgb(255 140 50 / 0.3); }
 .choice { max-width: 1500px; width: 100%; margin: 0 auto; padding: 0.8rem; }
@@ -236,13 +240,11 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 .race { min-height: 0; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; font-weight: 400; text-shadow: none; overflow: hidden; opacity: 1 !important; }
 .race[aria-pressed='true'] { background: var(--grain), linear-gradient(#6b4020, #33200f) !important; border-color: #ffbf73; box-shadow: 0 0 0 3px var(--copper), 0 0 34px rgb(255 150 60 / 0.55), var(--raised); color: inherit; }
 .race-name { font: 700 1.7rem/1 var(--display); }
-.race-units { flex: 1 1 0; min-height: 90px; display: flex; justify-content: center; gap: 0.6rem; }
-.race-units > span { height: 100%; min-width: 0; max-width: 100%; }
-.race-units .face { height: 100%; width: auto; max-width: 100%; max-height: 380px; }
+.race-units { flex: 1 1 0; min-height: 90px; }
 .mods { font-weight: 700; }
 .later { display: flex; gap: 0.3rem; margin-top: auto; }
 .later > span { flex: 0 1 46px; min-width: 0; }
-.later .face { width: 100%; }
+.later .troop { width: 100%; }
 .results { min-height: 100dvh; padding: 1.2rem 1rem; display: grid; place-items: center; }
 .results .panel { width: min(940px, 100%); display: grid; gap: 1rem; }
 .results h1 { font-size: 2.2rem; }
@@ -253,7 +255,7 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 .battle-list li.won p strong { color: var(--gold); }
 .battle-list li.lost p strong { color: var(--red); }
 .lineup > div { display: flex; gap: 0.25rem; margin-top: 0.2rem; }
-.lineup .face { flex: 0 1 auto; min-width: 0; }
+.lineup .troop { flex: 0 1 auto; min-width: 0; }
 .finale { display: grid; gap: 0.7rem; justify-items: center; text-align: center; padding-top: 8vh; }
 .finale h2 { font-size: 2.2rem; }
 .final-score { font-size: 1.4rem; }
@@ -312,7 +314,7 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
   .help section { margin-bottom: 0.7rem; gap: 0.2rem; }
   .battle-list { gap: 0.4rem; }
   .battle-list li { padding-block: 0.3rem; }
-  .battle-list .face { width: 52px !important; }
+  .battle-list .troop { width: 52px !important; }
 }
 @media (max-height: 700px) and (min-width: 901px) {
   .traits { font-size: 0.95rem; line-height: 1.22; gap: 0.25rem; }
@@ -333,25 +335,24 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
   .menu-panels { padding-block: 0.3rem; }
   .menu-panels .panel { padding-block: 0.5rem; gap: 0.35rem; }
   .pick { padding: 0.45rem; }
-  .pick .figure { min-height: 84px; }
+  .pick .line { min-height: 84px; }
 }
 @media (max-width: 900px) {
   .game { height: auto; min-height: 100dvh; }
-  .board, .board.choosing { grid-template: 'rifts' auto 'side' auto 'roster' auto / minmax(0, 1fr); align-content: start; }
-  .rifts, .rifts[data-count] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); grid-auto-rows: auto; }
-  .rift-view { flex: none; height: 210px; }
+  .board, .board.choosing { grid-template: 'rifts' 1fr 'side' auto / minmax(0, 1fr); align-content: start; }
+  .rift-view { min-height: 118px; }
+  .mutator { font-size: 0.86rem; line-height: 1.15; padding: 0.2rem 0.4rem; }
+  .rift-note { top: auto; bottom: 0.2rem; right: 0.2rem; }
+  .rift-tier { font-size: 1rem; left: 0.3rem; top: 0.3rem; }
   .side { padding: 0 0.6rem 0.6rem; }
   /* Details slide over the board instead of ending up far below it. */
   .side .unit-panel { position: fixed; inset: auto 0 0; z-index: 30; max-height: 72dvh; overflow-y: auto; padding: 0.6rem; background: var(--grain), linear-gradient(var(--iron-2), var(--iron)); border-top: 2px solid var(--copper); border-radius: 10px 10px 0 0; box-shadow: 0 -8px 40px #000; }
-  .roster { position: sticky; bottom: 0; z-index: 5; }
-  .roster > ul { overflow-x: auto; scrollbar-width: none; }
-  .roster li { flex: 0 0 68px; }
   .side:has(.default) { display: none; }
   .race-grid { grid-auto-flow: row; grid-template: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .race-units { flex: none; height: 150px; }
   .draft { display: block; }
   .offers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); max-height: none; margin-bottom: 0.6rem; }
-  .pick .figure { height: 150px; }
+  .pick .line { height: 190px; }
   .reroll { writing-mode: initial; grid-column: 1 / -1; padding: 0.4rem; }
   .battle.with-log { grid-template: 'head' auto 'stage' minmax(0, 1fr) 'controls' auto 'log' 32dvh / minmax(0, 1fr); }
   .battle-list li { grid-template-columns: 1fr 1fr; }
@@ -385,4 +386,13 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+/* Upright phones: the fire lies across the middle, with Rifts above and below. */
+@media (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  .rifts, .rifts[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(190px, 1fr); grid-auto-flow: row; gap: 0.4rem; padding: 0.4rem; }
+  .rifts[data-count] .rift { grid-area: auto !important; }
+  .rifts .campfire { grid-area: 2 / 1 / auto / -1; min-height: 240px; margin: -0.3rem 0; }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
+  .rifts, .rifts[data-count] { grid-auto-rows: minmax(80px, 1fr); min-height: 330px; }
 }

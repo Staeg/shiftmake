@@ -1,14 +1,16 @@
 /**
  * Development page for inspecting sculpts: /gallery3d.html?m=human/knight,body_orc
  *   race=all|x,y  cls=all|x,y  every pairing, in rows   shade  plain black silhouettes
- *   yaw=30,120    one figure per angle      do=idle|attack|hurt|dead|cheer|rest
+ *   yaw=30,120    one figure per angle      do=idle|sit|attack|hurt|dead|cheer|rest
  *   p=0,.3,.46    one figure per moment     zoom=1.6  y=1.7  low
+ *   camp=human/knight,orc/archer  the campfire, w=340 h=600
  */
 import * as THREE from 'three';
 import { CLASS_IDS, RACE_IDS } from '../engine/content.ts';
 import { Actor, figure } from './actor.ts';
 import type { LandId } from './lands.ts';
 import { attack, cheer, fall, flinch, idle, type Style3D } from './moves.ts';
+import { sit } from './sit.ts';
 import { Studio } from './studio.ts';
 import { World } from './world.ts';
 
@@ -57,7 +59,7 @@ async function main() {
     actors.forEach((a, i) => {
       const { p } = cast[i]!;
       const style = (a.info.weapon ?? 'sword') as Style3D;
-      const pose = act === 'attack' ? attack(style, p, seconds, 0, 0, Number(query.get('v') ?? 0)) : act === 'hurt' ? flinch(style, p, seconds, 0, 1) : act === 'dead' ? fall(style, p, seconds, 0, Number(query.get('v') ?? 0)) : act === 'cheer' ? cheer(style, seconds, 0) : idle(style, seconds, i);
+      const pose = act === 'attack' ? attack(style, p, seconds, 0, 0, Number(query.get('v') ?? 0)) : act === 'hurt' ? flinch(style, p, seconds, 0, 1) : act === 'dead' ? fall(style, p, seconds, 0, Number(query.get('v') ?? 0)) : act === 'sit' ? sit(style, seconds + p * 100, i) : act === 'cheer' ? cheer(style, seconds, 0) : idle(style, seconds, i);
       a.pose(pose, new THREE.Vector3(0, 0, 0), Math.sin(seconds * 1.3 + i));
       a.look.rim.value.set(0.12, 0.13, 0.15);
       a.look.wound.value = Number(query.get('wound') ?? 0);
@@ -77,5 +79,20 @@ async function main() {
   };
   requestAnimationFrame(draw);
 }
+async function camp(names: string[]) {
+  const { Hearth } = await import('./hearth.ts');
+  const made = await Hearth.create(studio);
+  const [w, h] = [Number(query.get('w') ?? 340), Number(query.get('h') ?? 600)];
+  const page = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  page.style.cssText = 'position:fixed;left:0;top:0;z-index:2;width:auto;height:auto';
+  document.body.append(page);
+  await made.plan(names.map((who) => ({ who })));
+  const draw = (now: number) => {
+    made.draw(page.getContext('2d')!, w, h, now, false);
+    document.title = `ready ${studio.renderer.info.render.triangles}`;
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
 Object.assign(window, { world });
-void main();
+void (query.has('camp') ? camp(list('camp', '')) : main());

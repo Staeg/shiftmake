@@ -194,7 +194,7 @@ export class Library {
   /** `close` asks for the full model, which is only worth its download when it fills the screen. */
   load(name: string, close = false): Promise<Model> {
     // Scenery only comes in the small size.
-    const key = this.small || !(close || this.sharp) || name === 'gate' || name.startsWith('land_') ? `${name}.lo` : name;
+    const key = this.small || !(close || this.sharp) || name === 'gate' || name === 'camp' || name.startsWith('land_') ? `${name}.lo` : name;
     let model = this.models.get(key);
     if (!model) {
       const stem = `${import.meta.env.BASE_URL}models/${key}`;

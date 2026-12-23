@@ -1,7 +1,7 @@
 /** Dragging Units with a mouse, pen or finger. Built on pointer events, because native drag and drop ignores touch. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Unit } from '../engine/match.ts';
-import { Face } from './parts.tsx';
+import { Troop } from './parts.tsx';
 
 export interface Drag {
   unit: Unit;
@@ -34,8 +34,13 @@ export function useDrag(onDrop: (unit: Unit, rift: string | null) => void) {
       const over = document.elementFromPoint(m.clientX, m.clientY)?.closest<HTMLElement>('[data-rift]')?.dataset.rift ?? null;
       current = { unit, x: m.clientX, y: m.clientY, over };
       setDrag(current);
+      nudge = m.clientY < 60 ? -9 : m.clientY > innerHeight - 60 ? 9 : 0;
     };
+    // Held against the edge of a page too long for the screen, it scrolls.
+    let nudge = 0;
+    const roll = setInterval(() => { if (nudge) scrollBy(0, nudge); }, 16);
     const end = () => {
+      clearInterval(roll);
       removeEventListener('pointermove', move);
       removeEventListener('pointerup', up);
       removeEventListener('pointercancel', end);
@@ -66,5 +71,5 @@ export function useDrag(onDrop: (unit: Unit, rift: string | null) => void) {
 }
 
 export function DragGhost({ drag }: { drag: Drag }) {
-  return <div class="drag-ghost" style={{ left: `${drag.x}px`, top: `${drag.y}px` }}><Face unit={drag.unit} size={84} /></div>;
+  return <div class="drag-ghost" style={{ left: `${drag.x}px`, top: `${drag.y}px` }}><Troop unit={drag.unit} size={104} /></div>;
 }

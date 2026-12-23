@@ -18,6 +18,8 @@ export interface Shot {
   jolt: number;
   /** Darkens everything but the subject, for killing blows. */
   hush: number;
+  /** Leaves everything empty see-through, for figures standing right on the page. */
+  cut?: boolean;
 }
 
 /** A land's textures. They stay for as long as anyone has not released them. */
@@ -55,7 +57,7 @@ export class Studio {
   constructor(canvas: HTMLCanvasElement, low: boolean) {
     this.canvas = canvas;
     this.low = low;
-    const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }));
+    const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, depth: false, stencil: false, powerPreference: 'high-performance' }));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.NoToneMapping;
@@ -80,25 +82,30 @@ export class Studio {
         c += (texture2D(map, at + vec2(1., 0.) * texel).rgb + texture2D(map, at - vec2(1., 0.) * texel).rgb + texture2D(map, at + vec2(0., 1.) * texel).rgb + texture2D(map, at - vec2(0., 1.) * texel).rgb) * 2.;
         c += texture2D(map, at + texel).rgb + texture2D(map, at - texel).rgb + texture2D(map, at + vec2(1., -1.) * texel).rgb + texture2D(map, at + vec2(-1., 1.) * texel).rgb;
         gl_FragColor = vec4(c / 16. * amount, 1.); }`, THREE.AdditiveBlending);
-    this.finish = new Pass(renderer, { map: { value: null }, bloom: { value: null }, time: { value: 0 }, jolt: { value: 0 }, hush: { value: 0 }, exposure: { value: 1 } }, `
-      uniform sampler2D map, bloom; uniform float time, jolt, hush, exposure; varying vec2 at; ${NOISE}
+    this.finish = new Pass(renderer, { map: { value: null }, bloom: { value: null }, time: { value: 0 }, jolt: { value: 0 }, hush: { value: 0 }, exposure: { value: 1 }, cut: { value: 0 } }, `
+      uniform sampler2D map, bloom; uniform float time, jolt, hush, exposure, cut; varying vec2 at; ${NOISE}
       vec3 film(vec3 x) { x *= .62; return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+      vec3 grade(vec3 c) {
+        // Cold shadows, warm lights, a little less colour in the middle.
+        float l = dot(c, vec3(.3, .59, .11));
+        c = mix(vec3(l), c, .92);
+        c += (vec3(-.012, -.002, .022) * (1. - l) + vec3(.022, .006, -.022) * l) * .9;
+        c = pow(max(c, 0.), vec3(1. / 2.2));
+        return mix(c, c * c * (3. - 2. * c), .28);
+      }
       void main() {
         vec2 off = at - .5; vec3 c;
         if (jolt > .002) { vec2 s = off * jolt * .022; c = vec3(texture2D(map, at - s).r, texture2D(map, at - s * .5).g, texture2D(map, at).b); }
         else c = texture2D(map, at).rgb;
         c += texture2D(bloom, at).rgb * .055;
         float v = dot(off, off);
-        c *= exposure * (1. - v * 1.15) * (1. - hush * .5 * smoothstep(.02, .3, v));
-        c = film(c);
-        // Cold shadows, warm lights, a little less colour in the middle.
-        float l = dot(c, vec3(.3, .59, .11));
-        c = mix(vec3(l), c, .92);
-        c += (vec3(-.012, -.002, .022) * (1. - l) + vec3(.022, .006, -.022) * l) * .9;
-        c = pow(max(c, 0.), vec3(1. / 2.2));
-        c = mix(c, c * c * (3. - 2. * c), .28);
-        c += (hash1(at * 913. + fract(time) * 71.) - .5) * .022;
-        gl_FragColor = vec4(c, 1.);
+        c *= exposure * (1. - v * 1.15 * (1. - cut)) * (1. - hush * .5 * smoothstep(.02, .3, v));
+        float a = mix(1., clamp(texture2D(map, at).a, 0., 1.), cut);
+        c = grade(film(c));
+        // Emptiness has no colour of its own, but glows still spill into it.
+        c = max(c - grade(vec3(0.)) * (1. - a), 0.);
+        c += (hash1(at * 913. + fract(time) * 71.) - .5) * .022 * a;
+        gl_FragColor = vec4(c, a);
       }`);
   }
 
@@ -194,12 +201,14 @@ export class Studio {
     finish.uniforms.time!.value = seconds;
     finish.uniforms.jolt!.value = shot.jolt;
     finish.uniforms.hush!.value = shot.hush;
+    finish.uniforms.cut!.value = shot.cut ? 1 : 0;
     renderer.setViewport(0, 0, width, height);
     finish.to(null);
   }
 
   /** Copies the picture just drawn onto a page canvas that covers w by h of its own units. */
   copy(ctx: CanvasRenderingContext2D, width: number, height: number, w: number, h: number): void {
+    ctx.clearRect(0, 0, w, h);
     ctx.drawImage(this.canvas, 0, this.canvas.height - height, width, height, 0, 0, w, h);
   }
 

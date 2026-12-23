@@ -5,20 +5,35 @@ import { CLASSES, MUTATORS, RACES, baseStats, unitName, type MutatorId, type Sta
 import { POWERS, appliesTo, powerScope, type Power, type PowerId } from '../engine/powers.ts';
 import { STAT_ICONS, type StatIconId } from '../art/icons.ts';
 import { CREST, stillOf } from '../art3d/cast.ts';
-import { Live } from './live.tsx';
+import { Live, calm } from './live.tsx';
 
 export const nameOf = (unit: UnitSpec) => `${unit.race}/${unit.cls}`;
 
-/** A portrait that glimmers until it has arrived. */
+/** A still picture that glimmers until it has arrived. */
 export function Still({ who }: { who: string }) {
   return <img class="arriving" onLoad={(e) => e.currentTarget.classList.remove('arriving')} src={stillOf(who)} alt="" decoding="async" draggable={false} />;
 }
 
-/** A Unit's portrait, edged in its class's color. */
-export function Face({ unit, size }: { unit: UnitSpec; size?: number }) {
+/** A Unit from head to toe, standing right on the page. */
+export function Troop({ unit, size }: { unit: UnitSpec; size?: number }) {
+  return <span class="troop" style={size ? { width: `${size}px` } : {}}><Still who={nameOf(unit)} /></span>;
+}
+
+/** Units standing side by side, alive. */
+export function Lineup({ units }: { units: UnitSpec[] }) {
+  const who = units.map(nameOf);
   return (
-    <span class="face" style={{ '--crest': CREST[unit.cls], ...(size ? { width: `${size}px` } : {}) }}>
-      <Still who={nameOf(unit)} />
+    <span class="line">
+      <Live
+        id={who.join()} silent
+        make={async (studio) => {
+          const { Lineup: Picture } = await import('../art3d/vista.ts');
+          const made = await Picture.create(studio, who);
+          return { draw: (ctx, w, h, now) => made.draw(ctx, w, h, calm() ? 0 : now / 1000), dispose: () => made.dispose() };
+        }}
+      >
+        <span class="line-stills">{units.map((u) => <Troop key={u.cls} unit={u} />)}</span>
+      </Live>
     </span>
   );
 }
@@ -104,14 +119,14 @@ export function PowerCard({ id, onPick, muted }: { id: PowerId; onPick?: () => v
 }
 
 /** Full details for one Unit, with the powerups that shape it. */
-export function UnitDetails({ unit, powers, still }: { unit: UnitSpec; powers: PowerId[]; still?: boolean }) {
+export function UnitDetails({ unit, powers, standing }: { unit: UnitSpec; powers: PowerId[]; standing?: boolean }) {
   const race = RACES[unit.race];
   const cls = CLASSES[unit.cls];
   const relevant = powers.map((id) => POWERS[id]).filter((p): p is Power => !!p && appliesTo(p, unit));
   return (
     <div class="details">
       <header>
-        {still ? <span class="figure" style={{ '--crest': CREST[unit.cls] }}><Still who={nameOf(unit)} /></span> : <Figure key={nameOf(unit)} unit={unit} />}
+        {standing ? <Lineup units={[unit]} /> : <Figure key={nameOf(unit)} unit={unit} />}
         <h3>{unitName(unit)}</h3>
         <p>{cls.style === 'melee' ? 'Melee' : cls.style === 'ranged' ? 'Ranged' : 'Caster'}</p>
       </header>

@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { skin } from './material.ts';
 import type { Model } from './model.ts';
-import { riftMaterial } from './place.ts';
+import { riftMaterial, smokeMaterial } from './place.ts';
 import type { Studio } from './studio.ts';
 import { World } from './world.ts';
 
@@ -31,7 +31,7 @@ export function warmUp(studio: Studio, light: THREE.Texture): void {
     return body;
   };
   const material = skin({ maps: { color: dot(), normal: dot(), surface: dot() } } as unknown as Model);
-  world.scene.add(people(material), new THREE.Mesh(shape, material), new THREE.Mesh(shape, riftMaterial('decay')), fx.group);
+  world.scene.add(people(material), new THREE.Mesh(shape, material), new THREE.Mesh(shape, riftMaterial('decay')), new THREE.Mesh(shape, smokeMaterial(new THREE.Color())), fx.group);
   renderer.compile(world.scene, world.camera);
 
   // Shadows are drawn with their own shaders, without the land's fog and reflections.

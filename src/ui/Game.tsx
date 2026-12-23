@@ -7,11 +7,12 @@ import {
 import { POWERS, type PowerId } from '../engine/powers.ts';
 import { inviteLink } from '../net/online.ts';
 import { sideName } from './Battle.tsx';
+import { Campfire } from './Campfire.tsx';
 import { DragGhost, useDrag, type Drag } from './drag.tsx';
 import { Help } from './Help.tsx';
 import { stillOf } from '../art3d/cast.ts';
 import { prepareRifts } from './live.tsx';
-import { Modal, Mutator, PowerCard, Face, StatText, UnitDetails, nameOf } from './parts.tsx';
+import { Modal, Mutator, Lineup, PowerCard, Troop, StatText, UnitDetails, nameOf } from './parts.tsx';
 import { RiftStage, type Presence } from './RiftStage.tsx';
 import { dismissResults, doAction, endCycle, markSeen, toMenu, toast, watch, type AppState } from './store.ts';
 
@@ -126,7 +127,7 @@ export function Game({ app, hidden }: { app: AppState; hidden: boolean }) {
 
       {match.finished ? <Finale match={match} me={me} /> : (
         <div class={`board${showDraft && player.raceOffer ? ' choosing' : ''}`}>
-          {showDraft && (player.raceOffer ? <RaceChoice match={match} player={player} /> : <DraftView player={player} />)}
+          {showDraft && (player.raceOffer ? <RaceChoice match={match} player={player} /> : <DraftView player={player} picked={selected?.key ?? null} onPick={inspectOwn} />)}
           {/* Always there, so that the Rifts are ready by the time they are looked at. */}
           <section class={results ? 'rifts battling' : 'rifts'} aria-label="Rifts" hidden={showDraft} data-count={match.rifts.length}>
             {match.rifts.map((rift) => (
@@ -136,6 +137,12 @@ export function Game({ app, hidden }: { app: AppState; hidden: boolean }) {
                 picked={selected?.key ?? null} onGrab={start} onOwn={inspectOwn} onFoe={inspect}
               />
             ))}
+            {player.roster.length > 0 && (
+              <Campfire
+                key={match.seed} units={player.roster} drag={drag} movable={(u) => !locked && !isGarrison(match, me, u)}
+                picked={selected?.key ?? null} onGrab={start} onPick={inspectOwn}
+              />
+            )}
           </section>
 
           {!(showDraft && player.raceOffer) && <aside class="side">
@@ -148,26 +155,6 @@ export function Game({ app, hidden }: { app: AppState; hidden: boolean }) {
               </section>
             ) : player.powers.length > 0 && <section class="panel" aria-label="Your powerups"><PowerList powers={player.powers} /></section>}
           </aside>}
-
-          {player.roster.length > 0 && !(showDraft && player.raceOffer) && <section class={drag?.unit.rift && !drag.over ? 'roster receiving' : 'roster'} aria-label="Your Units">
-            <ul>
-              {player.roster.map((u) => {
-                const movable = !isGarrison(match, me, u) && !locked;
-                return (
-                  <li key={u.id}>
-                    <button
-                      type="button" class={`unit-card${u.rift ? ' away' : ''}${movable ? ' movable' : ''}`} aria-pressed={selected?.key === `own:${nameOf(u)}`}
-                      aria-label={`${unitName(u)}${u.rift ? ', in a Rift' : ''}`} data-tip={unitName(u)}
-                      onPointerDown={(e) => { if (movable) start(e, u); }}
-                      onClick={() => inspectOwn(u)}
-                    >
-                      <Face unit={u} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>}
         </div>
       )}
 
@@ -274,11 +261,11 @@ function RaceChoice({ match, player }: { match: Match; player: Player }) {
         return (
           <button key={option.race} type="button" class="panel race" aria-pressed={picked} disabled={player.races.includes(option.race)} onClick={() => choose(option.race)}>
             <strong class="race-name">{race.name}</strong>
-            <span class="race-units">{option.units.map((u) => <span key={u.cls} data-tip={unitName(u)}><Face unit={u} /></span>)}</span>
+            <span class="race-units" data-tip={option.units.map(unitName).join(', ')}><Lineup units={option.units} /></span>
             {mods.length > 0 && <span class="mods"><StatText text={mods.join(', ')} /></span>}
             {race.trait && <span><strong>{race.trait.name}</strong> <StatText text={race.trait.text} /></span>}
             {option.powers.map((id) => <PowerCard key={id} id={id} />)}
-            <span class="later">{later.map((u) => <span key={u.cls} data-tip={`${unitName(u)}, can be drafted later`}><Face unit={u} /></span>)}</span>
+            <span class="later">{later.map((u) => <span key={u.cls} data-tip={`${unitName(u)}, can be drafted later`}><Troop unit={u} /></span>)}</span>
           </button>
         );
       })}
@@ -286,14 +273,14 @@ function RaceChoice({ match, player }: { match: Match; player: Player }) {
   );
 }
 
-function DraftView({ player }: { player: Player }) {
+function DraftView({ player, picked, onPick }: { player: Player; picked: string | null; onPick: (u: UnitSpec) => void }) {
   const draft = player.draft!;
   return (
     <section class="draft" aria-label="Draft">
       {!draft.unitTaken && (
         <div class="offers">
           {draft.units.map((u, index) => (
-            <button key={specKey(u)} type="button" class="panel pick" onClick={() => doAction({ a: 'takeUnit', index })}><UnitDetails unit={u} powers={player.powers} still /></button>
+            <button key={specKey(u)} type="button" class="panel pick" onClick={() => doAction({ a: 'takeUnit', index })}><UnitDetails unit={u} powers={player.powers} standing /></button>
           ))}
           {!draft.rerolled && <button type="button" class="reroll" aria-label="Reroll Units" data-tip="See 3 other Units. You can reroll one row, once." onClick={() => doAction({ a: 'reroll', side: 'units' })}>Reroll</button>}
         </div>
@@ -304,6 +291,11 @@ function DraftView({ player }: { player: Player }) {
           {!draft.rerolled && <button type="button" class="reroll" aria-label="Reroll powerups" data-tip="See 3 other powerups. You can reroll one row, once." onClick={() => doAction({ a: 'reroll', side: 'powers' })}>Reroll</button>}
         </div>
       )}
+      <div class="company" role="group" aria-label="Your Units">
+        {player.roster.map((u) => (
+          <button key={u.id} type="button" aria-label={unitName(u)} data-tip={unitName(u)} aria-pressed={picked === `own:${nameOf(u)}`} onClick={() => onPick(u)}><Troop unit={u} /></button>
+        ))}
+      </div>
     </section>
   );
 }
@@ -336,7 +328,7 @@ function BattleList({ records, match, me }: { records: BattleRecord[]; match: Ma
             {([0, 1] as const).map((side) => (
               <div key={side} class={`lineup lineup-${side}`}>
                 <span>{sideName(match, r, side, me)}</span>
-                <div>{r.input.sides[side].units.map((u) => <Face key={specKey(u)} unit={u} size={68} />)}</div>
+                <div>{r.input.sides[side].units.map((u) => <Troop key={specKey(u)} unit={u} size={64} />)}</div>
               </div>
             ))}
             <p><strong>{r.tier} VP</strong><br />{outcome.text}</p>
@@ -357,7 +349,7 @@ function Finale({ match, me }: { match: Match; me: number }) {
     <section class="choice finale">
       <h2>{title}</h2>
       <p class="final-score"><strong>{mine.vp}</strong> VP{rival && <> against <strong>{rival.vp}</strong></>}</p>
-      <div class="curtain">{mine.roster.map((u) => <Face key={u.id} unit={u} size={104} />)}</div>
+      <div class="curtain">{mine.roster.map((u) => <Troop key={u.id} unit={u} size={104} />)}</div>
       <button type="button" class="primary" onClick={toMenu}>Back to menu</button>
     </section>
   );
@@ -369,7 +361,7 @@ function RivalModal({ rival, onClose }: { rival: Player; onClose: () => void }) 
   return (
     <Modal title={rival.name} onClose={onClose} wide>
       <h3>Units</h3>
-      {rival.roster.length ? <div class="curtain">{rival.roster.map((u) => <figure key={u.id}><Face unit={u} size={84} /><figcaption>{unitName(u)}</figcaption></figure>)}</div> : <p class="quiet">None yet.</p>}
+      {rival.roster.length ? <div class="curtain">{rival.roster.map((u) => <figure key={u.id}><Troop unit={u} size={84} /><figcaption>{unitName(u)}</figcaption></figure>)}</div> : <p class="quiet">None yet.</p>}
       <h3>Powerups</h3>
       {rival.powers.length ? <div class="power-grid">{rival.powers.map((id) => <PowerCard key={id} id={id} />)}</div> : <p class="quiet">None yet.</p>}
       <p class="quiet">Shown as they were at the start of this cycle.</p>

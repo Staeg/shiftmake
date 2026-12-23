@@ -1,12 +1,11 @@
-/** Pictures where nobody fights: a Unit's portrait, and the company at its gate. */
+/** Pictures where nobody fights: a Unit's portrait, Units standing right on the page, and the company at its gate. */
 import * as THREE from 'three';
-import { clamp, lerp, span } from '../art/time.ts';
+import { clamp, lerp } from '../art/time.ts';
 import { Actor, figure } from './actor.ts';
 import { CREST } from './cast.ts';
 import type { LandId } from './lands.ts';
-import { NOISE } from './material.ts';
 import { cheer, idle, type Style3D } from './moves.ts';
-import { Place, flames } from './place.ts';
+import { Place, flames, smokeMaterial } from './place.ts';
 import type { Loan, Studio } from './studio.ts';
 import { World } from './world.ts';
 
@@ -20,6 +19,7 @@ export interface Standing {
 }
 
 const CALM = { jolt: 0, hush: 0 };
+const CUT = { ...CALM, cut: true };
 const BLACK = new THREE.Color('#000000');
 
 /** People standing around, breathing. */
@@ -149,17 +149,7 @@ export class Portrait {
     this.world.back.intensity = 6;
     this.world.key.intensity = 14;
     this.world.riftLight.intensity = 0;
-    this.smoke = new THREE.ShaderMaterial({
-      depthWrite: false, depthTest: false, uniforms: { time: { value: 0 }, tint: { value: tint } },
-      vertexShader: 'varying vec2 at; void main() { at = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
-      fragmentShader: `uniform float time; uniform vec3 tint; varying vec2 at; ${NOISE}
-        void main() {
-          vec2 q = at * vec2(1., 1.2) + vec2(0., -time * .03); float n = fbm3(q * 1.3 + fbm3(q * 1.7 + 4.) * 1.8);
-          float glow = exp(-dot(at - vec2(.1, .25), at - vec2(.1, .25)) * 1.7);
-          vec3 c = mix(vec3(.010, .008, .012), tint * .32 + .012, glow * (.25 + n * 1.1));
-          gl_FragColor = vec4(c, 1.);
-        }`,
-    });
+    this.smoke = smokeMaterial(tint);
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.smoke);
     this.world.own.push(sheet.geometry);
     sheet.frustumCulled = false;
@@ -179,40 +169,106 @@ export class Portrait {
     return made;
   }
 
-  /** `whole` 0 frames head and shoulders, 1 the full figure. Left out, it starts close and steps back. */
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number, whole?: number): void {
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number): void {
     const { studio, world } = this;
     this.started ??= seconds;
-    const out = whole ?? span(seconds - this.started, 0.15, 1.3);
     world.scene.add(studio.fx.group);
     world.resize(w, h);
     studio.fx.begin(seconds);
     const [actor] = this.crowd.actors as [Actor];
     const beast = actor.info.weapon === 'wolf' || actor.info.weapon === 'bear';
-    const sway = whole === undefined ? Math.sin((seconds - this.started) * 0.5) * 0.25 * out : 0;
-    actor.mesh.rotation.y = (beast ? 0.75 : 0.42) + this.turn + sway;
-    this.crowd.pose(studio, whole === undefined ? seconds : 0);
+    actor.mesh.rotation.y = (beast ? 0.75 : 0.42) + this.turn + Math.sin((seconds - this.started) * 0.5) * 0.25;
+    this.crowd.pose(studio, seconds);
     studio.fx.end();
-    this.smoke.uniforms.time!.value = whole === undefined ? seconds : 0;
+    this.smoke.uniforms.time!.value = seconds;
     const height = actor.info.height!;
     const tall = Math.max(height, (actor.info.tall as number | undefined) ?? 0);
     const lens = Math.tan((world.camera.fov * Math.PI) / 360);
-    const joint = (name: string) => actor.where(name, (actor.info.bones!.find((b) => b[0] === name)?.slice(2) as [number, number, number] | undefined) ?? [0, height * 0.8, 0]);
-    const head = joint('head');
-    const chest = joint('chest');
-    // Close: everything above the elbows, whatever is worn on the head included.
-    const top = lerp(beast ? tall * 1.05 : Math.max(head.y + 0.16 * height, Math.min(tall * 1.02, head.y + 0.42 * height)), tall * 1.06, out);
-    const bottom = lerp(beast ? 0 : chest.y - 0.16 * height, -0.05 * height, out);
-    const back = Math.max((top - bottom) / 2 / lens, (lerp(beast ? 0.62 : 0.24, 0.44, out) * height) / (lens * (w / h)));
-    const x = lerp((head.x * 2 + chest.x) / 3, 0, out);
+    const [top, bottom] = [tall * 1.06, -0.05 * height];
+    const back = Math.max((top - bottom) / 2 / lens, (0.44 * height) / (lens * (w / h)));
     const y = (top + bottom) / 2;
-    aim(world.camera, new THREE.Vector3(x, y + 0.08 * height, back), new THREE.Vector3(x, y, 0));
+    aim(world.camera, new THREE.Vector3(0, y + 0.08 * height, back), new THREE.Vector3(0, y, 0));
     world.render(seconds, CALM, ctx, w, h);
   }
 
   dispose(): void {
     this.crowd?.dispose();
     this.smoke.dispose();
+    this.world.dispose();
+  }
+}
+
+/** Units standing side by side with nothing behind them, so that they stand on the page itself. */
+export class Lineup {
+  private world: World;
+  private crowd!: Crowd;
+  private studio: Studio;
+  /** What must fit: half the width, and the height. */
+  private half = 0;
+  private top = 0;
+
+  private constructor(studio: Studio, loan: Loan) {
+    this.studio = studio;
+    const world = (this.world = new World(studio, 'decay', false, loan));
+    for (const name of ['sky', 'ground']) world.scene.getObjectByName(name)!.visible = false;
+    (world.scene.fog as THREE.FogExp2).density = 0;
+    world.back.color.set('#ffb98a');
+    world.back.position.set(-2.5, 3.2, -4);
+    world.back.intensity = 5;
+    world.key.intensity = 14;
+    world.riftLight.intensity = 0;
+  }
+
+  static async create(studio: Studio, who: string[]): Promise<Lineup> {
+    const made = new Lineup(studio, await studio.borrow('decay', false));
+    try {
+      made.crowd = await Crowd.load(studio, who.map((name) => ({ who: name, x: 0, z: 0, yaw: name === 'wolf' || name === 'bear' ? 0.75 : 0.42 })), made.world.scene);
+      made.crowd.pose(studio, 0);
+      let x = 0;
+      const boxes = made.crowd.actors.map((a) => {
+        const box = a.reach();
+        // As wide as it looks once turned.
+        const turned = box.applyMatrix4(new THREE.Matrix4().makeRotationY(a.mesh.rotation.y * 0.5));
+        return { left: Math.min(-0.3, turned.min.x), right: Math.max(0.3, turned.max.x), top: turned.max.y };
+      });
+      made.crowd.actors.forEach((a, i) => {
+        const box = boxes[i]!;
+        // Weapons may cross in front of a neighbour a little.
+        if (i) x += (boxes[i - 1]!.right - box.left) * 0.82;
+        a.mesh.position.x = x;
+      });
+      const [first, last] = [boxes[0]!.left, x + boxes[boxes.length - 1]!.right];
+      for (const a of made.crowd.actors) a.mesh.position.x -= (first + last) / 2;
+      made.half = (last - first) / 2 + 0.06;
+      // The small look small, but not lost.
+      const top = Math.max(...boxes.map((b) => b.top)) * 1.03 + 0.03;
+      made.top = Math.max(top, lerp(top, 3.1, 0.12));
+      await studio.prepare(made.world);
+    } catch (error) {
+      made.dispose();
+      throw error;
+    }
+    return made;
+  }
+
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number): void {
+    const { studio, world } = this;
+    world.scene.add(studio.fx.group);
+    world.resize(w, h);
+    studio.fx.begin(seconds);
+    this.crowd.pose(studio, seconds);
+    studio.fx.end();
+    const lens = Math.tan((world.camera.fov * Math.PI) / 360);
+    const under = 0.12 * this.top;
+    const back = Math.max((this.top + under) / 2 / lens, this.half / (lens * (w / h)));
+    // Feet stay near the bottom edge, however wide the picture is.
+    const y = back * lens - under;
+    aim(world.camera, new THREE.Vector3(0, y + 0.1 * this.top, back), new THREE.Vector3(0, y, 0));
+    world.render(seconds, CUT, ctx, w, h);
+  }
+
+  dispose(): void {
+    this.crowd?.dispose();
     this.world.dispose();
   }
 }

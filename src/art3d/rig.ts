@@ -191,7 +191,8 @@ export class Rig {
     const behind = Math.min(0, l, r);
     const fly = clampAbs(drag.z * 0.5, 0.9);
     this.fk('front1', qa.setFromAxisAngle(X, -Math.max(ahead * 0.8, fly * 0.4)));
-    this.fk('front2', qa.setFromAxisAngle(X, ahead * 0.55 - fly * 0.5 + wind * 0.07));
+    // Over the knees of someone seated, cloth falls straight down.
+    this.fk('front2', qa.setFromAxisAngle(X, ahead * 0.55 + Math.max(0, ahead - 0.9) * 1.1 - fly * 0.5 + wind * 0.07));
     this.fk('back1', qa.setFromAxisAngle(X, -Math.min(behind * 0.8, fly * 0.5)));
     this.fk('back2', qa.setFromAxisAngle(X, behind * 0.3 - Math.min(0, fly) * 0.8 + wind * 0.09));
     if (this.beast) {

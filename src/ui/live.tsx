@@ -151,7 +151,10 @@ function loop(now: number): void {
   }
   wanted.sort((a, b) => b[0] - a[0]);
   // A few at a time, whoever has waited longest first, so a page full of them never stutters.
-  for (const [, v] of wanted.slice(0, perFrame())) paint(v, now);
+  // The first time costs the graphics card far more, so newcomers take turns.
+  const fresh = wanted.find(([, v]) => !v.last);
+  if (fresh) paint(fresh[1], now);
+  else for (const [, v] of wanted.slice(0, perFrame())) paint(v, now);
   if (wanted.length) [...views][0]!.studio.pace(now - before);
   before = now;
 }

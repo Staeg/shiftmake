@@ -35,7 +35,8 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 
 - Stats appear as icons, never as words, with a short explanation on hover. This covers rules text, the log and the battle canvas. Rules text in the engine keeps the words, and `StatText` swaps them.
 - Clicking a Unit only inspects it. Assignment is by dragging, with mouse or touch.
-- Units sent to a Rift stand inside it, across from the enemy, on the same ground the fight will use. The roster only dims them: where they are is visible in the Rifts.
+- Units sent to a Rift stand inside it, across from the enemy, on the same ground the fight will use. Everyone else sits around a campfire in the middle of the board, between the Rifts. A Unit is dragged from the fire to a Rift and back. Its seat stays empty while it is away, and seats only change when the company grows.
+- Units are always shown from head to toe, never as cards or portraits. In a draft and the race choice they stand on the page and move.
 - Friend or foe, a clicked Unit is described in the same panel on the right. Never in a popup.
 - Nothing scrolls on a computer from 1280x600 up. On phones the Rifts scroll.
 - The interface doesn't tell the player what to do where the picture already does: no headings over the draft, no enemy names or numbers on Rifts.

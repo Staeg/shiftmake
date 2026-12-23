@@ -151,7 +151,7 @@ The new art becomes the default and the old code is removed.
 
 Loading order, memory, quality levels and long sessions. Fallback for devices without 3D: still portraits and a simplified battle. A last pass over the weakest characters and animations.
 
-**Built 2026-12-22.** Graphics can be set to Automatic, High, Low or Still pictures, in the menu and in Help. Still pictures is also what devices without 3D get: battles are then fought by portraits. If a phone takes the graphics away mid-battle, they are rebuilt and the battle goes on.
+**Built 2026-12-22.** Graphics can be set to Automatic, High, Low or Still pictures, in the menu and in Help. Still pictures is also what devices without 3D get: battles are then fought by cut-out figures. If a phone takes the graphics away mid-battle, they are rebuilt and the battle goes on.
 
 | Measured | Result | Target |
 |---|---|---|
@@ -203,3 +203,14 @@ Measured on the integrated AMD 780M, production build, from a local server, so w
 ## Left out
 
 Sound. It would add as much crunch as the animation does, but it is a separate project.
+
+## The campfire
+
+**Built 2026-12-23.** `src/art3d/hearth.ts` draws the camp between the Rifts, `src/ui/Campfire.tsx` puts it on the board with a button over every Unit, and `src/art/seats.ts` says who sits where.
+
+- `src/art3d/sit.ts` holds the sitting poses: one seat for all bodies, a way of resting for each kind of weapon, and four ways to pass the time (warming a hand, working on a blade, nodding off, a few words with a neighbour). All 98 Units share them. New classes only need an entry if their weapon is new.
+- `forge/cast/camp.py` sculpts the fire, four kinds of seats and the baggage as one model, whose pieces the browser places.
+- Seats fill from the fire outward to suit the shape of the picture, and the tallest sit furthest back. Nobody turns their face away from the viewer.
+- `Lineup` in `vista.ts` draws Units with nothing behind them, right on the page. `Shot.cut` makes the renderer leave the empty part transparent. The stills are taken the same way.
+- First drawings take turns, one per frame, since they cost the most.
+- A first visit still has a pause of up to a second when the board first appears. It is the browser preparing the panels' own shadows and grain, and it happens in Still pictures too.

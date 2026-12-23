@@ -157,13 +157,28 @@ export function riftMaterial(land: LandId): THREE.ShaderMaterial {
   });
 }
 
+/** What portraits stand in front of, across the whole picture. */
+export function smokeMaterial(tint: THREE.Color): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    depthWrite: false, depthTest: false, uniforms: { time: { value: 0 }, tint: { value: tint } },
+    vertexShader: 'varying vec2 at; void main() { at = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
+    fragmentShader: `uniform float time; uniform vec3 tint; varying vec2 at; ${NOISE}
+      void main() {
+        vec2 q = at * vec2(1., 1.2) + vec2(0., -time * .03); float n = fbm3(q * 1.3 + fbm3(q * 1.7 + 4.) * 1.8);
+        float glow = exp(-dot(at - vec2(.1, .25), at - vec2(.1, .25)) * 1.7);
+        vec3 c = mix(vec3(.010, .008, .012), tint * .32 + .012, glow * (.25 + n * 1.1));
+        gl_FragColor = vec4(c, 1.);
+      }`,
+  });
+}
+
 /** Splits scenery into what stays put and what turns or drifts, going by the names it was sculpted with. */
-function piecesOf(model: Model): { key: string; geometry: THREE.BufferGeometry; box: THREE.Box3 }[] {
+export function piecesOf(model: Model): { key: string; geometry: THREE.BufferGeometry; box: THREE.Box3 }[] {
   const known = pieces.get(model);
   if (known) return known;
   const groups = new Map<string, [number, number][]>();
   for (const [name, first, count] of (model.info.parts as [string, number, number][] | undefined) ?? [['all', 0, model.geometry.index!.count / 3] as [string, number, number]]) {
-    const key = /^(spin|float)\d+/.exec(name)?.[0] ?? '';
+    const key = /^(spin|float|seat|prop)\d+/.exec(name)?.[0] ?? '';
     groups.set(key, [...(groups.get(key) ?? []), [first, count]]);
   }
   const index = model.geometry.index!.array;
