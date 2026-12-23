@@ -9,7 +9,8 @@
 import { act, matchHash, newMatch, resolveCycle, type Action, type BattleRecord, type Match } from '../engine/match.ts';
 import { hashString } from '../engine/rng.ts';
 
-export const PROTOCOL = 1;
+/** Goes up whenever two versions would compute different matches. */
+export const PROTOCOL = 2;
 
 export type Message =
   | { t: 'hello'; v: number; name: string; base: Match | null }

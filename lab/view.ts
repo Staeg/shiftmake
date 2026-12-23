@@ -1,6 +1,6 @@
 /** Everything a player may know, as text. Never shows the rival's unrevealed plan. */
 import { CLASSES, MUTATORS, RACES, SUMMONS, baseStats, specKey, type UnitSpec } from '../src/engine/content.ts';
-import { DRAFT_COST, FINAL_CYCLE, guardianBoost, isGarrison, partyOf, type Match } from '../src/engine/match.ts';
+import { DRAFT_COST, FINAL_CYCLE, guardianBoost, isGarrison, partyOf, type Match, closingRift } from '../src/engine/match.ts';
 import { POWERS, POWER_LIST, appliesTo, powerScope } from '../src/engine/powers.ts';
 import { explain } from './attribution.ts';
 import { labelsFor, offerText, unreviewed } from './play.ts';
@@ -40,6 +40,8 @@ export function view(base: Match, match: Match, seat: Seat, book: Seatbook, batt
   if (match.finished) return out.join('\n');
 
   say('', '-- Rifts (holding one pays its tier in VP every cycle)');
+  const closing = closingRift(match);
+  if (closing) say(`${closing.id} closes at the end of this cycle, after paying. Everyone in it goes home, and a stronger Rift opens in its place.`);
   for (const rift of match.rifts) {
     const holder = rift.holder === null ? 'Guardians' : rift.holder === who ? 'YOU HOLD IT' : 'rival';
     say(`${rift.id}: tier ${rift.tier}, ${MUTATORS[rift.mutator].name} (${MUTATORS[rift.mutator].text}) Held by: ${holder}${rift.holder === null && guardianBoost(match, rift) ? `, boosted ${guardianBoost(match, rift)}% (included below)` : ''}`);

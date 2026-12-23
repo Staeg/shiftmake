@@ -191,7 +191,7 @@ export class Hearth {
     });
   }
 
-  /** The camera that just holds everyone, with room for the fire. */
+  /** The camera that just holds everyone inside a diamond as wide and high as the picture, with room for the fire. */
   private look(aspect: number): { x: number; y: number; back: number } {
     const lens = Math.tan((this.world.camera.fov * Math.PI) / 360);
     const [sin, cos] = [Math.sin(PITCH), Math.cos(PITCH)];
@@ -205,17 +205,18 @@ export class Hearth {
       for (const s of [-1, 1]) points.push([m.spot.x + s * 0.36 * h, tall, m.spot.z], [m.spot.x + s * 0.34 * h, 0, m.spot.z + 0.35 * h]);
     }
     for (let round = 0; round < 8; round++) {
-      let [lo, hi, side] = [Infinity, -Infinity, 0];
+      let [lo, hi] = [Infinity, -Infinity];
       for (const [px, py, pz] of points) {
         const near = back - (pz * cos + py * sin);
         const k = near > 1 ? back / near : 1;
         const v = (py * cos - pz * sin - y) * k;
-        lo = Math.min(lo, v);
-        hi = Math.max(hi, v);
-        side = Math.max(side, Math.abs(px) * k);
+        // Towards the sides, a diamond has that much less height to give.
+        const lean = (Math.abs(px) * k) / aspect;
+        lo = Math.min(lo, v - lean);
+        hi = Math.max(hi, v + lean);
       }
       y += (lo + hi) / 2;
-      back = Math.max(back * 0.2, (hi - lo) / 2 / lens * 1.04, side / (lens * aspect) * 1.02, 6);
+      back = Math.max(back * 0.2, ((hi - lo) / 2 / lens) * 1.02, 6);
     }
     return { x: 0, y, back };
   }

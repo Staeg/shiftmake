@@ -2,6 +2,7 @@
  * Draws a battle with sculpted characters. A frame depends
  * only on the replay and the time, so rewinding and scrubbing need no extra work.
  */
+import type { Safe } from '../art/carve.ts';
 import * as THREE from 'three';
 import type { BattleEvent, FighterInfo, Snap } from '../engine/battle.ts';
 import type { MutatorId } from '../engine/content.ts';
@@ -56,6 +57,8 @@ interface Stain {
 export interface Frame3D {
   seconds: number;
   selected: number | null;
+  /** Where the fight must fit, if not everywhere. */
+  safe?: Safe;
   /** No camera moves, shaking or flashes: for high speed and reduced motion. */
   calm: boolean;
 }
@@ -178,10 +181,10 @@ export class Stage3D {
     const { replay, cleared } = staging;
     if (this.css.w !== w || this.css.h !== h) {
       this.css = { w, h };
-      this.layout(w / h);
+      this.layout(frame.safe ? frame.safe.w / frame.safe.h : w / h);
     }
     world.scene.add(fx.group);
-    world.resize(w, h);
+    world.resize(w, h, frame.safe);
     const { seconds, calm } = frame;
     const { index, p: raw } = sceneAt(staging, time);
     const settling = index === 0 && this.first !== this.final;

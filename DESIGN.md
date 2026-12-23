@@ -18,7 +18,7 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 |---|---|
 | Campaign | Beat wild Guardians, score VP |
 | Ladder | Campaign, but your own past winning parties return as Guardians. Stored locally only |
-| Contest | Against an AI. Rifts stay open, and whoever holds one earns its VP each cycle |
+| Contest | Against an AI. Rifts stay open, and whoever holds one earns its VP each cycle. The weakest closes when a stronger one opens |
 | Play a friend | Contest rules, two browsers connected directly |
 
 ## Battle
@@ -35,9 +35,10 @@ Players start with 2 races and gain a third at cycle 3 and a fourth at cycle 7. 
 
 - Stats appear as icons, never as words, with a short explanation on hover. This covers rules text, the log and the battle canvas. Rules text in the engine keeps the words, and `StatText` swaps them.
 - Clicking a Unit only inspects it. Assignment is by dragging, with mouse or touch.
-- Units sent to a Rift stand inside it, across from the enemy, on the same ground the fight will use. Everyone else sits around a campfire in the middle of the board, between the Rifts. A Unit is dragged from the fire to a Rift and back. Its seat stays empty while it is away, and seats only change when the company grows.
+- Units sent to a Rift stand inside it, across from the enemy, on the same ground the fight will use. Everyone else sits around a campfire in the middle of the board. The fire sits in a diamond cut out of the four Rifts' inner corners, so it takes little room from them. Fighters are always framed clear of the cut. A Unit is dragged from the fire to a Rift and back. Its seat stays empty while it is away, and seats only change when the company grows.
 - Units are always shown from head to toe, never as cards or portraits. In a draft and the race choice they stand on the page and move.
 - Friend or foe, a clicked Unit is described in the same panel on the right. Never in a popup.
+- Every mode has exactly four Rifts at all times. A contest starts with four of tier 1. At cycles 3, 5 and 7 a Rift of tier 2, 3 and 4 takes the place of the weakest one, and of equals the first on the board. The board marks that Rift a cycle ahead. It still pays in its last cycle, then its Units go home.
 - Nothing scrolls on a computer from 1280x600 up. On phones the Rifts scroll.
 - The interface doesn't tell the player what to do where the picture already does: no headings over the draft, no enemy names or numbers on Rifts.
 - Whatever is loading says so, over a still picture where there is one. Never an empty screen.

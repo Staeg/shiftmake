@@ -2,6 +2,7 @@
 import { modelName, stillOf } from '../art3d/cast.ts';
 import { drawPlates, drawPopups, type Plate } from '../art/plates.ts';
 import { afterScene, impactOf, sceneAt, type Staging } from '../art/staging.ts';
+import type { Safe } from '../art/carve.ts';
 import { clamp, lerp, span } from '../art/time.ts';
 import type { MutatorId } from '../engine/content.ts';
 
@@ -15,7 +16,7 @@ function picture(url: string): HTMLImageElement | null {
 export const landStill = (mutator: MutatorId | null) => stillOf(`land-${mutator ?? 'wilds'}`);
 
 /** Draws one moment. Returns where everyone is, for clicks. */
-export function drawCards(ctx: CanvasRenderingContext2D, w: number, h: number, staging: Staging, time: number, mutator: MutatorId | null, selected: number | null, mini: boolean): Map<number, { x: number; y: number; w: number; h: number }> {
+export function drawCards(ctx: CanvasRenderingContext2D, w: number, h: number, staging: Staging, time: number, mutator: MutatorId | null, selected: number | null, mini: boolean, safe: Safe = { x: 0, y: 0, w, h }): Map<number, { x: number; y: number; w: number; h: number }> {
   const { replay, spots, cleared } = staging;
   const { index, p } = sceneAt(staging, time);
   const scene = replay.scenes[index]!;
@@ -34,9 +35,9 @@ export function drawCards(ctx: CanvasRenderingContext2D, w: number, h: number, s
   const strike = scene.events.find((e) => e.k === 'attack');
   const hurt = new Set(scene.events.flatMap((e) => (e.k === 'attack' && e.dmg ? [e.t] : e.k === 'hurt' ? [e.u] : [])));
   const crowd = Math.max(...[0, 1].map((side) => replay.fighters.filter((f) => f.side === side).length));
-  const tall = clamp(h * (crowd > 5 ? 0.3 : 0.42), 54, 260);
+  const tall = clamp(safe.h * (crowd > 5 ? 0.3 : 0.42), 54, 260);
   const wide = tall * 0.8;
-  const place = (id: number) => ({ x: lerp(0.5, spots[id]!.x, 0.92) * w, y: lerp(0.5, spots[id]!.y - 0.12, 0.95) * h });
+  const place = (id: number) => ({ x: safe.x + lerp(0.5, spots[id]!.x, 0.92) * safe.w, y: safe.y + lerp(0.5, spots[id]!.y - 0.12, 0.95) * safe.h });
   const boxes = new Map<number, { x: number; y: number; w: number; h: number }>();
   const plates: Plate[] = [];
   const shown = afterScene(replay, index)

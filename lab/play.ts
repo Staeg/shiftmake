@@ -187,7 +187,7 @@ function resolveIfReady(id: string): boolean {
   const books = { A: loadBook(id, 'A'), B: loadBook(id, 'B') };
   if (!books.A.ended || !books.B.ended || !claimCycle(id, base.cycle)) return false;
   const both = (['A', 'B'] as const).reduce((m, seat) => planned(m, seat, books[seat]), base);
-  const { match: next, records } = resolveCycle(both);
+  const { match: next, records, closed } = resolveCycle(both);
   const seatOf = (n: 0 | 1 | null): Seat | null => (n === null ? null : n === 0 ? 'A' : 'B');
   addBattles(id, records.map((r) => ({
     id: r.id, cycle: r.cycle, rift: r.riftId, tier: r.tier,
@@ -196,7 +196,7 @@ function resolveIfReady(id: string): boolean {
   for (const seat of ['A', 'B'] as const) {
     const book = books[seat];
     for (const e of book.entries) {
-      if (e.kind === 'battle' && e.cycle === base.cycle) e.outcome = next.rifts.find((r) => r.id === e.rift)?.holder === seatIndex(seat) ? 'won' : 'lost';
+      if (e.kind === 'battle' && e.cycle === base.cycle) e.outcome = [...next.rifts, ...closed].find((r) => r.id === e.rift)?.holder === seatIndex(seat) ? 'won' : 'lost';
     }
     saveBook(id, seat, { ...book, actions: [], ended: false });
   }

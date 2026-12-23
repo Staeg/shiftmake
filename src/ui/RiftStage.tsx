@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { replay as runReplay } from '../engine/battle.ts';
 import { CLASSES, unitName, type UnitSpec } from '../engine/content.ts';
 import type { BattleRecord, Rift, Unit } from '../engine/match.ts';
+import { safeArea, type Corner } from '../art/carve.ts';
 import { mirror, stageBattle, unitPlaces } from '../art/staging.ts';
 import type { Camp, Muster } from '../art3d/camp.ts';
 import { drawCards, landStill } from './cards.ts';
@@ -25,7 +26,7 @@ export interface Presence {
 }
 const keyOf = (p: Presence) => `${p.side}:${nameOf(p.unit)}`;
 
-export function RiftStage({ rift, present, record, me, finished, more, onDone, picked, locked, onGrab, onPick }: {
+export function RiftStage({ rift, present, record, me, finished, more, onDone, picked, locked, corner, onGrab, onPick }: {
   rift: Rift; present: Presence[];
   record: BattleRecord | null; me: 0 | 1;
   /** Already seen: show how it ended. */
@@ -35,6 +36,8 @@ export function RiftStage({ rift, present, record, me, finished, more, onDone, p
   onDone: () => void;
   /** The Unit shown in the side panel. */
   picked: string | null; locked: boolean;
+  /** The corner given up to the campfire. */
+  corner: Corner;
   onGrab: (e: PointerEvent, unit: Unit) => void; onPick: (p: Presence) => void;
 }) {
   const box = useRef<HTMLSpanElement>(null);
@@ -50,6 +53,25 @@ export function RiftStage({ rift, present, record, me, finished, more, onDone, p
     return record.players[1] === me ? mirror(s) : s;
   }, [record, me]);
   const [over, setOver] = useState<string | null>(null);
+  /** How much of the two edges the campfire takes. The style sheet decides, by the shape of the screen. */
+  const [cut, setCut] = useState({ x: 0.36, y: 0.66 });
+  const safe = useRef((w: number, h: number) => ({ x: 0, y: 0, w, h }));
+  safe.current = (w, h) => safeArea(w, h, corner, cut.x, cut.y);
+  /** Stills stand lower in their part of the picture than the 3D figures do. */
+  const flat = (w: number, h: number) => {
+    const s = safe.current(w, h);
+    return corner.top ? s : { ...s, h: s.h * 0.88 };
+  };
+  useEffect(() => {
+    const el = box.current!;
+    const watch = new ResizeObserver(() => {
+      const style = getComputedStyle(el);
+      const [x, y] = [Number(style.getPropertyValue('--cut-x')), Number(style.getPropertyValue('--cut-y'))];
+      if (x && y) setCut((old) => (old.x === x && old.y === y ? old : { x, y }));
+    });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
 
   const muster: Muster[] = present.map((p) => ({ who: nameOf(p.unit), side: p.side, ghost: p.ghost }));
   const plan = JSON.stringify(muster);
@@ -103,7 +125,7 @@ export function RiftStage({ rift, present, record, me, finished, more, onDone, p
         }
         const ctx = el.getContext('2d')!;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        if (w && h) drawCards(ctx, w, h, staging, Math.min(time, staging.total), record.input.mutator, null, true);
+        if (w && h) drawCards(ctx, w, h, staging, Math.min(time, staging.total), record.input.mutator, null, true, flat(w, h));
       }
       frame = requestAnimationFrame(loop);
     };
@@ -113,10 +135,11 @@ export function RiftStage({ rift, present, record, me, finished, more, onDone, p
 
   /** Where portraits stand until the picture says better. */
   const guess = new Map<string, { x: number; y: number }>();
+  const area = flat(1, 1);
   for (const side of [0, 1] as const) {
     const party = present.filter((p) => p.side === side);
     const places = unitPlaces(party.map((p) => CLASSES[p.unit.cls].style === 'melee'));
-    party.forEach((p, i) => guess.set(keyOf(p), { x: side ? 1 - places[i]!.x : places[i]!.x, y: places[i]!.y }));
+    party.forEach((p, i) => guess.set(keyOf(p), { x: area.x + (side ? 1 - places[i]!.x : places[i]!.x) * area.w, y: area.y + places[i]!.y * area.h }));
   }
 
   return (
@@ -131,7 +154,7 @@ export function RiftStage({ rift, present, record, me, finished, more, onDone, p
           return {
             busy: () => made.busy(),
             draw: (ctx, w, h, now) => {
-              made.draw(ctx, w, h, now, calm());
+              made.draw(ctx, w, h, now, calm(), safe.current(w, h));
               for (const [key, el] of spots.current) {
                 const b = made.boxes.get(key);
                 if (b) el.style.cssText = `left:${b.x.toFixed()}px;top:${b.y.toFixed()}px;width:${b.w.toFixed()}px;height:${b.h.toFixed()}px`;

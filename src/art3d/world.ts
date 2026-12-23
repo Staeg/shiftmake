@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { LOOKS, type LandId } from './lands.ts';
 import { NOISE } from './material.ts';
+import type { Safe } from '../art/carve.ts';
 import type { Loan, Shot, Studio } from './studio.ts';
 
 export type { Shot };
@@ -89,12 +90,13 @@ export class World {
     this.own.push(geometry, material, dome.geometry, dome.material, this.key, { dispose: release });
   }
 
-  /** Call before drawing, with the size in CSS pixels. */
-  resize(w: number, h: number): void {
+  /** Call before drawing, with the size in CSS pixels. The camera fills `safe` with what matters, and the rest of the picture shows what lies beyond. */
+  resize(w: number, h: number, safe?: Safe): void {
     const { width, height } = this.studio.measure(w, h);
     this.width = width;
     this.height = height;
-    this.camera.aspect = w / h;
+    this.camera.aspect = safe ? safe.w / safe.h : w / h;
+    if (safe) this.camera.setViewOffset(safe.w, safe.h, -safe.x, -safe.y, w, h);
   }
 
   /** Draws, and copies the picture to `onto` unless the canvas itself is on the page. */

@@ -48,7 +48,7 @@ export function Help({ onClose }: { onClose: () => void }) {
         </section>
         <section>
           <h3>Contests</h3>
-          <p>In a Contest, Rifts stay open. Win one and your party stays to hold it, earning its VP every cycle until your rival drives them out. If you both beat the Guardians in the same cycle, your parties fight each other.</p>
+          <p>In a Contest, Rifts stay open. Win one and your party stays to hold it, earning its VP every cycle until your rival drives them out. There are always four Rifts. After cycles 2, 4 and 6 the weakest one closes, everyone in it goes home, and a stronger one opens. If you both beat the Guardians in the same cycle, your parties fight each other.</p>
         </section>
         <section>
           <h3>Graphics</h3>

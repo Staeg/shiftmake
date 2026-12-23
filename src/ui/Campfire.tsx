@@ -38,8 +38,8 @@ export function Campfire({ units, drag, movable, picked, onGrab, onPick }: {
   useEffect(() => { if (hearth.current) void gather(hearth.current); }, [plan]);
 
   // Where everyone goes until the picture says better.
-  const places = seats(units.length, 0.7);
-  const [left, right, near, far] = [Math.min(...places.map((p) => p.x), -1), Math.max(...places.map((p) => p.x), 1), Math.max(...places.map((p) => p.z), 1), Math.min(...places.map((p) => p.z), -1)];
+  const places = seats(units.length, 1);
+  const reach = Math.max(1, ...places.map((p) => Math.abs(p.x) + Math.abs(p.z + 0.4)));
 
   return (
     <section class={`campfire ${state}${homeward ? ' receiving' : ''}`} aria-label="Your Units at the campfire">
@@ -79,7 +79,7 @@ export function Campfire({ units, drag, movable, picked, onGrab, onPick }: {
               if (!el) return void spots.current.delete(who);
               if (spots.current.get(who) === el) return;
               spots.current.set(who, el);
-              el.style.cssText = `left:${(((p.x - left) / (right - left)) * 74 + 13).toFixed(1)}%;top:${(((p.z - far) / (near - far)) * 60 + 14).toFixed(1)}%;width:26%;height:24%;translate:-50% 0;z-index:${10 + Math.round(p.z)}`;
+              el.style.cssText = `left:${(50 + (p.x / reach) * 38).toFixed(1)}%;top:${(38 + ((p.z + 0.4) / reach) * 32).toFixed(1)}%;width:22%;height:22%;translate:-50% 0;z-index:${10 + Math.round(p.z)}`;
             }}
             onPointerDown={(e) => { if (free) onGrab(e, u); }}
             onClick={() => onPick(u)}

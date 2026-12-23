@@ -140,30 +140,34 @@ button .stat-icon { cursor: inherit; }
 .game[hidden], [hidden] { display: none !important; }
 .board { flex: 1; min-height: 0; display: grid; grid-template: 'rifts side' minmax(0, 1fr) / minmax(0, 1fr) clamp(270px, 21vw, 350px); }
 .board.choosing { grid-template: 'rifts' minmax(0, 1fr) / minmax(0, 1fr); }
-/* Rifts on both sides of the fire. */
-.rifts { grid-area: rifts; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0.6rem; background: radial-gradient(ellipse at 50% 55%, #2c1a1c, #120e14 70%); }
-.rifts:is([data-count='5'], [data-count='6']) { grid-template-rows: repeat(6, minmax(0, 1fr)); }
-.rifts:is([data-count='5'], [data-count='6']) .rift { grid-row: span 2; }
-.rifts[data-count='3'] .rift:nth-of-type(2), .rifts[data-count='5'] .rift:is(:nth-of-type(2), :nth-of-type(4)) { grid-row: span 3; }
-.rifts[data-count='3'] .rift:nth-of-type(2) { grid-row: span 2; }
-.rifts .rift:nth-of-type(odd) { grid-column: 1; }
-.rifts .rift:nth-of-type(even) { grid-column: 3; }
-.rifts { grid-auto-flow: column; }
-.campfire { position: relative; grid-column: 2; grid-row: 1 / -1; min-height: 0; margin: -0.6rem -0.3rem; }
-/* The dark takes the edges. */
-.campfire .live { mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+/* Four Rifts, each giving up its inner corner to the fire in the middle. The cuts are fractions of a Rift's width and height. */
+.rifts { --cut-x: 0.36; --cut-y: 0.66; --gap: 0.6rem; grid-area: rifts; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: var(--gap); padding: var(--gap); background: radial-gradient(ellipse at 50% 55%, #2c1a1c, #120e14 70%); }
+.rift.high { grid-row: 1; }
+.rift.low { grid-row: 2; }
+.rift.left { grid-column: 1; }
+.rift.right { grid-column: 2; }
+.campfire { position: relative; z-index: 2; grid-area: 1 / 1 / 3 / 3; place-self: center; width: calc((100% - var(--gap)) * var(--cut-x)); height: calc((100% - var(--gap)) * var(--cut-y)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .campfire.receiving .live { filter: brightness(1.35); }
 .side { grid-area: side; min-height: 0; background: var(--grain), linear-gradient(90deg, #171217, #1f191e); box-shadow: -1px 0 0 #000, inset 1px 0 0 rgb(255 225 190 / 0.08); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge-2) transparent; padding: 0.6rem; display: grid; align-content: start; }
 .side .panel { padding: 0; background: none; border: 0; box-shadow: none; }
 .unit-panel { position: relative; display: grid; gap: 0.5rem; border-color: var(--copper); }
 .close { position: absolute; right: 0.7rem; top: 0.7rem; z-index: 2; min-height: 0; padding: 0 0.5rem 0.1rem; font-size: 1.5rem; line-height: 1.3; text-decoration: none; background: rgb(12 8 12 / 0.7) !important; }
-.rift { min-height: 0; background: var(--iron); border-radius: 4px; box-shadow: 0 0 0 1px #000, 0 4px 16px rgb(0 0 0 / 0.6); overflow: hidden; display: flex; flex-direction: column; border: 2px solid var(--edge); transition: border-color 0.12s; }
-.rift.open { border-color: var(--copper); }
-.rift.over { border-color: #ffd9a0; box-shadow: 0 0 0 3px var(--copper), 0 0 40px rgb(255 140 50 / 0.5); }
+.rift { --line: var(--edge); --x: calc(100% * (1 - var(--cut-x))); --y: calc(100% * (1 - var(--cut-y))); position: relative; min-height: 0; display: grid; }
+.rift.high.left { --shape: polygon(0 0, 100% 0, 100% var(--y), var(--x) 100%, 0 100%); }
+.rift.high.right { --shape: polygon(0 0, 100% 0, 100% 100%, calc(100% - var(--x)) 100%, 0 var(--y)); }
+.rift.low.left { --shape: polygon(0 0, var(--x) 0, 100% calc(100% - var(--y)), 100% 100%, 0 100%); }
+.rift.low.right { --shape: polygon(calc(100% - var(--x)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - var(--y))); }
+/* The frame is a slightly larger copy of the same shape, since borders don't follow a cut. */
+.rift::before { content: ''; position: absolute; inset: 0; clip-path: var(--shape); background: var(--line); transition: background 0.12s; }
+.rift-inside { position: relative; margin: 2px; min-width: 0; min-height: 0; display: flex; flex-direction: column; clip-path: var(--shape); background: var(--iron); }
+/* The rules stay clear of the cut. */
+.rift.high .rift-inside { flex-direction: column-reverse; }
+.rift.open { --line: var(--copper); }
+.rift.over { --line: #ffd9a0; filter: drop-shadow(0 0 5px var(--copper)) drop-shadow(0 0 16px rgb(255 140 50 / 0.5)); }
 .rift.blocked .rift-scene, .rift.blocked .mutator, .rift.idle { opacity: 0.45; }
-.rift-problem { position: absolute; inset: auto 0.4rem 0.4rem; z-index: 3; background: #7d2118; color: #ffe9dc; border-radius: 3px; padding: 0.3rem 0.5rem; line-height: 1.15; }
-.rift.mine { border-color: #5f93bd; }
-.rift.theirs { border-color: #b5503f; }
+.rift-problem { flex-basis: 100%; background: #7d2118; color: #ffe9dc; border-radius: 3px; padding: 0.3rem 0.5rem; line-height: 1.15; }
+.rift.mine { --line: #5f93bd; }
+.rift.theirs { --line: #b5503f; }
 .rift-view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0d0a0d; }
 .rift-scene { display: block; position: absolute; inset: 0; overflow: hidden; }
 .rift-scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -175,12 +179,17 @@ button .stat-icon { cursor: inherit; }
 .standee.ghost img { opacity: 0.5; }
 .standee:hover::after, .standee[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 -4%; height: 16%; border-radius: 50%; border: 2px solid rgb(255 214 160 / 0.7); }
 .standee[aria-pressed='true']::after { border-color: #ffb45c; box-shadow: 0 0 14px #ff9a3c; }
-.mini-verdict { position: absolute; z-index: 2; inset: 0.4rem 0.6rem auto auto; font: 700 1.7rem/1.1 var(--display); text-shadow: 0 0 14px #000, 0 2px 3px #000, 0 0 3px #000; pointer-events: none; }
+.mini-verdict { position: absolute; z-index: 2; inset: 2.9rem auto auto 0.7rem; font: 700 1.7rem/1.1 var(--display); text-shadow: 0 0 14px #000, 0 2px 3px #000, 0 0 3px #000; pointer-events: none; }
+.rift.right .mini-verdict { inset: 2.9rem 0.7rem auto auto; }
 .mini-verdict.won { color: #ffd08a; }
 .mini-verdict.lost { color: #ff6f55; }
 /* The wax seal on the contract. */
-.rift-tier { position: absolute; z-index: 2; pointer-events: none; left: 0.5rem; top: 0.5rem; background: radial-gradient(circle at 35% 25%, #b3392a, #6a140f 75%); color: #ffe3c8; font: 700 1.15rem/1 var(--display); padding: 0.4rem 0.7rem; border-radius: 40% 52% 46% 55% / 55% 48% 60% 45%; box-shadow: inset 0 1px 2px rgb(255 190 160 / 0.5), inset 0 -2px 4px rgb(40 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7); }
-.rift-note { position: absolute; z-index: 2; right: 0.5rem; top: 0.5rem; display: flex; gap: 0.6rem; background: rgb(16 11 15 / 0.75); border-radius: 3px; padding: 0.15rem 0.5rem; font-weight: 700; }
+.rift-marks { position: absolute; z-index: 2; inset: 0.5rem auto auto 0.5rem; max-width: calc(100% * (1 - var(--cut-x)) - 0.8rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; pointer-events: none; }
+.rift.high .rift-marks { max-width: calc(100% - 1rem); }
+.rift.right .rift-marks { inset: 0.5rem 0.5rem auto auto; flex-direction: row-reverse; }
+.rift-tier { white-space: nowrap; background: radial-gradient(circle at 35% 25%, #b3392a, #6a140f 75%); color: #ffe3c8; font: 700 1.15rem/1 var(--display); padding: 0.4rem 0.7rem; border-radius: 40% 52% 46% 55% / 55% 48% 60% 45%; box-shadow: inset 0 1px 2px rgb(255 190 160 / 0.5), inset 0 -2px 4px rgb(40 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7); }
+.rift-note { display: flex; gap: 0.6rem; background: rgb(16 11 15 / 0.75); border-radius: 3px; padding: 0.15rem 0.5rem; font-weight: 700; }
+.rift-note.closing { color: #ffb98a; pointer-events: auto; }
 .boost { color: var(--red); font-weight: 700; }
 .mutator { padding: 0.3rem 0.7rem; color: var(--stain); background: var(--grain), var(--blotch), linear-gradient(#d3c098, #b9a274); box-shadow: inset 0 0 22px rgb(70 40 12 / 0.55); font-size: 1rem; line-height: 1.25; }
 .movable { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -342,8 +351,10 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
   .board, .board.choosing { grid-template: 'rifts' 1fr 'side' auto / minmax(0, 1fr); align-content: start; }
   .rift-view { min-height: 118px; }
   .mutator { font-size: 0.86rem; line-height: 1.15; padding: 0.2rem 0.4rem; }
-  .rift-note { top: auto; bottom: 0.2rem; right: 0.2rem; }
-  .rift-tier { font-size: 1rem; left: 0.3rem; top: 0.3rem; }
+  .rift-marks { top: 0.3rem !important; gap: 0.2rem; }
+  .rift.left .rift-marks { left: 0.3rem; }
+  .rift.right .rift-marks { right: 0.3rem; }
+  .rift-tier { font-size: 1rem; }
   .side { padding: 0 0.6rem 0.6rem; }
   /* Details slide over the board instead of ending up far below it. */
   .side .unit-panel { position: fixed; inset: auto 0 0; z-index: 30; max-height: 72dvh; overflow-y: auto; padding: 0.6rem; background: var(--grain), linear-gradient(var(--iron-2), var(--iron)); border-top: 2px solid var(--copper); border-radius: 10px 10px 0 0; box-shadow: 0 -8px 40px #000; }
@@ -387,12 +398,14 @@ button.power:hover { background: var(--grain), linear-gradient(#523828, #35241a)
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
-/* Upright phones: the fire lies across the middle, with Rifts above and below. */
+/* Upright phones: the fire has more height to burn in. */
 @media (max-width: 900px) and (max-aspect-ratio: 1/1) {
-  .rifts, .rifts[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(190px, 1fr); grid-auto-flow: row; gap: 0.4rem; padding: 0.4rem; }
-  .rifts[data-count] .rift { grid-area: auto !important; }
-  .rifts .campfire { grid-area: 2 / 1 / auto / -1; min-height: 240px; margin: -0.3rem 0; }
+  .rifts { --cut-x: 0.68; --cut-y: 0.5; --gap: 0.4rem; min-height: max(560px, 100dvh - 6.2rem); }
+  /* Beside the fire there is no room above. */
+  .rift.low .rift-marks { inset-block: auto 0.3rem !important; max-width: calc(100% - 0.6rem); }
+  .mini-verdict, .rift.right .mini-verdict { top: 2.4rem; font-size: 1.3rem; }
+  .rift.low .mini-verdict { inset-block: auto 0.4rem; }
 }
 @media (max-width: 900px) and (min-aspect-ratio: 1/1) {
-  .rifts, .rifts[data-count] { grid-auto-rows: minmax(80px, 1fr); min-height: 330px; }
+  .rifts { --gap: 0.4rem; min-height: 400px; }
 }

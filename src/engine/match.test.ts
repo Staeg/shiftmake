@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CLASS_IDS, RACE_IDS } from './content.ts';
-import { act, assignProblem, blocker, canDraft, clashes, matchHash, newMatch, resolveCycle, veteransFrom, type Action, type Match } from './match.ts';
+import { act, assignProblem, blocker, canDraft, clashes, matchHash, newMatch, resolveCycle, veteransFrom, type Action, type Match, closingRift, withFourRifts } from './match.ts';
 import { botPlan } from './bot.ts';
 
 function play(match: Match, budget = 60): Match {
@@ -98,7 +98,41 @@ describe('match', () => {
       }
     }
     expect(held).toBe(true);
-    expect(match.rifts).toHaveLength(6);
+    expect(match.rifts.map((r) => r.tier).sort()).toEqual([1, 2, 3, 4]);
+  });
+
+  it.each(['campaign', 'ladder', 'contest'] as const)('always has four Rifts in %s', (mode) => {
+    let match = newMatch(mode, 3, mode === 'contest' ? ['A', 'B'] : ['A']);
+    while (!match.finished) {
+      expect(match.rifts).toHaveLength(4);
+      expect(new Set(match.rifts.map((r) => r.id)).size).toBe(4);
+      match = resolveCycle(match).match;
+    }
+  });
+
+  it('closes the announced Rift of a contest, pays for it one last time and sends everyone home', () => {
+    let match = newMatch('contest', 8, ['A', 'B']);
+    expect(closingRift(match)).toBeNull();
+    match = resolveCycle(match).match;
+    const doomed = closingRift(match)!;
+    for (const option of match.players[0]!.raceOffer!.slice(0, 2)) match = act(match, 0, { a: 'race', race: option.race });
+    const [keeper, visitor] = match.players[0]!.roster;
+    match.rifts[0]!.holder = 0;
+    keeper!.rift = doomed.id;
+    visitor!.rift = null;
+    const next = resolveCycle(match).match;
+    expect(next.players[0]!.vp).toBe(1);
+    expect(next.players[0]!.roster[0]!.rift).toBeNull();
+    expect(next.rifts.map((r) => r.tier)).toEqual([2, 1, 1, 1]);
+    expect(closingRift(next)).toBeNull();
+  });
+
+  it('brings contests saved with another number of Rifts to four', () => {
+    const match = newMatch('contest', 8, ['A', 'B']);
+    const few = { ...match, rifts: match.rifts.slice(0, 3) };
+    expect(withFourRifts(few).rifts.map((r) => r.id)).toEqual(match.rifts.map((r) => r.id));
+    const many = { ...match, rifts: [...match.rifts.slice(0, 3), ...[2, 3, 4].map((tier) => ({ ...match.rifts[3]!, id: `x${tier}`, tier }))] };
+    expect(withFourRifts(many).rifts.map((r) => r.tier)).toEqual([1, 2, 3, 4]);
   });
 
   it('reaches the same state whichever player is applied first, even after a JSON round trip', () => {

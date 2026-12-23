@@ -14,7 +14,7 @@ Everything goes through the command line, from the project root, in the Bash too
 ## Rules in short
 
 - 10 cycles. Each cycle: draft (2 Essence buys 1 Unit and 1 powerup; required before you can end the cycle), send parties to Rifts, fight.
-- Holding a Rift pays its tier in victory points at the end of **every** cycle. New Rifts open at cycles 3 (tier 2), 5 (tier 3) and 7 (tier 4). Units that hold a Rift stay in it until beaten. The holder defends with exactly that party.
+- Holding a Rift pays its tier in victory points at the end of **every** cycle. There are always 4 Rifts, at first all tier 1. New ones open at cycles 3 (tier 2), 5 (tier 3) and 7 (tier 4), each replacing the weakest Rift. That one still pays at the end of the cycle before, then its Units go home. The Rift about to close is named a cycle ahead. Units that hold a Rift stay in it until beaten. The holder defends with exactly that party.
 - If both players beat the Guardians in the same cycle, the two parties then fight each other fresh. A draw leaves it with the Guardians.
 - A party may not repeat a race or a class. You get 2 races now, a 3rd at cycle 3 and a 4th at cycle 7, so that is also your party size limit.
 - Losing costs nothing but the opportunity: no injuries, no deaths. Powerups apply to all your parties, attacking and defending.

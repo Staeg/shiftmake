@@ -210,7 +210,8 @@ Sound. It would add as much crunch as the animation does, but it is a separate p
 
 - `src/art3d/sit.ts` holds the sitting poses: one seat for all bodies, a way of resting for each kind of weapon, and four ways to pass the time (warming a hand, working on a blade, nodding off, a few words with a neighbour). All 98 Units share them. New classes only need an entry if their weapon is new.
 - `forge/cast/camp.py` sculpts the fire, four kinds of seats and the baggage as one model, whose pieces the browser places.
-- Seats fill from the fire outward to suit the shape of the picture, and the tallest sit furthest back. Nobody turns their face away from the viewer.
+- The camp fills the diamond that the four Rifts leave between them. `--cut-x` and `--cut-y` in the style sheet say how much of a Rift's edges it takes. `src/art/carve.ts` works out what is left for the fighters, and the Rift's camera fills that part with them and shows the land beyond it.
+- Seats are taken in the order in which they need the smallest diamond on the screen, and the tallest sit furthest back. Nobody turns their face away from the viewer.
 - `Lineup` in `vista.ts` draws Units with nothing behind them, right on the page. `Shot.cut` makes the renderer leave the empty part transparent. The stills are taken the same way.
 - First drawings take turns, one per frame, since they cost the most.
 - A first visit still has a pause of up to a second when the board first appears. It is the browser preparing the panels' own shadows and grain, and it happens in Still pictures too.

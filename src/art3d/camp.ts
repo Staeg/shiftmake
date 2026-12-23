@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { CLASSES, type ClassId } from '../engine/content.ts';
 import { unitPlaces, type Staging } from '../art/staging.ts';
+import type { Safe } from '../art/carve.ts';
 import { clamp } from '../art/time.ts';
 import type { MutatorId } from '../engine/content.ts';
 import { Actor, figure } from './actor.ts';
@@ -123,12 +124,12 @@ export class Camp {
     return !!this.stage || this.restless;
   }
 
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, now: number, calm: boolean): void {
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number, now: number, calm: boolean, safe: Safe = { x: 0, y: 0, w, h }): void {
     const seconds = now / 1000;
     this.boxes.clear();
     if (this.stage) {
       for (const m of this.members) m.actor.mesh.visible = false;
-      this.stage.draw(ctx, w, h, this.clock(), { seconds, selected: null, calm: true });
+      this.stage.draw(ctx, w, h, this.clock(), { seconds, selected: null, calm: true, safe });
       return;
     }
     const { studio, place, members } = this;
@@ -143,14 +144,14 @@ export class Camp {
     const order = arrange(here.map((m) => {
       const s = spots[m.side]![next[m.side]!++]!;
       return { side: m.side, x: m.side ? 1 - s.x : s.x, y: s.y, height: m.actor.info.height! };
-    }), w / h, world.camera.fov);
+    }), safe.w / safe.h, world.camera.fov);
     this.seen = this.seen && this.seen.upright === order.upright
       ? { back: this.seen.back + (order.back - this.seen.back) * speed, crowd: this.seen.crowd + (order.crowd - this.seen.crowd) * speed, upright: order.upright }
       : { back: order.back, crowd: order.crowd, upright: order.upright };
     this.restless = Math.abs(this.seen.back - order.back) > 0.01;
 
     world.scene.add(fx.group);
-    world.resize(w, h);
+    world.resize(w, h, safe);
     const { eye, look } = view(this.seen, world.camera.fov, true);
     world.camera.position.copy(eye);
     world.camera.lookAt(look);

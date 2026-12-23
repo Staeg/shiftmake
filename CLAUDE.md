@@ -38,6 +38,7 @@ The user's own copy of the old project lives elsewhere on this computer and is o
 - Rifts stay. A party may not repeat a race or a class.
 - Drafts offer race, class and synergy powerups. The aim is winning with the fewest Units.
 - The only cost of sending a Unit is that it can't be elsewhere. No rest, injury or forced assignment.
+- Every mode has exactly 4 Rifts at all times. In contests the weakest closes when a stronger one opens.
 - Party size starts at 2 and grows to 4, through the number of races.
 - Battles resolve on their own. No range. Size is directly proportional to the chance of being hit.
 - The battle screen has a collapsible log, rewind to any point, health and readiness bars under each Unit, and no overview.
@@ -46,7 +47,7 @@ The user's own copy of the old project lives elsewhere on this computer and is o
 - Blast is an area attack: poor against one enemy, better with each one added.
 - Summons count as allies and kills. Champions punish them, Avengers profit from their own. If that is too strong, weaken something else.
 - Grimdark, eldritch 3D art: mercenaries fighting over alien lands through makeshift gates. `GRAPHICS.md` holds the plan, the measurements and what is left before release.
-- No portrait cards and no bottom panel: Units are shown head to toe, and those at home sit around a campfire between the Rifts.
+- No portrait cards and no bottom panel: Units are shown head to toe, and those at home sit around a campfire in a diamond cut from the Rifts' inner corners.
 - A player can always tell both the race and the class of any Unit by looking. `GRAPHICS.md` says which features belong to which.
 - Solo play on GitHub Pages, and 1v1 without a dedicated server. The Ladder is local only.
 - Balance is found through the lab: agents play each other with stated hypotheses, never mass win-rate simulations. Balancing passes fix results that contradict a Unit's or powerup's character.

@@ -104,7 +104,10 @@ export type Action =
   | { a: 'assign'; unit: string; rift: string | null };
 
 const CAMPAIGN_TIERS = [[2, 1, 1, 1], [2, 2, 1, 1], [3, 2, 1, 1], [3, 2, 2, 1], [3, 3, 2, 1]];
-const CONTEST_TIERS: Record<number, number[]> = { 1: [1, 1, 1], 3: [2], 5: [3], 7: [4] };
+/** What opens in a contest, and when. From cycle 2 on, each new Rift takes the place of the weakest. */
+const CONTEST_TIERS: Record<number, number[]> = { 1: [1, 1, 1, 1], 3: [2], 5: [3], 7: [4] };
+/** Every mode has exactly this many Rifts, always. */
+export const RIFTS = 4;
 
 /** A party of past winners waiting in a Ladder Rift. */
 export interface Veteran {
@@ -175,6 +178,43 @@ function makeRifts(match: Match, veterans: Veteran[]): Rift[] {
     }
     return rift;
   });
+}
+
+/** The Rift that gives way when a stronger one opens: the weakest, and of those the first on the board. */
+function weakest(rifts: Rift[]): Rift {
+  return rifts.reduce((low, r) => (r.tier < low.tier ? r : low));
+}
+
+/** Contest: the Rift that closes at the end of this cycle, if any. Known in advance, so that both players can plan for it. */
+export function closingRift(match: Match): Rift | null {
+  return isContest(match) && !match.finished && CONTEST_TIERS[match.cycle + 1] ? weakest(match.rifts) : null;
+}
+
+/** Everyone in this Rift goes home. */
+function release(match: Match, rift: Rift): void {
+  for (const player of match.players) for (const u of player.roster) if (u.rift === rift.id) u.rift = null;
+}
+
+/** Contest: puts a new Rift where the weakest one was. */
+function supplant(match: Match, fresh: Rift): Rift {
+  const old = weakest(match.rifts);
+  release(match, old);
+  match.rifts[match.rifts.indexOf(old)] = fresh;
+  return old;
+}
+
+/** Brings a contest saved under the old rules, with 3 to 6 Rifts, to exactly four. */
+export function withFourRifts(match: Match): Match {
+  if (match.finished || match.rifts.length === RIFTS) return match;
+  const next = structuredClone(match);
+  while (next.rifts.length > RIFTS) {
+    const old = weakest(next.rifts);
+    release(next, old);
+    next.rifts.splice(next.rifts.indexOf(old), 1);
+  }
+  const spare = makeRifts({ ...next, cycle: 1 }, []);
+  for (const rift of spare) if (next.rifts.length < RIFTS && !next.rifts.some((r) => r.id === rift.id)) next.rifts.push(rift);
+  return next;
 }
 
 /** Guardians of high-tier Rifts are stronger, and all wild ones grow a little each cycle. */
@@ -382,8 +422,8 @@ export function defenderSide(match: Match, rift: Rift): SideInput {
   return partySide(holder, partyOf(holder, rift.id));
 }
 
-/** Resolve every battle, pay out, and set up the next cycle. */
-export function resolveCycle(match: Match, veterans: Veteran[] = []): { match: Match; records: BattleRecord[] } {
+/** Resolve every battle, pay out, and set up the next cycle. `closed` is the contest Rifts that gave way, as they ended. */
+export function resolveCycle(match: Match, veterans: Veteran[] = []): { match: Match; records: BattleRecord[]; closed: Rift[] } {
   const next = structuredClone(match);
   const records: BattleRecord[] = [];
   const contest = isContest(next);
@@ -446,11 +486,12 @@ export function resolveCycle(match: Match, veterans: Veteran[] = []): { match: M
 
   if (next.cycle >= FINAL_CYCLE) {
     next.finished = true;
-    return { match: next, records };
+    return { match: next, records, closed: [] };
   }
   next.cycle++;
   const fresh = makeRifts(next, veterans);
-  next.rifts = contest ? [...next.rifts, ...fresh] : fresh;
+  const closed = contest ? fresh.map((rift) => supplant(next, rift)) : [];
+  if (!contest) next.rifts = fresh;
   next.players.forEach((player, who) => {
     player.essence += ESSENCE_PER_CYCLE;
     player.draft = null;
@@ -459,7 +500,7 @@ export function resolveCycle(match: Match, veterans: Veteran[] = []): { match: M
       player.racePicks = 1;
     }
   });
-  return { match: next, records };
+  return { match: next, records, closed };
 }
 
 function discover(player: Player, guardians: UnitSpec[]): void {

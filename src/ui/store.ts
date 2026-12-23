@@ -1,6 +1,6 @@
 /** App state: which screen is showing, the current match, saves and online play. */
 import { useEffect, useState } from 'preact/hooks';
-import { act, newMatch, resolveCycle, veteransFrom, type Action, type BattleRecord, type Match, type Mode, type Veteran } from '../engine/match.ts';
+import { act, newMatch, resolveCycle, veteransFrom, type Action, type BattleRecord, type Match, type Mode, type Veteran, withFourRifts } from '../engine/match.ts';
 import { botPlan } from '../engine/bot.ts';
 import { Online, joinRoom, newRoom } from '../net/online.ts';
 import type { SessionData } from '../net/session.ts';
@@ -73,7 +73,7 @@ function write(key: string, value: unknown): void {
 
 export function loadSlot(slot: number): Match | null {
   const match = read<Match>(`slot.${slot}`);
-  return match?.version === 1 ? match : null;
+  return match?.version === 1 ? withFourRifts(match) : null;
 }
 
 export const savedRoom = () => read<SessionData>('online');
@@ -145,7 +145,10 @@ export function joinOnline(code: string, name: string): void {
 
 export function resumeOnline(): void {
   const data = savedRoom();
-  if (data) goOnline(data);
+  if (!data) return;
+  const base = data.base && withFourRifts(data.base);
+  // A plan made for Rifts that are no longer there has to be made again.
+  goOnline(base === data.base ? data : { ...data, base, actions: [], nonce: null });
 }
 
 export function forgetOnline(): void {

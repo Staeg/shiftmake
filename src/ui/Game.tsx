@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { RACES, specKey, unitName, type RaceId, type UnitSpec } from '../engine/content.ts';
 import {
-  FINAL_CYCLE, assignProblem, blocker, canDraft, defenderSide, guardianBoost, isContest, isGarrison,
+  FINAL_CYCLE, assignProblem, blocker, canDraft, closingRift, defenderSide, guardianBoost, isContest, isGarrison,
   type BattleRecord, type Match, type Player, type Rift, type Unit,
 } from '../engine/match.ts';
 import { POWERS, type PowerId } from '../engine/powers.ts';
@@ -129,10 +129,10 @@ export function Game({ app, hidden }: { app: AppState; hidden: boolean }) {
         <div class={`board${showDraft && player.raceOffer ? ' choosing' : ''}`}>
           {showDraft && (player.raceOffer ? <RaceChoice match={match} player={player} /> : <DraftView player={player} picked={selected?.key ?? null} onPick={inspectOwn} />)}
           {/* Always there, so that the Rifts are ready by the time they are looked at. */}
-          <section class={results ? 'rifts battling' : 'rifts'} aria-label="Rifts" hidden={showDraft} data-count={match.rifts.length}>
-            {match.rifts.map((rift) => (
+          <section class={results ? 'rifts battling' : 'rifts'} aria-label="Rifts" hidden={showDraft}>
+            {match.rifts.map((rift, i) => (
               <RiftCard
-                key={`${match.seed}${rift.id}`} rift={rift} match={match} me={me} drag={drag} locked={locked}
+                key={`${match.seed}${rift.id}`} rift={rift} at={i} match={match} me={me} drag={drag} locked={locked}
                 battles={results?.records.filter((r) => r.riftId === rift.id) ?? null} seen={app.seen}
                 picked={selected?.key ?? null} onGrab={start} onOwn={inspectOwn} onFoe={inspect}
               />
@@ -192,8 +192,10 @@ function PowerList({ powers }: { powers: PowerId[] }) {
   );
 }
 
-function RiftCard({ rift, match, me, drag, locked, battles, seen, picked, onGrab, onOwn, onFoe }: {
+function RiftCard({ rift, at, match, me, drag, locked, battles, seen, picked, onGrab, onOwn, onFoe }: {
   rift: Rift; match: Match; me: 0 | 1; drag: Drag | null; locked: boolean;
+  /** Place on the board: 0 and 1 on top, 2 and 3 below. */
+  at: number;
   /** This Rift's battles from the cycle that just ended, or null while planning. */
   battles: BattleRecord[] | null; seen: Set<string>;
   picked: string | null;
@@ -218,20 +220,27 @@ function RiftCard({ rift, match, me, drag, locked, battles, seen, picked, onGrab
   const foe = (unit: UnitSpec) => `${rift.id}:${nameOf(unit)}`;
   const chosen = present.find((p) => picked === (p.own ? `own:${nameOf(p.unit)}` : foe(p.unit)));
   const keeper = mine ? 'Held by you' : theirs ? `Held by ${match.players[rift.holder!]!.name}` : rift.origin === 'veteran' ? 'Held by your veterans' : null;
+  const [low, right] = [at > 1, at % 2 === 1];
+  const closes = !battles && closingRift(match)?.id === rift.id;
   return (
-    <article data-rift={rift.id} class={`rift tier-${rift.tier}${state}${mine ? ' mine' : theirs ? ' theirs' : ''}${battles && !record ? ' idle' : ''}`}>
+    <article data-rift={rift.id} class={`rift tier-${rift.tier}${state}${mine ? ' mine' : theirs ? ' theirs' : ''}${battles && !record ? ' idle' : ''} ${low ? 'low' : 'high'} ${right ? 'right' : 'left'}`}>
+      <div class="rift-inside">
       <div class="rift-view">
         <RiftStage
-          rift={rift} present={present} record={record} me={me} locked={locked || mine} picked={chosen ? `${chosen.side}:${nameOf(chosen.unit)}` : null}
+          rift={rift} present={present} record={record} me={me} locked={locked || mine} corner={{ left: right, top: low }} picked={chosen ? `${chosen.side}:${nameOf(chosen.unit)}` : null}
           finished={!!record && seen.has(record.id)} more={!!record && record !== battles![battles!.length - 1]} onDone={() => record && markSeen([record.id])}
           onGrab={onGrab} onPick={(p) => (p.own ? onOwn(p.unit) : onFoe({ key: foe(p.unit), unit: p.unit, powers: defenders.powers, foe: true, boost }))}
         />
         {record && <button type="button" class="rift-open" aria-label="Open the full battle" data-tip="Open the full battle" onClick={() => watch(record)} />}
-        <span class="rift-tier">{rift.tier} VP{isContest(match) ? ' per cycle' : ''}</span>
-        {!record && (keeper || boost > 0) && <span class="rift-note">{keeper}{boost > 0 && <StatText text={`+${boost}% health damage rate`} />}</span>}
-        {problem && <span class="rift-problem">{problem}</span>}
+        <div class="rift-marks">
+          <span class="rift-tier">{rift.tier} VP{isContest(match) ? ' per cycle' : ''}</span>
+          {!record && (keeper || boost > 0) && <span class="rift-note">{keeper}{boost > 0 && <StatText text={`+${boost}% health damage rate`} />}</span>}
+          {closes && <span class="rift-note closing" data-tip="A stronger Rift takes its place next cycle. It still pays this cycle, then everyone in it goes home.">Closes after this cycle</span>}
+          {problem && <span class="rift-problem">{problem}</span>}
+        </div>
       </div>
       <Mutator id={rift.mutator} />
+      </div>
     </article>
   );
 }
